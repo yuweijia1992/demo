@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "generated_at": "2026-12-02",
   "module": "market-irrationality-system",
-  "status": "VIX_PIPELINE_RUNNING_OTHER_SERIES_PENDING",
+  "status": "OFFICIAL_KEYLESS_PIPELINE_ADDED_FIRST_BACKFILL_RUNNING",
   "sources": {
     "a_share_breadth": {
       "status": "NO_VALID_2006_BACKFILL_YET",
@@ -11,24 +11,27 @@
       "must_include_delisted": true
     },
     "margin_financing": {
-      "status": "SOURCE_IDENTIFIED_HISTORICAL_EXTRACTION_PENDING",
-      "primary": "SSE/SZSE daily aggregate disclosures",
-      "secondary": "Tushare margin (permission/points required); CSMAR/Juyuan (subscription)",
-      "likely_history_start": "2010-03",
-      "fields": [
-        "financing_balance",
-        "financing_purchase",
-        "financing_repayment",
-        "short_balance_amount",
-        "total_margin_balance"
-      ]
+      "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_ADDED_FIRST_RUN_PENDING",
+      "primary": "SSE queryMargin.do date-range market-wide summary + SZSE 1837_xxpl tab1 daily market summary",
+      "expected_history_start": "2010-03-31",
+      "units": "SSE native CNY; SZSE 亿元 converted to CNY",
+      "join_rule": "Only same-date SSE and SZSE observations are summed",
+      "fallback": "No paid API token required; incomplete dates are reported, never filled"
     },
     "etf_flows": {
-      "status": "SOURCE_IDENTIFIED_COVERAGE_AND_LICENSE_PENDING",
-      "primary": "SSE/SZSE daily ETF shares and NAV",
-      "secondary": "Tushare etf_share_size (8000 points documented)",
-      "method": "share_delta * NAV with split/merger/corporate-action adjustments",
-      "not_equal_to": "ETF turnover or AUM change"
+      "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_ADDED_FIRST_RUN_PENDING",
+      "primary": "SSE commonQuery STAT_DATE historical ETF share endpoint + SZSE official scsj_fund_jjgm XLSX report",
+      "expected_history_start": "2016-12-01",
+      "watchlist": [
+        "510300",
+        "510500",
+        "510050",
+        "159915",
+        "512100",
+        "588000"
+      ],
+      "unit": "shares",
+      "method": "Share changes are published as units, not cash flow; amount estimate requires same-day NAV and corporate-action checks"
     },
     "vix": {
       "status": "DAILY_HISTORY_DOWNLOADED_MONTHLY_DERIVED_FEATURES_PUBLISHED",
@@ -92,5 +95,12 @@
       50
     ]
   },
-  "publication_policy": "Do not publish restricted raw vendor data, API tokens, or unlicensed index data. Source existence is not acquisition; acquisition is not redistribution permission."
+  "publication_policy": "Official public exchange endpoints are used without Tushare token. Preserve source attribution and terms; access does not imply unrestricted redistribution. Publish only validated observations, never synthesize missing dates.",
+  "automation": {
+    "workflow": ".github/workflows/official-exchange-data.yml",
+    "schedule": "Weekdays 10:00 Asia/Shanghai",
+    "manual_dispatch": true,
+    "script": "scripts/collect_official_exchange_data.py",
+    "state": "FIRST_BACKFILL_RUNNING"
+  }
 }
