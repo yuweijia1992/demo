@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>市场非理性与逆向投资系统｜Investment Lab</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root{--good:#16835d;--warn:#b7791f;--bad:#bd5148;--blue:#4776ad}
+.wrap{max-width:1180px;margin:auto}.hero{padding:58px 0 32px}.eyebrow{letter-spacing:.14em}.lead{max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel,.metric{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.metric small,.muted,.sub{color:var(--muted)}.metric strong{display:block;font:500 25px Georgia,serif;margin:8px 0 4px}.metric .sub{font-size:12px}
+.tag{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:11px;align-items:center;gap:5px}.tag.good{color:var(--good)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.section{padding:28px 0}.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.section-head .num{color:var(--muted);font:18px Georgia}.section-head h2{margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.notice{padding:14px 16px;border-left:3px solid var(--warn);background:var(--surface);border-radius:0 10px 10px 0}
+table{border-collapse:collapse;width:100%;min-width:720px}td,th{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}th{font-size:11px;color:var(--muted);font-weight:500}.scroll{overflow:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.tab{border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--text);padding:8px 13px;cursor:pointer}.tab.active{background:var(--text);color:var(--bg)}
+.bar{height:8px;background:var(--line);border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--blue);border-radius:20px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.btn{border:1px solid var(--line);padding:9px 13px;border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}.decision{padding:18px;border:1px solid var(--line);border-radius:12px;margin-top:14px}.decision strong{font-size:20px}.footnote{font-size:12px;color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ul.tight{padding-left:18px;margin:8px 0}ul.tight li{margin:6px 0;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero{padding-top:38px}.grid,.grid3,.cards,.formgrid{grid-template-columns:1fr}.panel,.metric{padding:15px}}
+</style></head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="investment-lab.html">实验室</a><a href="investment-dashboard.html">配置</a><a href="risk-monitor.html">风险监控</a><a href="global-macro-model.html">宏观模型</a></nav><button id="themeToggle" class="theme-btn">◐</button></div></header>
+<main class="container wrap">
+<section class="hero"><p class="eyebrow">INVESTMENT LAB · CONTRARIAN DECISION ENGINE / V1.0</p><h1>市场非理性与逆向投资系统</h1><p class="lead">把估值、市场情绪、资金流和企业基本面拆开观察。系统不预测明天涨跌，而是识别价格偏离的可能来源，并要求每一项行动有数据、有估值、有风险边界。</p>
+<div class="tabs"><button class="tab active" data-tab="overview">总览</button><button class="tab" data-tab="valuation">估值与情绪</button><button class="tab" data-tab="decision">决策引擎</button><button class="tab" data-tab="backtest">历史验证</button><button class="tab" data-tab="audit">数据审计</button></div>
+<div class="notice" id="topStatus">正在读取仓库中的数据快照与审计文件…</div></section>
+
+<section id="overview" class="tabpage">
+<div class="section"><div class="grid">
+<div class="metric"><small>系统数据覆盖</small><strong id="coverMonths">—</strong><div class="sub">资产月度矩阵，2006年以来</div></div>
+<div class="metric"><small>估值审计记录</small><strong id="valuationObs">—</strong><div class="sub">跨资产估值观测</div></div>
+<div class="metric"><small>宏观快照</small><strong id="macroDate">—</strong><div class="sub">FRED公开序列快照日期</div></div>
+<div class="metric"><small>正式组合收益</small><strong id="portfolioStatus">—</strong><div class="sub">完整52/28/10/10组合月回报</div></div>
+</div></div>
+<div class="section"><div class="section-head"><span class="num">01</span><div><h2>市场状态拆解</h2><p>只展示已有观测；缺失指标不以零值或前值替代。</p></div></div>
+<div class="grid3" id="stateCards"></div></div>
+<div class="section"><div class="section-head"><span class="num">02</span><div><h2>当前可识别的偏离</h2><p>当前指仓库最新可用快照，不代表实时行情。</p></div></div>
+<div class="panel scroll"><table><thead><tr><th>市场/指标</th><th>观测值</th><th>历史位置</th><th>初步解释</th><th>数据等级</th></tr></thead><tbody id="snapshotRows"></tbody></table></div></div>
+<div class="section"><div class="section-head"><span class="num">03</span><div><h2>非理性来源判断</h2><p>情绪、估值、流动性与基本面必须分别判断，不能合并成单一“恐慌指数”。</p></div></div>
+<div class="cards" id="diagnosisCards"></div></div>
+</section>
+
+<section id="valuation" class="tabpage" hidden>
+<div class="section"><div class="section-head"><span class="num">04</span><div><h2>跨资产估值监测</h2><p>滚动分位采用现有已归档数据；不同估值指标不可直接横向比较。</p></div></div>
+<div class="panel scroll"><table><thead><tr><th>资产</th><th>指标</th><th>最新月份</th><th>观测值</th><th>5年分位</th><th>10年分位</th><th>限制</th></tr></thead><tbody id="valuationRows"></tbody></table></div>
+<p class="footnote">CAPE、PE、PB与黄金价格分位代表不同经济含义。黄金没有PE/PB；其价格分位只描述历史价格位置，不等同内在价值。恒生与纳指模型估算序列单独标识，不参与真实估值分位的主决策。</p></div>
+<div class="section"><div class="section-head"><span class="num">05</span><div><h2>情绪与资金指标覆盖</h2><p>指标列入监测清单，但只有有可核验来源和时间戳时才参与判断。</p></div></div>
+<div class="panel scroll"><table><thead><tr><th>指标</th><th>用途</th><th>当前数据状态</th><th>处理原则</th></tr></thead><tbody id="sentimentRows"></tbody></table></div></div>
+</section>
+
+<section id="decision" class="tabpage" hidden>
+<div class="section"><div class="section-head"><span class="num">06</span><div><h2>个股/资产逆向决策引擎</h2><p>输入你正在研究的资产信息，输出纪律化的研究动作。它不是自动交易系统。</p></div></div>
+<div class="panel">
+<div class="formgrid">
+<div class="field"><label for="assetName">资产/股票名称</label><input id="assetName" value="美团（3690.HK）"></div>
+<div class="field"><label for="price">当前价格</label><input id="price" type="number" min="0" step="0.01" value="69.05"></div>
+<div class="field"><label for="fair">你估算的合理价值</label><input id="fair" type="number" min="0" step="0.01" value="90"></div>
+<div class="field"><label for="weight">当前占总资产比例（%）</label><input id="weight" type="number" min="0" max="100" step="0.1" value="0"></div>
+<div class="field"><label for="fundamental">基本面状态</label><select id="fundamental"><option value="good">基本面稳定/改善</option><option value="mixed" selected>基本面有分歧，需验证</option><option value="bad">基本面明显恶化</option></select></div>
+<div class="field"><label for="sentiment">市场情绪</label><select id="sentiment"><option value="panic">极度悲观/流动性冲击</option><option value="negative" selected>偏悲观</option><option value="neutral">中性</option><option value="euphoria">极度乐观/拥挤</option></select></div>
+<div class="field"><label for="margin">最低安全边际（%）</label><input id="margin" type="number" min="0" max="80" value="20"></div>
+<div class="field"><label for="maxWeight">个股目标仓位上限（%）</label><input id="maxWeight" type="number" min="0" max="100" step="0.5" value="5"></div>
+</div>
+<p style="margin-top:14px"><button class="btn" id="runDecision">运行决策检查</button> <button class="btn" id="resetDecision">恢复示例输入</button></p>
+<div class="decision" id="decisionOutput" aria-live="polite"><span class="tag warn">等待计算</span><p>输入资产价格、合理价值和基本面状态后运行检查。</p></div>
+<p class="footnote">合理价值是投资者自行研究输入，不由系统臆造。估值低于合理价值不自动代表买入；若基本面恶化，系统优先输出回避与重新估值。仓位上限仅是风险约束，不是建议持仓比例。</p>
+</div></div>
+<div class="section"><div class="section-head"><span class="num">07</span><div><h2>组合层行动规则</h2><p>与你的战略配置政策衔接；偏离只触发复核，不直接下单。</p></div></div>
+<div class="panel"><ul class="tight"><li>股票整体低于目标权重且估值分位低、基本面未恶化：研究再平衡买入。</li><li>股票整体高于目标权重且估值分位极高：停止追加，评估再平衡。</li><li>宏观风险上升但企业盈利未恶化：优先检查现金缓冲和风险预算，不因新闻清仓。</li><li>基本面持续恶化：下调合理价值、重新评估资产配置，不用机械补仓摊平成本。</li><li>任何交易前检查税费、汇率、流动性、产品跟踪误差和实际持仓。</li></ul></div></div>
+</section>
+
+<section id="backtest" class="tabpage" hidden>
+<div class="section"><div class="section-head"><span class="num">08</span><div><h2>2006—2026历史回测：已有代理研究</h2><p>以下结果来自仓库现存的研究代理，不是最终批准组合，也不是市场非理性择时策略的已验证超额收益。</p></div></div>
+<div class="notice">重要限制：当前研究代理以沪深300、标普500、EFA、EEM、AGG、黄金和H11025构造52/28/10/10。它存在指数/ETF代理、EEM与A股重叠、现金历史回填等口径问题；且样本截至2026年7月。不能将结果直接视为真实可投资组合表现。</div>
+<div class="grid3" id="backtestMetrics" style="margin-top:14px"></div>
+<div class="panel scroll" style="margin-top:14px"><table><thead><tr><th>策略</th><th>单边成本</th><th>年化收益</th><th>年化波动</th><th>最大回撤</th><th>最差12个月</th></tr></thead><tbody id="backtestRows"></tbody></table></div>
+<p class="footnote">已有策略：买入持有、每年1月再平衡、任一资产偏离目标5个百分点触发再平衡。交易成本情景为单边0/10/30bp。回测代理的最大回撤尤其大，提醒不能把长期平均收益误认为低风险。</p></div>
+<div class="section"><div class="section-head"><span class="num">09</span><div><h2>样本外验证：不支持直接部署择时信号</h2><p>读取现有标普500宏观综合模型严格样本外研究摘要。</p></div></div>
+<div class="grid3" id="oosMetrics"></div><div class="panel" id="oosConclusion" style="margin-top:14px"></div></div>
+<div class="section"><div class="section-head"><span class="num">10</span><div><h2>下一轮必须完成的验证</h2></div></div><div class="panel"><ul class="tight"><li>使用真实点时数据构建估值分位，避免幸存者偏差和未来数据泄漏。</li><li>所有信号只使用当时可获得的数据；基本面财报按公告日滞后。</li><li>对买入/减仓规则做滚动训练、样本外测试和不同市场区间检验。</li><li>比较无择时基准、估值单因子、情绪单因子、联合信号，加入换手与交易成本。</li><li>报告收益、波动、最大回撤、回撤持续期、换手率、税费敏感性和置信区间。</li><li>至少保留一个完全未参与模型开发的最终测试区间。</li></ul></div></div>
+</section>
+
+<section id="audit" class="tabpage" hidden>
+<div class="section"><div class="section-head"><span class="num">11</span><div><h2>数据审计与来源</h2><p>页面使用仓库已提交的公开数据文件；更新时间、样本期和数据等级以源文件为准。</p></div></div>
+<div class="panel scroll"><table><thead><tr><th>数据集</th><th>覆盖/状态</th><th>类型</th><th>原始文件</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+<div class="section"><div class="section-head"><span class="num">12</span><div><h2>关键缺口与不可用指标</h2></div></div>
+<div class="cards"><div class="panel"><h3>市场情绪/资金</h3><ul class="tight"><li>A股每日上涨/下跌家数历史序列：未接入</li><li>融资余额日度历史：未接入</li><li>ETF申赎/资金流历史：未接入</li><li>完整可核验VIX历史序列：未接入本决策数据层</li></ul></div><div class="panel"><h3>估值/基本面</h3><ul class="tight"><li>恒生指数完整月度PE/PB真实观测：缺失</li><li>纳指100完整月度PE/PB真实观测：缺失</li><li>沪深300 PE连续历史：需继续审计</li><li>跨市场点时盈利预测与成分股历史：缺失</li></ul></div></div>
+<div class="section"><div class="section-head"><span class="num">13</span><div><h2>数据文件与研究方法</h2></div></div><div class="panel"><ul class="tight">
+<li><a href="../data/investment-monthly.csv">2006—2026月度资产数据 CSV</a></li>
+<li><a href="../data/investment-monthly-manifest.json">月度数据覆盖清单 JSON</a></li>
+<li><a href="../data/macro-dashboard.json">宏观监测快照 JSON</a></li>
+<li><a href="../data/index-valuation/valuation-source-audit.json">估值来源审计 JSON</a></li>
+<li><a href="../data/research/strategy_backtest_summary.json">资产配置代理回测摘要 JSON</a></li>
+<li><a href="../data/index-valuation/sp500-macro-model-oos-summary.json">标普宏观模型样本外验证 JSON</a></li>
+<li><a href="../data/research/market-irrationality-methodology.md">本模块研究方法与决策规则</a></li>
+<li><a href="../data/research/market-irrationality-data-audit.json">本模块数据审计清单 JSON</a></li>
+</ul></div></div>
+</section>
+</main>
+<footer class="container section muted"><span>Investment Lab · Market Irrationality Engine V1.0 · 数据快照日期分别展示</span>　<a href="investment-lab.html">返回投资实验室</a></footer>
+<script src="../script.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),fmt=(x,d=2)=>Number(x).toFixed(d),pct=x=>(Number(x)*100).toFixed(1)+"%";
+const urls={manifest:"../data/investment-monthly-manifest.json",macro:"../data/macro-dashboard.json",valuation:"../data/index-valuation/valuation-source-audit.json",backtest:"../data/research/strategy_backtest_summary.json",oos:"../data/index-valuation/sp500-macro-model-oos-summary.json",estimate:"../data/index-valuation/ndx-hsi-estimated-audit.json"};
+const load=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error(u+" "+r.status);return r.json()};
+const [m,mac,v,b,o,e]=await Promise.all(Object.values(urls).map(load));
+$("coverMonths").textContent=m.row_count+"个月";
+$("valuationObs").textContent=v.coverage.observations.toLocaleString("zh-CN");
+$("macroDate").textContent=mac.generated_at.slice(0,10);
+$("portfolioStatus").textContent=m.coverage_audit.portfolio_return_cny_pct.count+"条";
+$("topStatus").innerHTML='<span class="tag warn">研究预览 / 非交易指令</span> 最新宏观快照：'+mac.generated_at.slice(0,10)+'；估值已完成月：'+v.completed_month_cutoff+'；月度矩阵：'+m.date_start+' 至 '+m.date_end+'。页面不会将过期快照显示为实时行情。';
+const s=mac.series;
+const mk=(title,value,desc,level)=>'<div class="panel"><span class="tag '+(level==="bad"?"bad":level==="warn"?"warn":"good")+'">'+level+'</span><h3 style="margin:10px 0 5px">'+title+'</h3><strong style="font:24px Georgia">'+value+'</strong><p class="muted" style="font-size:12px">'+desc+'</p></div>';
+$("stateCards").innerHTML=[
+mk("风险偏好 / VIX",s.vix.value,"观测日 "+s.vix.date+"；高于25表示波动压力偏高","bad"),
+mk("美国10年实际利率",s.us10y_real.value+"%","观测日 "+s.us10y_real.date+"；高实际利率压制长久期估值","warn"),
+mk("金融条件 / NFCI",s.financial_conditions_nfci.value,"观测日 "+s.financial_conditions_nfci.date+"；负值通常表示金融条件较宽松","good")
+].join("");
+const latest=v.latest;
+const rows=[
+["标普500","CAPE",latest["S&P 500|CAPE"],"高估值区间；长期预期回报需谨慎"],
+["标普500","PE_TTM",latest["S&P 500|PE_TTM"],"不同于CAPE，不能混作同一指标"],
+["沪深300","PB",latest["CSI 300|PB"],"10年分位偏低，但PB不能单独判断便宜"],
+["黄金人民币","价格",latest["Gold (CNY)|CNY_per_troy_ounce"],"价格分位高，不等于黄金内在价值高估"]
+];
+$("snapshotRows").innerHTML=rows.map(([a,k,x,desc])=>x?'<tr><td>'+a+' / '+k+'</td><td>'+x.value+'</td><td>'+x["10Y_percentile"]+'%（10年）</td><td>'+desc+'</td><td><span class="tag good">公开观测/聚合</span></td></tr>':'').join("");
+$("valuationRows").innerHTML=rows.map(([a,k,x,desc])=>x?'<tr><td>'+a+'</td><td>'+k+'</td><td>'+x.date+'</td><td>'+x.value+'</td><td>'+x["5Y_percentile"]+'%</td><td>'+x["10Y_percentile"]+'%</td><td>'+desc+'</td></tr>':'').join("")+
+'<tr><td>恒生指数</td><td>PE/PB</td><td>—</td><td>缺失</td><td>—</td><td>—</td><td>连续真实月度观测尚未取得</td></tr><tr><td>纳斯达克100</td><td>PE/PB</td><td>—</td><td>模型估算</td><td>不展示</td><td>不展示</td><td>不得当作真实历史分位</td></tr>';
+const sent=[["VIX历史序列","波动率与风险偏好","最新快照有值；月度回测序列缺失","只做单点监测，不用于历史择时回测"],["A股涨跌家数","市场广度/恐慌","未接入","不得用当前截图推断历史"],["融资余额","杠杆与强平压力","未接入","需交易所或可复核数据源"],["ETF资金流","机构配置与赎回","未接入","区分申赎、成交额与二级市场净买入"],["成交额","市场活跃度","需进一步接入","成交额需结合流通市值标准化"]];
+$("sentimentRows").innerHTML=sent.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>').join("");
+const dx=[
+["估值偏离","标普CAPE处于历史高分位；沪深300 PB相对自身历史较低。不同市场估值分化，不支持用单一全球风险标签概括。","warn"],
+["情绪/波动","VIX快照偏高，提示风险偏好受压；但缺少完整情绪历史面板，无法判断A股市场是否处于历史极端恐慌。","warn"],
+["流动性冲击","融资余额、ETF资金流和市场广度历史序列缺失，暂不能识别是否存在被迫卖出或赎回冲击。","bad"],
+["基本面恶化","指数层面尚无完整点时盈利修正数据；个股需单独检查盈利、ROE、现金流和竞争格局。不可把估值下跌直接定性为错杀。","warn"]
+];
+$("diagnosisCards").innerHTML=dx.map(x=>'<div class="panel"><span class="tag '+x[2]+'">'+(x[2]==="bad"?"数据缺口":"初步判断")+'</span><h3>'+x[0]+'</h3><p class="muted" style="font-size:13px;line-height:1.65">'+x[1]+'</p></div>').join("");
+const strat=b.strategies.filter(x=>x.one_way_cost===.001);
+$("backtestMetrics").innerHTML=strat.map(x=>'<div class="metric"><small>'+({buy_hold:"买入持有",annual:"年度再平衡",threshold:"偏离阈值再平衡"}[x.strategy])+'</small><strong>'+pct(x.annualized_return)+'</strong><div class="sub">年化收益 · 最大回撤 '+pct(x.max_drawdown)+'</div></div>').join("");
+$("backtestRows").innerHTML=strat.map(x=>'<tr><td>'+({buy_hold:"买入持有",annual:"年度再平衡",threshold:"偏离阈值再平衡"}[x.strategy])+'</td><td>'+Math.round(x.one_way_cost*10000)+' bp</td><td>'+pct(x.annualized_return)+'</td><td>'+pct(x.annualized_volatility)+'</td><td>'+pct(x.max_drawdown)+'</td><td>'+pct(x.worst_12m)+'</td></tr>').join("");
+$("oosMetrics").innerHTML='<div class="metric"><small>样本外区间</small><strong>'+o.sample.test_start+'—'+o.sample.test_end+'</strong><div class="sub">'+o.sample.test_n+'个月</div></div><div class="metric"><small>得分与未来12月收益秩相关</small><strong>'+fmt(o.baseline.score_return_spearman,3)+'</strong><div class="sub">相关性弱，非显著证明</div></div><div class="metric"><small>Bootstrap 95%区间</small><strong style="font-size:18px">'+fmt(o.baseline.bootstrap_block_6.return_spearman_ci95[0],2)+' 至 '+fmt(o.baseline.bootstrap_block_6.return_spearman_ci95[1],2)+'</strong><div class="sub">区块长度6个月，区间宽</div></div>';
+$("oosConclusion").innerHTML='<span class="tag bad">不支持部署交易信号</span><p>样本外仅32个月，只有3个非重叠年度锚点；得分与未来收益的秩相关较弱且区块自助法置信区间跨越零。不同权重下相关性方向不稳定。现阶段该模型适合研究与风险提示，不适合直接决定股票仓位。</p>';
+const audit=[
+["资产月度矩阵","250个月；2006-01至2026-10","混合观测/代理；字段级别差异","../data/investment-monthly.csv"],
+["宏观监测快照","生成于"+mac.generated_at.slice(0,10),"FRED公开CSV端点快照；各序列日期不同","../data/macro-dashboard.json"],
+["估值来源审计","1009条；2005-04至2026-10","部分完整；仅4类资产指标","../data/index-valuation/valuation-source-audit.json"],
+["标普/纳指/恒生估值模型","估算路径与锚点快照","模型估算，非观测历史","../data/index-valuation/ndx-hsi-estimated-audit.json"],
+["配置代理回测","241个共同月份；2006-01至2026-07","暂定研究代理，不是正式组合","../data/research/strategy_backtest_summary.json"],
+["标普宏观模型OOS","训练48个月；测试32个月","严格样本外但样本很短，结论不确定","../data/index-valuation/sp500-macro-model-oos-summary.json"]
+];
+$("auditRows").innerHTML=audit.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td><a href="'+x[3]+'">查看文件</a></td></tr>').join("");
+// Decision calculator is deterministic and intentionally transparent.
+const calculate=()=>{
+const p=Number($("price").value),f=Number($("fair").value),w=Number($("weight").value),m=Number($("margin").value),cap=Number($("maxWeight").value),fund=$("fundamental").value,sent=$("sentiment").value,name=$("assetName").value||"该资产";
+const out=$("decisionOutput");
+if(!(p>0&&f>0)||![w,m,cap].every(Number.isFinite)){out.innerHTML="请填写有效的价格、估值与仓位数字。";return;}
+const discount=1-p/f,entry=f*(1-m/100);let title,cls,why=[];
+if(fund==="bad"){title="回避新增买入，先重估基本面";cls="bad";why.push("基本面被标记为明显恶化，不能把低价直接解释为错杀。");}
+else if(discount>=m/100&&fund==="good"&&(sent==="panic"||sent==="negative")&&w<cap){title="分批研究买入";cls="good";why.push("价格相对合理价值折价达到安全边际，基本面稳定，市场情绪偏弱。");}
+else if(discount>=m/100&&fund==="mixed"){title="观察/等待基本面确认";cls="warn";why.push("折价达到设定阈值，但基本面仍有分歧，不宜仅凭价格下跌加仓。");}
+else if(sent==="euphoria"&&discount<0){title="停止追买，检查是否减仓";cls="warn";why.push("市场情绪极度乐观且价格高于估值输入。");}
+else if(w>=cap){title="不再加仓，复核集中度";cls="warn";why.push("当前仓位达到或超过个股上限。");}
+else{title="持有/继续观察";cls="good";why.push("尚未同时满足安全边际、基本面和仓位条件。");}
+if(p<=entry)why.push("价格低于或等于你设定的买入参考价 "+entry.toFixed(2)+"。");
+else why.push("价格高于买入参考价 "+entry.toFixed(2)+"，不必为了参与而追价。");
+if(sent==="panic")why.push("极端恐慌可能创造机会，但需核验是否属于流动性冲击而非永久性损害。");
+if(w>=cap)why.push("仓位约束优先于估值吸引力。");
+out.innerHTML='<span class="tag '+cls+'">规则输出 · 非交易指令</span><p><strong>'+name+'：'+title+'</strong></p><p>相对合理价值折价：'+pct(discount)+'；买入参考价：'+entry.toFixed(2)+'；当前仓位：'+w.toFixed(1)+'%；上限：'+cap.toFixed(1)+'%。</p><ul class="tight">'+why.map(x=>'<li>'+x+'</li>').join("")+'</ul><p class="footnote">计算仅使用本页输入，不连接实时行情，也不验证你输入的合理价值。输出必须经过独立财务分析与风险检查。</p>';
+};
+$("runDecision").addEventListener("click",calculate);
+$("resetDecision").addEventListener("click",()=>{$("assetName").value="美团（3690.HK）";$("price").value="69.05";$("fair").value="90";$("weight").value="0";$("fundamental").value="mixed";$("sentiment").value="negative";$("margin").value="20";$("maxWeight").value="5";calculate();});
+calculate();
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".tabpage").forEach(x=>x.hidden=x.id!==btn.dataset.tab);}));
+})().catch(err=>{document.getElementById("topStatus").textContent="部分数据读取失败："+err.message+"。请检查仓库文件路径。";});
+</script></body></html>
