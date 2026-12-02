@@ -60,10 +60,10 @@ def szse_margin_day(day):
     if len(cols)<6: raise ValueError(f"SZSE margin columns unexpected {day}: {cols}")
     vals=[float(str(v or "0").replace(",","").strip() or 0) for v in cols[:6]]
     # SZSE market summary units are 亿元.
-    return {"date":day,"szse_financing_buy_cny":vals[0]*1e8,
-      "szse_financing_balance_cny":vals[1]*1e8,"szse_short_sell_cny":vals[2]*1e8,
-      "szse_short_volume":vals[3],"szse_short_balance_cny":vals[4]*1e8,
-      "szse_total_margin_balance_cny":vals[5]*1e8}
+    return {"date":day,"szse_financing_buy_cny":vals[0],
+      "szse_financing_balance_cny":vals[1],"szse_short_sell_cny":vals[2],
+      "szse_short_volume":vals[3],"szse_short_balance_cny":vals[4],
+      "szse_total_margin_balance_cny":vals[5]}
 
 def collect_margin():
     sse=sse_margin()
