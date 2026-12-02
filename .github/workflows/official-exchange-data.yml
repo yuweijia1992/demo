@@ -57,4 +57,5 @@ jobs:
       - name: Report collector result
         if: steps.collector.outputs.collector_rc != '0'
         run: |
-          echo "::warning::At least one official exchange source failed or returned incomplete coverage; see official-exchange-status.json"
+          echo "::error::Official exchange data collection failed or has incomplete coverage; inspect data/contrarian/official-exchange-status.json"
+          exit 1
