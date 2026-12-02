@@ -41,13 +41,32 @@ def main():
             bad_e.append([x.get("date"),code,"exchange/code mismatch"])
     source_ok=bool(margin.get("source")) and bool(etf.get("source"))
     chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
+    trading_days=set(md)
+    coverage={}
+    orphan_dates=[]
+    for code in sorted(expected):
+        code_dates=sorted(d for d,k in keys if k==code)
+        if code_dates:
+            expected_days={d for d in trading_days if code_dates[0]<=d<=code_dates[-1]}
+            observed=set(code_dates)
+            coverage[code]={"observed_days":len(observed),"expected_market_days_in_observed_span":len(expected_days),
+              "coverage":(len(observed & expected_days)/len(expected_days)) if expected_days else None,
+              "first":code_dates[0],"last":code_dates[-1]}
+            orphan_dates.extend(sorted(observed-trading_days))
+        else:
+            coverage[code]={"observed_days":0,"expected_market_days_in_observed_span":0,"coverage":0.0}
+    margin_coverage=(len(mr)/margin.get("sse_rows")) if margin.get("sse_rows") else 0.0
+    margin_gaps=margin.get("failures",[])
+    etf_coverage_ok=all(v["coverage"] is not None and v["coverage"]>=0.98 for v in coverage.values())
     report.update({"generated_at":datetime.now(timezone.utc).isoformat(),
       "margin":{"rows":len(mr),"source_sse_rows":margin.get("sse_rows"),"matched_coverage":(len(mr)/margin.get("sse_rows")) if margin.get("sse_rows") else None,"unique_dates":len(set(md)),"duplicate_dates":len(dup_m),
-        "bad_rows":len(set(map(str,margin_bad))),"start":min(md) if md else None,"end":max(md) if md else None,"sha256":msha},
+        "bad_rows":len(set(map(str,margin_bad))),"matched_coverage":margin_coverage,"unmatched_exchange_dates":len(margin_gaps),"start":min(md) if md else None,"end":max(md) if md else None,"sha256":msha},
       "etf":{"rows":len(er),"codes_seen":sorted(seen),"duplicate_date_code_keys":len(dup_e),
-        "bad_rows":len(bad_e),"source_metadata_present":source_ok,"sha256":esha},
+        "bad_rows":len(bad_e),"source_metadata_present":source_ok,"per_code_trading_day_coverage":coverage,"dates_not_in_margin_calendar":len(orphan_dates),"sha256":esha},
       "checks":{"margin_unique_date":not dup_m,"margin_exchange_pair_and_sum":not margin_bad,
+        "margin_date_coverage_complete":margin_coverage>=0.999 and not margin_gaps,
         "etf_unique_date_code":not dup_e,"etf_positive_shares_and_exchange_mapping":not bad_e,
+        "etf_trading_day_coverage_at_least_98pct":etf_coverage_ok,"etf_dates_align_to_margin_calendar":not orphan_dates,
         "chronological_order":chronology_ok,"source_attribution":source_ok}})
     report["overall"]="PASS" if all(report["checks"].values()) and len(mr)>0 and len(er)>0 and seen==set(expected) else "FAILED"
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
