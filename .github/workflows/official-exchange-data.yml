@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "scripts/collect_official_exchange_data.py"
+      - "scripts/validate_official_exchange_data.py"
       - ".github/workflows/official-exchange-data.yml"
 
 permissions:
