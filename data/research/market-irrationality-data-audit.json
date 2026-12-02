@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "generated_at": "2026-12-02",
   "module": "market-irrationality-system",
-  "status": "OFFICIAL_KEYLESS_PIPELINE_ADDED_FIRST_BACKFILL_RUNNING",
+  "status": "OFFICIAL_DATA_PIPELINE_REPAIRED_AWAITING_FIRST_VALIDATED_BACKFILL",
   "sources": {
     "a_share_breadth": {
       "status": "NO_VALID_2006_BACKFILL_YET",
@@ -11,16 +11,17 @@
       "must_include_delisted": true
     },
     "margin_financing": {
-      "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_ADDED_FIRST_RUN_PENDING",
-      "primary": "SSE queryMargin.do date-range market-wide summary + SZSE 1837_xxpl tab1 daily market summary",
+      "status": "SSE_HISTORICAL_SUMMARY_ENDPOINT_SWITCHED_FIRST_BACKFILL_PENDING",
+      "primary": "SSE commonSoaQuery sqlId=RZRQ_HZ_INFO historical daily market-wide summary + SZSE 1837_xxpl market-wide report",
       "expected_history_start": "2010-03-31",
-      "units": "SSE native CNY; SZSE 亿元 converted to CNY",
+      "units": "SSE values in CNY; SZSE source unit must be confirmed from returned report headers before aggregation; no unit conversion is assumed until verified",
       "join_rule": "Only same-date SSE and SZSE observations are summed",
-      "fallback": "No paid API token required; incomplete dates are reported, never filled"
+      "fallback": "No paid API token required; incomplete dates are reported, never filled",
+      "quality_gate": "Coverage, trading-date alignment, duplicate dates, plausible range and units must pass before strategy use"
     },
     "etf_flows": {
-      "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_ADDED_FIRST_RUN_PENDING",
-      "primary": "SSE commonQuery STAT_DATE historical ETF share endpoint + SZSE official scsj_fund_jjgm XLSX report",
+      "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_REPAIRED_FIRST_BACKFILL_PENDING",
+      "primary": "SSE commonQuery STAT_DATE historical ETF share endpoint + SZSE official scsj_fund_jjgm report",
       "expected_history_start": "2016-12-01",
       "watchlist": [
         "510300",
@@ -31,7 +32,8 @@
         "588000"
       ],
       "unit": "shares",
-      "method": "Share changes are published as units, not cash flow; amount estimate requires same-day NAV and corporate-action checks"
+      "method": "Share changes are published as units, not cash flow; amount estimate requires same-day NAV and corporate-action checks",
+      "quality_gate": "Per-ETF listing-date coverage, trading-date gaps, duplicate (date,code), units and source attribution must pass"
     },
     "vix": {
       "status": "DAILY_HISTORY_DOWNLOADED_MONTHLY_DERIVED_FEATURES_PUBLISHED",
@@ -95,12 +97,12 @@
       50
     ]
   },
-  "publication_policy": "Official public exchange endpoints are used without Tushare token. Preserve source attribution and terms; access does not imply unrestricted redistribution. Publish only validated observations, never synthesize missing dates.",
+  "publication_policy": "Official public exchange endpoints are used without Tushare token. Preserve source attribution and terms; access does not imply unrestricted redistribution. Publish only validated observations, never synthesize missing dates. Failed or incomplete collection is not accepted as a successful data release; data is excluded from strategy backtests until independent QA passes.",
   "automation": {
     "workflow": ".github/workflows/official-exchange-data.yml",
     "schedule": "Weekdays 10:00 Asia/Shanghai",
     "manual_dispatch": true,
     "script": "scripts/collect_official_exchange_data.py",
-    "state": "FIRST_BACKFILL_RUNNING"
+    "state": "WAITING_FOR_REPAIRED_FIRST_BACKFILL_RUN"
   }
 }
