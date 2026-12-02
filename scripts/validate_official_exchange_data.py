@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent quality gates for official exchange margin and ETF-share datasets."""
 import json, hashlib
+from collections import Counter
 from pathlib import Path
 from datetime import date, datetime, timezone
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ def main():
     etf,esha=load("official-etf-shares-daily.json")
     mr=margin.get("rows",[]); er=etf.get("rows",[])
     md=[str(x.get("date","")) for x in mr]
-    dup_m=sorted({d for d in md if md.count(d)>1})
+    dup_m=sorted(d for d,n in Counter(md).items() if n>1)
     margin_bad=[]
     for x in mr:
         if not x.get("date") or x.get("sse_financing_balance_cny") is None or x.get("szse_financing_balance_cny") is None:
@@ -27,7 +28,7 @@ def main():
             if abs(float(x["market_financing_balance_cny"])-expected)>max(1,expected*1e-8):
                 margin_bad.append(x.get("date"))
     keys=[(str(x.get("date","")),str(x.get("code",""))) for x in er]
-    dup_e=sorted({k for k in keys if keys.count(k)>1})
+    dup_e=sorted(k for k,n in Counter(keys).items() if n>1)
     bad_e=[]; expected={"510300":"SSE","510500":"SSE","510050":"SSE","159915":"SZSE","512100":"SSE","588000":"SSE"}
     seen=set()
     for x in er:
@@ -41,7 +42,7 @@ def main():
     source_ok=bool(margin.get("source")) and bool(etf.get("source"))
     chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
     report.update({"generated_at":datetime.now(timezone.utc).isoformat(),
-      "margin":{"rows":len(mr),"unique_dates":len(set(md)),"duplicate_dates":len(dup_m),
+      "margin":{"rows":len(mr),"source_sse_rows":margin.get("sse_rows"),"matched_coverage":(len(mr)/margin.get("sse_rows")) if margin.get("sse_rows") else None,"unique_dates":len(set(md)),"duplicate_dates":len(dup_m),
         "bad_rows":len(set(map(str,margin_bad))),"start":min(md) if md else None,"end":max(md) if md else None,"sha256":msha},
       "etf":{"rows":len(er),"codes_seen":sorted(seen),"duplicate_date_code_keys":len(dup_e),
         "bad_rows":len(bad_e),"source_metadata_present":source_ok,"sha256":esha},
