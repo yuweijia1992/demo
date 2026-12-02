@@ -172,8 +172,7 @@ if(w>=cap)why.push("仓位约束优先于估值吸引力。");
 out.innerHTML='<span class="tag '+cls+'">规则输出 · 非交易指令</span><p><strong>'+name+'：'+title+'</strong></p><p>相对合理价值折价：'+pct(discount)+'；买入参考价：'+entry.toFixed(2)+'；当前仓位：'+w.toFixed(1)+'%；上限：'+cap.toFixed(1)+'%。</p><ul class="tight">'+why.map(x=>'<li>'+x+'</li>').join("")+'</ul><p class="footnote">计算仅使用本页输入，不连接实时行情，也不验证你输入的合理价值。输出必须经过独立财务分析与风险检查。</p>';
 };
 $("runDecision").addEventListener("click",calculate);
-$("resetDecision").addEventListener("click",()=>{$("assetName").value="美团（3690.HK）";$("price").value="";$("fair").value="";$("weight").value="";$("fundamental").value="mixed";$("sentiment").value="negative";$("margin").value="20";$("maxWeight").value="5";calculate();});\ncalculate();\ndocument.querySelectorAll$("fundamental").value="mixed";$("sentiment").value="negative";$("margin").value="20";$("maxWeight").value="5";calculate();});
-calculate();
+$("resetDecision").addEventListener("click",()=>{$("assetName").value="待分析资产";$("price").value="";$("fair").value="";$("weight").value="";$("fundamental").value="mixed";$("sentiment").value="negative";$("margin").value="20";$("maxWeight").value="5";$("decisionOutput").innerHTML='<span class="tag warn">等待计算</span><p>请填写价格和独立估值后运行检查。</p>';});
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".tabpage").forEach(x=>x.hidden=x.id!==btn.dataset.tab);}));
 })().catch(err=>{document.getElementById("topStatus").textContent="部分数据读取失败："+err.message+"。请检查仓库文件路径。";});
 </script></body></html>
