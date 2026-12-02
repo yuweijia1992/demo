@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Independent quality gates for official exchange margin and ETF-share datasets."""
+import json, hashlib
+from pathlib import Path
+from datetime import date, datetime, timezone
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/"data"/"contrarian"
+OUT=DATA/"official-exchange-qa.json"
+def load(name):
+    p=DATA/name
+    if not p.exists(): raise FileNotFoundError(f"Required data file missing: {name}")
+    raw=p.read_bytes()
+    return json.loads(raw),hashlib.sha256(raw).hexdigest()
+def main():
+    report={"schema_version":"1.0","checks":{},"overall":"FAILED"}
+    margin,msha=load("official-margin-daily.json")
+    etf,esha=load("official-etf-shares-daily.json")
+    mr=margin.get("rows",[]); er=etf.get("rows",[])
+    md=[str(x.get("date","")) for x in mr]
+    dup_m=sorted({d for d in md if md.count(d)>1})
+    margin_bad=[]
+    for x in mr:
+        if not x.get("date") or x.get("sse_financing_balance_cny") is None or x.get("szse_financing_balance_cny") is None:
+            margin_bad.append(x.get("date"))
+        if x.get("market_financing_balance_cny") is not None:
+            expected=float(x["sse_financing_balance_cny"])+float(x["szse_financing_balance_cny"])
+            if abs(float(x["market_financing_balance_cny"])-expected)>max(1,expected*1e-8):
+                margin_bad.append(x.get("date"))
+    keys=[(str(x.get("date","")),str(x.get("code",""))) for x in er]
+    dup_e=sorted({k for k in keys if keys.count(k)>1})
+    bad_e=[]; expected={"510300":"SSE","510500":"SSE","510050":"SSE","159915":"SZSE","512100":"SSE","588000":"SSE"}
+    seen=set()
+    for x in er:
+        code=str(x.get("code","")); seen.add(code)
+        try:
+            date.fromisoformat(str(x.get("date","")))
+            if float(x.get("shares",0))<=0: raise ValueError("non-positive shares")
+        except Exception: bad_e.append([x.get("date"),code])
+        if code not in expected or x.get("exchange")!=expected.get(code):
+            bad_e.append([x.get("date"),code,"exchange/code mismatch"])
+    source_ok=bool(margin.get("source")) and bool(etf.get("source"))
+    chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
+    report.update({"generated_at":datetime.now(timezone.utc).isoformat(),
+      "margin":{"rows":len(mr),"unique_dates":len(set(md)),"duplicate_dates":len(dup_m),
+        "bad_rows":len(set(map(str,margin_bad))),"start":min(md) if md else None,"end":max(md) if md else None,"sha256":msha},
+      "etf":{"rows":len(er),"codes_seen":sorted(seen),"duplicate_date_code_keys":len(dup_e),
+        "bad_rows":len(bad_e),"source_metadata_present":source_ok,"sha256":esha},
+      "checks":{"margin_unique_date":not dup_m,"margin_exchange_pair_and_sum":not margin_bad,
+        "etf_unique_date_code":not dup_e,"etf_positive_shares_and_exchange_mapping":not bad_e,
+        "chronological_order":chronology_ok,"source_attribution":source_ok}})
+    report["overall"]="PASS" if all(report["checks"].values()) and len(mr)>0 and len(er)>0 and seen==set(expected) else "FAILED"
+    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    if report["overall"]!="PASS": raise SystemExit(1)
+if __name__=="__main__": main()
