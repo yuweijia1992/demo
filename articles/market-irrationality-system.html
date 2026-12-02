@@ -97,6 +97,8 @@ ul.tight{padding-left:18px;margin:8px 0}ul.tight li{margin:6px 0;font-size:13px}
 <li><a href="../data/index-valuation/sp500-macro-model-oos-summary.json">标普宏观模型样本外验证 JSON</a></li>
 <li><a href="../data/research/market-irrationality-methodology.md">本模块研究方法与决策规则</a></li>
 <li><a href="../data/research/market-irrationality-four-workstreams-source-audit.md">四项数据补齐专项来源核查报告（2026-12-02）</a></li>
+<li><a href="../data/contrarian/collection-status.json">三项历史数据自动采集状态 JSON</a></li>
+<li><a href="../data/contrarian/README.md">自动采集器说明与数据权限</a></li>
 <li><a href="../data/research/market-irrationality-data-audit.json">本模块数据审计清单 JSON</a></li>
 </ul></div></div>
 </section>
@@ -106,14 +108,14 @@ ul.tight{padding-left:18px;margin:8px 0}ul.tight li{margin:6px 0;font-size:13px}
 <script>
 (async()=>{
 const $=id=>document.getElementById(id),fmt=(x,d=2)=>Number(x).toFixed(d),pct=x=>(Number(x)*100).toFixed(1)+"%";
-const urls={manifest:"../data/investment-monthly-manifest.json",macro:"../data/macro-dashboard.json",valuation:"../data/index-valuation/valuation-source-audit.json",backtest:"../data/research/strategy_backtest_summary.json",oos:"../data/index-valuation/sp500-macro-model-oos-summary.json",estimate:"../data/index-valuation/ndx-hsi-estimated-audit.json"};
+const urls={manifest:"../data/investment-monthly-manifest.json",macro:"../data/macro-dashboard.json",valuation:"../data/index-valuation/valuation-source-audit.json",backtest:"../data/research/strategy_backtest_summary.json",oos:"../data/index-valuation/sp500-macro-model-oos-summary.json",estimate:"../data/index-valuation/ndx-hsi-estimated-audit.json",collection:"../data/contrarian/collection-status.json"};
 const load=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error(u+" "+r.status);return r.json()};
-const [m,mac,v,b,o,e]=await Promise.all(Object.values(urls).map(load));
+const [m,mac,v,b,o,e,collection]=await Promise.all(Object.values(urls).map(load));
 $("coverMonths").textContent=m.row_count+"个月";
 $("valuationObs").textContent=v.coverage.observations.toLocaleString("zh-CN");
 $("macroDate").textContent=mac.generated_at.slice(0,10);
 $("portfolioStatus").textContent=m.coverage_audit.portfolio_return_cny_pct.count+"条";
-$("topStatus").innerHTML='<span class="tag warn">研究预览 / 非交易指令</span> 最新宏观快照：'+mac.generated_at.slice(0,10)+'；估值已完成月：'+v.completed_month_cutoff+'；月度矩阵：'+m.date_start+' 至 '+m.date_end+'。页面不会将过期快照显示为实时行情。';
+$("topStatus").innerHTML='<span class="tag warn">研究预览 / 非交易指令</span> 最新宏观快照：'+mac.generated_at.slice(0,10)+'；估值已完成月：'+v.completed_month_cutoff+'；月度矩阵：'+m.date_start+' 至 '+m.date_end+'。采集任务：VIX '+collection.vix.status+'；融资余额 '+collection.margin.status+'；ETF份额 '+collection.etf.status+'。页面不会将过期快照显示为实时行情。';
 const s=mac.series;
 const mk=(title,value,desc,level)=>'<div class="panel"><span class="tag '+(level==="bad"?"bad":level==="warn"?"warn":"good")+'">'+level+'</span><h3 style="margin:10px 0 5px">'+title+'</h3><strong style="font:24px Georgia">'+value+'</strong><p class="muted" style="font-size:12px">'+desc+'</p></div>';
 $("stateCards").innerHTML=[
