@@ -23,8 +23,17 @@ S = requests.Session()
 S.headers.update({"User-Agent":UA})
 
 def get_json(url, params, referer):
-    r=S.get(url,params=params,headers={"Referer":referer},timeout=45); r.raise_for_status()
-    return r.json()
+    last=None
+    for attempt in range(6):
+        try:
+            r=S.get(url,params=params,headers={"Referer":referer},timeout=45)
+            r.raise_for_status()
+            return r.json()
+        except Exception as exc:
+            last=exc
+            if attempt==5: break
+            time.sleep(min(30,2**attempt)+random.random())
+    raise RuntimeError(f"GET failed after retries: {url}: {last}")
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
@@ -117,10 +126,18 @@ def szse_etf_window(start,end):
         p={"SHOWTYPE":"JSON","CATALOGID":"scsj_fund_jjgm","TABKEY":"tab1",
            "jjlb":"ETF","txtDm":code,"txtStart":start,"txtEnd":end,
            "pageSize":"500","pageNum":"1","random":str(random.random())}
-        r=S.get(url,params=p,headers={"Referer":"https://fund.szse.cn/marketdata/etf/"},
-                timeout=90)
-        r.raise_for_status()
-        payload=r.json()
+        last=None
+        for attempt in range(6):
+            try:
+                r=S.get(url,params=p,headers={"Referer":"https://fund.szse.cn/marketdata/etf/"},
+                        timeout=90)
+                r.raise_for_status()
+                payload=r.json()
+                break
+            except Exception as exc:
+                last=exc
+                if attempt==5: raise RuntimeError(f"SZSE ETF {code} failed after retries: {last}")
+                time.sleep(min(30,2**attempt)+random.random())
         blocks=payload if isinstance(payload,list) else [payload]
         for block in blocks:
             items=block.get("data",[]) if isinstance(block,dict) else []
