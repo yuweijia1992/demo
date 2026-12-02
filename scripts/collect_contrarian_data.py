@@ -62,7 +62,11 @@ def collect_vix() -> dict:
         daily["pct_5y"] = daily["close"].rolling(1260, min_periods=1000).apply(last_rank, raw=False)
         daily["z_1y"] = (daily["close"] - daily["close"].rolling(252, min_periods=200).mean()) / daily["close"].rolling(252, min_periods=200).std()
         daily["month"] = daily["date"].dt.to_period("M").astype(str)
-        monthly = daily.groupby("month", as_index=False).tail(1).copy()
+        current_month = pd.Timestamp.now(tz="UTC").tz_localize(None).to_period("M")
+        completed = daily[daily["date"].dt.to_period("M") < current_month].copy()
+        monthly = completed.groupby("month", as_index=False).tail(1).copy()
+        if monthly.empty:
+            raise ValueError("no completed calendar month available for monthly signal")
 
         def regime(row):
             p = row["pct_5y"] if pd.notna(row["pct_5y"]) else row["pct_1y"]
