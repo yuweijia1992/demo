@@ -8,10 +8,25 @@
   },
   "margin": {
     "status": "FAILED",
-    "error": "SSE margin endpoint returned no parsable historical rows"
+    "error": "name 'data' is not defined"
   },
   "etf": {
-    "status": "FAILED",
-    "error": "SSE ETF query failed at 2017-01-02: 'NoneType' object is not iterable"
+    "status": "SUCCESS",
+    "rows": 11618,
+    "codes": [
+      "159915",
+      "510050",
+      "510300",
+      "510500",
+      "512100",
+      "588000"
+    ],
+    "start": "2016-12-01",
+    "end": "2026-12-01"
+  },
+  "etf_file": {
+    "file": "data/contrarian/official-etf-shares-daily.json",
+    "sha256": "d562f73f1befda792ef7b9307230401494b9693c047aab37f17b76667fe78633",
+    "bytes": 1972979
   }
 }
