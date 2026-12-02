@@ -1,23 +1,17 @@
 {
   "schema_version": "1.0",
-  "status": "PENDING_FIRST_RUN",
-  "generated_at": null,
+  "generated_at": "2026-12-02T08:24:04.791880+00:00",
+  "sources": {
+    "margin": "SSE queryMargin.do + SZSE 1837_xxpl market-wide report",
+    "etf": "SSE historical STAT_DATE endpoint + SZSE official ETF scale XLSX",
+    "rights": "Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"
+  },
   "margin": {
-    "status": "PENDING",
-    "source": "SSE + SZSE official public endpoints",
-    "expected_start": "2010-03-31"
+    "status": "FAILED",
+    "error": "SSE margin endpoint returned no parsable historical rows"
   },
   "etf": {
-    "status": "PENDING",
-    "source": "SSE historical STAT_DATE + SZSE official XLSX",
-    "expected_start": "2016-12-01",
-    "codes": [
-      "510300",
-      "510500",
-      "510050",
-      "159915",
-      "512100",
-      "588000"
-    ]
+    "status": "FAILED",
+    "error": "SSE ETF query failed at 2017-01-02: 'NoneType' object is not iterable"
   }
 }
