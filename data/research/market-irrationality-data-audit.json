@@ -1,66 +1,83 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "generated_at": "2026-12-02",
   "module": "market-irrationality-system",
-  "status": "PARTIAL_RESEARCH_SYSTEM",
+  "status": "SOURCE_AUDIT_COMPLETE_DATA_ACQUISITION_PARTIAL",
   "sources": {
-    "monthly_matrix": {
-      "path": "data/investment-monthly.csv",
-      "rows": 250,
-      "start": "2006-01",
-      "end": "2026-10",
-      "status": "mixed_observed_and_proxy"
+    "a_share_breadth": {
+      "status": "NO_VALID_2006_BACKFILL_YET",
+      "source": "full-universe daily OHLCV + point-in-time instrument master required",
+      "current_snapshot_api": "not historical; capture forward only",
+      "must_include_delisted": true
     },
-    "monthly_manifest": {
-      "path": "data/investment-monthly-manifest.json",
-      "generated_at": "2026-11-20T11:46:52Z",
-      "portfolio_return_cny_pct_count": 0,
-      "status": "audited"
+    "margin_financing": {
+      "status": "SOURCE_IDENTIFIED_HISTORICAL_EXTRACTION_PENDING",
+      "primary": "SSE/SZSE daily aggregate disclosures",
+      "secondary": "Tushare margin (permission/points required); CSMAR/Juyuan (subscription)",
+      "likely_history_start": "2010-03",
+      "fields": [
+        "financing_balance",
+        "financing_purchase",
+        "financing_repayment",
+        "short_balance_amount",
+        "total_margin_balance"
+      ]
     },
-    "macro_snapshot": {
-      "path": "data/macro-dashboard.json",
-      "generated_at": "2026-11-27T08:49:48Z",
-      "source": "FRED public CSV graph endpoint",
-      "status": "stale_snapshot_not_live"
+    "etf_flows": {
+      "status": "SOURCE_IDENTIFIED_COVERAGE_AND_LICENSE_PENDING",
+      "primary": "SSE/SZSE daily ETF shares and NAV",
+      "secondary": "Tushare etf_share_size (8000 points documented)",
+      "method": "share_delta * NAV with split/merger/corporate-action adjustments",
+      "not_equal_to": "ETF turnover or AUM change"
     },
-    "valuation_audit": {
-      "path": "data/index-valuation/valuation-source-audit.json",
-      "observations": 1009,
-      "assets_metrics": 4,
-      "period": "2005-04/2026-10",
-      "status": "partial"
+    "vix": {
+      "status": "OFFICIAL_HISTORICAL_SOURCE_IDENTIFIED",
+      "primary": "Cboe VIX historical daily close 1990-present",
+      "secondary": "FRED VIXCLS/ALFRED",
+      "license": "public access does not automatically grant public redistribution"
     },
-    "provisional_backtest": {
-      "path": "data/research/strategy_backtest_summary.json",
-      "months": 241,
-      "period": "2006-01/2026-07",
-      "status": "PROVISIONAL_RESEARCH_PROXY"
+    "hsi_valuation": {
+      "status": "OFFICIAL_REPORTS_AND_TOKEN_API_IDENTIFIED",
+      "primary": "Hang Seng Indexes Index Daily Bulletin and month-end reports",
+      "secondary": "Lixinger HK index fundamental API requires user token",
+      "continuous_public_csv": "not verified"
     },
-    "oos_validation": {
-      "path": "data/index-valuation/sp500-macro-model-oos-summary.json",
-      "training_months": 48,
-      "test_months": 32,
-      "non_overlapping_12m_anchors": 3,
-      "status": "inconclusive"
+    "ndx_valuation": {
+      "status": "PAID_HISTORICAL_DATA_OR_RECONSTRUCTION_REQUIRED",
+      "primary": "Siblis subscription",
+      "free_snapshots": 9,
+      "continuous_monthly": false,
+      "alternative": "point-in-time constituents/weights plus PIT financial statements"
+    },
+    "pit_financials": {
+      "status": "PARTIAL_49_COMPANY_PANEL_ONLY",
+      "existing_panel": "scripts/build_financial_pit_panel.py",
+      "limitations": "49 issuers; partial 2021-2025; provider announcement dates need official document validation",
+      "china_sources": "CSMAR/CNRDS paid or institutional access",
+      "us_sources": "SEC EDGAR public filings; Compustat PIT subscription"
     }
   },
-  "missing": {
-    "full_historical_a_share_breadth": true,
-    "margin_financing_history": true,
-    "etf_flow_history": true,
-    "complete_vix_backtest_series": true,
-    "hang_seng_true_monthly_pe_pb": true,
-    "nasdaq100_true_monthly_pe_pb": true,
-    "point_in_time_cross_market_earnings": true,
-    "official_hang_seng_total_return_history": true,
-    "complete_portfolio_return_series": true
+  "methodology": {
+    "signal_time": "month-end after all source publication timestamps",
+    "execution_time": "next tradable session/month",
+    "no_lookahead": true,
+    "restatements": "append version; never overwrite vintage",
+    "backtest_windows": {
+      "train": "2006-2015",
+      "validation": "2016-2020",
+      "test": "2021-2026"
+    },
+    "bootstrap_months": [
+      12,
+      24,
+      36
+    ],
+    "one_way_cost_bps": [
+      0,
+      10,
+      30,
+      50
+    ]
   },
-  "classifications": {
-    "OBSERVED": "source-observed data",
-    "PROXY": "investable or index proxy",
-    "ESTIMATED": "model-derived estimate",
-    "MISSING": "not available; no fill",
-    "STALE": "observation exists but is not current enough"
-  },
-  "policy": "Do not treat this research module as an automated trading recommendation. Missing series remain missing."
+  "publication_policy": "Do not publish restricted raw vendor data, API tokens, or unlicensed index data. Source existence is not acquisition; acquisition is not redistribution permission."
 }
