@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Keyless collection from official SSE/SZSE public endpoints.
+
+Publishes daily market-wide margin summaries and daily shares for six broad ETFs.
+Every source row is retained with its exchange/date; no synthetic values are filled.
+"""
+from __future__ import annotations
+import io, json, time, hashlib, random
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+import requests
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "contrarian"
+OUT.mkdir(parents=True, exist_ok=True)
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/132.0 Safari/537.36"
+ETF_CODES = {"510300","510500","510050","159915","512100","588000"}
+START = date(2016,12,1)
+MARGIN_START = date(2010,3,31)
+TODAY = datetime.now(timezone.utc).date()
+S = requests.Session()
+S.headers.update({"User-Agent":UA})
+
+def get_json(url, params, referer):
+    r=S.get(url,params=params,headers={"Referer":referer},timeout=45); r.raise_for_status()
+    return r.json()
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+def sse_margin():
+    url="https://query.sse.com.cn/marketdata/tradedata/queryMargin.do"
+    params={"isPagination":"true","beginDate":MARGIN_START.isoformat(),"endDate":TODAY.isoformat(),
+      "tabType":"","stockCode":"","pageHelp.pageSize":"5000","pageHelp.pageNo":"1",
+      "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"5"}
+    data=get_json(url,params,"https://www.sse.com.cn/")
+    rows=data.get("result",[])
+    out=[]
+    for x in rows:
+        if not isinstance(x,list) or len(x)<13: continue
+        try:
+            dt=str(x[1])[:10]
+            if len(dt)!=10: continue
+            out.append({"date":dt,"sse_financing_balance_cny":float(x[10] or 0),
+              "sse_financing_buy_cny":float(x[8] or 0),"sse_short_balance_cny":float(x[5] or 0),
+              "sse_short_sell_volume":float(x[4] or 0),"sse_total_margin_balance_cny":float(x[9] or 0)})
+        except (ValueError,TypeError): continue
+    return sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
+
+def szse_margin_day(day):
+    url="https://www.szse.cn/api/report/ShowReport/data"
+    params={"SHOWTYPE":"JSON","CATALOGID":"1837_xxpl","txtDate":day,
+      "tab1PAGENO":"1","random":str(random.random())}
+    data=get_json(url,params,"https://www.szse.cn/disclosure/margin/object/index.html")
+    arr=data[0].get("data",[]) if isinstance(data,list) and data else []
+    if not arr: return None
+    cols=arr[0].get("data",[])
+    if len(cols)<6: raise ValueError(f"SZSE margin columns unexpected {day}: {cols}")
+    vals=[float(str(v or "0").replace(",","").strip() or 0) for v in cols[:6]]
+    # SZSE market summary units are 亿元.
+    return {"date":day,"szse_financing_buy_cny":vals[0]*1e8,
+      "szse_financing_balance_cny":vals[1]*1e8,"szse_short_sell_cny":vals[2]*1e8,
+      "szse_short_volume":vals[3],"szse_short_balance_cny":vals[4]*1e8,
+      "szse_total_margin_balance_cny":vals[5]*1e8}
+
+def collect_margin():
+    sse=sse_margin()
+    if not sse: raise ValueError("SSE margin endpoint returned no parsable historical rows")
+    out=[]; failures=[]
+    # SSE dates are used as a confirmed exchange trading-day calendar.
+    for i,row in enumerate(sse):
+        try:
+            z=szse_margin_day(row["date"])
+            if z:
+                out.append({**row,**z,
+                  "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
+                  "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]})
+        except Exception as e: failures.append({"date":row["date"],"error":str(e)})
+        if i%100==0: time.sleep(.15)
+    if not out: raise ValueError("No matched SSE/SZSE margin dates")
+    return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
+      "start":out[0]["date"],"end":out[-1]["date"]}
+
+def sse_etf_day(day):
+    url="https://query.sse.com.cn/commonQuery.do"
+    p={"isPagination":"true","pageHelp.pageSize":"10000","pageHelp.pageNo":"1",
+      "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"1",
+      "sqlId":"COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L","STAT_DATE":day}
+    d=get_json(url,p,"https://www.sse.com.cn/")
+    out=[]
+    for x in d.get("result",[]):
+        code=str(x.get("SEC_CODE","")).strip()
+        vol=x.get("TOT_VOL")
+        if code in ETF_CODES and vol not in (None,"","-"):
+            out.append({"date":day,"code":code,"name":str(x.get("SEC_NAME","")),
+              "shares":float(vol)*10000,"exchange":"SSE","unit":"shares"})
+    return out
+
+def szse_etf_window(start,end):
+    url="https://www.szse.cn/api/report/ShowReport"
+    p={"SHOWTYPE":"xlsx","CATALOGID":"scsj_fund_jjgm","TABKEY":"tab1",
+      "txtStart":start,"txtEnd":end,"jjlb":"ETF","random":str(random.random())}
+    r=S.get(url,params=p,headers={"Referer":"https://www.szse.cn/market/fund/volume/etf/index.html"},timeout=120)
+    r.raise_for_status()
+    wb=load_workbook(io.BytesIO(r.content),read_only=True,data_only=True)
+    ws=wb.active; it=ws.iter_rows(values_only=True)
+    header=[str(v or "").strip() for v in next(it)]
+    def find(*terms):
+        for term in terms:
+            for i,h in enumerate(header):
+                if term in h:return i
+        return None
+    di=find("日期"); ci=find("基金代码","代码"); ni=find("基金简称","简称")
+    si=find("基金份额","基金规模")
+    if None in (di,ci,si): raise ValueError(f"SZSE ETF headers changed: {header}")
+    out=[]
+    for row in it:
+        try:
+            dt=str(row[di])[:10]
+            code=str(row[ci]).split(".")[0].zfill(6)
+            val=float(str(row[si]).replace(",","").strip())
+            if code in ETF_CODES and len(dt)==10:
+                out.append({"date":dt,"code":code,"name":str(row[ni]) if ni is not None else "",
+                  "shares":val,"exchange":"SZSE","unit":"shares"})
+        except (ValueError,TypeError,IndexError): continue
+    return out
+
+def collect_etf():
+    # SSE endpoint supports historical STAT_DATE queries. Fetch weekdays, retaining only
+    # selected broad ETFs; blank response is treated as non-trading day/unavailable.
+    sh_codes={"510300","510500","510050","512100","588000"}
+    sse_rows=[]; d=START
+    while d<=TODAY:
+        if d.weekday()<5:
+            try:sse_rows.extend(x for x in sse_etf_day(d.isoformat()) if x["code"] in sh_codes)
+            except Exception as e:
+                # Do not silently advance a failed date: stop and surface the gap.
+                raise RuntimeError(f"SSE ETF query failed at {d}: {e}") from e
+            if d.day in (1,15): time.sleep(.1)
+        d+=timedelta(days=1)
+    # SZSE historical XLSX accepts a bounded date window; split into <=170-day blocks.
+    sz_rows=[]; d=START
+    while d<=TODAY:
+        e=min(TODAY,d+timedelta(days=169))
+        sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
+        d=e+timedelta(days=1); time.sleep(.3)
+    rows=sse_rows+sz_rows
+    dedup={(x["date"],x["code"]):x for x in rows}
+    rows=sorted(dedup.values(),key=lambda x:(x["date"],x["code"]))
+    if not rows: raise ValueError("No ETF share observations returned")
+    return {"rows":rows,"count":len(rows),"codes":sorted({x["code"] for x in rows}),
+      "start":rows[0]["date"],"end":rows[-1]["date"]}
+
+def write(name,payload):
+    b=(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
+    p=OUT/name;p.write_bytes(b);return {"file":str(p.relative_to(ROOT)),"sha256":sha(b),"bytes":len(b)}
+
+def main():
+    status={"schema_version":"1.0","generated_at":datetime.now(timezone.utc).isoformat(),
+      "sources":{"margin":"SSE queryMargin.do + SZSE 1837_xxpl market-wide report",
+      "etf":"SSE historical STAT_DATE endpoint + SZSE official ETF scale XLSX",
+      "rights":"Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"}}
+    try:
+        m=collect_margin()
+        status["margin"]={"status":"SUCCESS" if not m["failures"] else "PARTIAL_WITH_DATE_GAPS",
+          "rows":m["matched_rows"],"sse_rows":m["sse_rows"],"start":m["start"],"end":m["end"],
+          "failed_dates":len(m["failures"])}
+        status["margin_file"]=write("official-margin-daily.json",{"source":status["sources"]["margin"],**m})
+    except Exception as e: status["margin"]={"status":"FAILED","error":str(e)}
+    try:
+        e=collect_etf()
+        status["etf"]={"status":"SUCCESS","rows":e["count"],"codes":e["codes"],"start":e["start"],"end":e["end"]}
+        status["etf_file"]=write("official-etf-shares-daily.json",{"source":status["sources"]["etf"],**e})
+    except Exception as e: status["etf"]={"status":"FAILED","error":str(e)}
+    write("official-exchange-status.json",status)
+    print(json.dumps(status,ensure_ascii=False,indent=2))
+    if status["margin"]["status"] not in ("SUCCESS","PARTIAL_WITH_DATE_GAPS") or status["etf"]["status"]!="SUCCESS":
+        raise SystemExit(1)
+
+if __name__=="__main__": main()
