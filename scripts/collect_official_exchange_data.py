@@ -40,12 +40,14 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def sse_margin():
     url="https://query.sse.com.cn/marketdata/tradedata/queryMargin.do"
     params={"isPagination":"true","beginDate":MARGIN_START.strftime("%Y%m%d"),"endDate":TODAY.strftime("%Y%m%d"),
-      "tabType":"","stockCode":"","pageHelp.pageSize":"5000","pageHelp.pageNo":"1",
+      "tabType":"","stockCode":"","pageHelp.pageSize":"5000","pageHelp.pageCount":"50","pageHelp.pageNo":"1",
       "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"5"}
     data=get_json(url,params,"https://www.sse.com.cn/")
-    rows=data.get("result",[])
+    rows=data.get("result")
     if not isinstance(rows, list) or not rows:
-        rows=(data.get("pageHelp") or {}).get("data", [])
+        rows=(data.get("pageHelp") or {}).get("data") or []
+    if not isinstance(rows, list):
+        rows=[]
     out=[]
     for x in rows:
         if not isinstance(x,list) or len(x)<13: continue
@@ -76,7 +78,8 @@ def szse_margin_day(day):
 
 def collect_margin():
     sse=sse_margin()
-    if not sse: raise ValueError("SSE margin endpoint returned no parsable historical rows")
+    if not sse:
+        raise ValueError(f"SSE margin endpoint returned no parsable historical rows; response keys={list(data.keys())}, pageHelp={(data.get('pageHelp') or {})}")
     old_path=OUT/"official-margin-daily.json"
     old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
     old_rows={x["date"]:x for x in old.get("rows",[])}
@@ -106,9 +109,11 @@ def sse_etf_day(day):
       "sqlId":"COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L","STAT_DATE":day}
     d=get_json(url,p,"https://www.sse.com.cn/market/funddata/volumn/etfvolumn/")
     out=[]
-    data_rows=d.get("result",[])
+    data_rows=d.get("result")
     if not isinstance(data_rows,list) or not data_rows:
-        data_rows=(d.get("pageHelp") or {}).get("data",[])
+        data_rows=(d.get("pageHelp") or {}).get("data") or []
+    if not isinstance(data_rows,list):
+        data_rows=[]
     for x in data_rows:
         code=str(x.get("SEC_CODE","")).strip()
         vol=x.get("TOT_VOL")
