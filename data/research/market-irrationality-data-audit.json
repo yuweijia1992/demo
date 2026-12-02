@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02",
+  "module": "market-irrationality-system",
+  "status": "PARTIAL_RESEARCH_SYSTEM",
+  "sources": {
+    "monthly_matrix": {
+      "path": "data/investment-monthly.csv",
+      "rows": 250,
+      "start": "2006-01",
+      "end": "2026-10",
+      "status": "mixed_observed_and_proxy"
+    },
+    "monthly_manifest": {
+      "path": "data/investment-monthly-manifest.json",
+      "generated_at": "2026-11-20T11:46:52Z",
+      "portfolio_return_cny_pct_count": 0,
+      "status": "audited"
+    },
+    "macro_snapshot": {
+      "path": "data/macro-dashboard.json",
+      "generated_at": "2026-11-27T08:49:48Z",
+      "source": "FRED public CSV graph endpoint",
+      "status": "stale_snapshot_not_live"
+    },
+    "valuation_audit": {
+      "path": "data/index-valuation/valuation-source-audit.json",
+      "observations": 1009,
+      "assets_metrics": 4,
+      "period": "2005-04/2026-10",
+      "status": "partial"
+    },
+    "provisional_backtest": {
+      "path": "data/research/strategy_backtest_summary.json",
+      "months": 241,
+      "period": "2006-01/2026-07",
+      "status": "PROVISIONAL_RESEARCH_PROXY"
+    },
+    "oos_validation": {
+      "path": "data/index-valuation/sp500-macro-model-oos-summary.json",
+      "training_months": 48,
+      "test_months": 32,
+      "non_overlapping_12m_anchors": 3,
+      "status": "inconclusive"
+    }
+  },
+  "missing": {
+    "full_historical_a_share_breadth": true,
+    "margin_financing_history": true,
+    "etf_flow_history": true,
+    "complete_vix_backtest_series": true,
+    "hang_seng_true_monthly_pe_pb": true,
+    "nasdaq100_true_monthly_pe_pb": true,
+    "point_in_time_cross_market_earnings": true,
+    "official_hang_seng_total_return_history": true,
+    "complete_portfolio_return_series": true
+  },
+  "classifications": {
+    "OBSERVED": "source-observed data",
+    "PROXY": "investable or index proxy",
+    "ESTIMATED": "model-derived estimate",
+    "MISSING": "not available; no fill",
+    "STALE": "observation exists but is not current enough"
+  },
+  "policy": "Do not treat this research module as an automated trading recommendation. Missing series remain missing."
+}
