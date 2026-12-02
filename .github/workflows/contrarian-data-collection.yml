@@ -32,7 +32,7 @@ jobs:
           import json
           from pathlib import Path
           p = Path("data/contrarian/vix-monthly-signals.json")
-          d = json.loads(p.read_text(encoding="utf-8"))
+          d = json.loads(p.read_text(encoding="utf-8"), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(f"invalid JSON constant: {x}")))
           assert len(d["rows"]) >= 300, f"unexpected monthly history: {len(d['rows'])}"
           assert d["rows"][-1]["month"] >= "2026-01", "latest month is stale"
           print("validated monthly VIX features:", len(d["rows"]), d["rows"][-1]["month"])
