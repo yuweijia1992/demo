@@ -1,0 +1,33 @@
+name: Contrarian research data collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 1-5" # 10:30 Beijing time on weekdays
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install collectors
+        run: pip install pandas requests tushare
+      - name: Download VIX and optional licensed China datasets
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+        run: python scripts/collect_contrarian_data.py
+      - name: Publish non-sensitive collection status only
+        run: |
+          mkdir -p data/contrarian
+          # The status manifest contains dates, row counts and hashes only.
+          # Raw Tushare datasets remain in the ephemeral runner workspace.
+          git add data/contrarian/collection-status.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Update contrarian data collection status"
+          git push
