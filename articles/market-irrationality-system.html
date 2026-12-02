@@ -108,9 +108,9 @@ ul.tight{padding-left:18px;margin:8px 0}ul.tight li{margin:6px 0;font-size:13px}
 <script>
 (async()=>{
 const $=id=>document.getElementById(id),fmt=(x,d=2)=>Number(x).toFixed(d),pct=x=>(Number(x)*100).toFixed(1)+"%";
-const urls={manifest:"../data/investment-monthly-manifest.json",macro:"../data/macro-dashboard.json",valuation:"../data/index-valuation/valuation-source-audit.json",backtest:"../data/research/strategy_backtest_summary.json",oos:"../data/index-valuation/sp500-macro-model-oos-summary.json",estimate:"../data/index-valuation/ndx-hsi-estimated-audit.json",collection:"../data/contrarian/collection-status.json"};
+const urls={manifest:"../data/investment-monthly-manifest.json",macro:"../data/macro-dashboard.json",valuation:"../data/index-valuation/valuation-source-audit.json",backtest:"../data/research/strategy_backtest_summary.json",oos:"../data/index-valuation/sp500-macro-model-oos-summary.json",estimate:"../data/index-valuation/ndx-hsi-estimated-audit.json",collection:"../data/contrarian/collection-status.json",vixSignals:"../data/contrarian/vix-monthly-signals.json"};
 const load=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw Error(u+" "+r.status);return r.json()};
-const [m,mac,v,b,o,e,collection]=await Promise.all(Object.values(urls).map(load));
+const [m,mac,v,b,o,e,collection,vixSignals]=await Promise.all(Object.values(urls).map(load));
 $("coverMonths").textContent=m.row_count+"个月";
 $("valuationObs").textContent=v.coverage.observations.toLocaleString("zh-CN");
 $("macroDate").textContent=mac.generated_at.slice(0,10);
@@ -133,7 +133,8 @@ const rows=[
 $("snapshotRows").innerHTML=rows.map(([a,k,x,desc])=>x?'<tr><td>'+a+' / '+k+'</td><td>'+x.value+'</td><td>'+x["10Y_percentile"]+'%（10年）</td><td>'+desc+'</td><td><span class="tag good">公开观测/聚合</span></td></tr>':'').join("");
 $("valuationRows").innerHTML=rows.map(([a,k,x,desc])=>x?'<tr><td>'+a+'</td><td>'+k+'</td><td>'+x.date+'</td><td>'+x.value+'</td><td>'+x["5Y_percentile"]+'%</td><td>'+x["10Y_percentile"]+'%</td><td>'+desc+'</td></tr>':'').join("")+
 '<tr><td>恒生指数</td><td>PE/PB</td><td>—</td><td>缺失</td><td>—</td><td>—</td><td>连续真实月度观测尚未取得</td></tr><tr><td>纳斯达克100</td><td>PE/PB</td><td>—</td><td>模型估算</td><td>不展示</td><td>不展示</td><td>不得当作真实历史分位</td></tr>';
-const sent=[["VIX历史序列","波动率与风险偏好","最新快照有值；月度回测序列缺失","只做单点监测，不用于历史择时回测"],["A股涨跌家数","市场广度/恐慌","未接入","不得用当前截图推断历史"],["融资余额","杠杆与强平压力","未接入","需交易所或可复核数据源"],["ETF资金流","机构配置与赎回","未接入","区分申赎、成交额与二级市场净买入"],["成交额","市场活跃度","需进一步接入","成交额需结合流通市值标准化"]];
+const vixLatest=vixSignals.rows[vixSignals.rows.length-1];
+const sent=[["VIX月度历史分位","波动率与风险偏好",vixLatest.month+"；5年分位 "+(vixLatest.pct_5y==null?"样本不足":vixLatest.pct_5y.toFixed(1)+"%")+"；状态 "+vixLatest.regime,"月末特征；非原始VIX点位，适用于历史情绪分档"],["A股涨跌家数","市场广度/恐慌","未接入","不得用当前截图推断历史"],["融资余额","杠杆与强平压力",collection.margin.status,"需要Tushare Token及接口权限；原始数据不公开发布"],["ETF份额","机构配置与申赎",collection.etf.status,"份额变化不等于净流入，需净值和公司行动调整"],["成交额","市场活跃度","需进一步接入","成交额需结合流通市值标准化"]];
 $("sentimentRows").innerHTML=sent.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>').join("");
 const dx=[
 ["估值偏离","标普CAPE处于历史高分位；沪深300 PB相对自身历史较低。不同市场估值分化，不支持用单一全球风险标签概括。","warn"],
