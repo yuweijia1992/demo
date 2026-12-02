@@ -1,31 +1,23 @@
 {
-  "schema_version": "1.0",
-  "generated_at": null,
-  "workflow_state": "NOT_RUN_YET",
+  "schema_version": "1.1",
+  "generated_at": "2026-12-02T07:15:59.526729+00:00",
   "vix": {
-    "status": "PENDING_FIRST_AUTOMATED_RUN",
-    "source": "Cboe official VIX daily history CSV",
-    "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
-    "expected_start": "1990-01-02"
+    "status": "DOWNLOADED_AND_TRANSFORMED",
+    "source": "Cboe",
+    "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "raw_rows_internal": 9328,
+    "start": "1990-01-02",
+    "end": "2026-12-01",
+    "monthly_signal_rows": 444,
+    "signals_file": "data/contrarian/vix-monthly-signals.json",
+    "signals_sha256": "6567cf4b3d46daa0ad0df0fe69e75e47e99d643d7ba7ae9726fe1111e033efc2"
   },
   "margin": {
-    "status": "BLOCKED_UNTIL_TUSHARE_TOKEN_AND_PERMISSION",
-    "source": "Tushare margin",
-    "minimum_points": 2000,
-    "expected_start": "2010-03"
+    "status": "BLOCKED_NO_TOKEN"
   },
   "etf": {
-    "status": "BLOCKED_UNTIL_TUSHARE_TOKEN_AND_PERMISSION",
-    "source": "Tushare etf_share_size",
-    "minimum_points": 8000,
-    "basket": [
-      "510300.SH",
-      "510500.SH",
-      "510050.SH",
-      "159915.SZ",
-      "512100.SH",
-      "588000.SH"
-    ]
+    "status": "BLOCKED_NO_TOKEN"
   },
-  "publication_policy": "Raw data are not published to this public repository until redistribution permissions are confirmed."
+  "tushare_errors": {},
+  "publication_policy": "Only derived monthly VIX features are published. Raw VIX/Tushare observations remain in the ephemeral runner; confirm redistribution rights before publication."
 }
