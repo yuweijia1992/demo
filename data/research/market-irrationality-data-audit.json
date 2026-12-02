@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "generated_at": "2026-12-02",
   "module": "market-irrationality-system",
-  "status": "SOURCE_AUDIT_COMPLETE_DATA_ACQUISITION_PARTIAL",
+  "status": "VIX_PIPELINE_RUNNING_OTHER_SERIES_PENDING",
   "sources": {
     "a_share_breadth": {
       "status": "NO_VALID_2006_BACKFILL_YET",
@@ -31,10 +31,23 @@
       "not_equal_to": "ETF turnover or AUM change"
     },
     "vix": {
-      "status": "OFFICIAL_HISTORICAL_SOURCE_IDENTIFIED",
+      "status": "DAILY_HISTORY_DOWNLOADED_MONTHLY_DERIVED_FEATURES_PUBLISHED",
       "primary": "Cboe VIX historical daily close 1990-present",
       "secondary": "FRED VIXCLS/ALFRED",
-      "license": "public access does not automatically grant public redistribution"
+      "license": "Cboe historical data rights reviewed; raw values not republished; public output limited to monthly derived features and subject to Cboe Derived Data conditions",
+      "acquisition": {
+        "raw_daily_observations_in_runner": 9328,
+        "raw_coverage": "1990-01-02 to 2026-12-01",
+        "published_monthly_features": 443,
+        "published_monthly_coverage": "1990-01 to 2026-11",
+        "latest_month": "2026-11",
+        "latest_5y_percentile": 75.85385226370136,
+        "latest_regime": "ELEVATED_STRESS",
+        "raw_daily_values_publicly_published": false,
+        "derived_feature_file": "data/contrarian/vix-monthly-signals.json",
+        "sha256": "840b8c2bb442f423655eb6a33354090142629ea48c6adfee5dc81c5564e1229d"
+      },
+      "automation": "GitHub Actions weekdays 10:30 Asia/Shanghai; manual dispatch available"
     },
     "hsi_valuation": {
       "status": "OFFICIAL_REPORTS_AND_TOKEN_API_IDENTIFIED",
