@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "generated_at": null,
+  "workflow_state": "NOT_RUN_YET",
+  "vix": {
+    "status": "PENDING_FIRST_AUTOMATED_RUN",
+    "source": "Cboe official VIX daily history CSV",
+    "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
+    "expected_start": "1990-01-02"
+  },
+  "margin": {
+    "status": "BLOCKED_UNTIL_TUSHARE_TOKEN_AND_PERMISSION",
+    "source": "Tushare margin",
+    "minimum_points": 2000,
+    "expected_start": "2010-03"
+  },
+  "etf": {
+    "status": "BLOCKED_UNTIL_TUSHARE_TOKEN_AND_PERMISSION",
+    "source": "Tushare etf_share_size",
+    "minimum_points": 8000,
+    "basket": [
+      "510300.SH",
+      "510500.SH",
+      "510050.SH",
+      "159915.SZ",
+      "512100.SH",
+      "588000.SH"
+    ]
+  },
+  "publication_policy": "Raw data are not published to this public repository until redistribution permissions are confirmed."
+}
