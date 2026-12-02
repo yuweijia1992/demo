@@ -3,334 +3,334 @@
   "source": "Cboe VIX historical daily close; transformed to monthly percentile/z-score regime features",
   "source_url": "https://www.cboe.com/tradable-products/vix/vix-historical-data/",
   "method": "Monthly last-trading-day features; rolling 252/1260 trading-day percentile ranks and 252-day z-score. Raw daily levels are not published.",
-  "generated_at": "2026-12-02T07:15:59.523011+00:00",
+  "generated_at": "2026-12-02T07:16:32.814655+00:00",
   "rows": [
     {
       "month": "1990-01",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-02",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-03",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-04",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-05",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-06",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-07",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-08",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-09",
-      "pct_1y": NaN,
-      "pct_5y": NaN,
-      "z_1y": NaN,
+      "pct_1y": null,
+      "pct_5y": null,
+      "z_1y": null,
       "regime": "INSUFFICIENT_HISTORY"
     },
     {
       "month": "1990-10",
       "pct_1y": 91.4691943127962,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": 1.4378255918566296,
       "regime": "EXTREME_STRESS"
     },
     {
       "month": "1990-11",
       "pct_1y": 49.137931034482754,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.17814859695288635,
       "regime": "NORMAL"
     },
     {
       "month": "1990-12",
       "pct_1y": 72.90836653386454,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": 0.6952028599716219,
       "regime": "ELEVATED_STRESS"
     },
     {
       "month": "1991-01",
       "pct_1y": 34.66135458167331,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.49813926562543165,
       "regime": "NORMAL"
     },
     {
       "month": "1991-02",
       "pct_1y": 41.03585657370518,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.4102850358272374,
       "regime": "NORMAL"
     },
     {
       "month": "1991-03",
       "pct_1y": 12.350597609561753,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.197252965788922,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-04",
       "pct_1y": 28.68525896414343,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.8368887301711236,
       "regime": "NORMAL"
     },
     {
       "month": "1991-05",
       "pct_1y": 5.9760956175298805,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.2213407119407644,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-06",
       "pct_1y": 35.45816733067729,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.573209976369764,
       "regime": "NORMAL"
     },
     {
       "month": "1991-07",
       "pct_1y": 0.796812749003984,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.3386387757496072,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-08",
       "pct_1y": 0.398406374501992,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.2911740835670498,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-09",
       "pct_1y": 13.94422310756972,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.9226543013379334,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-10",
       "pct_1y": 10.358565737051793,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.8996211236487631,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1991-11",
       "pct_1y": 70.91633466135458,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": 0.3755258479294876,
       "regime": "NORMAL"
     },
     {
       "month": "1991-12",
       "pct_1y": 72.50996015936255,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": 0.25406509651662157,
       "regime": "NORMAL"
     },
     {
       "month": "1992-01",
       "pct_1y": 52.589641434262944,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.06193301630794205,
       "regime": "NORMAL"
     },
     {
       "month": "1992-02",
       "pct_1y": 41.43426294820717,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.3354719248626316,
       "regime": "NORMAL"
     },
     {
       "month": "1992-03",
       "pct_1y": 27.490039840637447,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.6715468155662893,
       "regime": "NORMAL"
     },
     {
       "month": "1992-04",
       "pct_1y": 13.545816733067728,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.0495679908498654,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-05",
       "pct_1y": 1.593625498007968,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.9137574645403659,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-06",
       "pct_1y": 0.398406374501992,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -2.001335776129821,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-07",
       "pct_1y": 2.3904382470119523,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.74842553655781,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-08",
       "pct_1y": 7.569721115537849,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.4453207838397646,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-09",
       "pct_1y": 21.91235059760956,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.895922271756101,
       "regime": "NORMAL"
     },
     {
       "month": "1992-10",
       "pct_1y": 46.613545816733065,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.043366513135413086,
       "regime": "NORMAL"
     },
     {
       "month": "1992-11",
       "pct_1y": 5.577689243027888,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.452206439924224,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1992-12",
       "pct_1y": 7.569721115537849,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.3566896856494508,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-01",
       "pct_1y": 10.756972111553784,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.2079863099186767,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-02",
       "pct_1y": 24.302788844621514,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.7597731812144582,
       "regime": "NORMAL"
     },
     {
       "month": "1993-03",
       "pct_1y": 16.334661354581673,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.9835623966052406,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-04",
       "pct_1y": 17.52988047808765,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.918474629035598,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-05",
       "pct_1y": 45.0199203187251,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.27841114680406787,
       "regime": "NORMAL"
     },
     {
       "month": "1993-06",
       "pct_1y": 1.1952191235059761,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.4182575359347904,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-07",
       "pct_1y": 14.342629482071715,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.9903717549979469,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-08",
       "pct_1y": 19.52191235059761,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.7993877231453934,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-09",
       "pct_1y": 54.980079681274894,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -0.14698272774837967,
       "regime": "NORMAL"
     },
     {
       "month": "1993-10",
       "pct_1y": 11.952191235059761,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": -1.0407403267376503,
       "regime": "LOW_VOLATILITY"
     },
     {
       "month": "1993-11",
       "pct_1y": 78.88446215139442,
-      "pct_5y": NaN,
+      "pct_5y": null,
       "z_1y": 0.8191948592317195,
       "regime": "ELEVATED_STRESS"
     },
