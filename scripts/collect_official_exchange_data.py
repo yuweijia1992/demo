@@ -66,9 +66,15 @@ def szse_margin_day(day):
 def collect_margin():
     sse=sse_margin()
     if not sse: raise ValueError("SSE margin endpoint returned no parsable historical rows")
-    out=[]; failures=[]
-    # SSE dates are used as a confirmed exchange trading-day calendar.
-    for i,row in enumerate(sse):
+    old_path=OUT/"official-margin-daily.json"
+    old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
+    old_rows={x["date"]:x for x in old.get("rows",[])}
+    latest=max(old_rows) if old_rows else None
+    cutoff=(date.fromisoformat(latest)-timedelta(days=10)).isoformat() if latest else MARGIN_START.isoformat()
+    out=[v for k,v in old_rows.items() if k<cutoff]; failures=[]
+    # SSE dates are used as a confirmed exchange trading-day calendar. Re-fetch a 10-day overlap.
+    todo=[row for row in sse if row["date"]>=cutoff]
+    for i,row in enumerate(todo):
         try:
             z=szse_margin_day(row["date"])
             if z:
@@ -76,7 +82,8 @@ def collect_margin():
                   "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
                   "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]})
         except Exception as e: failures.append({"date":row["date"],"error":str(e)})
-        if i%100==0: time.sleep(.15)
+        if i%25==0: time.sleep(.15)
+    out=sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
     if not out: raise ValueError("No matched SSE/SZSE margin dates")
     return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
       "start":out[0]["date"],"end":out[-1]["date"]}
@@ -126,20 +133,25 @@ def szse_etf_window(start,end):
     return out
 
 def collect_etf():
+    old_path=OUT/"official-etf-shares-daily.json"
+    old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
+    old_rows={(x["date"],x["code"]):x for x in old.get("rows",[])}
+    latest=max((k[0] for k in old_rows),default=None)
+    cutoff=(date.fromisoformat(latest)-timedelta(days=10)) if latest else START
     # SSE endpoint supports historical STAT_DATE queries. Fetch weekdays, retaining only
     # selected broad ETFs; blank response is treated as non-trading day/unavailable.
     sh_codes={"510300","510500","510050","512100","588000"}
-    sse_rows=[]; d=START
+    sse_rows=[x for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]; d=cutoff
     while d<=TODAY:
         if d.weekday()<5:
             try:sse_rows.extend(x for x in sse_etf_day(d.isoformat()) if x["code"] in sh_codes)
             except Exception as e:
                 # Do not silently advance a failed date: stop and surface the gap.
                 raise RuntimeError(f"SSE ETF query failed at {d}: {e}") from e
-            if d.day in (1,15): time.sleep(.1)
+            time.sleep(.08)
         d+=timedelta(days=1)
     # SZSE historical XLSX accepts a bounded date window; split into <=170-day blocks.
-    sz_rows=[]; d=START
+    sz_rows=[x for x in old_rows.values() if x["exchange"]=="SZSE" and x["date"]<cutoff.isoformat()]; d=cutoff
     while d<=TODAY:
         e=min(TODAY,d+timedelta(days=169))
         sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
