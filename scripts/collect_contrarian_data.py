@@ -78,7 +78,7 @@ def collect_vix() -> dict:
 
         monthly["regime"] = monthly.apply(regime, axis=1)
         published = monthly[["month", "pct_1y", "pct_5y", "z_1y", "regime"]].copy()
-        published = published.where(pd.notna(published), None)
+        published = published.astype(object).where(pd.notna(published), None)
         records = published.to_dict(orient="records")
         payload = {
             "schema_version":"1.0",
@@ -88,7 +88,7 @@ def collect_vix() -> dict:
             "generated_at":datetime.now(timezone.utc).isoformat(),
             "rows":records
         }
-        SIGNALS.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        SIGNALS.write_text(json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         return {"status":"DOWNLOADED_AND_TRANSFORMED","source":"Cboe","source_url":VIX_URL,
                 "raw_rows_internal":int(len(daily)), "start":daily.date.min().strftime("%Y-%m-%d"),
                 "end":daily.date.max().strftime("%Y-%m-%d"), "monthly_signal_rows":len(records),
@@ -161,7 +161,7 @@ def main():
         "tushare_errors":{k:v for k,v in ts_data.items() if k.endswith("_errors")},
         "publication_policy":"Only derived monthly VIX features are published. Raw VIX/Tushare observations remain in the ephemeral runner; confirm redistribution rights before publication."
     }
-    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False, indent=2))
     if vix.get("status") != "DOWNLOADED_AND_TRANSFORMED":
         sys.exit(1)
