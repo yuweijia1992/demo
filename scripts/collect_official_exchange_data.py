@@ -30,11 +30,13 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 
 def sse_margin():
     url="https://query.sse.com.cn/marketdata/tradedata/queryMargin.do"
-    params={"isPagination":"true","beginDate":MARGIN_START.isoformat(),"endDate":TODAY.isoformat(),
+    params={"isPagination":"true","beginDate":MARGIN_START.strftime("%Y%m%d"),"endDate":TODAY.strftime("%Y%m%d"),
       "tabType":"","stockCode":"","pageHelp.pageSize":"5000","pageHelp.pageNo":"1",
       "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"5"}
     data=get_json(url,params,"https://www.sse.com.cn/")
     rows=data.get("result",[])
+    if not isinstance(rows, list) or not rows:
+        rows=(data.get("pageHelp") or {}).get("data", [])
     out=[]
     for x in rows:
         if not isinstance(x,list) or len(x)<13: continue
@@ -90,12 +92,15 @@ def collect_margin():
 
 def sse_etf_day(day):
     url="https://query.sse.com.cn/commonQuery.do"
-    p={"isPagination":"true","pageHelp.pageSize":"10000","pageHelp.pageNo":"1",
+    p={"isPagination":"false","pageHelp.pageSize":"10000","pageHelp.pageNo":"1",
       "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"1",
       "sqlId":"COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L","STAT_DATE":day}
-    d=get_json(url,p,"https://www.sse.com.cn/")
+    d=get_json(url,p,"https://www.sse.com.cn/market/funddata/volumn/etfvolumn/")
     out=[]
-    for x in d.get("result",[]):
+    data_rows=d.get("result",[])
+    if not isinstance(data_rows,list) or not data_rows:
+        data_rows=(d.get("pageHelp") or {}).get("data",[])
+    for x in data_rows:
         code=str(x.get("SEC_CODE","")).strip()
         vol=x.get("TOT_VOL")
         if code in ETF_CODES and vol not in (None,"","-"):
@@ -104,32 +109,32 @@ def sse_etf_day(day):
     return out
 
 def szse_etf_window(start,end):
-    url="https://www.szse.cn/api/report/ShowReport"
-    p={"SHOWTYPE":"xlsx","CATALOGID":"scsj_fund_jjgm","TABKEY":"tab1",
-      "txtStart":start,"txtEnd":end,"jjlb":"ETF","random":str(random.random())}
-    r=S.get(url,params=p,headers={"Referer":"https://www.szse.cn/market/fund/volume/etf/index.html"},timeout=120)
-    r.raise_for_status()
-    wb=load_workbook(io.BytesIO(r.content),read_only=True,data_only=True)
-    ws=wb.active; it=ws.iter_rows(values_only=True)
-    header=[str(v or "").strip() for v in next(it)]
-    def find(*terms):
-        for term in terms:
-            for i,h in enumerate(header):
-                if term in h:return i
-        return None
-    di=find("日期"); ci=find("基金代码","代码"); ni=find("基金简称","简称")
-    si=find("基金份额","基金规模")
-    if None in (di,ci,si): raise ValueError(f"SZSE ETF headers changed: {header}")
+    # SZSE publishes historical ETF share data through its fund data service.
+    # Query the selected SZ ETF separately to avoid oversized full-market responses.
+    url="https://fund.szse.cn/api/report/ShowReport/data"
     out=[]
-    for row in it:
-        try:
-            dt=str(row[di])[:10]
-            code=str(row[ci]).split(".")[0].zfill(6)
-            val=float(str(row[si]).replace(",","").strip())
-            if code in ETF_CODES and len(dt)==10:
-                out.append({"date":dt,"code":code,"name":str(row[ni]) if ni is not None else "",
-                  "shares":val,"exchange":"SZSE","unit":"shares"})
-        except (ValueError,TypeError,IndexError): continue
+    for code in sorted(ETF_CODES & {"159915"}):
+        p={"SHOWTYPE":"JSON","CATALOGID":"scsj_fund_jjgm","TABKEY":"tab1",
+           "jjlb":"ETF","txtDm":code,"txtStart":start,"txtEnd":end,
+           "pageSize":"500","pageNum":"1","random":str(random.random())}
+        r=S.get(url,params=p,headers={"Referer":"https://fund.szse.cn/marketdata/etf/"},
+                timeout=90)
+        r.raise_for_status()
+        payload=r.json()
+        blocks=payload if isinstance(payload,list) else [payload]
+        for block in blocks:
+            items=block.get("data",[]) if isinstance(block,dict) else []
+            for item in items:
+                if not isinstance(item,dict): continue
+                dt=str(item.get("size_date",item.get("日期","")))[:10]
+                c0=str(item.get("fund_code",item.get("基金代码",code))).split(".")[0].zfill(6)
+                raw=item.get("current_size",item.get("基金份额"))
+                if c0!=code or not dt or raw in (None,"","-"): continue
+                val=float(str(raw).replace(",","").strip())
+                out.append({"date":dt,"code":c0,
+                    "name":str(item.get("security_short_name",item.get("基金简称",""))),
+                    "shares":val*10000,"exchange":"SZSE","unit":"shares",
+                    "source_unit":"10k_shares"})
     return out
 
 def collect_etf():
