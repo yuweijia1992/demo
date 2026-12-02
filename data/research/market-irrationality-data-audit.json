@@ -14,7 +14,7 @@
       "status": "SSE_HISTORICAL_SUMMARY_ENDPOINT_SWITCHED_FIRST_BACKFILL_PENDING",
       "primary": "SSE commonSoaQuery sqlId=RZRQ_HZ_INFO historical daily market-wide summary + SZSE 1837_xxpl market-wide report",
       "expected_history_start": "2010-03-31",
-      "units": "SSE values in CNY; SZSE source unit must be confirmed from returned report headers before aggregation; no unit conversion is assumed until verified",
+      "units": "SSE and SZSE reported monetary fields are native CNY yuan; no scaling is applied; QA must compare source headers and plausible ranges",
       "join_rule": "Only same-date SSE and SZSE observations are summed",
       "fallback": "No paid API token required; incomplete dates are reported, never filled",
       "quality_gate": "Coverage, trading-date alignment, duplicate dates, plausible range and units must pass before strategy use"
