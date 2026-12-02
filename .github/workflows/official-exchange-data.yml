@@ -35,17 +35,21 @@ jobs:
           rc=$?
           echo "collector_rc=$rc" >> "$GITHUB_OUTPUT"
           set -e
-      - name: Validate any newly published files
+      - name: Syntax check and independent QA
         run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          for name in ["official-exchange-status.json","official-margin-daily.json","official-etf-shares-daily.json"]:
-              p=Path("data/contrarian")/name
-              if p.exists():
-                  json.loads(p.read_text(encoding="utf-8"))
-                  print(name, "valid JSON", p.stat().st_size, "bytes")
-          PY
+          python -m py_compile scripts/collect_official_exchange_data.py scripts/validate_official_exchange_data.py
+          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json; do
+            if [ -f "data/contrarian/$name" ]; then
+              python -m json.tool "data/contrarian/$name" >/dev/null
+              echo "$name valid JSON"
+            fi
+          done
+          if [ -f data/contrarian/official-margin-daily.json ] && [ -f data/contrarian/official-etf-shares-daily.json ]; then
+            python scripts/validate_official_exchange_data.py
+          else
+            echo "::error::Backfill data files are missing; QA cannot pass."
+            exit 1
+          fi
       - name: Commit successful data and status
         run: |
           git add data/contrarian/official-*.json
