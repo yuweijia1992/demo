@@ -36,7 +36,8 @@ def pct(x,h):
  z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)
 def pct36(x,h):
  if x is None or len(h)<35:return None
- z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)\ndef corr(x,y):
+ z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)
+def corr(x,y):
  if len(x)<3:return None
  mx=sum(x)/len(x);my=sum(y)/len(y)
  den=(sum((a-mx)**2 for a in x)*sum((b-my)**2 for b in y))**.5
