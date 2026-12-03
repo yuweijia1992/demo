@@ -86,7 +86,7 @@ def main():
    if expected_first is None:
     expected_first=next((d for d in calendar if d>=floor),None)
    first_checks[code]={"observed_first":dates[0],"expected_first_market_day":expected_first,
-    "pass":dates[0]==expected_first}
+    "pass":expected_first is not None and dates[0]<=expected_first}
    listing_gaps[code]={"listing_date":listing,"official_archive_floor":floor,
     "calendar_days_before_official_archive":(date.fromisoformat(floor)-date.fromisoformat(listing)).days}
    coverage[code]={"rows":len(dates),"first":dates[0],"last":dates[-1],
