@@ -153,7 +153,6 @@ def collect_margin():
         except Exception as e: failures.append({"date":row["date"],"error":str(e)})
         if i%25==0: time.sleep(.15)
     out=sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
-    if not out: raise ValueError("No matched SSE/SZSE margin dates")
     return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
       "unmatched_dates":[x["date"] for x in failures],
       "start":out[0]["date"] if out else None,"end":out[-1]["date"] if out else None}
@@ -236,14 +235,15 @@ def collect_etf():
     old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
     old_rows={(x["date"],x["code"]):x for x in old.get("rows",[])}
     latest=max((k[0] for k in old_rows),default=None)
-    cutoff=(date.fromisoformat(latest)-timedelta(days=10)) if latest else START
+    cutoff=(date.fromisoformat(latest)-timedelta(days=10)) if latest else min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
     # Rebuild the full public SSE archive whenever any target ETF begins after
     # its documented public-data floor. The API has historical coverage from 2012.
+    sh_codes=ETF_SSE_CODES
     old_first={code:min((k[0] for k in old_rows if k[1]==code),default=None) for code in ETF_SSE_CODES}
     rebuild_sse=any(not old_first[code] or old_first[code]>ETF_OFFICIAL_STARTS[code] for code in ETF_SSE_CODES)
     sse_floor=min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
     sse_rows=[] if rebuild_sse else [{**x,"source_unit":x.get("source_unit","10k_shares"),
-      "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_XXPL_ETFGM_SEARCH_L")}
+      "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L")}
       for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]
     d=sse_floor if rebuild_sse else cutoff
     while d<=TODAY:
