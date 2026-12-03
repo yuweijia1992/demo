@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Free third-party cross-checks. These records never replace official series."""
+import csv, hashlib, io, json, re
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+import requests
+from bs4 import BeautifulSoup
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/"data"/"contrarian"
+DATA.mkdir(parents=True,exist_ok=True)
+S=requests.Session()
+S.headers.update({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/132.0 Safari/537.36"})
+def sha(b): return hashlib.sha256(b).hexdigest()
+def load_json(name):
+    p=DATA/name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+def save(name,obj):
+    raw=(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
+    (DATA/name).write_bytes(raw)
+    return sha(raw)
+def ths_margin():
+    base="https://data.10jqka.com.cn/market/rzrq/"
+    result={"source":"同花顺融资融券历史公开页面","source_url":base,
+      "retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
+      "data_tier":"third_party_cross_check","rows":[],"page_sha256":[],
+      "page_urls":[],"status":"FAILED","scope":"公开页面当前只提供有限滚动分页；不视为完整历史数据库。"}
+    try:
+        r=S.get(base,timeout=45); r.raise_for_status()
+        pages=[(base,r.content)]
+        soup=BeautifulSoup(r.content,"html.parser")
+        for a in soup.find_all("a"):
+            label=a.get_text(" ",strip=True); href=a.get("href") or ""
+            if label.isdigit() and href and len(label)<=2:
+                target=urljoin(base,href)
+                if target.startswith(base) and all(target!=u for u,_ in pages):
+                    pages.append((target,None))
+        parsed=[]
+        for url,body in pages[:10]:
+            if body is None:
+                q=S.get(url,timeout=45); q.raise_for_status(); body=q.content
+            result["page_urls"].append(url); result["page_sha256"].append(sha(body))
+            doc=BeautifulSoup(body,"html.parser")
+            table=doc.select_one("#table1 > table") or doc.select_one("#table1")
+            if table is None: continue
+            for tr in table.find_all("tr"):
+                cells=[x.get_text(" ",strip=True) for x in tr.find_all(["td","th"])]
+                if len(cells)<17 or not re.match(r"^\\d{4}-\\d{2}-\\d{2}$",cells[0]): continue
+                def num(v):
+                    v=v.replace(",","").replace("亿元","").strip()
+                    return None if v in ("","-","—","--") else float(v)
+                vals=[num(v) for v in cells[1:17]]
+                if vals[0] is None or vals[1] is None: continue
+                parsed.append({"date":cells[0],"ths_sse_financing_balance_cny":vals[0]*1e8,
+                  "ths_szse_financing_balance_cny":vals[1]*1e8,
+                  "ths_market_financing_balance_cny":(vals[0]+vals[1])*1e8,
+                  "source_unit":"CNY","data_tier":"third_party_cross_check"})
+        result["rows"]=sorted({x["date"]:x for x in parsed}.values(),key=lambda x:x["date"])
+        result["status"]="SUCCESS" if result["rows"] else "FAILED"
+    except Exception as e:
+        result["error"]=str(e)
+    official=load_json("official-margin-daily.json").get("rows",[])
+    ob={x.get("date"):x for x in official}
+    diffs=[]
+    for x in result["rows"]:
+        o=ob.get(x["date"])
+        if o and o.get("market_financing_balance_cny") is not None:
+            a=float(o["market_financing_balance_cny"]); b=x["ths_market_financing_balance_cny"]
+            diffs.append({"date":x["date"],"official_cny":a,"third_party_cny":b,
+              "difference_cny":b-a,"difference_pct":(b-a)/a if a else None})
+    result["official_overlap_count"]=len(diffs)
+    result["comparisons"]=diffs
+    result["comparison_summary"]={
+      "max_abs_difference_cny":max((abs(x["difference_cny"]) for x in diffs),default=None),
+      "mean_abs_difference_cny":sum(abs(x["difference_cny"]) for x in diffs)/len(diffs) if diffs else None}
+    result["row_count"]=len(result["rows"])
+    return result
+def etf_archive():
+    url="https://raw.githubusercontent.com/beimingmaster/csi300-etf-shares/main/scripts/data/etf-shares-archive.csv"
+    result={"source":"beimingmaster/csi300-etf-shares public CSV archive","source_url":url,
+      "retrieved_at_utc":datetime.now(timezone.utc).isoformat(),"data_tier":"third_party_cross_check",
+      "selected_codes":{},"status":"FAILED"}
+    try:
+        r=S.get(url,timeout=90); r.raise_for_status(); raw=r.content
+        result["raw_csv_sha256"]=sha(raw); result["raw_csv_bytes"]=len(raw)
+        records=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+        selected=[x for x in records if x.get("code") in ("159915","510300")]
+        for code in ("159915","510300"):
+            subset=[x for x in selected if x.get("code")==code]
+            qualities={}
+            for x in subset: qualities[x.get("quality","unknown")]=qualities.get(x.get("quality","unknown"),0)+1
+            result["selected_codes"][code]={"rows":len(subset),
+              "first":min((x["date"] for x in subset),default=None),
+              "last":max((x["date"] for x in subset),default=None),
+              "quality_counts":qualities}
+        own=load_json("official-etf-shares-daily.json").get("rows",[])
+        ownmap={(x.get("date"),x.get("code")):x for x in own}
+        comparisons=[]
+        for x in selected:
+            if x.get("code")!="510300" or x.get("quality")!="official": continue
+            y=ownmap.get((x["date"],"510300"))
+            if y:
+                archive=float(x["shares_100m"])*1e8; official=float(y["shares"])
+                comparisons.append({"date":x["date"],"code":"510300",
+                  "archive_labeled_official_shares":archive,"our_official_shares":official,
+                  "difference_shares":official-archive})
+        result["510300_official_overlap_count"]=len(comparisons)
+        result["510300_comparisons"]=comparisons
+        result["159915_estimated_rows"]=result["selected_codes"].get("159915",{}).get("quality_counts",{}).get("estimated",0)
+        result["scope"]="159915 pre-2016-08-03 rows are explicitly estimated from volume/turnover and are excluded from official strategy data. 510300 records are labeled official by the archive but remain third-party mirrored records pending exact reconciliation."
+        result["status"]="SUCCESS" if selected else "FAILED"
+    except Exception as e:
+        result["error"]=str(e)
+    return result
+def main():
+    ths=ths_margin(); etf=etf_archive()
+    h1=save("margin-third-party-crosscheck.json",ths)
+    h2=save("etf-third-party-archive-audit.json",etf)
+    print(json.dumps({"margin":{"status":ths["status"],"rows":ths["row_count"],
+      "official_overlap_count":ths["official_overlap_count"],"report_sha256":h1},
+      "etf":{"status":etf["status"],"selected_codes":etf.get("selected_codes"),
+      "510300_overlap":etf.get("510300_official_overlap_count"),
+      "raw_csv_sha256":etf.get("raw_csv_sha256"),"report_sha256":h2}},ensure_ascii=False,indent=2))
+    if ths["status"]!="SUCCESS" or etf["status"]!="SUCCESS": raise SystemExit(1)
+if __name__=="__main__": main()
