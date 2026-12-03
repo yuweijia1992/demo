@@ -145,44 +145,58 @@ def sse_etf_day(day):
         vol=x.get("TOT_VOL")
         if code in ETF_CODES and vol not in (None,"","-"):
             out.append({"date":day,"code":code,"name":str(x.get("SEC_NAME","")),
-              "shares":float(vol)*10000,"exchange":"SSE","unit":"shares"})
+              "shares":float(vol)*10000,"exchange":"SSE","unit":"shares",
+              "source_unit":"10k_shares","source_endpoint":"SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"})
     return out
 
 def szse_etf_window(start,end):
-    # SZSE publishes historical ETF share data through its fund data service.
-    # Query the selected SZ ETF separately to avoid oversized full-market responses.
-    url="https://fund.szse.cn/api/report/ShowReport/data"
+    # SZSE endpoint: max ~180-day range, 20 rows/page, tab1PAGENO pagination.
+    url="https://www.szse.cn/api/report/ShowReport/data"
+    code="159915"
     out=[]
-    for code in sorted(ETF_CODES & {"159915"}):
+    headers={"Referer":"https://www.szse.cn/market/fund/volume/etf/index.html",
+             "Accept":"application/json, text/javascript, */*; q=0.01",
+             "X-Requested-With":"XMLHttpRequest"}
+    page=1
+    while True:
         p={"SHOWTYPE":"JSON","CATALOGID":"scsj_fund_jjgm","TABKEY":"tab1",
            "jjlb":"ETF","txtDm":code,"txtStart":start,"txtEnd":end,
-           "pageSize":"500","pageNum":"1","random":str(random.random())}
+           "tab1PAGENO":str(page),"random":str(random.random())}
         last=None
         for attempt in range(6):
             try:
-                r=S.get(url,params=p,headers={"Referer":"https://fund.szse.cn/marketdata/etf/"},
-                        timeout=90)
+                r=S.get(url,params=p,headers=headers,timeout=90,verify=False)
                 r.raise_for_status()
                 payload=r.json()
                 break
             except Exception as exc:
                 last=exc
-                if attempt==5: raise RuntimeError(f"SZSE ETF {code} failed after retries: {last}")
+                if attempt==5: raise RuntimeError("SZSE ETF "+code+" "+start+".."+end+" page "+str(page)+" failed: "+str(last))
                 time.sleep(min(30,2**attempt)+random.random())
         blocks=payload if isinstance(payload,list) else [payload]
-        for block in blocks:
-            items=block.get("data",[]) if isinstance(block,dict) else []
-            for item in items:
-                if not isinstance(item,dict): continue
-                dt=str(item.get("size_date",item.get("日期","")))[:10]
-                c0=str(item.get("fund_code",item.get("基金代码",code))).split(".")[0].zfill(6)
-                raw=item.get("current_size",item.get("基金份额"))
-                if c0!=code or not dt or raw in (None,"","-"): continue
-                val=float(str(raw).replace(",","").strip())
-                out.append({"date":dt,"code":c0,
-                    "name":str(item.get("security_short_name",item.get("基金简称",""))),
-                    "shares":val*10000,"exchange":"SZSE","unit":"shares",
-                    "source_unit":"10k_shares"})
+        block=blocks[0] if blocks else {}
+        if not isinstance(block,dict):
+            raise ValueError("SZSE ETF unexpected response block: "+type(block).__name__)
+        if block.get("error"):
+            raise ValueError("SZSE ETF API error "+start+".."+end+" page "+str(page)+": "+str(block.get("error")))
+        items=block.get("data") or []
+        for item in items:
+            if not isinstance(item,dict): continue
+            dt=str(item.get("size_date",""))[:10]
+            c0=str(item.get("fund_code",code)).split(".")[0].zfill(6)
+            raw=item.get("current_size")
+            if c0!=code or not dt or raw in (None,"","-"): continue
+            val=float(str(raw).replace(",","").strip())
+            out.append({"date":dt,"code":c0,
+                "name":str(item.get("security_short_name","")),
+                "shares":val*10000,"exchange":"SZSE","unit":"shares",
+                "source_unit":"10k_shares","source_endpoint":"SZSE scsj_fund_jjgm"})
+        meta=block.get("metadata") or {}
+        try: pagecount=int(meta.get("pagecount",1) or 1)
+        except (TypeError,ValueError): pagecount=1
+        if page>=pagecount or not items: break
+        page+=1
+        time.sleep(.55+random.random()*.4)
     return out
 
 def collect_etf():
@@ -206,9 +220,9 @@ def collect_etf():
     # SZSE historical XLSX accepts a bounded date window; split into <=170-day blocks.
     sz_rows=[x for x in old_rows.values() if x["exchange"]=="SZSE" and x["date"]<cutoff.isoformat()]; d=cutoff
     while d<=TODAY:
-        e=min(TODAY,d+timedelta(days=169))
+        e=min(TODAY,d+timedelta(days=179))
         sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
-        d=e+timedelta(days=1); time.sleep(.3)
+        d=e+timedelta(days=1); time.sleep(.8)
     rows=sse_rows+sz_rows
     dedup={(x["date"],x["code"]):x for x in rows}
     rows=sorted(dedup.values(),key=lambda x:(x["date"],x["code"]))
