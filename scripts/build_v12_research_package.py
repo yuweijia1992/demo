@@ -18,7 +18,7 @@ def vintage(s):
  rr=rows(p,True); cols=[c for c in rr[0] if c.startswith(s+"_")]
  labels=[c[len(s)+1:] for c in cols]
  ok=bool(cols) and len(labels)==len(set(labels)) and all(len(x)==8 and x.isdigit() for x in labels)
- return (rr,cols) if ok else (None,{"status":"FAIL","file":p.name,"error":"invalid vintage headers"}),{"status":"PASS" if ok else "FAIL","file":p.name,"rows":len(rr),"vintages":len(cols),"first":labels[0] if labels else None,"last":labels[-1] if labels else None,"sha256":sha(p) if ok else None}
+ return ((rr,cols) if ok else None),{"status":"PASS" if ok else "FAIL","file":p.name,"rows":len(rr),"vintages":len(cols),"first":labels[0] if labels else None,"last":labels[-1] if labels else None,"sha256":sha(p) if ok else None}
 def asof(rr,col,cut,avg=False):
  a=[]
  for r in rr:
