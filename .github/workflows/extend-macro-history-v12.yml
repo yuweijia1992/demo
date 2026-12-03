@@ -7,6 +7,9 @@ on:
       - "scripts/audit_macro_history_v12.py"
       - "scripts/build_v12_research_package.py"
       - ".github/workflows/extend-macro-history-v12.yml"
+concurrency:
+  group: v12-macro-history
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -42,6 +45,7 @@ jobs:
             echo "No data or audit artifacts to commit."
           else
             git commit -m "Audit V1.2 macro history sources and monthly panel"
+            git pull --rebase origin main
             git push
           fi
       - name: Enforce strict V1.2 acceptance gate
