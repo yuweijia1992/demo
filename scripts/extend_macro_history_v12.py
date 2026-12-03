@@ -102,7 +102,7 @@ def build_sp500_total_return() -> dict:
     }
 
 
-def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 3) -> dict:
+def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 12) -> dict:
     matrix: dict[str, dict[str, str]] = {}
     columns = []
     for offset in range(0, len(vintages), batch_size):
@@ -111,7 +111,7 @@ def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 3
             "id": ",".join([series_id] * len(batch)),
             "vintage_date": ",".join(batch),
         }
-        url = ALFRED_CSV + "?" + urllib.parse.urlencode(params)
+        url = ALFRED_CSV + "?id=" + ",".join([series_id] * len(batch)) + "&vintage_date=" + ",".join(batch)
         content = get(url, attempts=3, timeout=90).decode("utf-8-sig")
         reader = csv.reader(io.StringIO(content))
         header = next(reader, [])
