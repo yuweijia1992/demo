@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>标普500五因子宏观模型 V1.2｜数据审计版</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#182235;--muted:#637086;--line:#e1e6ef;--blue:#315fba;--red:#a52f38;--amber:#94620a;--green:#19734e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:28px 18px 64px}h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:14px 0}h2{font-size:20px;margin:0 0 14px}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}.status{padding:14px 16px;border-radius:10px;background:#fff1f0;border:1px solid #efc5c3;color:#842c31;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:10px;padding:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:23px;display:block;overflow-wrap:anywhere}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7f9fc}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--muted)}a{color:var(--blue)}code{overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted)}footer{color:var(--muted);font-size:12px;margin-top:25px}
+</style></head><body><main>
+<p class="muted"><a href="../index.html">← 项目首页</a> / <a href="./sp500-valuation-macro-full-model-demo.html">旧版模型示意</a></p>
+<h1>标普500估值 × 宏观五因子模型</h1>
+<p class="muted">V1.2 数据驱动版｜月频历史面板｜ALFRED vintage｜自动审计｜SHA256</p>
+<div id="gate" class="status">正在读取审计结果…</div>
+<section class="card"><h2>最新可计算代理信号</h2><div id="metrics" class="grid"><div class="metric">载入中…</div></div><p class="small" id="note"></p></section>
+<section class="card"><h2>点时准入与数据质量</h2><div id="pit" class="grid"></div><p class="small">说明：严格点时要求每个信号时点只能使用当时已公开的数据版本。CAPE历史值虽可取得，但目前没有完成历史发布日期/vintage重建，因此即使使用一个月滞后，也只能称为代理，不可标记为严格PIT。</p></section>
+<section class="card"><h2>月度面板最近记录</h2><div class="tablewrap"><table><thead><tr><th>月份</th><th>CAPE代理</th><th>DFII10</th><th>NFCI</th><th>FEDFUNDS</th><th>政策方向</th><th>综合分数</th><th>风险档</th></tr></thead><tbody id="recent"><tr><td colspan="8">读取中…</td></tr></tbody></table></div></section>
+<section class="card"><h2>数据与审计交付物</h2><ul>
+<li><a href="../data/index-valuation/v12-monthly-panel.csv">V1.2 月度因子面板 CSV</a></li>
+<li><a href="../data/index-valuation/v12-dashboard.json">仪表盘数据 JSON</a></li>
+<li><a href="../data/index-valuation/v12-historical-data-audit.json">逐文件审计 JSON</a></li>
+<li><a href="../data/index-valuation/V12-AUDIT-REPORT.md">审计报告 Markdown</a></li>
+<li><a href="../data/index-valuation/v12-sha256-manifest.json">SHA256 文件清单</a></li>
+<li><a href="../scripts/build_v12_research_package.py">面板与审计计算脚本</a></li>
+<li><a href="../scripts/extend_macro_history_v12.py">公开数据下载脚本</a></li>
+</ul></section>
+<section class="card"><h2>模型定义</h2><p>综合分数 = 0.30×CAPE分位 + 0.25×10年实际利率分位 + 0.25×NFCI分位 + 0.10×联邦基金利率分位 + 0.10×政策方向分数。</p><p>各连续因子采用至少120个月历史样本的滚动 midrank 分位；综合分数再用过去36个月分布映射为Q1—Q5。政策方向由同一FEDFUNDS vintage序列派生：12个月变化低于-0.25个百分点记0，变化高于+0.25个百分点记100，其余记50。</p><p class="small">当前页面不把模型分数转化为仓位或买卖指令。只有严格PIT、样本外和稳健性检验全部通过后，才考虑研究策略映射。</p></section>
+<footer>自动生成数据以GitHub Actions运行结果为准。若下载或审计失败，页面会显示缺失或未通过状态；不得把空值、代理值或修订值伪装成严格历史信号。</footer>
+</main><script>
+const base="../data/index-valuation/";
+const n=(x,d=2)=>x===null||x===undefined||x===""?"—":Number(x).toFixed(d);
+Promise.all([fetch(base+"v12-dashboard.json").then(r=>{if(!r.ok)throw Error("dashboard JSON unavailable");return r.json()}),fetch(base+"v12-monthly-panel.csv").then(r=>r.ok?r.text():"")]).then(([d,csv])=>{
+ document.getElementById("gate").textContent="验收状态："+d.gate+"。严格五因子PIT尚未通过；本页任何分数均为研究代理结果，不是投资指令。";
+ const x=d.latest_proxy_signal||{};
+ document.getElementById("metrics").innerHTML=[
+ ["信号月份",x.month||"暂无"],["综合风险分数",n(x.composite_score,1)],["风险分位",n(x.risk_percentile,1)+"%"],["风险档位",x.risk_band||"—"],["CAPE代理",n(x.cape_proxy_lag1m,2)],["10年实际利率",n(x.dfii10_pit,2)+"%"],["NFCI",n(x.nfci_pit,3)],["联邦基金利率",n(x.fedfunds_pit,2)+"%"]
+ ].map(a=>'<div class="metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join("");
+ document.getElementById("note").textContent=d.note||"";
+ document.getElementById("pit").innerHTML=Object.entries(d.pit||{}).map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong style="font-size:16px;color:'+(v===false?'#a52f38':'#19734e')+'">'+(v===false?"未通过":typeof v==="string"?v:"通过")+'</strong></div>').join("");
+ if(csv){const lines=csv.trim().split(/\r?\n/),head=lines[0].split(","),ix=Object.fromEntries(head.map((h,i)=>[h,i]));const pick=k=>ix[k]??-1;const vals=lines.slice(1).slice(-12).reverse().map(line=>{const a=line.split(",");return ["month","cape_proxy_lag1m","dfii10_pit","nfci_pit","fedfunds_pit","policy_direction_score","composite_score","risk_band"].map(k=>pick(k)<0?"":a[pick(k)]||"")});document.getElementById("recent").innerHTML=vals.map(a=>"<tr>"+a.map((v,i)=>"<td>"+(i===1||i===2||i===4||i===6?n(v,2):v||"—")+"</td>").join("")+"</tr>").join("")}
+}).catch(e=>{document.getElementById("gate").textContent="数据暂不可用："+e.message+"。请查看GitHub Actions运行记录。";});
+</script></body></html>
