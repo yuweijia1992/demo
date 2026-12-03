@@ -132,7 +132,6 @@ def main():
   try:sc=float(r["composite_score"])
   except:continue
   scored.append((r,sc))
- nsc=len(scored);tr_end=int(nsc*.60);va_end=int(nsc*.80)
  for h in (12,36,60):
   samples=[]
   for j,(r,sc) in enumerate(scored):
@@ -142,7 +141,9 @@ def main():
    if len(fut)!=h or any(m not in ret for m in fut):continue
    total=1.0
    for m in fut:total*=1.0+ret[m]
-   samples.append({"score_index":j,"month":r["month"],"score":sc,"risk_band":r.get("risk_band",""),"forward_return":total-1.0,"split":"train" if j<tr_end else "validation" if j<va_end else "test"})
+   samples.append({"score_index":j,"month":r["month"],"score":sc,"risk_band":r.get("risk_band",""),"forward_return":total-1.0})
+  ns=len(samples);tr_end=int(ns*.60);va_end=int(ns*.80)
+  for k,z in enumerate(samples):z["split"]="train" if k<tr_end else "validation" if k<va_end else "test"
   test=[z for z in samples if z["split"]=="test"]
   xs=[z["score"] for z in test];ys=[z["forward_return"] for z in test]
   item={"valid_samples_total":len(samples),"train_samples":sum(z["split"]=="train" for z in samples),"validation_samples":sum(z["split"]=="validation" for z in samples),"test_samples":len(test),"test_mean_forward_return":mean(ys) if ys else None,"test_median_forward_return":sorted(ys)[len(ys)//2] if ys else None,"test_negative_return_rate":sum(y<0 for y in ys)/len(ys) if ys else None,"test_pearson_score_return":corr(xs,ys),"test_spearman_score_return":corr(ranks(xs),ranks(ys)) if len(xs)>=3 else None,"block_bootstrap_3m_ci":bootstrap_ci(xs,ys,3),"block_bootstrap_6m_ci":bootstrap_ci(xs,ys,6),"block_bootstrap_12m_ci":bootstrap_ci(xs,ys,12),"test_by_risk_band":{}}
