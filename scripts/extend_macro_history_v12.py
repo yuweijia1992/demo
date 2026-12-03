@@ -24,6 +24,8 @@ USER_AGENT = "InvestmentLab-V12-research/1.0 (public-data; contact via repositor
 SHILLER_CSV = "https://firenum.com/data/shiller-monthly.csv"
 ALFRED_CSV = "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
 SERIES = ("NFCI", "DFII10", "FEDFUNDS")
+# First vintage dates differ by series; do not request dates before ALFRED has a record.
+ALFRED_FIRST_VINTAGE = {"NFCI": dt.date(2011, 5, 1), "DFII10": dt.date(2005, 10, 1), "FEDFUNDS": dt.date(2005, 10, 1)}
 CURRENT_SERIES = ("DFII10", "FEDFUNDS", "GS10", "CPIAUCSL")
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 START = dt.date(2003, 1, 1)
@@ -214,7 +216,10 @@ def main():
             continue
         print(f"Downloading ALFRED {series_id}: {len(vintages)} monthly vintages in batches of 3", flush=True)
         try:
-            audit["series"][series_id] = fetch_alfred_series(series_id, vintages)
+            series_start = ALFRED_FIRST_VINTAGE[series_id]
+            series_vintages = month_ends(series_start, end)
+            audit["series"][series_id] = fetch_alfred_series(series_id, series_vintages)
+            audit["series"][series_id]["requested_first_vintage"] = series_vintages[0]
         except Exception as exc:
             audit["download_errors"].append({"series": series_id, "type": "ALFRED", "error": repr(exc)})
             print(f"FAILED ALFRED {series_id}; continuing: {exc}", flush=True)
