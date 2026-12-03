@@ -9,7 +9,7 @@ on:
       - ".github/workflows/extend-macro-history-v12.yml"
 concurrency:
   group: v12-macro-history
-  cancel-in-progress: false
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
