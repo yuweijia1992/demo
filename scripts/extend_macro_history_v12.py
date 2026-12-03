@@ -132,7 +132,7 @@ def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 1
             target = matrix.setdefault(obs_date, {})
             for col, value in zip(header[1:], row[1:]):
                 target[col] = value.strip()
-        time.sleep(0.25)
+        time.sleep(2.0)
     if len(matrix) < 100:
         raise RuntimeError(f"{series_id}: too few ALFRED observations: {len(matrix)}")
     path = OUT / f"alfred-{series_id.lower()}-vintages.csv.gz"
