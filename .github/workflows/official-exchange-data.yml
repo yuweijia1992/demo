@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/collect_official_exchange_data.py"
       - "scripts/validate_official_exchange_data.py"
+      - "scripts/collect_free_crosschecks.py"
       - ".github/workflows/official-exchange-data.yml"
 
 permissions:
