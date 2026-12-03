@@ -1,0 +1,91 @@
+{
+  "title": "V1.2 Historical Data Extension",
+  "generated_at_utc": "2026-12-03T09:03:08.478961+00:00",
+  "vintage_policy": "Calendar month-end as-of snapshots; no API key; ALFRED header is validated for every requested vintage.",
+  "vintage_dates": {
+    "count": 287,
+    "first": "2003-01-31",
+    "last": "2026-11-30"
+  },
+  "series": {
+    "FEDFUNDS": {
+      "file": "alfred-fedfunds-vintages.csv.gz",
+      "observation_rows": 868,
+      "vintage_columns": 287,
+      "first_observation": "1954-07-01",
+      "last_observation": "2026-10-01",
+      "first_vintage": "2003-01-31",
+      "last_vintage": "2026-11-30",
+      "sha256": "9f6f0a3deb9058c77de03742e99752d531a74c578c2b2a738b444ed9505c8450",
+      "source": "https://alfred.stlouisfed.org/series?seid=FEDFUNDS",
+      "method": "Monthly month-end as-of vintages from ALFRED graph CSV; each column is the full series as known on that vintage date."
+    }
+  },
+  "current_fred_series": {
+    "DFII10": {
+      "file": "fred-dfii10-current.csv",
+      "rows": 5982,
+      "start": "2003-01-02",
+      "end": "2026-12-01",
+      "sha256": "d914a330cae9ff8ac59b6bfc39fcd8d04d321353563842340a08e034175c9677",
+      "source": "https://fred.stlouisfed.org/series/DFII10",
+      "method": "Current FRED graph CSV download; latest revised history, not an ALFRED point-in-time vintage."
+    },
+    "FEDFUNDS": {
+      "file": "fred-fedfunds-current.csv",
+      "rows": 869,
+      "start": "1954-07-01",
+      "end": "2026-11-01",
+      "sha256": "5cfbaf674eb1bf46ac05ca226f2510970c17e27a10a4ac4c9ef6ec7314ac97c4",
+      "source": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "method": "Current FRED graph CSV download; latest revised history, not an ALFRED point-in-time vintage."
+    },
+    "GS10": {
+      "file": "fred-gs10-current.csv",
+      "rows": 884,
+      "start": "1953-04-01",
+      "end": "2026-11-01",
+      "sha256": "e1db50e22b1b056a3d6cd16034bf819e7b4bc61b06d2241ee2d0aea112898831",
+      "source": "https://fred.stlouisfed.org/series/GS10",
+      "method": "Current FRED graph CSV download; latest revised history, not an ALFRED point-in-time vintage."
+    },
+    "CPIAUCSL": {
+      "file": "fred-cpiaucsl-current.csv",
+      "rows": 957,
+      "start": "1947-01-01",
+      "end": "2026-10-01",
+      "sha256": "9f90eb5859c35061979c27dca3de5b7c8b96670f804d1070d04adecc40661631",
+      "source": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "method": "Current FRED graph CSV download; latest revised history, not an ALFRED point-in-time vintage."
+    }
+  },
+  "sp500_total_return": {
+    "file": "sp500-long-run-total-return-monthly.csv",
+    "rows": 1869,
+    "start": "1871-02-01",
+    "end": "2026-10-01",
+    "sha256": "cbc94a6ddedc1d679c7d514a9692d18fe2d2ac6e40fc40950359a3c812cc4241",
+    "source": "https://firenum.com/data/shiller-monthly.csv",
+    "license": "CC BY 4.0 as stated by Firenum; attribution required",
+    "method": "Monthly nominal total return with dividends reinvested; CPI kept separately; source uses Shiller monthly-average prices."
+  },
+  "limitations": [
+    "ALFRED graph CSV is a public download endpoint, not the documented FRED API; endpoint changes will fail header validation rather than silently mislabel vintages.",
+    "DFII10 is daily, NFCI weekly, and FEDFUNDS/GS10/CPIAUCSL monthly; downstream aggregation must respect frequency and publication timing.",
+    "Vintage-date snapshots are not themselves a ready-made monthly factor panel. Build signals only from observations available in each vintage.",
+    "The S&P total-return series is a Shiller-derived historical composite. Pre-1926 values are reconstructed and less precise than modern index history.",
+    "This long-run S&P series is USD nominal total return, not RMB return; FX conversion is a separate step."
+  ],
+  "download_errors": [
+    {
+      "series": "NFCI",
+      "type": "ALFRED",
+      "error": "RuntimeError('Download failed after 3 attempts (timeout=90s): https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI,NFCI&vintage_date=2003-01-31,2003-02-28,2003-03-31,2003-04-30,2003-05-31,2003-06-30,2003-07-31,2003-08-31,2003-09-30,2003-10-31,2003-11-30,2003-12-31')"
+    },
+    {
+      "series": "DFII10",
+      "type": "ALFRED",
+      "error": "RuntimeError('Download failed after 3 attempts (timeout=90s): https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10,DFII10&vintage_date=2003-01-31,2003-02-28,2003-03-31,2003-04-30,2003-05-31,2003-06-30,2003-07-31,2003-08-31,2003-09-30,2003-10-31,2003-11-30,2003-12-31')"
+    }
+  ]
+}

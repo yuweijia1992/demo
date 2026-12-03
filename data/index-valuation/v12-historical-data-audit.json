@@ -1,0 +1,109 @@
+{
+  "title": "V1.2 strict source audit",
+  "generated_at_utc": "2026-12-03T09:03:53.605733+00:00",
+  "files": {
+    "sp500_total_return": {
+      "file": "sp500-long-run-total-return-monthly.csv",
+      "status": "PASS",
+      "rows": 1869,
+      "start": "1871-02-01",
+      "end": "2026-10-01",
+      "duplicate_dates": 0,
+      "sha256": "cbc94a6ddedc1d679c7d514a9692d18fe2d2ac6e40fc40950359a3c812cc4241",
+      "source": "https://firenum.com/data/shiller-monthly.csv",
+      "frequency": "monthly",
+      "point_in_time": false,
+      "note": "Shiller-derived monthly-average-price total return; USD nominal."
+    },
+    "nfci_vintages": {
+      "file": "alfred-nfci-vintages.csv.gz",
+      "status": "MISSING",
+      "source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NFCI"
+    },
+    "DFII10": {
+      "file": "fred-dfii10-current.csv",
+      "status": "PASS",
+      "rows": 5982,
+      "start": "2003-01-02",
+      "end": "2026-12-01",
+      "missing_observations": 257,
+      "sha256": "d914a330cae9ff8ac59b6bfc39fcd8d04d321353563842340a08e034175c9677",
+      "source": "https://fred.stlouisfed.org/series/DFII10",
+      "frequency": "daily",
+      "point_in_time": false,
+      "date_order_checked": true,
+      "duplicate_dates": 0,
+      "note": "Current revised FRED history; not suitable as historical vintage inputs."
+    },
+    "FEDFUNDS": {
+      "file": "fred-fedfunds-current.csv",
+      "status": "PASS",
+      "rows": 869,
+      "start": "1954-07-01",
+      "end": "2026-11-01",
+      "missing_observations": 0,
+      "sha256": "5cfbaf674eb1bf46ac05ca226f2510970c17e27a10a4ac4c9ef6ec7314ac97c4",
+      "source": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "frequency": "monthly",
+      "point_in_time": false,
+      "date_order_checked": true,
+      "duplicate_dates": 0,
+      "note": "Current revised FRED history; not suitable as historical vintage inputs."
+    },
+    "GS10": {
+      "file": "fred-gs10-current.csv",
+      "status": "PASS",
+      "rows": 884,
+      "start": "1953-04-01",
+      "end": "2026-11-01",
+      "missing_observations": 0,
+      "sha256": "e1db50e22b1b056a3d6cd16034bf819e7b4bc61b06d2241ee2d0aea112898831",
+      "source": "https://fred.stlouisfed.org/series/GS10",
+      "frequency": "monthly",
+      "point_in_time": false,
+      "date_order_checked": true,
+      "duplicate_dates": 0,
+      "note": "Current revised FRED history; not suitable as historical vintage inputs."
+    },
+    "CPIAUCSL": {
+      "file": "fred-cpiaucsl-current.csv",
+      "status": "PASS",
+      "rows": 957,
+      "start": "1947-01-01",
+      "end": "2026-10-01",
+      "missing_observations": 1,
+      "sha256": "9f90eb5859c35061979c27dca3de5b7c8b96670f804d1070d04adecc40661631",
+      "source": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "frequency": "monthly",
+      "point_in_time": false,
+      "date_order_checked": true,
+      "duplicate_dates": 0,
+      "note": "Current revised FRED history; not suitable as historical vintage inputs."
+    }
+  },
+  "checks": {
+    "all_six_source_files_present_and_valid": false,
+    "sha256_for_each_present_file": true,
+    "nfci_vintage_dates_column_audited": false,
+    "monthly_panel_built": false,
+    "strict_v12_pass": false,
+    "factor_pit_eligibility": {
+      "CAPE": false,
+      "DFII10": false,
+      "NFCI": false,
+      "FEDFUNDS": false
+    },
+    "all_five_factor_inputs_strict_pit": false
+  },
+  "panel": {
+    "file": "v12-monthly-panel.csv",
+    "rows": 0,
+    "status": "NOT_BUILT_MISSING_OR_INVALID_INPUTS"
+  },
+  "limitations": [
+    "A panel containing current revised FRED histories is not a fully point-in-time five-factor panel.",
+    "The FRED current-history fields are marked non-PIT and must not be used in strict historical information-set backtests.",
+    "A publication-calendar/vintage history is still required for DFII10, FEDFUNDS, GS10 and CPIAUCSL before the full five-factor model can claim strict PIT validity.",
+    "No missing values are interpolated or silently filled."
+  ]
+}
