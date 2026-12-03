@@ -38,6 +38,7 @@ jobs:
           echo "collector_rc=$rc" >> "$GITHUB_OUTPUT"
           set -e
       - name: Collect free third-party cross-checks
+        id: crosschecks
         shell: bash
         run: |
           set +e
