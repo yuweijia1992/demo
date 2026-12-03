@@ -52,7 +52,7 @@ def eastmoney_margin():
         parsed=[]
         for x in all_data:
             dt=str(x.get("DIM_DATE") or x.get("TRADE_DATE") or "")[:10]
-            if not re.match(r"^\\d{4}-\\d{2}-\\d{2}$",dt): continue
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$",dt): continue
             def val(k):
                 v=x.get(k)
                 return None if v in (None,"","-") else float(v)
@@ -115,7 +115,7 @@ def ths_margin():
             if table is None: continue
             for tr in table.find_all("tr"):
                 cells=[x.get_text(" ",strip=True) for x in tr.find_all(["td","th"])]
-                if len(cells)<17 or not re.match(r"^\\d{4}-\\d{2}-\\d{2}$",cells[0]): continue
+                if len(cells)<17 or not re.match(r"^\d{4}-\d{2}-\d{2}$",cells[0]): continue
                 def num(v):
                     v=v.replace(",","").replace("亿元","").strip()
                     return None if v in ("","-","—","--") else float(v)
