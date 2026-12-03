@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip requests openpyxl
+        run: python -m pip install --upgrade pip requests openpyxl beautifulsoup4
       - name: Collect official exchange history
         id: collector
         shell: bash
@@ -36,10 +36,18 @@ jobs:
           rc=$?
           echo "collector_rc=$rc" >> "$GITHUB_OUTPUT"
           set -e
+      - name: Collect free third-party cross-checks
+        shell: bash
+        run: |
+          set +e
+          python scripts/collect_free_crosschecks.py
+          rc=$?
+          echo "crosscheck_rc=$rc" >> "$GITHUB_OUTPUT"
+          set -e
       - name: Syntax check and independent QA
         run: |
-          python -m py_compile scripts/collect_official_exchange_data.py scripts/validate_official_exchange_data.py
-          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json; do
+          python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py
+          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json margin-third-party-crosscheck.json etf-third-party-archive-audit.json; do
             if [ -f "data/contrarian/$name" ]; then
               python -m json.tool "data/contrarian/$name" >/dev/null
               echo "$name valid JSON"
@@ -51,16 +59,17 @@ jobs:
             echo "::error::Backfill data files are missing; QA cannot pass."
             exit 1
           fi
-      - name: Commit successful data and status
+      - name: Commit audit evidence and status
+        if: always()
         run: |
-          git add data/contrarian/official-*.json
+          git add data/contrarian/official-*.json data/contrarian/margin-third-party-crosscheck.json data/contrarian/etf-third-party-archive-audit.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --quiet || git commit -m "Update official SSE and SZSE historical data"
+          git diff --cached --quiet || git commit -m "Update official exchange data and audit evidence"
           git pull --rebase -X ours origin main
           git push
       - name: Report collector result
-        if: steps.collector.outputs.collector_rc != '0'
+        if: always() && steps.collector.outputs.collector_rc != '0'
         run: |
           echo "::error::Official exchange data collection failed or has incomplete coverage; inspect data/contrarian/official-exchange-status.json"
           exit 1
