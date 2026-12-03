@@ -225,7 +225,9 @@ def collect_etf():
     # SSE endpoint supports historical STAT_DATE queries. Fetch weekdays, retaining only
     # selected broad ETFs; blank response is treated as non-trading day/unavailable.
     sh_codes={"510300","510500","510050","512100","588000"}
-    sse_rows=[x for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]; d=cutoff
+    sse_rows=[{**x,"source_unit":x.get("source_unit","10k_shares"),
+      "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L")}
+      for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]; d=cutoff
     while d<=TODAY:
         if d.weekday()<5:
             try:sse_rows.extend(x for x in sse_etf_day(d.isoformat()) if x["code"] in sh_codes)
@@ -234,8 +236,12 @@ def collect_etf():
                 raise RuntimeError(f"SSE ETF query failed at {d}: {e}") from e
             time.sleep(.08)
         d+=timedelta(days=1)
-    # SZSE historical XLSX accepts a bounded date window; split into <=170-day blocks.
-    sz_rows=[x for x in old_rows.values() if x["exchange"]=="SZSE" and x["date"]<cutoff.isoformat()]; d=cutoff
+    # The first import used an unpaginated endpoint. If SZSE history is clearly
+    # incomplete, rebuild this ETF from the project start instead of preserving gaps.
+    existing_sz=[x for x in old_rows.values() if x["exchange"]=="SZSE"]
+    rebuild_szse=len(existing_sz)<2000
+    sz_rows=[] if rebuild_szse else [x for x in existing_sz if x["date"]<cutoff.isoformat()]
+    d=START if rebuild_szse else cutoff
     while d<=TODAY:
         e=min(TODAY,d+timedelta(days=179))
         sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
