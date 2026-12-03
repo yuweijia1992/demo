@@ -176,7 +176,16 @@ def etf_archive():
                   "difference_shares":official-archive})
         result["510300_official_overlap_count"]=len(comparisons)
         result["510300_comparisons"]=comparisons
-        result["159915_estimated_rows"]=result["selected_codes"].get("159915",{}).get("quality_counts",{}).get("estimated",0)
+        estimated=[]
+        for x in selected:
+            if x.get("code")!="159915" or x.get("quality")!="estimated": continue
+            estimated.append({"date":x["date"],"code":"159915",
+              "shares":float(x["shares_100m"])*1e8,"unit":"shares","exchange":"SZSE",
+              "source":x.get("source"),"source_unit":"100m_shares",
+              "quality":"estimated","method":x.get("method"),
+              "data_tier":"estimated","strategy_eligible":False})
+        result["estimated_history_rows"]=estimated
+        result["159915_estimated_rows"]=len(estimated)
         result["scope"]="159915 pre-2016-08-03 rows are explicitly estimated from volume/turnover and are excluded from official strategy data. 510300 records are labeled official by the archive but remain third-party mirrored records pending exact reconciliation."
         result["status"]="SUCCESS" if selected else "FAILED"
     except Exception as e:
@@ -184,6 +193,11 @@ def etf_archive():
     return result
 def main():
     east=eastmoney_margin(); ths=ths_margin(); etf=etf_archive()
+    estimated_rows=etf.pop("estimated_history_rows",[])
+    est={"source":etf.get("source"),"source_url":etf.get("source_url"),
+      "retrieved_at_utc":etf.get("retrieved_at_utc"),"raw_csv_sha256":etf.get("raw_csv_sha256"),
+      "data_tier":"estimated","strategy_eligible":False,"rows":estimated_rows}
+    he=save("etf-estimated-history.json",est)
     h0=save("eastmoney-margin-crosscheck.json",east)
     h1=save("margin-third-party-crosscheck.json",ths)
     h2=save("etf-third-party-archive-audit.json",etf)
@@ -194,6 +208,7 @@ def main():
       "official_overlap_count":ths["official_overlap_count"],"report_sha256":h1},
       "etf":{"status":etf["status"],"selected_codes":etf.get("selected_codes"),
       "510300_overlap":etf.get("510300_official_overlap_count"),
-      "raw_csv_sha256":etf.get("raw_csv_sha256"),"report_sha256":h2}},ensure_ascii=False,indent=2))
+      "raw_csv_sha256":etf.get("raw_csv_sha256"),"report_sha256":h2,
+      "estimated_159915_rows":len(estimated_rows),"estimated_file_sha256":he}},ensure_ascii=False,indent=2))
     if east["status"]!="SUCCESS" or ths["status"]!="SUCCESS" or etf["status"]!="SUCCESS": raise SystemExit(1)
 if __name__=="__main__": main()
