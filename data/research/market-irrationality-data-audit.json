@@ -117,6 +117,16 @@
     "updated_at": "2026-12-03",
     "financing_cross_checks": [
       {
+        "name": "东方财富 RPTA_RZRQ_LSHJ 历史汇总",
+        "url": "https://data.eastmoney.com/rzrq/total.html",
+        "endpoint": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+        "report_name": "RPTA_RZRQ_LSHJ",
+        "tier": "third_party_full_history_cross_check",
+        "availability": "public_keyless_paginated",
+        "coverage_claim": "2010-03-31 onward; expected roughly 4,000 daily records; exact count and first/last date must be confirmed by each collector run",
+        "use": "Collect all pages; retain raw response SHA256; use RZYE as financing-balance cross-check/proxy only, never label it official exchange data."
+      },
+      {
         "name": "同花顺融资融券历史数据",
         "url": "https://data.10jqka.com.cn/market/rzrq/client/on/",
         "tier": "third_party_cross_check",
