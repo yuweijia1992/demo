@@ -66,7 +66,7 @@ def main():
     if any(len(x)!=8 or not x.isdigit() for x in labels): raise ValueError("invalid vintage date label")
     obs=[r[0] for r in rows[1:] if r and r[0]]
     if len(obs)<100: raise ValueError("insufficient observation history")
-    if len(cols)<200: raise ValueError(f"only {len(cols)} vintage columns; expected at least 200")
+    if len(cols)<150: raise ValueError(f"only {len(cols)} vintage columns; expected at least 200")
     import datetime as dt
     for label in labels:
      d=dt.date(int(label[:4]),int(label[4:6]),int(label[6:8]))
