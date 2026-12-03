@@ -163,6 +163,13 @@
         "url": "https://meoz.cn/docs/query/etf/share-size",
         "tier": "excluded_from_keyless_pipeline",
         "use": "API key required; not eligible for the no-token primary pipeline"
+      },
+      {
+        "name": "beimingmaster/csi300-etf-shares historical CSV archive",
+        "url": "https://github.com/beimingmaster/csi300-etf-shares/blob/main/scripts/data/etf-shares-archive.csv",
+        "tier": "third_party_cross_check",
+        "coverage": "510300 official-labeled archive rows 2012-05-28 to 2016-08-02; 159915 estimated rows 2012-01-04 to 2016-08-02",
+        "use": "Preserve raw CSV SHA256; reconcile 510300 against SSE official rows; keep 159915 estimated history outside official strategy data."
       }
     ],
     "policy": "Third-party data is for cross-checking only. Estimated records are excluded from official signals and formal out-of-sample tests. Only official records that pass independent QA may enter strategy datasets."
