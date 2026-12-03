@@ -34,7 +34,7 @@ def asof(rr,col,cut,avg=False):
 def pct(x,h):
  if x is None or len(h)<120:return None
  z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)
-def main():
+def pct36(x,h):\n if x is None or len(h)<35:return None\n z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)\ndef main():
  audit={"generated_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"files":{},"limitations":[]}
  data={}
  for fn in ["sp500-shiller-monthly.csv","sp500-long-run-total-return-monthly.csv"]:
@@ -83,7 +83,7 @@ def main():
   else:r["composite_score"]=""
   try:s=float(r["composite_score"])
   except:r["risk_percentile"]="";r["risk_band"]="INSUFFICIENT_HISTORY";continue
-  q=pct(s,scores[-35:]+[s]) if len(scores)>=35 else None
+  q=pct36(s,scores[-35:]+[s]) if len(scores)>=35 else None
   r["risk_percentile"]="" if q is None else q
   r["risk_band"]="INSUFFICIENT_HISTORY" if q is None else ("Q1" if q<20 else "Q2" if q<40 else "Q3" if q<60 else "Q4" if q<80 else "Q5")
   scores.append(s)
