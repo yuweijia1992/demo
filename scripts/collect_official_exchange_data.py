@@ -18,19 +18,21 @@ OUT = ROOT / "data" / "contrarian"
 OUT.mkdir(parents=True, exist_ok=True)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/132.0 Safari/537.36"
 ETF_CODES = {"510300","510500","510050","159915","512100","588000"}
+TODAY = datetime.now(timezone.utc).date()
 SSE_ETF_START = date(2012,1,1)
-SZSE_ETF_START = date(2016,8,3)
+# SZSE's public ETF-size endpoint is rolling-history; never assume it retains
+# the entire archive back to the 2016 date used by older collectors.
+SZSE_ETF_START = max(date(2016,8,3), date(TODAY.year-10,TODAY.month,TODAY.day))
 ETF_LISTING_DATES = {
   "510050":"2005-02-23","510300":"2012-05-28","510500":"2013-03-15",
   "159915":"2011-09-20","512100":"2015-05-29","588000":"2020-11-16"
 }
 ETF_OFFICIAL_STARTS = {
   "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
-  "159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"
+  "159915":SZSE_ETF_START.isoformat(),"512100":"2015-05-29","588000":"2020-11-16"
 }
 ETF_SSE_CODES = {"510300","510500","510050","512100","588000"}
 MARGIN_START = date(2010,3,31)
-TODAY = datetime.now(timezone.utc).date()
 S = requests.Session()
 S.headers.update({"User-Agent":UA})
 
