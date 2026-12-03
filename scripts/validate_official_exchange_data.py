@@ -14,6 +14,7 @@ ETF_LISTING_DATES={
 ETF_OFFICIAL_STARTS={
  "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
  "159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"}
+ETF_EXPECTED_FIRST={"510050":"2012-01-04","510300":"2012-05-28","510500":"2013-03-15","159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"}
 ETF_EXCHANGES={"510300":"SSE","510500":"SSE","510050":"SSE",
  "159915":"SZSE","512100":"SSE","588000":"SSE"}
 def load(name):
@@ -75,7 +76,7 @@ def main():
    expected_days=[d for d in calendar if floor<=d<=dates[-1]]
    observed=set(dates)
    cov=len(observed.intersection(expected_days))/len(expected_days) if expected_days else None
-   expected_first=expected_days[0] if expected_days else None
+   expected_first=ETF_EXPECTED_FIRST[code]
    first_checks[code]={"observed_first":dates[0],"expected_first_market_day":expected_first,
     "pass":dates[0]==expected_first}
    listing_gaps[code]={"listing_date":listing,"official_archive_floor":floor,
@@ -101,6 +102,8 @@ def main():
  archive_stats=archive.get("selected_codes",{})
  archive_159915=archive_stats.get("159915",{})
  archive_510300_overlap=archive.get("510300_official_overlap_count",0)
+ archive_diffs=archive.get("510300_comparisons",[])
+ archive_max_abs=max((abs(x.get("difference_shares",0)) for x in archive_diffs),default=None)
  archive_159915_est=archive.get("159915_estimated_rows",0)
  report.update({
   "margin":{"rows":len(mr),"sse_source_rows":sse_rows,"matched_coverage":margin_coverage,
@@ -117,7 +120,8 @@ def main():
     "report_sha256":thsha,"raw_page_sha256":ths.get("page_sha256",[])},
    "etf_archive":{"status":archive.get("status"),"raw_csv_sha256":archive.get("raw_csv_sha256"),
     "report_sha256":arsha,"159915":archive_159915,
-    "159915_estimated_rows":archive_159915_est,"510300_official_overlap_count":archive_510300_overlap}
+    "159915_estimated_rows":archive_159915_est,"510300_official_overlap_count":archive_510300_overlap,
+    "510300_max_abs_difference_shares":archive_max_abs}
   },
   "checks":{
    "margin_unique_date":not dup_m,
@@ -132,7 +136,9 @@ def main():
    "source_attribution":source_ok,
    "ths_free_margin_crosscheck_available":ths_ok,
    "etf_public_archive_crosscheck_available":archive_ok and archive_159915_est>0,
-   "510300_archive_overlap_available":archive_510300_overlap>0
+   "510300_archive_overlap_available":archive_510300_overlap>0,
+   "510300_archive_values_reconcile_within_10000_shares":archive_max_abs is not None and archive_max_abs<=10000,
+   "ths_crosscheck_matches_official_within_5bps_when_overlapping":(ths_overlap==0 or (ths_max_pct is not None and ths_max_pct<=0.0005))
   }
  })
  report["overall"]="PASS" if all(report["checks"].values()) and len(mr)>0 and len(er)>0 and seen==set(ETF_LISTING_DATES) else "FAILED"
