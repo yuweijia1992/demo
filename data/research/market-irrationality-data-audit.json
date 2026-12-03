@@ -22,7 +22,6 @@
     "etf_flows": {
       "status": "OFFICIAL_SSE_SZSE_KEYLESS_COLLECTOR_REPAIRED_FIRST_BACKFILL_PENDING",
       "primary": "SSE commonQuery STAT_DATE historical ETF share endpoint + SZSE official scsj_fund_jjgm report",
-      "expected_history_start": "2016-12-01",
       "watchlist": [
         "510300",
         "510500",
@@ -33,7 +32,15 @@
       ],
       "unit": "shares",
       "method": "Share changes are published as units, not cash flow; amount estimate requires same-day NAV and corporate-action checks",
-      "quality_gate": "Per-ETF listing-date coverage, trading-date gaps, duplicate (date,code), units and source attribution must pass"
+      "quality_gate": "Per-ETF listing-date coverage, trading-date gaps, duplicate (date,code), units and source attribution must pass",
+      "expected_history_start_by_code": {
+        "159915": "2011-09-20",
+        "510050": "2005-02-23",
+        "510300": "2012-05-28",
+        "510500": "2013-03-15",
+        "512100": "2015-05-29",
+        "588000": "2020-11-16"
+      }
     },
     "vix": {
       "status": "DAILY_HISTORY_DOWNLOADED_MONTHLY_DERIVED_FEATURES_PUBLISHED",
@@ -104,5 +111,60 @@
     "manual_dispatch": true,
     "script": "scripts/collect_official_exchange_data.py",
     "state": "WAITING_FOR_REPAIRED_FIRST_BACKFILL_RUN"
+  },
+  "free_data_sources": {
+    "registry": "docs/research/free-data-source-registry.md",
+    "updated_at": "2026-12-03",
+    "financing_cross_checks": [
+      {
+        "name": "同花顺融资融券历史数据",
+        "url": "https://data.10jqka.com.cn/market/rzrq/client/on/",
+        "tier": "third_party_cross_check",
+        "availability": "free_public_page_visible",
+        "automation": "not_yet_validated",
+        "use": "date-aligned spot checks only until full pagination/export and field definitions are verified"
+      },
+      {
+        "name": "中财网融资融券交易总量",
+        "url": "https://data.cfi.cn/cfi_rzrq_totallist.aspx",
+        "tier": "lead_only",
+        "availability": "free_chart_and_filter_page",
+        "automation": "not_yet_validated",
+        "use": "discovery only; no values reconstructed from chart pixels"
+      }
+    ],
+    "etf_cross_checks": [
+      {
+        "name": "zxtcc/szse-etf-share",
+        "url": "https://github.com/zxtcc/szse-etf-share",
+        "tier": "open_source_collector_reference",
+        "use": "SZSE historical query, date chunking and deduplication implementation reference"
+      },
+      {
+        "name": "H-Jett/etf-radar",
+        "url": "https://github.com/H-Jett/etf-radar",
+        "tier": "open_source_collector_reference",
+        "use": "SSE/SZSE source and pagination reference; tracked fund universe differs"
+      },
+      {
+        "name": "saitoChen/ETF_Database",
+        "url": "https://github.com/saitoChen/ETF_Database",
+        "tier": "partial_historical_cross_check",
+        "use": "partial code overlap; README indicates history from 2025-08"
+      },
+      {
+        "name": "ETF份额观察",
+        "url": "https://etf.zluna.ai/",
+        "tier": "limited_cross_check",
+        "use": "159915 overlap only; early SZSE period includes estimated shares and must remain labeled estimated"
+      },
+      {
+        "name": "猫爪数据 ETF 历史份额",
+        "url": "https://meoz.cn/docs/query/etf/share-size",
+        "tier": "excluded_from_keyless_pipeline",
+        "use": "API key required; not eligible for the no-token primary pipeline"
+      }
+    ],
+    "policy": "Third-party data is for cross-checking only. Estimated records are excluded from official signals and formal out-of-sample tests. Only official records that pass independent QA may enter strategy datasets."
   }
 }
