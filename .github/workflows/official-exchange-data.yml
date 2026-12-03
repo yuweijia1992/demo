@@ -49,7 +49,7 @@ jobs:
       - name: Syntax check and independent QA
         run: |
           python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py
-          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json eastmoney-margin-crosscheck.json margin-third-party-crosscheck.json etf-third-party-archive-audit.json; do
+          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json etf-estimated-history.json eastmoney-margin-crosscheck.json margin-third-party-crosscheck.json etf-third-party-archive-audit.json; do
             if [ -f "data/contrarian/$name" ]; then
               python -m json.tool "data/contrarian/$name" >/dev/null
               echo "$name valid JSON"
@@ -64,7 +64,7 @@ jobs:
       - name: Commit audit evidence and status
         if: always()
         run: |
-          git add data/contrarian/official-*.json data/contrarian/eastmoney-margin-crosscheck.json data/contrarian/margin-third-party-crosscheck.json data/contrarian/etf-third-party-archive-audit.json
+          git add data/contrarian/official-*.json data/contrarian/eastmoney-margin-crosscheck.json data/contrarian/etf-estimated-history.json data/contrarian/margin-third-party-crosscheck.json data/contrarian/etf-third-party-archive-audit.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Update official exchange data and audit evidence"
