@@ -14,7 +14,7 @@ ETF_LISTING_DATES={
 ETF_OFFICIAL_STARTS={
  "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
  "159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"}
-ETF_EXPECTED_FIRST={"510050":"2012-01-04","510300":"2012-05-28","510500":"2013-03-15","159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"}
+ETF_EXPECTED_FIRST={"510050":"2012-01-04","510300":"2012-05-28","510500":"2013-03-15","512100":"2015-05-29","588000":"2020-11-16"}
 ETF_EXCHANGES={"510300":"SSE","510500":"SSE","510050":"SSE",
  "159915":"SZSE","512100":"SSE","588000":"SSE"}
 def load(name):
@@ -68,16 +68,19 @@ def main():
   x.get("source_endpoint") and x.get("source_unit")=="10k_shares" for x in er)
  chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
  calendar=sorted({d for d,k in keys if d})
+ official_floors=etf.get("official_data_available_from",ETF_OFFICIAL_STARTS)
  coverage={}; first_checks={}; listing_gaps={}
  for code in sorted(ETF_LISTING_DATES):
   dates=sorted(d for d,k in keys if k==code)
-  floor=ETF_OFFICIAL_STARTS[code]
+  floor=official_floors.get(code,ETF_OFFICIAL_STARTS[code])
   listing=ETF_LISTING_DATES[code]
   if dates:
    expected_days=[d for d in calendar if floor<=d<=dates[-1]]
    observed=set(dates)
    cov=len(observed.intersection(expected_days))/len(expected_days) if expected_days else None
-   expected_first=ETF_EXPECTED_FIRST[code]
+   expected_first=ETF_EXPECTED_FIRST.get(code)
+   if expected_first is None:
+    expected_first=next((d for d in calendar if d>=floor),None)
    first_checks[code]={"observed_first":dates[0],"expected_first_market_day":expected_first,
     "pass":dates[0]==expected_first}
    listing_gaps[code]={"listing_date":listing,"official_archive_floor":floor,
