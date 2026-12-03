@@ -40,24 +40,31 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def sse_margin():
     # Historical market-wide summary endpoint. queryMargin.do is a security-detail endpoint.
     url="https://query.sse.com.cn/commonSoaQuery.do"
+    # The exchange page accepts calendar dates; use ISO dates rather than compact YYYYMMDD.
     params={"sqlId":"RZRQ_HZ_INFO","isPagination":"false",
-      "beginDate":MARGIN_START.strftime("%Y%m%d"),"endDate":TODAY.strftime("%Y%m%d")}
+      "beginDate":MARGIN_START.isoformat(),"endDate":TODAY.isoformat()}
     data=get_json(url,params,"https://www.sse.com.cn/market/othersdata/margin/detail/")
     if data is None: raise ValueError("SSE margin summary returned JSON null")
-    if isinstance(data,list): rows=data
-    elif isinstance(data,dict): rows=data.get("result") or data.get("data") or (data.get("pageHelp") or {}).get("data") or []
-    else: rows=[]
+    if isinstance(data,list):
+        rows=data
+    elif isinstance(data,dict):
+        rows=data.get("result") or data.get("data") or (data.get("pageHelp") or {}).get("data") or []
+        if isinstance(rows,dict):
+            rows=rows.get("data") or rows.get("result") or []
+    else:
+        rows=[]
     out=[]
     for x in rows:
         if isinstance(x,dict):
-            dt=str(x.get("信用交易日期",x.get("opDate",x.get("tradingDate",""))))[:10]
+            dt=str(x.get("信用交易日期",x.get("opDate",x.get("tradingDate",x.get("date","")))))[:10]
             bal=x.get("融资余额(元)",x.get("rzye",x.get("financingBalance")))
             buy=x.get("融资买入额(元)",x.get("rzmre",x.get("financingBuy")))
             short_bal=x.get("融券余量金额(元)",x.get("rqylje",x.get("shortBalance")))
             short_vol=x.get("融券余量",x.get("rqyl",x.get("shortVolume")))
-            total=x.get("融资融券余额(元)",x.get("rzrqye",x.get("marginBalance")))
+            total=x.get("融资融券余额(元)",x.get("rzrqye",x.get("rzrqjyzl",x.get("marginBalance"))))
         elif isinstance(x,(list,tuple)) and len(x)>=5:
-            dt=str(x[0])[:10]; bal,buy,short_vol,short_bal=x[1:5]; total=x[6] if len(x)>6 else None
+            dt=str(x[0])[:10]; bal,buy,short_vol,short_bal=x[1:5]
+            total=x[6] if len(x)>6 else None
         else: continue
         if len(dt)==8 and dt.isdigit(): dt=dt[:4]+"-"+dt[4:6]+"-"+dt[6:8]
         try:
@@ -69,8 +76,13 @@ def sse_margin():
               "sse_short_balance_cny":short_bal,"sse_short_sell_volume":short_vol,"sse_total_margin_balance_cny":total})
         except (ValueError,TypeError): continue
     if not out:
-        keys=list(data.keys()) if isinstance(data,dict) else [type(data).__name__]
-        raise ValueError(f"SSE margin summary has no parsable rows; response keys={keys}")
+        if isinstance(data,dict):
+            diagnostic={"keys":list(data.keys()),"pageHelp":data.get("pageHelp")}
+        elif isinstance(data,list):
+            diagnostic={"type":"list","length":len(data),"first_row":data[0] if data else None}
+        else:
+            diagnostic={"type":type(data).__name__}
+        raise ValueError(f"SSE margin summary has no parsable rows; diagnostic={json.dumps(diagnostic,ensure_ascii=False)[:1800]}")
     return sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
 def szse_margin_day(day):
     url="https://www.szse.cn/api/report/ShowReport/data"
@@ -91,7 +103,7 @@ def szse_margin_day(day):
 def collect_margin():
     sse=sse_margin()
     if not sse:
-        raise ValueError(f"SSE margin endpoint returned no parsable historical rows; response keys={list(data.keys())}, pageHelp={(data.get('pageHelp') or {})}")
+        raise ValueError("SSE margin endpoint returned an empty historical series")
     old_path=OUT/"official-margin-daily.json"
     old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
     old_rows={x["date"]:x for x in old.get("rows",[])}
@@ -211,7 +223,7 @@ def write(name,payload):
 def main():
     status={"schema_version":"1.0","generated_at":datetime.now(timezone.utc).isoformat(),
       "sources":{"margin":"SSE commonSoaQuery RZRQ_HZ_INFO + SZSE 1837_xxpl market-wide report",
-      "etf":"SSE historical STAT_DATE endpoint + SZSE official ETF scale XLSX",
+      "etf":"SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
       "rights":"Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"}}
     try:
         m=collect_margin()
