@@ -182,7 +182,7 @@ def szse_etf_window(start,end):
         last=None
         for attempt in range(6):
             try:
-                r=S.get(url,params=p,headers=headers,timeout=90,verify=False)
+                r=S.get(url,params=p,headers=headers,timeout=90,verify=True)
                 r.raise_for_status()
                 payload=r.json()
                 break
