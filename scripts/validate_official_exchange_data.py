@@ -31,9 +31,13 @@ def main():
  margin,msha=safe_load("official-margin-daily.json")
  etf,esha=safe_load("official-etf-shares-daily.json")
  east,easha=safe_load("eastmoney-margin-crosscheck.json")
+ estimated,estsha=safe_load("etf-estimated-history.json")
  ths,thsha=safe_load("margin-third-party-crosscheck.json")
  archive,arsha=safe_load("etf-third-party-archive-audit.json")
  mr=margin.get("rows",[]); er=etf.get("rows",[])
+ estimated_rows=estimated.get("rows",[])
+ estimated_separate=bool(estimated_rows) and estimated.get("strategy_eligible") is False and all(x.get("data_tier")=="estimated" and x.get("strategy_eligible") is False for x in estimated_rows)
+ official_contains_estimated=any(x.get("data_tier")=="estimated" or x.get("quality")=="estimated" for x in er)
  md=[str(x.get("date","")) for x in mr]
  dup_m=sorted(d for d,n in Counter(md).items() if n>1)
  margin_bad=[]
@@ -144,7 +148,10 @@ def main():
     "report_sha256":thsha,"raw_page_sha256":ths.get("page_sha256",[])},
    "etf_archive":{"status":archive.get("status"),"raw_csv_sha256":archive.get("raw_csv_sha256"),
     "report_sha256":arsha,"159915":archive_159915,
-    "159915_estimated_rows":archive_159915_est,"510300_official_overlap_count":archive_510300_overlap,
+    "159915_estimated_rows":archive_159915_est,"estimated_dataset_rows":len(estimated_rows),
+    "estimated_dataset_sha256":estsha,"estimated_dataset_separate":estimated_separate,
+    "official_series_contains_estimated":official_contains_estimated,
+    "510300_official_overlap_count":archive_510300_overlap,
     "510300_max_abs_difference_shares":archive_max_abs}
   },
   "checks":{
@@ -162,6 +169,7 @@ def main():
    "ths_free_recent_margin_crosscheck_available":ths_ok,
    "ths_and_eastmoney_overlap_matches_within_5bps":len(ths_east_diffs)>0 and ths_east_max_pct is not None and ths_east_max_pct<=0.0005,
    "etf_public_archive_crosscheck_available":archive_ok and archive_159915_est>0,
+   "159915_estimates_separated_from_official_series":estimated_separate and not official_contains_estimated,
    "510300_archive_overlap_available":archive_510300_overlap>0,
    "510300_archive_values_reconcile_within_10000_shares":archive_max_abs is not None and archive_max_abs<=10000,
    "ths_crosscheck_matches_official_within_5bps_when_overlapping":(ths_overlap==0 or (ths_max_pct is not None and ths_max_pct<=0.0005))
