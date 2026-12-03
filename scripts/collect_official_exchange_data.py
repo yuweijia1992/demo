@@ -242,7 +242,9 @@ def collect_etf():
     # its documented public-data floor. The API has historical coverage from 2012.
     sh_codes=ETF_SSE_CODES
     old_first={code:min((k[0] for k in old_rows if k[1]==code),default=None) for code in ETF_SSE_CODES}
-    rebuild_sse=any(not old_first[code] or old_first[code]>ETF_OFFICIAL_STARTS[code] for code in ETF_SSE_CODES)
+    old_sse=[x for x in old_rows.values() if x.get("exchange")=="SSE"]
+    rebuild_sse=(any(not old_first[code] or old_first[code]>ETF_OFFICIAL_STARTS[code] for code in ETF_SSE_CODES)
+      or any(not x.get("source_endpoint") or not x.get("source_unit") for x in old_sse))
     sse_floor=min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
     sse_rows=[] if rebuild_sse else [{**x,"source_unit":x.get("source_unit","10k_shares"),
       "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L")}
@@ -260,7 +262,8 @@ def collect_etf():
     # incomplete, rebuild this ETF from the project start instead of preserving gaps.
     existing_sz=[x for x in old_rows.values() if x["exchange"]=="SZSE"]
     first_sz=min((x["date"] for x in existing_sz),default=None)
-    rebuild_szse=(not first_sz or first_sz>ETF_OFFICIAL_STARTS["159915"])
+    rebuild_szse=(not first_sz or first_sz>ETF_OFFICIAL_STARTS["159915"]
+      or any(not x.get("source_endpoint") or not x.get("source_unit") for x in existing_sz))
     sz_rows=[] if rebuild_szse else [x for x in existing_sz if x["date"]<cutoff.isoformat()]
     d=SZSE_ETF_START if rebuild_szse else cutoff
     while d<=TODAY:
