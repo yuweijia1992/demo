@@ -30,6 +30,7 @@ def main():
   "checks":{},"overall":"FAILED"}
  margin,msha=safe_load("official-margin-daily.json")
  etf,esha=safe_load("official-etf-shares-daily.json")
+ east,easha=safe_load("eastmoney-margin-crosscheck.json")
  ths,thsha=safe_load("margin-third-party-crosscheck.json")
  archive,arsha=safe_load("etf-third-party-archive-audit.json")
  mr=margin.get("rows",[]); er=etf.get("rows",[])
@@ -93,8 +94,22 @@ def main():
  etf_dates=set(d for d,k in keys)
  margin_dates=set(md)
  orphan=sorted(etf_dates-margin_dates) if margin_dates else []
+ east_rows=east.get("rows",[])
+ east_dates=[str(x.get("date","")) for x in east_rows]
+ east_duplicates=len(east_dates)-len(set(east_dates))
+ east_first=min(east_dates) if east_dates else None
+ east_ok=east.get("status")=="SUCCESS" and len(east_rows)>=3000 and east_first=="2010-03-31" and east_duplicates==0 and bool(east.get("raw_payload_sha256"))
  ths_rows=ths.get("rows",[])
  ths_ok=ths.get("status")=="SUCCESS" and len(ths_rows)>0
+ east_by_date={x.get("date"):x for x in east_rows}
+ ths_east_diffs=[]
+ for x in ths_rows:
+  y=east_by_date.get(x.get("date"))
+  if y and y.get("eastmoney_financing_balance_cny") is not None:
+   a=float(y["eastmoney_financing_balance_cny"]); b=float(x["ths_market_financing_balance_cny"])
+   ths_east_diffs.append({"date":x["date"],"eastmoney_cny":a,"ths_cny":b,
+    "difference_cny":b-a,"difference_pct":(b-a)/a if a else None})
+ ths_east_max_pct=max((abs(x["difference_pct"] or 0) for x in ths_east_diffs),default=None)
  ths_overlap=ths.get("official_overlap_count",0)
  ths_diffs=ths.get("comparisons",[])
  ths_max_pct=max((abs(x.get("difference_pct") or 0) for x in ths_diffs),default=None)
@@ -115,6 +130,12 @@ def main():
    "per_code_coverage":coverage,"per_code_first_day_checks":first_checks,
    "listing_date_vs_official_archive_gap":listing_gaps,"sha256":esha},
   "cross_checks":{
+   "eastmoney_margin":{"status":east.get("status"),"rows":len(east_rows),
+    "first":east_first,"last":max(east_dates) if east_dates else None,
+    "duplicate_dates":east_duplicates,"raw_payload_sha256":east.get("raw_payload_sha256"),
+    "report_sha256":easha},
+   "ths_vs_eastmoney":{"overlap_count":len(ths_east_diffs),
+    "max_abs_difference_pct":ths_east_max_pct,"comparisons":ths_east_diffs},
    "ths_margin":{"status":ths.get("status"),"rows":len(ths_rows),
     "official_overlap_count":ths_overlap,"max_abs_difference_pct":ths_max_pct,
     "report_sha256":thsha,"raw_page_sha256":ths.get("page_sha256",[])},
@@ -134,7 +155,9 @@ def main():
    "no_etf_observations_before_fund_listing":no_prelisting,
    "chronological_order":chronology_ok,
    "source_attribution":source_ok,
-   "ths_free_margin_crosscheck_available":ths_ok,
+   "eastmoney_free_full_history_crosscheck_available":east_ok,
+   "ths_free_recent_margin_crosscheck_available":ths_ok,
+   "ths_and_eastmoney_overlap_matches_within_5bps":len(ths_east_diffs)>0 and ths_east_max_pct is not None and ths_east_max_pct<=0.0005,
    "etf_public_archive_crosscheck_available":archive_ok and archive_159915_est>0,
    "510300_archive_overlap_available":archive_510300_overlap>0,
    "510300_archive_values_reconcile_within_10000_shares":archive_max_abs is not None and archive_max_abs<=10000,
