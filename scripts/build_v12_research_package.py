@@ -34,7 +34,36 @@ def asof(rr,col,cut,avg=False):
 def pct(x,h):
  if x is None or len(h)<120:return None
  z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)
-def pct36(x,h):\n if x is None or len(h)<35:return None\n z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)\ndef main():
+def pct36(x,h):\n if x is None or len(h)<35:return None\n z=sorted(h);return 100*(sum(v<x for v in z)+.5*sum(v==x for v in z))/len(z)\ndef corr(x,y):
+ if len(x)<3:return None
+ mx=sum(x)/len(x);my=sum(y)/len(y)
+ den=(sum((a-mx)**2 for a in x)*sum((b-my)**2 for b in y))**.5
+ return None if den==0 else sum((a-mx)*(b-my) for a,b in zip(x,y))/den
+def ranks(a):
+ order=sorted(range(len(a)),key=lambda i:a[i]);out=[0.0]*len(a);i=0
+ while i<len(order):
+  j=i+1
+  while j<len(order) and a[order[j]]==a[order[i]]:j+=1
+  rank=(i+j-1)/2+1
+  for k in range(i,j):out[order[k]]=rank
+  i=j
+ return out
+def bootstrap_ci(x,y,block,seed=7,reps=500):
+ import random
+ if len(x)<max(12,block*3):return None
+ rng=random.Random(seed);n=len(x);vals=[]
+ for _ in range(reps):
+  xx=[];yy=[]
+  while len(xx)<n:
+   st=rng.randrange(0,max(1,n-block+1))
+   for k in range(st,min(n,st+block)):
+    xx.append(x[k]);yy.append(y[k])
+    if len(xx)>=n:break
+  z=corr(xx,yy)
+  if z is not None:vals.append(z)
+ vals.sort()
+ return [vals[int(.025*(len(vals)-1))],vals[int(.975*(len(vals)-1))]] if vals else None
+def main():
  audit={"generated_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"files":{},"limitations":[]}
  data={}
  for fn in ["sp500-shiller-monthly.csv","sp500-long-run-total-return-monthly.csv"]:
@@ -92,6 +121,35 @@ def pct36(x,h):\n if x is None or len(h)<35:return None\n z=sorted(h);return 100
   with open(out,"w",newline="",encoding="utf-8") as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(panel)
   audit["panel"]={"status":"BUILT","file":out.name,"rows":len(panel),"start":panel[0]["month"],"end":panel[-1]["month"],"sha256":sha(out)}
  else:audit["panel"]={"status":"NOT_BUILT","reason":"Required source files or ALFRED vintages missing"}
+ # Forward outcomes and chronological holdout checks. These remain proxy research because CAPE is not strict PIT.
+ oos={"status":"EXPLORATORY_PROXY_ONLY","split":{"train":0.60,"validation":0.20,"test":0.20},"horizons":{}}
+ ret_months=sorted(ret);ret_ix={m:i for i,m in enumerate(ret_months)}
+ scored=[]
+ for r in panel:
+  try:sc=float(r["composite_score"])
+  except:continue
+  scored.append((r,sc))
+ nsc=len(scored);tr_end=int(nsc*.60);va_end=int(nsc*.80)
+ for h in (12,36,60):
+  samples=[]
+  for j,(r,sc) in enumerate(scored):
+   ix=ret_ix.get(r["month"])
+   if ix is None or ix+h>=len(ret_months):continue
+   fut=ret_months[ix+1:ix+h+1]
+   if len(fut)!=h or any(m not in ret for m in fut):continue
+   total=1.0
+   for m in fut:total*=1.0+ret[m]
+   samples.append({"score_index":j,"month":r["month"],"score":sc,"risk_band":r.get("risk_band",""),"forward_return":total-1.0,"split":"train" if j<tr_end else "validation" if j<va_end else "test"})
+  test=[z for z in samples if z["split"]=="test"]
+  xs=[z["score"] for z in test];ys=[z["forward_return"] for z in test]
+  item={"valid_samples_total":len(samples),"train_samples":sum(z["split"]=="train" for z in samples),"validation_samples":sum(z["split"]=="validation" for z in samples),"test_samples":len(test),"test_mean_forward_return":mean(ys) if ys else None,"test_median_forward_return":sorted(ys)[len(ys)//2] if ys else None,"test_negative_return_rate":sum(y<0 for y in ys)/len(ys) if ys else None,"test_pearson_score_return":corr(xs,ys),"test_spearman_score_return":corr(ranks(xs),ranks(ys)) if len(xs)>=3 else None,"block_bootstrap_3m_ci":bootstrap_ci(xs,ys,3),"block_bootstrap_6m_ci":bootstrap_ci(xs,ys,6),"block_bootstrap_12m_ci":bootstrap_ci(xs,ys,12),"test_by_risk_band":{}}
+  for band in ("Q1","Q2","Q3","Q4","Q5"):
+   yy=[z["forward_return"] for z in test if z["risk_band"]==band]
+   item["test_by_risk_band"][band]={"n":len(yy),"mean_return":mean(yy) if yy else None,"negative_rate":sum(y<0 for y in yy)/len(yy) if yy else None}
+  if len(test)<20:item["interpretation"]="样本不足20个，不作预测力判断"
+  else:item["interpretation"]="探索性样本外结果；需结合区块Bootstrap区间及策略基准比较"
+  oos["horizons"][str(h)]=item
+ (P/"v12-oos-summary.json").write_text(json.dumps(oos,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  pit={"CAPE":False,"DFII10":bool(v.get("DFII10")),"NFCI":bool(v.get("NFCI")),"FEDFUNDS":bool(v.get("FEDFUNDS")),"policy_direction":"derived from FEDFUNDS vintage"}
  audit["factor_pit_eligibility"]=pit
  audit["checks"]={"macro_vintages_present":all(v.get(s) for s in v),"panel_built":bool(panel),"all_five_factor_inputs_strict_pit":False,"strict_v12_pass":False}
