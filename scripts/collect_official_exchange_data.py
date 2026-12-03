@@ -5,9 +5,11 @@ Publishes daily market-wide margin summaries and daily shares for six broad ETFs
 Every source row is retained with its exchange/date; no synthetic values are filled.
 """
 from __future__ import annotations
-import io, json, time, hashlib, random
+import io, json, time, hashlib, random, csv, re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urljoin
+from bs4 import BeautifulSoup
 import requests
 from openpyxl import load_workbook
 
@@ -16,7 +18,17 @@ OUT = ROOT / "data" / "contrarian"
 OUT.mkdir(parents=True, exist_ok=True)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/132.0 Safari/537.36"
 ETF_CODES = {"510300","510500","510050","159915","512100","588000"}
-START = date(2016,12,1)
+SSE_ETF_START = date(2012,1,1)
+SZSE_ETF_START = date(2016,8,3)
+ETF_LISTING_DATES = {
+  "510050":"2005-02-23","510300":"2012-05-28","510500":"2013-03-15",
+  "159915":"2011-09-20","512100":"2015-05-29","588000":"2020-11-16"
+}
+ETF_OFFICIAL_STARTS = {
+  "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
+  "159915":"2016-08-03","512100":"2015-05-29","588000":"2020-11-16"
+}
+ETF_SSE_CODES = {"510300","510500","510050","512100","588000"}
 MARGIN_START = date(2010,3,31)
 TODAY = datetime.now(timezone.utc).date()
 S = requests.Session()
@@ -136,12 +148,15 @@ def collect_margin():
                 out.append({**row,**z,
                   "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
                   "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]})
+            else:
+                failures.append({"date":row["date"],"error":"SZSE returned an empty response; date is not assumed to be zero"})
         except Exception as e: failures.append({"date":row["date"],"error":str(e)})
         if i%25==0: time.sleep(.15)
     out=sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
     if not out: raise ValueError("No matched SSE/SZSE margin dates")
     return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
-      "start":out[0]["date"],"end":out[-1]["date"]}
+      "unmatched_dates":[x["date"] for x in failures],
+      "start":out[0]["date"] if out else None,"end":out[-1]["date"] if out else None}
 
 def sse_etf_day(day):
     url="https://query.sse.com.cn/commonQuery.do"
@@ -222,12 +237,15 @@ def collect_etf():
     old_rows={(x["date"],x["code"]):x for x in old.get("rows",[])}
     latest=max((k[0] for k in old_rows),default=None)
     cutoff=(date.fromisoformat(latest)-timedelta(days=10)) if latest else START
-    # SSE endpoint supports historical STAT_DATE queries. Fetch weekdays, retaining only
-    # selected broad ETFs; blank response is treated as non-trading day/unavailable.
-    sh_codes={"510300","510500","510050","512100","588000"}
-    sse_rows=[{**x,"source_unit":x.get("source_unit","10k_shares"),
-      "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L")}
-      for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]; d=cutoff
+    # Rebuild the full public SSE archive whenever any target ETF begins after
+    # its documented public-data floor. The API has historical coverage from 2012.
+    old_first={code:min((k[0] for k in old_rows if k[1]==code),default=None) for code in ETF_SSE_CODES}
+    rebuild_sse=any(not old_first[code] or old_first[code]>ETF_OFFICIAL_STARTS[code] for code in ETF_SSE_CODES)
+    sse_floor=min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
+    sse_rows=[] if rebuild_sse else [{**x,"source_unit":x.get("source_unit","10k_shares"),
+      "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_XXPL_ETFGM_SEARCH_L")}
+      for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]
+    d=sse_floor if rebuild_sse else cutoff
     while d<=TODAY:
         if d.weekday()<5:
             try:sse_rows.extend(x for x in sse_etf_day(d.isoformat()) if x["code"] in sh_codes)
@@ -239,9 +257,10 @@ def collect_etf():
     # The first import used an unpaginated endpoint. If SZSE history is clearly
     # incomplete, rebuild this ETF from the project start instead of preserving gaps.
     existing_sz=[x for x in old_rows.values() if x["exchange"]=="SZSE"]
-    rebuild_szse=len(existing_sz)<2000
+    first_sz=min((x["date"] for x in existing_sz),default=None)
+    rebuild_szse=(not first_sz or first_sz>ETF_OFFICIAL_STARTS["159915"])
     sz_rows=[] if rebuild_szse else [x for x in existing_sz if x["date"]<cutoff.isoformat()]
-    d=START if rebuild_szse else cutoff
+    d=SZSE_ETF_START if rebuild_szse else cutoff
     while d<=TODAY:
         e=min(TODAY,d+timedelta(days=179))
         sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
@@ -251,7 +270,9 @@ def collect_etf():
     rows=sorted(dedup.values(),key=lambda x:(x["date"],x["code"]))
     if not rows: raise ValueError("No ETF share observations returned")
     return {"rows":rows,"count":len(rows),"codes":sorted({x["code"] for x in rows}),
-      "start":rows[0]["date"],"end":rows[-1]["date"]}
+      "start":rows[0]["date"],"end":rows[-1]["date"],
+      "listing_dates":ETF_LISTING_DATES,"official_data_available_from":ETF_OFFICIAL_STARTS,
+      "history_limits":{"159915":"SZSE official archive starts 2016-08-03; 2012-01-04 to 2016-08-02 is only available as separately labeled third-party estimate, excluded from official series."}}
 
 def write(name,payload):
     b=(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
