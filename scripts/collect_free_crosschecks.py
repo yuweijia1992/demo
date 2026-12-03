@@ -20,6 +20,75 @@ def save(name,obj):
     raw=(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
     (DATA/name).write_bytes(raw)
     return sha(raw)
+def eastmoney_margin():
+    """Full-history keyless market-wide financing series from Eastmoney public datacenter."""
+    base="https://datacenter-web.eastmoney.com/api/data/v1/get"
+    params={"reportName":"RPTA_RZRQ_LSHJ","columns":"ALL","source":"WEB",
+      "sortColumns":"DIM_DATE","sortTypes":"1","pageNumber":"1","pageSize":"500"}
+    headers={"Referer":"https://data.eastmoney.com/rzrq/total.html",
+      "Accept":"application/json, text/plain, */*"}
+    result={"source":"东方财富数据中心公开融资融券历史汇总接口",
+      "source_url":base,"retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
+      "data_tier":"third_party_cross_check","rows":[],"page_sha256":[],
+      "status":"FAILED","report_name":"RPTA_RZRQ_LSHJ"}
+    try:
+        first=S.get(base,params=params,headers=headers,timeout=60); first.raise_for_status()
+        raw_pages=[first.content]
+        payload=first.json()
+        block=payload.get("result") or {}
+        page_count=int(block.get("pages") or 1)
+        data=block.get("data") or []
+        if not isinstance(data,list): raise ValueError("Eastmoney result.data is not a list")
+        all_data=list(data)
+        result["page_sha256"].append(sha(first.content))
+        for page in range(2,page_count+1):
+            p={**params,"pageNumber":str(page)}
+            rr=S.get(base,params=p,headers=headers,timeout=60); rr.raise_for_status()
+            raw_pages.append(rr.content); result["page_sha256"].append(sha(rr.content))
+            obj=rr.json(); b=obj.get("result") or {}
+            rows=b.get("data") or []
+            if not isinstance(rows,list): raise ValueError("Eastmoney page data is not a list")
+            all_data.extend(rows)
+        parsed=[]
+        for x in all_data:
+            dt=str(x.get("DIM_DATE") or x.get("TRADE_DATE") or "")[:10]
+            if not re.match(r"^\\d{4}-\\d{2}-\\d{2}$",dt): continue
+            def val(k):
+                v=x.get(k)
+                return None if v in (None,"","-") else float(v)
+            rzye=val("RZYE")
+            if rzye is None: continue
+            parsed.append({"date":dt,"eastmoney_financing_balance_cny":rzye,
+              "eastmoney_financing_buy_cny":val("RZMRE"),
+              "eastmoney_financing_repay_cny":val("RZCHE"),
+              "eastmoney_total_margin_balance_cny":val("RZRQYE"),
+              "index_close":val("NEW"),"data_tier":"third_party_cross_check","source_unit":"CNY"})
+        parsed=sorted(parsed,key=lambda x:x["date"])
+        result["rows"]=parsed
+        result["row_count"]=len(parsed)
+        result["first_date"]=parsed[0]["date"] if parsed else None
+        result["last_date"]=parsed[-1]["date"] if parsed else None
+        result["pages_requested"]=page_count
+        result["raw_payload_sha256"]=sha(b"".join(raw_pages))
+        result["raw_payload_bytes"]=sum(len(x) for x in raw_pages)
+        result["duplicate_dates"]=len(parsed)-len({x["date"] for x in parsed})
+        result["status"]="SUCCESS" if parsed else "FAILED"
+        official=load_json("official-margin-daily.json").get("rows",[])
+        ob={x.get("date"):x for x in official}
+        diffs=[]
+        for x in parsed:
+            o=ob.get(x["date"])
+            if o and o.get("market_financing_balance_cny") is not None:
+                a=float(o["market_financing_balance_cny"]); b=x["eastmoney_financing_balance_cny"]
+                diffs.append({"date":x["date"],"official_cny":a,"eastmoney_cny":b,
+                  "difference_cny":b-a,"difference_pct":(b-a)/a if a else None})
+        result["official_overlap_count"]=len(diffs)
+        result["official_comparisons"]=diffs
+        result["scope"]="Public no-token third-party aggregate series, 2010 onward; use for cross-check/proxy only, not as an official exchange record."
+    except Exception as e:
+        result["error"]=str(e)
+    return result
+
 def ths_margin():
     base="https://data.10jqka.com.cn/market/rzrq/"
     result={"source":"同花顺融资融券历史公开页面","source_url":base,
@@ -114,13 +183,17 @@ def etf_archive():
         result["error"]=str(e)
     return result
 def main():
-    ths=ths_margin(); etf=etf_archive()
+    east=eastmoney_margin(); ths=ths_margin(); etf=etf_archive()
+    h0=save("eastmoney-margin-crosscheck.json",east)
     h1=save("margin-third-party-crosscheck.json",ths)
     h2=save("etf-third-party-archive-audit.json",etf)
-    print(json.dumps({"margin":{"status":ths["status"],"rows":ths["row_count"],
+    print(json.dumps({"eastmoney_margin":{"status":east["status"],"rows":east.get("row_count"),
+      "first":east.get("first_date"),"last":east.get("last_date"),
+      "raw_payload_sha256":east.get("raw_payload_sha256"),"report_sha256":h0},
+      "ths_margin":{"status":ths["status"],"rows":ths["row_count"],
       "official_overlap_count":ths["official_overlap_count"],"report_sha256":h1},
       "etf":{"status":etf["status"],"selected_codes":etf.get("selected_codes"),
       "510300_overlap":etf.get("510300_official_overlap_count"),
       "raw_csv_sha256":etf.get("raw_csv_sha256"),"report_sha256":h2}},ensure_ascii=False,indent=2))
-    if ths["status"]!="SUCCESS" or etf["status"]!="SUCCESS": raise SystemExit(1)
+    if east["status"]!="SUCCESS" or ths["status"]!="SUCCESS" or etf["status"]!="SUCCESS": raise SystemExit(1)
 if __name__=="__main__": main()
