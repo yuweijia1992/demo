@@ -75,7 +75,7 @@ def pct36(x,h):\n if x is None or len(h)<35:return None\n z=sorted(h);return 100
   for k,h in hist.items():
    try:x=float(r[k])
    except:x=None
-   ps[k]=pct(x,h)
+   ps[k]=pct(x,h[-119:]+[x]) if x is not None else None
    if x is not None:h.append(x)
   if all(x is not None for x in ps.values()) and r["policy_direction_score"]!="":
    r["cape_pct"]=ps["cape_proxy_lag1m"];r["dfii10_pct"]=ps["dfii10_pit"];r["nfci_pct"]=ps["nfci_pit"];r["fedfunds_pct"]=ps["fedfunds_pit"]
