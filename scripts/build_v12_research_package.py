@@ -66,6 +66,17 @@ def bootstrap_ci(x,y,block,seed=7,reps=500):
   if z is not None:vals.append(z)
  vals.sort()
  return [vals[int(.025*(len(vals)-1))],vals[int(.975*(len(vals)-1))]] if vals else None
+def ddstats(rs):
+ wealth=1.0;peak=1.0;worst=0.0;trough=False;recovered=True
+ for r in rs:
+  wealth*=1.0+r
+  if wealth>=peak:
+   if trough:recovered=True
+   peak=wealth
+  else:
+   dd=wealth/peak-1.0
+   if dd<worst:worst=dd;trough=True;recovered=False
+ return worst,recovered
 def main():
  audit={"generated_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"files":{},"limitations":[]}
  data={}
@@ -139,14 +150,16 @@ def main():
    if ix is None or ix+h>=len(ret_months):continue
    fut=ret_months[ix+1:ix+h+1]
    if len(fut)!=h or any(m not in ret for m in fut):continue
+   future_rs=[ret[m] for m in fut]
    total=1.0
-   for m in fut:total*=1.0+ret[m]
-   samples.append({"score_index":j,"month":r["month"],"score":sc,"risk_band":r.get("risk_band",""),"forward_return":total-1.0})
+   for v0 in future_rs:total*=1.0+v0
+   maxdd,recovered=ddstats(future_rs)
+   samples.append({"score_index":j,"month":r["month"],"score":sc,"risk_band":r.get("risk_band",""),"forward_return":total-1.0,"forward_max_drawdown":maxdd,"recovered_within_horizon":recovered})
   ns=len(samples);tr_end=int(ns*.60);va_end=int(ns*.80)
   for k,z in enumerate(samples):z["split"]="train" if k<tr_end else "validation" if k<va_end else "test"
   test=[z for z in samples if z["split"]=="test"]
   xs=[z["score"] for z in test];ys=[z["forward_return"] for z in test]
-  item={"valid_samples_total":len(samples),"train_samples":sum(z["split"]=="train" for z in samples),"validation_samples":sum(z["split"]=="validation" for z in samples),"test_samples":len(test),"test_mean_forward_return":mean(ys) if ys else None,"test_median_forward_return":sorted(ys)[len(ys)//2] if ys else None,"test_negative_return_rate":sum(y<0 for y in ys)/len(ys) if ys else None,"test_pearson_score_return":corr(xs,ys),"test_spearman_score_return":corr(ranks(xs),ranks(ys)) if len(xs)>=3 else None,"block_bootstrap_3m_ci":bootstrap_ci(xs,ys,3),"block_bootstrap_6m_ci":bootstrap_ci(xs,ys,6),"block_bootstrap_12m_ci":bootstrap_ci(xs,ys,12),"test_by_risk_band":{}}
+  item={"valid_samples_total":len(samples),"train_samples":sum(z["split"]=="train" for z in samples),"validation_samples":sum(z["split"]=="validation" for z in samples),"test_samples":len(test),"test_mean_forward_return":mean(ys) if ys else None,"test_median_forward_return":sorted(ys)[len(ys)//2] if ys else None,"test_negative_return_rate":sum(y<0 for y in ys)/len(ys) if ys else None,"test_mean_max_drawdown":mean([z["forward_max_drawdown"] for z in test]) if test else None,"test_unrecovered_rate":sum(not z["recovered_within_horizon"] for z in test)/len(test) if test else None,"test_pearson_score_return":corr(xs,ys),"test_spearman_score_return":corr(ranks(xs),ranks(ys)) if len(xs)>=3 else None,"block_bootstrap_3m_ci":bootstrap_ci(xs,ys,3),"block_bootstrap_6m_ci":bootstrap_ci(xs,ys,6),"block_bootstrap_12m_ci":bootstrap_ci(xs,ys,12),"test_by_risk_band":{}}
   for band in ("Q1","Q2","Q3","Q4","Q5"):
    yy=[z["forward_return"] for z in test if z["risk_band"]==band]
    item["test_by_risk_band"][band]={"n":len(yy),"mean_return":mean(yy) if yy else None,"negative_rate":sum(y<0 for y in yy)/len(yy) if yy else None}
