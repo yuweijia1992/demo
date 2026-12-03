@@ -123,6 +123,11 @@ def main():
  archive_ok=archive.get("status")=="SUCCESS" and archive.get("raw_csv_sha256")
  archive_stats=archive.get("selected_codes",{})
  archive_159915=archive_stats.get("159915",{})
+ estimated_dates=sorted(str(x.get("date","")) for x in estimated_rows if x.get("date"))
+ estimated_first=estimated_dates[0] if estimated_dates else None
+ estimated_last=estimated_dates[-1] if estimated_dates else None
+ official_159915_floor=official_floors.get("159915",ETF_OFFICIAL_STARTS["159915"])
+ estimated_to_official_gap_days=(date.fromisoformat(official_159915_floor)-date.fromisoformat(estimated_last)).days-1 if estimated_last else None
  archive_510300_overlap=archive.get("510300_official_overlap_count",0)
  archive_diffs=archive.get("510300_comparisons",[])
  archive_max_abs=max((abs(x.get("difference_shares",0)) for x in archive_diffs),default=None)
@@ -149,6 +154,8 @@ def main():
    "etf_archive":{"status":archive.get("status"),"raw_csv_sha256":archive.get("raw_csv_sha256"),
     "report_sha256":arsha,"159915":archive_159915,
     "159915_estimated_rows":archive_159915_est,"estimated_dataset_rows":len(estimated_rows),
+    "estimated_159915_first":estimated_first,"estimated_159915_last":estimated_last,
+    "estimated_to_official_archive_gap_days":estimated_to_official_gap_days,
     "estimated_dataset_sha256":estsha,"estimated_dataset_separate":estimated_separate,
     "official_series_contains_estimated":official_contains_estimated,
     "510300_official_overlap_count":archive_510300_overlap,
