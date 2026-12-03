@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-12-03T09:07:00Z",
+  "gate": "BUILD_PENDING_NOT_PASSED",
+  "pit": {
+    "CAPE": false,
+    "DFII10": false,
+    "NFCI": false,
+    "FEDFUNDS": false,
+    "policy_direction": false
+  },
+  "checks": {
+    "panel_built": false,
+    "all_five_factor_inputs_strict_pit": false,
+    "strict_v12_pass": false
+  },
+  "panel": {
+    "status": "NOT_BUILT"
+  },
+  "latest_proxy_signal": null,
+  "note": "构建中的占位状态。数据下载和审计流水线完成后会自动替换。严格PIT当前未通过；不得将旧版示意分数作为当前信号。"
+}
