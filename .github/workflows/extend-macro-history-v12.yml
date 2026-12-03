@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/extend_macro_history_v12.py"
       - "scripts/audit_macro_history_v12.py"
+      - "scripts/build_v12_research_package.py"
       - ".github/workflows/extend-macro-history-v12.yml"
 permissions:
   contents: write
@@ -26,12 +27,17 @@ jobs:
         if: always()
         continue-on-error: true
         run: python scripts/audit_macro_history_v12.py
+      - name: Build V1.2 research package from vintage snapshots
+        id: package
+        if: always()
+        continue-on-error: true
+        run: python scripts/build_v12_research_package.py
       - name: Commit source files, audit and panel even when some sources fail
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/index-valuation/*.csv data/index-valuation/*.csv.gz data/index-valuation/*.json || true
+          git add data/index-valuation/*.csv data/index-valuation/*.csv.gz data/index-valuation/*.json data/index-valuation/*.md || true
           if git diff --cached --quiet; then
             echo "No data or audit artifacts to commit."
           else
