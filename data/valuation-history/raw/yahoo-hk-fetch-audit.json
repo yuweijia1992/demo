@@ -5,20 +5,20 @@
   "method": "yfinance.Ticker.get_valuation_measures(freq='monthly', periods=None)",
   "periodStartLimitInCurrentYFinanceImplementation": "2016-12-31",
   "requestedCompanies": 5,
-  "companiesWithHistory": 5,
-  "monthlyRowsWritten": 78,
+  "companiesWithHistory": 0,
+  "monthlyRowsWritten": 0,
   "securityAudits": [
     {
       "code": "00700.HK",
       "ticker": "0700.HK",
-      "status": "OK",
-      "rowsWritten": 16,
-      "firstDate": "2025-07-31",
-      "lastDate": "2026-10-31",
+      "status": "EMPTY",
+      "rowsWritten": 0,
+      "firstDate": null,
+      "lastDate": null,
       "validMetricMonths": {
-        "peTtm": 16,
-        "pb": 16,
-        "psRaw": 16
+        "peTtm": 0,
+        "pb": 0,
+        "psRaw": 0
       },
       "fieldLabels": {
         "peTtm": "Trailing P/E",
@@ -29,35 +29,24 @@
       "missingLabels": [],
       "frameShape": [
         9,
-        17
+        1
       ],
       "frameColumns": [
-        "Current",
-        "10/31/2026",
-        "9/30/2026",
-        "8/31/2026",
-        "7/31/2026",
-        "6/30/2026",
-        "5/31/2026",
-        "4/30/2026",
-        "3/31/2026",
-        "2/28/2026",
-        "1/31/2026",
-        "12/31/2025"
+        "Current"
       ],
       "sourceUrl": "https://finance.yahoo.com/quote/0700.HK/key-statistics/"
     },
     {
       "code": "02313.HK",
       "ticker": "2313.HK",
-      "status": "OK",
-      "rowsWritten": 16,
-      "firstDate": "2025-07-31",
-      "lastDate": "2026-10-31",
+      "status": "EMPTY",
+      "rowsWritten": 0,
+      "firstDate": null,
+      "lastDate": null,
       "validMetricMonths": {
-        "peTtm": 16,
-        "pb": 16,
-        "psRaw": 16
+        "peTtm": 0,
+        "pb": 0,
+        "psRaw": 0
       },
       "fieldLabels": {
         "peTtm": "Trailing P/E",
@@ -68,35 +57,24 @@
       "missingLabels": [],
       "frameShape": [
         9,
-        17
+        1
       ],
       "frameColumns": [
-        "Current",
-        "10/31/2026",
-        "9/30/2026",
-        "8/31/2026",
-        "7/31/2026",
-        "6/30/2026",
-        "5/31/2026",
-        "4/30/2026",
-        "3/31/2026",
-        "2/28/2026",
-        "1/31/2026",
-        "12/31/2025"
+        "Current"
       ],
       "sourceUrl": "https://finance.yahoo.com/quote/2313.HK/key-statistics/"
     },
     {
       "code": "09988.HK",
       "ticker": "9988.HK",
-      "status": "OK",
-      "rowsWritten": 16,
-      "firstDate": "2025-07-31",
-      "lastDate": "2026-10-31",
+      "status": "EMPTY",
+      "rowsWritten": 0,
+      "firstDate": null,
+      "lastDate": null,
       "validMetricMonths": {
-        "peTtm": 15,
-        "pb": 16,
-        "psRaw": 14
+        "peTtm": 0,
+        "pb": 0,
+        "psRaw": 0
       },
       "fieldLabels": {
         "peTtm": "Trailing P/E",
@@ -107,35 +85,24 @@
       "missingLabels": [],
       "frameShape": [
         9,
-        17
+        1
       ],
       "frameColumns": [
-        "Current",
-        "10/31/2026",
-        "9/30/2026",
-        "8/31/2026",
-        "7/31/2026",
-        "6/30/2026",
-        "5/31/2026",
-        "4/30/2026",
-        "3/31/2026",
-        "2/28/2026",
-        "1/31/2026",
-        "12/31/2025"
+        "Current"
       ],
       "sourceUrl": "https://finance.yahoo.com/quote/9988.HK/key-statistics/"
     },
     {
       "code": "09618.HK",
       "ticker": "9618.HK",
-      "status": "OK",
-      "rowsWritten": 15,
-      "firstDate": "2025-07-31",
-      "lastDate": "2026-10-31",
+      "status": "EMPTY",
+      "rowsWritten": 0,
+      "firstDate": null,
+      "lastDate": null,
       "validMetricMonths": {
-        "peTtm": 15,
-        "pb": 15,
-        "psRaw": 15
+        "peTtm": 0,
+        "pb": 0,
+        "psRaw": 0
       },
       "fieldLabels": {
         "peTtm": "Trailing P/E",
@@ -146,35 +113,24 @@
       "missingLabels": [],
       "frameShape": [
         9,
-        17
+        1
       ],
       "frameColumns": [
-        "Current",
-        "10/31/2026",
-        "9/30/2026",
-        "8/31/2026",
-        "7/31/2026",
-        "6/30/2026",
-        "5/31/2026",
-        "4/30/2026",
-        "3/31/2026",
-        "2/28/2026",
-        "1/31/2026",
-        "12/31/2025"
+        "Current"
       ],
       "sourceUrl": "https://finance.yahoo.com/quote/9618.HK/key-statistics/"
     },
     {
       "code": "09626.HK",
       "ticker": "9626.HK",
-      "status": "OK",
-      "rowsWritten": 15,
-      "firstDate": "2025-07-31",
-      "lastDate": "2026-10-31",
+      "status": "EMPTY",
+      "rowsWritten": 0,
+      "firstDate": null,
+      "lastDate": null,
       "validMetricMonths": {
-        "peTtm": 14,
-        "pb": 15,
-        "psRaw": 15
+        "peTtm": 0,
+        "pb": 0,
+        "psRaw": 0
       },
       "fieldLabels": {
         "peTtm": "Trailing P/E",
@@ -185,21 +141,10 @@
       "missingLabels": [],
       "frameShape": [
         9,
-        17
+        1
       ],
       "frameColumns": [
-        "Current",
-        "10/31/2026",
-        "9/30/2026",
-        "8/31/2026",
-        "7/31/2026",
-        "6/30/2026",
-        "5/31/2026",
-        "4/30/2026",
-        "3/31/2026",
-        "2/28/2026",
-        "1/31/2026",
-        "12/31/2025"
+        "Current"
       ],
       "sourceUrl": "https://finance.yahoo.com/quote/9626.HK/key-statistics/"
     }
@@ -211,5 +156,5 @@
     "Yahoo's current yfinance implementation requests valuation time series from 2016-12-31, so this source cannot alone provide 120 full monthly observations at 2026-10.",
     "This source is for the five HK-listed securities only; no ADR or mainland listing is substituted."
   ],
-  "fetchedAt": "2026-11-03T17:50:17+00:00"
+  "fetchedAt": "2026-12-04T07:09:06+00:00"
 }
