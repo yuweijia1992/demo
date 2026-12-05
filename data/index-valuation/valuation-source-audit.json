@@ -1,50 +1,61 @@
 {
   "schema_version": "0.4",
   "status": "PARTIAL",
-  "generated_at": "2026-11-23T09:20:21+00:00",
-  "completed_month_cutoff": "2026-10",
+  "generated_at": "2026-12-05T10:53:51+00:00",
+  "completed_month_cutoff": "2026-11",
   "coverage": {
     "assets_metrics": 4,
-    "observations": 1009,
+    "observations": 1021,
     "start": "2005-04",
-    "end": "2026-10"
+    "end": "2026-11"
   },
   "sources": {
     "sp500_cape": {
-      "parsed_months": 1870,
-      "used_months": 250,
-      "first_month": "1871-02",
-      "last_month": "2026-11",
-      "status": "OK"
+      "status": "ERROR",
+      "error": "<urlopen error [Errno 111] Connection refused>"
     },
     "sp500_pe_ttm": {
-      "parsed_months": 1870,
-      "used_months": 250,
+      "parsed_months": 1871,
+      "used_months": 251,
       "first_month": "1871-01",
-      "last_month": "2026-10",
+      "last_month": "2026-11",
       "status": "OK"
     },
     "csi300_legu": {
       "PE_TTM": "data/index-valuation/raw/csi300_legu_pe_ttm_daily.csv",
       "PB": "data/index-valuation/raw/csi300_legu_pb_daily.csv",
       "monthly_file": "data/index-valuation/csi300-legu-monthly.csv",
-      "status": "PARTIAL"
+      "status": "OK"
     }
   },
   "latest": {
     "CSI 300|PB": {
-      "date": "2026-10",
-      "value": "1.33",
+      "date": "2026-11",
+      "value": "1.35",
       "5Y_n": "60",
-      "5Y_percentile": "43.3333",
+      "5Y_percentile": "46.6667",
       "5Y_min": "1.16",
       "5Y_max": "1.69",
       "10Y_n": "120",
-      "10Y_percentile": "26.25",
+      "10Y_percentile": "28.75",
       "10Y_min": "1.16",
       "10Y_max": "1.79",
       "source": "Legu via AkShare",
       "source_url": "https://legulegu.com/stockdata/sz50-pb"
+    },
+    "CSI 300|PE_TTM": {
+      "date": "2026-11",
+      "value": "12.91",
+      "5Y_n": "60",
+      "5Y_percentile": "75.8333",
+      "5Y_min": "9.61",
+      "5Y_max": "13.85",
+      "10Y_n": "120",
+      "10Y_percentile": "67.9167",
+      "10Y_min": "9.61",
+      "10Y_max": "15.95",
+      "source": "Legu via AkShare",
+      "source_url": "https://legulegu.com/stockdata/sz50-ttm-lyr"
     },
     "Gold (CNY)|CNY_per_troy_ounce": {
       "date": "2026-10",
@@ -60,36 +71,24 @@
       "source": "World Bank Pink Sheet gold monthly average × monthly USD/CNY",
       "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet"
     },
-    "S&P 500|CAPE": {
-      "date": "2026-10",
-      "value": "40.6",
-      "5Y_n": "60",
-      "5Y_percentile": "97.5",
-      "5Y_min": "27.08",
-      "5Y_max": "41.0",
-      "10Y_n": "120",
-      "10Y_percentile": "98.75",
-      "10Y_min": "24.82",
-      "10Y_max": "41.0",
-      "source": "sp500_cape",
-      "source_url": "https://www.multpl.com/shiller-pe/table/by-month"
-    },
     "S&P 500|PE_TTM": {
-      "date": "2026-10",
-      "value": "26.15",
+      "date": "2026-11",
+      "value": "25.01",
       "5Y_n": "60",
-      "5Y_percentile": "50.8333",
+      "5Y_percentile": "45.0",
       "5Y_min": "20.28",
       "5Y_max": "29.13",
       "10Y_n": "120",
-      "10Y_percentile": "61.25",
+      "10Y_percentile": "57.5",
       "10Y_min": "19.39",
       "10Y_max": "39.26",
       "source": "sp500_pe_ttm",
       "source_url": "https://dqydj.com/sp-500-pe-ratio/"
     }
   },
-  "errors": {},
+  "errors": {
+    "sp500_cape": "<urlopen error [Errno 111] Connection refused>"
+  },
   "limitations": [
     "Only S&P 500 CAPE, S&P 500 trailing PE and RMB gold spot-price valuation are included in this tranche.",
     "CSI 300 and Hang Seng monthly index valuation history require a verifiable public raw data feed or licensed provider; a Lixinger API token is required for its documented historical index fundamentals endpoint.",
@@ -104,11 +103,11 @@
   ],
   "index_metrics_collected": [
     "CSI 300|PB",
+    "CSI 300|PE_TTM",
     "S&P 500|PE_TTM"
   ],
   "expected_index_metrics": 8,
   "missing_index_metrics": [
-    "CSI 300|PE_TTM",
     "Hang Seng|PB",
     "Hang Seng|PE_TTM",
     "NASDAQ 100|PB",
