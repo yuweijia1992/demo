@@ -124,9 +124,55 @@ def main():
         fieldnames, rows, comments, delimiter = parse_source(raw)
         audit["delimiter"] = repr(delimiter)
         accessions = [r.get("accession", "").strip() for r in rows]
+        groups = {}
+        for row in rows:
+            accession = row.get("accession", "").strip()
+            groups.setdefault(accession, []).append(row)
+        duplicate_groups = {k: v for k, v in groups.items() if len(v) > 1}
+        exact_duplicate_rows = 0
+        conflicting_accessions = []
+        for accession, group in duplicate_groups.items():
+            variants = {}
+            for row in group:
+                fingerprint = tuple((field, str(row.get(field, "")).strip()) for field in fieldnames)
+                variants[fingerprint] = row
+            if len(variants) == 1:
+                exact_duplicate_rows += len(group) - 1
+            else:
+                conflicting_accessions.append({
+                    "accession": accession,
+                    "rows": len(group),
+                    "distinct_variants": len(variants),
+                    "examples": [
+                        {k: row.get(k, "") for k in ("cik", "ticker", "company", "announcement_date",
+                         "filing_date", "form", "form_items", "date_uncertain", "time_et", "session", "sec_url")}
+                        for row in list(variants.values())[:4]
+                    ],
+                })
+        audit["duplicate_qa"] = {
+            "source_rows": len(rows),
+            "unique_accessions": len(groups),
+            "duplicate_accession_groups": len(duplicate_groups),
+            "exact_duplicate_rows": exact_duplicate_rows,
+            "conflicting_accession_groups": len(conflicting_accessions),
+            "conflicting_examples": conflicting_accessions[:12],
+        }
+        if conflicting_accessions:
+            raise RuntimeError(
+                f"{len(conflicting_accessions)} accession groups have non-identical rows; "
+                f"sample={conflicting_accessions[:3]}"
+            )
+        if exact_duplicate_rows:
+            seen = set()
+            deduped = []
+            for row in rows:
+                fingerprint = tuple((field, str(row.get(field, "")).strip()) for field in fieldnames)
+                if fingerprint not in seen:
+                    seen.add(fingerprint)
+                    deduped.append(row)
+            rows = deduped
+        accessions = [r.get("accession", "").strip() for r in rows]
         unique_accessions = len(set(accessions))
-        if unique_accessions != len(accessions):
-            raise RuntimeError(f"Duplicate accession numbers: rows={len(rows)}, unique={unique_accessions}")
         dates = []
         ciks = set()
         uncertain = 0
