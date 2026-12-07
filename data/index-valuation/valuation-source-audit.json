@@ -1,11 +1,11 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-07T08:53:35+00:00",
+  "generated_at": "2026-12-07T08:57:44+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
-    "assets_metrics": 12,
-    "observations": 2855,
+    "assets_metrics": 18,
+    "observations": 3273,
     "start": "2001-04",
     "end": "2026-11"
   },
@@ -161,14 +161,72 @@
       "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
       "source_url": "https://legulegu.com/stockdata/shanghaiPE",
       "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b"
+    },
+    "Hang Seng|DIVIDEND_YIELD": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "3.14",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "Dividend yield as reported by official monthly PDF."
+    },
+    "Hang Seng|PE_REPORTED": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "13.04",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "PE_REPORTED is the provider's published PE Ratio (Times), not assumed to be PE-TTM."
+    },
+    "Hang Seng China Enterprises|DIVIDEND_YIELD": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "2.97",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "Dividend yield as reported by official monthly PDF."
+    },
+    "Hang Seng China Enterprises|PE_REPORTED": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "11.64",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "PE_REPORTED is the provider's published PE Ratio (Times), not assumed to be PE-TTM."
+    },
+    "Hang Seng TECH|DIVIDEND_YIELD": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "1.23",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "Dividend yield as reported by official monthly PDF."
+    },
+    "Hang Seng TECH|PE_REPORTED": {
+      "date": "2026-10",
+      "observed_date": "2026-10-30",
+      "value": "25.43",
+      "source": "Hang Seng Indexes Monthly Roundup (official monthly PDF)",
+      "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
+      "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
+      "metric_definition": "PE_REPORTED is the provider's published PE Ratio (Times), not assumed to be PE-TTM."
     }
   },
   "errors": {},
   "missing_index_metrics": [
-    "Hang Seng|PE_TTM",
+    "Hang Seng China Enterprises|PB",
+    "Hang Seng China Enterprises|PE_TTM",
+    "Hang Seng TECH|PB",
+    "Hang Seng TECH|PE_TTM",
     "Hang Seng|PB",
-    "NASDAQ 100|PE_TTM",
+    "Hang Seng|PE_TTM",
     "NASDAQ 100|PB",
+    "NASDAQ 100|PE_TTM",
     "S&P 500|PB"
   ],
   "limitations": [
@@ -187,10 +245,11 @@
     "S&P 500 CAPE uses the Robert Shiller monthly CSV fallback when Multpl is unavailable; CAPE remains separate from trailing PE.",
     "S&P 500 PB lacks a verified continuous monthly source and stays missing.",
     "Only completed calendar months are included; there is no interpolation, forward filling or extrapolation.",
-    "NASDAQ 100 PE_NTM is a distinct weekly blended-forward consensus source, monthly sampled; it is not PE_TTM. Missing months are not filled, and the historical upstream terminal vendor is unidentified."
+    "NASDAQ 100 PE_NTM is a distinct weekly blended-forward consensus source, monthly sampled; it is not PE_TTM. Missing months are not filled, and the historical upstream terminal vendor is unidentified.",
+    "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-07T08:52:56+00:00",
+    "generated_at": "2026-12-07T08:56:48+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
@@ -373,6 +432,67 @@
       "raw_file": "data/index-pit/ndx/forward-pe-weekly-source.json.gz",
       "raw_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d",
       "method": "12-month blended-forward consensus P/E; weekly terminal series; last observed weekly point per completed month; daily estimates excluded."
+    },
+    "hsi_official_monthly_roundup": {
+      "status": "PARTIAL_GAPS",
+      "reports_found": 70,
+      "reports_expected": 77,
+      "rows": 418,
+      "csv_file": "data/index-pit/hk/hsi-monthly-roundup-values.csv",
+      "csv_sha256": "f09023e4455477be9c8cbf757e9b0f687296d171fa782a7f04633f06e64c6bb0",
+      "coverage": {
+        "Hang Seng": {
+          "pe_observations": 70,
+          "first_month": "2020-06",
+          "last_month": "2026-10",
+          "missing_months_count": 7,
+          "missing_months_sample": [
+            "2020-11",
+            "2020-12",
+            "2024-07",
+            "2024-10",
+            "2025-01",
+            "2025-03",
+            "2025-04"
+          ],
+          "continuous_monthly": false
+        },
+        "Hang Seng TECH": {
+          "pe_observations": 69,
+          "first_month": "2020-07",
+          "last_month": "2026-10",
+          "missing_months_count": 8,
+          "missing_months_sample": [
+            "2020-06",
+            "2020-11",
+            "2020-12",
+            "2024-07",
+            "2024-10",
+            "2025-01",
+            "2025-03",
+            "2025-04"
+          ],
+          "continuous_monthly": false
+        },
+        "Hang Seng China Enterprises": {
+          "pe_observations": 70,
+          "first_month": "2020-06",
+          "last_month": "2026-10",
+          "missing_months_count": 7,
+          "missing_months_sample": [
+            "2020-11",
+            "2020-12",
+            "2024-07",
+            "2024-10",
+            "2025-01",
+            "2025-03",
+            "2025-04"
+          ],
+          "continuous_monthly": false
+        }
+      },
+      "method": "Official report labels the metric PE Ratio (Times), not PE-TTM. Values remain PE_REPORTED and are not mixed with TTM or forward PE series.",
+      "source_page": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/"
     }
   }
 }
