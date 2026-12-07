@@ -1,0 +1,20 @@
+Global Index Valuation — SHA256 manifest
+Generated: 2026-12-07T07:22:58+00:00 (UTC)
+Cutoff month: 2026-11
+
+5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b  data/index-valuation/raw/a_share_000016_pe_daily.csv  # SSE 50 PE_TTM; 263 months; 2005-01..2026-11
+11fe428a9304bc02bb6665bfc981d99e59b74c5a817ec6f31b2616178388603d  data/index-valuation/raw/a_share_000016_pb_daily.csv  # SSE 50 PB; 263 months; 2005-01..2026-11
+5cc280c3732a63f16ddb6ca783d0a74a11d9a60372857b74c8b98323e5eaee18  data/index-valuation/raw/a_share_000300_pe_daily.csv  # CSI 300 PE_TTM; 260 months; 2005-04..2026-11
+6650e082e77e312d6df26e953fb341346aa79d02c923b34fc5de5166fca5d05b  data/index-valuation/raw/a_share_000300_pb_daily.csv  # CSI 300 PB; 260 months; 2005-04..2026-11
+261fa843753b477238b5155827e648cf6bfaf217d56b3a67fefafd4738760f68  data/index-valuation/raw/a_share_000905_pe_daily.csv  # CSI 500 PE_TTM; 239 months; 2007-01..2026-11
+adc246d7c2304518ebe3a0a648ebed6db91fc8a4f7b274a1b59f8a3c5a2d4f52  data/index-valuation/raw/a_share_000905_pb_daily.csv  # CSI 500 PB; 239 months; 2007-01..2026-11
+aab95ed9115f397d52dca06c32329e68cb2f1505729d69b36d163ce6abbd3cee  data/index-valuation/raw/a_share_000852_pe_daily.csv  # CSI 1000 PE_TTM; 146 months; 2014-10..2026-11
+126ff74de48dabd60d041e503ec3acbbe175ace66500469ba46118b30aa02d79  data/index-valuation/raw/a_share_000852_pb_daily.csv  # CSI 1000 PB; 146 months; 2014-10..2026-11
+fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d  data/index-valuation/raw/sp500_shiller_monthly.csv  # sp500_cape
+9f95ef4d6cac2b320f1e15384d611c67f5e27f0c159dd0156dd641e1c104c647  data/index-valuation/raw/sp500_pe_ttm_dqydj.html  # sp500_pe_ttm
+
+Notes:
+- SHA256 values are computed from the exact raw file bytes by the GitHub Actions collectors.
+- HSI Eniu collection failed with JSONDecodeError; no HSI raw file or SHA256 is claimed.
+- NDX free-tier snapshots are metadata-only and are not copied into this manifest.
+- S&P 500 CAPE raw file is the public Shiller CSV mirror; trailing PE raw file is the DQYDJ source page.
