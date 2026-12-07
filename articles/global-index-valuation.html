@@ -108,7 +108,7 @@
  <div class="section-head"><h2>模块一｜历史估值数据库（2006—2026）</h2><p>公开源月度自动拉取 + CSV导入；缺失数据不插值</p></div>
  <div class="v2-grid">
   <div class="card">
-   <div class="panel-title">估值历史曲线</div><div class="panel-sub">按需从公开CSV拉取标普500与沪深300月度历史；也支持手动导入其他指数</div>
+   <div class="panel-title">估值历史曲线</div><div class="panel-sub">读取GitHub统一月度矩阵：A股宽基、恒生、标普500；纳斯达克100仅在取得合格历史值后显示</div>
    <div class="v2-control">
     <label>指数 <select id="historyIndex"><option value="SPX">标普500（SPX）</option></select></label>
     <label>指标 <select id="historyMetric"><option value="pe">PE-TTM</option><option value="pb">PB</option><option value="cape">Shiller CAPE</option><option value="ey">盈利收益率</option><option value="dividend">股息率</option></select></label>
@@ -131,7 +131,7 @@
  </div>
  <div class="card" style="margin-top:14px">
   <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-   <div><div class="panel-title">历史数据库｜原始样本与质量检查</div><div class="panel-sub">公开数据由Shiller衍生月度序列与沪深300估值数据组成；来源与覆盖缺口逐项披露</div></div>
+   <div><div class="panel-title">历史数据库｜原始样本与质量检查</div><div class="panel-sub">公开矩阵按指数/指标分组；每条记录保留实际观察日、来源和方法，缺失值不插值</div></div>
    <div class="v2-control"><button id="fetchPublicHistory" class="primary">拉取公开月度数据</button><button id="downloadHistoryTemplate">下载CSV模板</button><button id="exportHistoryBtn">导出当前历史数据</button></div>
   </div>
   <div class="v2-control">
@@ -139,9 +139,9 @@
    <button id="clearImportedHistory">清除本次导入</button>
   </div>
   <div class="audit-strip" id="historyAudit"><span class="audit-chip">内置记录：21条年度观察</span><span class="audit-chip">重复记录：0</span><span class="audit-chip">缺失值：按指标单独统计</span><span class="audit-chip">完整月度覆盖：待导入</span></div>
-  <div id="historyImportStatus" class="upload-note" style="margin-top:10px">点击“拉取公开月度数据”可从GitHub公开原始CSV读取：标普500（2006-01至2026-12，252条）与沪深300（2010-01至2026-11，203条）。也可导入其他指数CSV。数据不会上传到服务器。</div>
-  <div class="source" style="margin-top:10px"><div><strong>公开原始CSV｜标普500</strong><small>Shiller月频历史：1871年至今；本系统筛选2006—2026，PE由价格/TTM盈利计算，CAPE沿用PE10列</small></div><a href="https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv" target="_blank" rel="noopener">打开原始CSV ↗</a></div>
-  <div class="source"><div><strong>公开原始CSV｜沪深300</strong><small>日频价格与可得PE/PB；本系统提取每月最后一条PE/PB非空观察</small></div><a href="https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv" target="_blank" rel="noopener">打开原始CSV ↗</a></div>
+  <div id="historyImportStatus" class="upload-note" style="margin-top:10px">点击“拉取公开月度数据”从本仓库读取统一月度估值矩阵。系统按指数/指标聚合PE、PB、CAPE；源日期、口径与缺失值保留。数据只在当前浏览器会话使用，不上传到服务器。</div>
+  <div class="source" style="margin-top:10px"><div><strong>本仓库统一估值矩阵</strong><small>月频长表；每行保留指数、指标、观测日期、来源、方法及原始文件SHA256</small></div><a href="https://raw.githubusercontent.com/yuweijia1992/demo/main/data/index-valuation/valuation-monthly-partial.csv" target="_blank" rel="noopener">打开月度矩阵CSV ↗</a></div>
+  <div class="source"><div><strong>原始来源与审计</strong><small>完整覆盖、授权限制、缺失月份和SHA256请查看数据审计文件</small></div><a href="https://github.com/yuweijia1992/demo/tree/main/data/index-valuation" target="_blank" rel="noopener">打开GitHub数据目录 ↗</a></div>
   <div class="table-wrap" style="margin-top:12px"><table class="data-table"><thead><tr><th>日期</th><th>指数</th><th>PE</th><th>PB</th><th>CAPE</th><th>盈利收益率</th><th>股息率</th><th>来源</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
  </div>
 <div class="card" style="margin-top:14px">
@@ -320,7 +320,7 @@ function numOrNull(v){if(v==null||String(v).trim()==='')return null;let n=Number
 function parseHistoryCsv(text){let arr=csvParse(text);if(arr.length<2)throw new Error('CSV没有数据行');let heads=arr[0].map(x=>x.trim().toLowerCase().replace(/[\s\-]+/g,'_'));const aliases={date:['date','month','period','observation_date'],index:['index','ticker','symbol','benchmark'],pe:['pe','pe_ttm','p_e','price_earnings','pe_ratio'],pb:['pb','pb_mrq','p_b','price_book','pb_ratio'],cape:['cape','pe10','shiller_cape'],forward_pe:['forward_pe','fwd_pe','forwardpe'],ey:['ey','earnings_yield','earningsyield'],dividend:['dividend','dividend_yield','dividendyield'],earnings_growth:['earnings_growth','eps_growth','eps_yoy'],roe:['roe','return_on_equity'],source:['source','provider']};let ix={};for(let k in aliases)ix[k]=heads.findIndex(h=>aliases[k].includes(h));if(ix.date<0)throw new Error('缺少date/month日期列');const spPrice=heads.indexOf('sp500'),spEarn=heads.indexOf('earnings'),spDiv=heads.indexOf('dividend'),isShiller=spPrice>=0&&spEarn>=0,isCsi=heads.includes('pe_ttm')&&heads.includes('pb')&&heads.includes('close');let result=[];for(let i=1;i<arr.length;i++){let a=arr[i],date=(a[ix.date]||'').trim(),index=ix.index>=0?(a[ix.index]||'SPX').trim().toUpperCase():(isCsi?'CSI300':'SPX');if(!/^\d{4}[-/]\d{1,2}([-/]\d{1,2})?$/.test(date))continue;let d=date.replaceAll('/','-');if(/^\d{4}-\d{1,2}$/.test(d))d+='-01';let r={date:d,index,source:ix.source>=0?(a[ix.source]||'user-import'):(isShiller?'Shiller raw monthly CSV':isCsi?'CSI300 raw daily CSV':'user-import')};for(let k of ['pe','pb','cape','forward_pe','ey','dividend','earnings_growth','roe'])r[k]=ix[k]>=0?numOrNull(a[ix[k]]):null;if(isShiller){let price=numOrNull(a[spPrice]),earn=numOrNull(a[spEarn]),div=spDiv>=0?numOrNull(a[spDiv]):null;if(r.pe==null&&price!=null&&earn!=null&&earn>0)r.pe=price/earn;if(r.cape==null&&heads.includes('pe10'))r.cape=numOrNull(a[heads.indexOf('pe10')]);if(r.ey==null&&r.pe!=null)r.ey=100/r.pe;if(r.dividend==null&&price!=null&&div!=null)r.dividend=100*div/price;}result.push(r)}return result}
 function historyIndexOptions(){let sel=$('historyIndex');let current=sel.value||'SPX',ids=[...new Set(histRecords().map(x=>x.index))].sort();sel.innerHTML=ids.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(ids.includes(current))sel.value=current}
 function renderHistory(){if(!$('historyChart'))return;historyIndexOptions();let id=$('historyIndex').value||'SPX',metric=$('historyMetric').value||'pe',win=$('historyWindow').value||'10';let all=histRecords().filter(r=>r.index===id).filter(r=>Number.isFinite(getMetricVal(r,metric))).sort((a,b)=>a.date.localeCompare(b.date));let latest=all[all.length-1],current=latest?getMetricVal(latest,metric):null;let monthly=all.length>1&&((new Date(all[1].date)-new Date(all[0].date))/(86400000))<60;let start=null;if(win!=='all'&&latest){start=new Date(latest.date);start.setMonth(start.getMonth()-Number(win)*12);}
- let scope=all.filter(r=>!start||new Date(r.date)>=start);let values=scope.map(r=>getMetricVal(r,metric));let pct=percentileOf(values,current);let req=monthly?({3:37,5:61,10:121,15:181}[win]||1):({3:3,5:5,10:10,15:15}[win]||1);let enough=scope.length>=req;let pctText=win==='all'&&id==='SPX'&&longRunRanks[metric]!=null?longRunRanks[metric]:pct;let nText=monthly?'月度样本':'年度样本代理';
+ let scope=all.filter(r=>!start||new Date(r.date)>=start);let values=scope.map(r=>getMetricVal(r,metric));let pct=percentileOf(values,current);let req=monthly?({3:37,5:61,10:121,15:181}[win]||1):({3:3,5:5,10:10,15:15}[win]||1);let enough=scope.length>=req;let pctText=pct;let nText=monthly?'月度样本':'年度样本代理';
  const metricName={pe:'PE-TTM',pb:'PB',cape:'Shiller CAPE',ey:'盈利收益率',dividend:'股息率'}[metric];
  $('historyChart').innerHTML=drawHistorySvg(scope,metric,metricName);
  $('historyChartCaption').textContent=`${id}｜${metricName}｜图中${scope.length}条记录（全样本${all.length}条）｜${monthly?'月度频率':'年度频率（不可冒充月度数据）'}｜窗口起点 ${scope[0]?.date||'—'}，最新观察 ${latest?latest.date:'—'}。注意区分月均值、月末值及当月未完结观察。`;
@@ -342,14 +342,57 @@ $('historyCsvFile').addEventListener('change',async e=>{let f=e.target.files?.[0
 $('clearImportedHistory').addEventListener('click',()=>{importedHistory=[];publicHistory=[];importedDuplicateCount=0;publicFetchStatus='尚未拉取公开数据';$('historyImportStatus').textContent='已清除本次导入和公开源数据，仅保留内置年度样本。';renderHistory();renderDecisionCoverage()});
 
 
-// Public monthly series: direct raw CSV sources, no API token. Fetch is user-triggered.
-const PUBLIC_CSI300_URL='https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv';
-const PUBLIC_SP500_URL='https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv';
-async function fetchText(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status} ${url}`);return await res.text();}
-function headerMap(head){return Object.fromEntries(head.map((v,i)=>[String(v).trim().toLowerCase(),i]));}
-function parsePublicSp500(text){const a=csvParse(text);if(a.length<2)throw new Error('S&P CSV无数据');const ix=headerMap(a[0]);const need=['date','sp500','dividend','earnings','consumer price index','long interest rate','pe10'];for(const k of need)if(ix[k]==null)throw new Error('S&P CSV缺少列：'+k);return a.slice(1).map(row=>{const date=(row[ix.date]||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'2006-01-01'||date>'2026-12-31')return null;const n=k=>numOrNull(row[ix[k]]),price=n('sp500'),div=n('dividend'),earn=n('earnings');const pe=price!=null&&earn!=null&&earn>0?price/earn:null;return {date,index:'SPX',pe,pb:null,cape:n('pe10'),ey:pe!=null?100/pe:null,dividend:price!=null&&div!=null?100*div/price:null,source:'Shiller monthly data via datasets/s-and-p-500 (monthly-average index; PE=price/earnings)'};}).filter(Boolean);}
-function parsePublicCsi300(text){const a=csvParse(text);if(a.length<2)throw new Error('CSI300 CSV无数据');const ix=headerMap(a[0]);for(const k of ['date','close','pe_ttm','pb'])if(ix[k]==null)throw new Error('CSI300 CSV缺少列：'+k);const byMonth=new Map();for(const row of a.slice(1)){const date=(row[ix.date]||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;const pe=numOrNull(row[ix.pe_ttm]),pb=numOrNull(row[ix.pb]);if(pe==null||pb==null)continue;const rec={date,index:'CSI300',pe,pb,cape:null,ey:100/pe,dividend:null,source:'CSI300 daily source; monthly last non-null PE/PB observation'};byMonth.set(date.slice(0,7),rec);}return [...byMonth.values()].sort((x,y)=>x.date.localeCompare(y.date));}
-$('fetchPublicHistory').addEventListener('click',async()=>{const btn=$('fetchPublicHistory');btn.disabled=true;btn.textContent='正在拉取…';$('historyImportStatus').textContent='正在读取两份公开CSV。若浏览器阻止跨域访问，可使用下方原始源链接下载后手动导入。';try{const [sp,csi]=await Promise.all([fetchText(PUBLIC_SP500_URL),fetchText(PUBLIC_CSI300_URL)]);const spRows=parsePublicSp500(sp),csiRows=parsePublicCsi300(csi);publicHistory=[...spRows,...csiRows];publicFetchStatus=`公开源加载成功：S&P ${spRows.length}条，CSI300 ${csiRows.length}条`;$('historyImportStatus').textContent=publicFetchStatus+'。S&P数据为月均指数点位；最近若干月EPS/股息缺失时PE/股息率保持空值。CSI300为月末可得估值快照，最后一个月可能尚未结束。';renderHistory();renderDecisionCoverage();}catch(e){publicFetchStatus='拉取失败：'+e.message;$('historyImportStatus').textContent=publicFetchStatus+'。请改用原始源下载CSV，再通过“导入历史CSV”载入。';}finally{btn.disabled=false;btn.textContent='重新拉取公开月度数据';}});
+// Public monthly valuation matrix: fetch the committed, audited long-form CSV.
+const PUBLIC_VALUATION_MATRIX_URL='https://raw.githubusercontent.com/yuweijia1992/demo/main/data/index-valuation/valuation-monthly-partial.csv';
+async function fetchText(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status+' '+url);return await res.text();}
+function parseUnifiedValuationMatrix(text){
+ const a=csvParse(text.replace(/^\uFEFF/,''));
+ if(a.length<2)throw new Error('统一估值矩阵没有数据行');
+ const ix=Object.fromEntries(a[0].map((v,i)=>[String(v).trim().toLowerCase(),i]));
+ for(const k of ['date','asset','metric','value'])if(ix[k]==null)throw new Error('估值矩阵缺少字段：'+k);
+ const indexMap={'SSE 50':'000016','CSI 300':'000300','CSI 500':'000905','CSI 1000':'000852','Hang Seng':'HSI','NASDAQ 100':'NDX','S&P 500':'SPX'};
+ const metricMap={PE_TTM:'pe',PB:'pb',CAPE:'cape',EARNINGS_YIELD:'ey',DIVIDEND_YIELD:'dividend'};
+ const grouped=new Map();
+ for(const row of a.slice(1)){
+  const asset=(row[ix.asset]||'').trim(),index=indexMap[asset],metric=(row[ix.metric]||'').trim().toUpperCase(),field=metricMap[metric],value=numOrNull(row[ix.value]);
+  if(!index||!field||value==null)continue;
+  const observed=ix.observed_date!=null?(row[ix.observed_date]||'').trim():'';
+  const month=(row[ix.date]||'').trim();
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(observed)?observed:(/^\d{4}-\d{2}$/.test(month)?month+'-01':month);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+  const key=index+'|'+date;
+  if(!grouped.has(key))grouped.set(key,{date,index,pe:null,pb:null,cape:null,ey:null,dividend:null,source:[]});
+  const rec=grouped.get(key);rec[field]=value;
+  if(ix.source!=null&&row[ix.source])rec.source.push(row[ix.source]);
+  if(field==='pe')rec.ey=100/value;
+ }
+ return [...grouped.values()].map(r=>({...r,source:[...new Set(r.source)].join(' / ')})).sort((x,y)=>x.date.localeCompare(y.date));
+}
+function historyIndexOptions(){
+ let sel=$('historyIndex'),current=sel.value||'SPX',ids=[...new Set(histRecords().map(x=>x.index))].sort();
+ const labels={'000016':'上证50','000300':'沪深300','000905':'中证500','000852':'中证1000','HSI':'恒生指数','NDX':'纳斯达克100','SPX':'标普500'};
+ sel.innerHTML=ids.map(x=>'<option value="'+esc(x)+'">'+esc((labels[x]||x)+'（'+x+'）')+'</option>').join('');
+ if(ids.includes(current))sel.value=current;
+}
+$('fetchPublicHistory').addEventListener('click',async()=>{
+ const btn=$('fetchPublicHistory');btn.disabled=true;btn.textContent='正在拉取…';
+ $('historyImportStatus').textContent='正在读取GitHub统一月度估值矩阵；加载完成后显示实际取得的指数与有效样本数。';
+ try{
+  const text=await fetchText(PUBLIC_VALUATION_MATRIX_URL);
+  const rows=parseUnifiedValuationMatrix(text);
+  if(rows.length<2)throw new Error('矩阵中没有可识别的指数估值记录');
+  publicHistory=rows;
+  const summary={};for(const r of rows)summary[r.index]=(summary[r.index]||0)+1;
+  const desc=Object.entries(summary).map(([k,v])=>k+': '+v+'条').join('；');
+  publicFetchStatus='GitHub估值矩阵加载成功：'+rows.length+'条（'+desc+'）';
+  $('historyImportStatus').textContent=publicFetchStatus+'。月频日期保留上游实际观察日；缺失PE/PB/CAPE不填补。纳指只有离散快照时不会被误算成连续月度历史。';
+  renderHistory();renderDecisionCoverage();
+ }catch(e){
+  publicFetchStatus='拉取失败：'+e.message;
+  $('historyImportStatus').textContent=publicFetchStatus+'。可从GitHub数据目录下载valuation-monthly-partial.csv后通过“导入历史CSV”载入。';
+ }finally{btn.disabled=false;btn.textContent='重新读取GitHub月度矩阵';}
+});
+
 // Macro snapshot calculations. Dates intentionally remain attached to every observation.
 const macroSnapshot={us10y:5.08,real10y:2.95,hyOas:3.48,nfci:-0.407,effr:3.89,cn10y:1.558,cnM2:7.14,spForward:17.5,spEpsQ4:29.5};
 const marketMacro={A股:{status:'中性',explain:'中国10年期利率较低、M2增速放缓；尚缺社融、财政与企业盈利的完整验证。'},港股:{status:'中性偏不利',explain:'同时受中国盈利修复与美元实际利率影响；目前宏观数据不足以判定风险偏好趋势。'},美股:{status:'中性偏不利',explain:'美国长端名义/实际利率偏高，但信用利差温和、NFCI为负值，利率压力与金融条件宽松并存。'},全球:{status:'中性',explain:'美国折现率较高，中国利率较低；全球盈利、汇率与区域权重需要分区域拆分。'}};
