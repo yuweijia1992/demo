@@ -12,6 +12,7 @@ on:
       - "scripts/build_estimated_index_valuation.py"
       - "scripts/fetch_ndx_forward_pe.py"
       - "scripts/fetch_hsi_monthly_roundups.py"
+      - "scripts/fetch_sec_companyfacts_pit.py"
       - "scripts/fetch_us_pit_earnings_events.py"
       - "scripts/build_research_sha256_manifests.py"
       - "data/index-valuation/public-valuation-snapshots.csv"
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +35,7 @@ jobs:
       - name: Compile and fetch public valuation series
         run: |
           python -m pip install --disable-pip-version-check akshare pypdf
-          python -m py_compile scripts/fetch_public_index_valuations.py scripts/fetch_csi300_legu_valuation.py scripts/audit_siblis_free_tier.py scripts/build_estimated_index_valuation.py scripts/fetch_ndx_forward_pe.py scripts/fetch_us_pit_earnings_events.py scripts/fetch_hsi_monthly_roundups.py scripts/build_research_sha256_manifests.py
+          python -m py_compile scripts/fetch_public_index_valuations.py scripts/fetch_csi300_legu_valuation.py scripts/audit_siblis_free_tier.py scripts/build_estimated_index_valuation.py scripts/fetch_ndx_forward_pe.py scripts/fetch_us_pit_earnings_events.py scripts/fetch_hsi_monthly_roundups.py scripts/fetch_sec_companyfacts_pit.py scripts/build_research_sha256_manifests.py
           python scripts/audit_siblis_free_tier.py
           python scripts/fetch_public_index_valuations.py
           python scripts/fetch_csi300_legu_valuation.py
@@ -42,6 +43,7 @@ jobs:
           python scripts/fetch_us_pit_earnings_events.py || echo 'US earnings-event collector failed; see PIT audit JSON.'
           python scripts/fetch_ndx_forward_pe.py || echo 'Nasdaq-100 PE_NTM collector failed; see PIT audit JSON.'
           python scripts/fetch_hsi_monthly_roundups.py || echo 'Official HSI monthly roundup collector failed; see HSI audit JSON.'
+          python scripts/fetch_sec_companyfacts_pit.py || echo 'SEC Company Facts collector failed; see PIT audit JSON.'
           python scripts/build_research_sha256_manifests.py
       - name: Commit raw source snapshots and audit
         run: |
