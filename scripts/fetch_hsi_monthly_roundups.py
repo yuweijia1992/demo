@@ -219,6 +219,54 @@ def merge_matrix(rows):
         writer.writerows(combined)
     os.replace(tmp, MATRIX_PATH)
 
+def update_valuation_audit(combined, hsi_audit):
+    path = ROOT / "data/index-valuation/valuation-source-audit.json"
+    if not path.exists():
+        return
+    audit = json.loads(path.read_text(encoding="utf-8"))
+    groups = {}
+    for row in combined:
+        groups.setdefault((row.get("asset", ""), row.get("metric", "")), []).append(row)
+    audit.setdefault("supplemental_sources", {})["hsi_official_monthly_roundup"] = {
+        "status": hsi_audit["status"],
+        "reports_found": hsi_audit["reports_found"],
+        "reports_expected": hsi_audit["reports_expected"],
+        "rows": hsi_audit["rows"],
+        "csv_file": hsi_audit["csv_file"],
+        "csv_sha256": hsi_audit["csv_sha256"],
+        "coverage": hsi_audit["coverage"],
+        "method": hsi_audit["important_method_note"],
+        "source_page": hsi_audit["source_page"],
+    }
+    latest = audit.setdefault("latest", {})
+    for (asset, metric), items in groups.items():
+        if asset not in {spec[0] for spec in INDEX_SPECS}:
+            continue
+        items.sort(key=lambda x: (x.get("date", ""), x.get("observed_date", "")))
+        row = items[-1]
+        latest[f"{asset}|{metric}"] = {
+            "date": row.get("date"), "observed_date": row.get("observed_date"),
+            "value": row.get("value"), "source": row.get("source"),
+            "source_url": row.get("source_url"),
+            "raw_file_sha256": row.get("raw_file_sha256"),
+            "metric_definition": "PE_REPORTED is the provider's published PE Ratio (Times), not assumed to be PE-TTM."
+                if metric == "PE_REPORTED" else "Dividend yield as reported by official monthly PDF.",
+        }
+    audit["coverage"]["assets_metrics"] = len(groups)
+    audit["coverage"]["observations"] = len(combined)
+    audit["coverage"]["start"] = min((r.get("date", "") for r in combined), default=None)
+    audit["coverage"]["end"] = max((r.get("date", "") for r in combined), default=None)
+    missing = set(audit.get("missing_index_metrics", []))
+    for asset in ("Hang Seng TECH", "Hang Seng China Enterprises"):
+        missing.add(f"{asset}|PE_TTM")
+        missing.add(f"{asset}|PB")
+    audit["missing_index_metrics"] = sorted(missing)
+    audit.setdefault("limitations", []).append(
+        "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
+    )
+    audit["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     previous = {}
@@ -253,19 +301,23 @@ def main():
             rows.extend(report.get("rows", []))
     rows.sort(key=lambda x: (x["asset"], x["metric"], x["date"]))
     # Add the PDF hash to each row for traceability.
+    report_by_url = {
+        r.get("source_url"): r for r in reports.values() if r.get("source_url")
+    }
     for row in rows:
-        report = reports[row["date"]] if row["date"] in reports else next(
-            (r for r in reports.values() if r.get("source_url") == row.get("source_url")), {}
-        )
+        report = report_by_url.get(row.get("source_url"), {})
         row["pdf_sha256"] = report.get("pdf_sha256", "")
 
     csv_hash = write_values_csv(rows)
     by_asset = {}
+    asof_start_month = "2020-06"  # first observed month-end is in the July 2020 report
+    asof_end_month = (datetime.strptime(END_MONTH, "%Y-%m") - __import__("datetime").timedelta(days=1)).strftime("%Y-%m")
+    expected_asof_months = list(months_between(asof_start_month, asof_end_month))
     for asset, _ in INDEX_SPECS:
         asset_rows = [r for r in rows if r["asset"] == asset and r["metric"] == "PE_REPORTED"]
         months = sorted(set(r["date"] for r in asset_rows))
         gaps = []
-        for m in all_months:
+        for m in expected_asof_months:
             if m not in months:
                 gaps.append(m)
         by_asset[asset] = {
@@ -282,7 +334,8 @@ def main():
         "source": "Hang Seng Indexes Monthly Roundup official PDF",
         "source_page": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
         "status": "OK" if successful == len(all_months) and successful else ("PARTIAL_GAPS" if successful else "ERROR"),
-        "start_month": START_MONTH, "end_month": END_MONTH,
+        "report_start_month": START_MONTH, "report_end_month": END_MONTH,
+        "expected_asof_start_month": asof_start_month, "expected_asof_end_month": asof_end_month,
         "candidate_rule": "Monthly PDF URL uses YYYYMMDDT000000.pdf; each month probes day 1 through day 10. A row is admitted only if the PDF contains an explicit as-of date and parseable index table row.",
         "metrics": ["PE_REPORTED", "DIVIDEND_YIELD"],
         "important_method_note": "Official report labels the metric PE Ratio (Times), not PE-TTM. Values remain PE_REPORTED and are not mixed with TTM or forward PE series.",
@@ -292,7 +345,8 @@ def main():
         "coverage": by_asset, "reports": reports,
     }
     AUDIT_PATH.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
-    merge_matrix(rows)
+    combined = merge_matrix(rows)
+    update_valuation_audit(combined, audit)
     print(json.dumps({k: v for k, v in audit.items() if k != "reports"}, ensure_ascii=False, indent=2))
     if not rows:
         raise RuntimeError("No official Hang Seng monthly roundup valuation observations were parsed")
