@@ -124,55 +124,53 @@ def main():
         fieldnames, rows, comments, delimiter = parse_source(raw)
         audit["delimiter"] = repr(delimiter)
         accessions = [r.get("accession", "").strip() for r in rows]
-        groups = {}
+        accession_groups = {}
+        issuer_event_keys = set()
+        accession_url_mismatches = []
         for row in rows:
             accession = row.get("accession", "").strip()
-            groups.setdefault(accession, []).append(row)
-        duplicate_groups = {k: v for k, v in groups.items() if len(v) > 1}
-        exact_duplicate_rows = 0
-        conflicting_accessions = []
-        for accession, group in duplicate_groups.items():
-            variants = {}
-            for row in group:
-                fingerprint = tuple((field, str(row.get(field, "")).strip()) for field in fieldnames)
-                variants[fingerprint] = row
-            if len(variants) == 1:
-                exact_duplicate_rows += len(group) - 1
-            else:
-                conflicting_accessions.append({
-                    "accession": accession,
-                    "rows": len(group),
-                    "distinct_variants": len(variants),
-                    "examples": [
-                        {k: row.get(k, "") for k in ("cik", "ticker", "company", "announcement_date",
-                         "filing_date", "form", "form_items", "date_uncertain", "time_et", "session", "sec_url")}
-                        for row in list(variants.values())[:4]
-                    ],
+            cik = row.get("cik", "").strip().zfill(10)
+            accession_groups.setdefault(accession, set()).add(cik)
+            issuer_event_keys.add((cik, accession))
+            sec_url = row.get("sec_url", "").strip()
+            if accession and sec_url and accession.lower() not in sec_url.lower():
+                accession_url_mismatches.append({
+                    "cik": cik, "ticker": row.get("ticker", ""),
+                    "accession": accession, "sec_url": sec_url,
                 })
+        multi_cik_accessions = {
+            accession: sorted(ciks) for accession, ciks in accession_groups.items()
+            if len(ciks) > 1
+        }
         audit["duplicate_qa"] = {
             "source_rows": len(rows),
-            "unique_accessions": len(groups),
-            "duplicate_accession_groups": len(duplicate_groups),
-            "exact_duplicate_rows": exact_duplicate_rows,
-            "conflicting_accession_groups": len(conflicting_accessions),
-            "conflicting_examples": conflicting_accessions[:12],
+            "unique_accessions": len(accession_groups),
+            "unique_cik_accession_keys": len(issuer_event_keys),
+            "multi_cik_accession_groups": len(multi_cik_accessions),
+            "multi_cik_accession_examples": [
+                {"accession": acc, "ciks": ciks}
+                for acc, ciks in list(multi_cik_accessions.items())[:12]
+            ],
+            "accession_url_mismatch_rows": len(accession_url_mismatches),
+            "accession_url_mismatch_examples": accession_url_mismatches[:12],
+            "deduplicated_rows": 0,
+            "key_definition": "CIK + accession; raw issuer rows are preserved because an accession may be associated with more than one issuer in the publisher dataset.",
         }
-        if conflicting_accessions:
-            raise RuntimeError(
-                f"{len(conflicting_accessions)} accession groups have non-identical rows; "
-                f"sample={conflicting_accessions[:3]}"
-            )
-        if exact_duplicate_rows:
+        # The source may map a single filing accession to more than one CIK.
+        # Retain all issuer rows and use the composite CIK/accession event key.
+        # Repeated composite keys are the actual duplicate condition.
+        if len(issuer_event_keys) != len(rows):
             seen = set()
-            deduped = []
+            repeats = []
             for row in rows:
-                fingerprint = tuple((field, str(row.get(field, "")).strip()) for field in fieldnames)
-                if fingerprint not in seen:
-                    seen.add(fingerprint)
-                    deduped.append(row)
-            rows = deduped
-        accessions = [r.get("accession", "").strip() for r in rows]
-        unique_accessions = len(set(accessions))
+                key = (row.get("cik", "").strip().zfill(10), row.get("accession", "").strip())
+                if key in seen and len(repeats) < 12:
+                    repeats.append({"cik": key[0], "accession": key[1], "ticker": row.get("ticker", "")})
+                seen.add(key)
+            raise RuntimeError(
+                f"Repeated CIK+accession event keys: rows={len(rows)}, unique={len(issuer_event_keys)}, sample={repeats}"
+            )
+        unique_accessions = len(accession_groups)
         dates = []
         ciks = set()
         uncertain = 0
@@ -187,12 +185,13 @@ def main():
         if min(dates) > "2003-05-01":
             raise RuntimeError(f"Unexpectedly short event coverage: earliest={min(dates)}")
         # Save exact source bytes and a normalized compressed copy, deterministically.
-        output_fields = list(fieldnames) + EXTRA
+        output_fields = ["event_id"] + list(fieldnames) + EXTRA
         output = io.StringIO(newline="")
         writer = csv.DictWriter(output, fieldnames=output_fields, extrasaction="ignore")
         writer.writeheader()
         for row in rows:
             enriched = dict(row)
+            enriched["event_id"] = row.get("cik", "").strip().zfill(10) + "|" + row.get("accession", "").strip()
             enriched.update({
                 "source_name": "Quant500 SEC 8-K Item 2.02 earnings announcement ledger",
                 "source_license": "CC0 1.0",
@@ -204,6 +203,7 @@ def main():
         audit.update({
             "status": "OK",
             "rows": len(rows), "unique_accessions": unique_accessions,
+            "unique_cik_accession_events": len(issuer_event_keys),
             "unique_ciks": len(ciks), "first_announcement_date": min(dates),
             "last_announcement_date": max(dates),
             "uncertain_announcement_dates": uncertain,
