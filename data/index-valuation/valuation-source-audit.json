@@ -1,12 +1,12 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-07T07:40:08+00:00",
+  "generated_at": "2026-12-07T08:34:49+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
-    "assets_metrics": 11,
-    "observations": 2568,
-    "start": "2005-01",
+    "assets_metrics": 12,
+    "observations": 2855,
+    "start": "2001-04",
     "end": "2026-11"
   },
   "sources": {
@@ -154,6 +154,13 @@
       "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
       "source_url": "https://legulegu.com/stockdata/shanghaiPE",
       "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b"
+    },
+    "NASDAQ 100|PE_NTM": {
+      "date": "2026-08",
+      "value": "22.37",
+      "source": "History of Market via charts.allofthesewords.com (CC BY 4.0)",
+      "source_url": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
+      "raw_file_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d"
     }
   },
   "errors": {},
@@ -179,10 +186,11 @@
     "Nasdaq-100 continuous monthly PE/PB remains unavailable in the public non-commercial free tier; nine Siblis month-end snapshots are not interpolated or included in rolling percentiles.",
     "S&P 500 CAPE uses the Robert Shiller monthly CSV fallback when Multpl is unavailable; CAPE remains separate from trailing PE.",
     "S&P 500 PB lacks a verified continuous monthly source and stays missing.",
-    "Only completed calendar months are included; there is no interpolation, forward filling or extrapolation."
+    "Only completed calendar months are included; there is no interpolation, forward filling or extrapolation.",
+    "NASDAQ 100 PE_NTM is a distinct weekly blended-forward consensus source, monthly sampled; it is not PE_TTM. Missing months are not filled, and the historical upstream terminal vendor is unidentified."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-07T07:39:40+00:00",
+    "generated_at": "2026-12-07T08:34:07+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
@@ -352,5 +360,19 @@
     },
     "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
   },
-  "expected_index_metrics": 15
+  "expected_index_metrics": 15,
+  "supplemental_sources": {
+    "ndx_pe_ntm": {
+      "status": "OK",
+      "source": "History of Market via charts.allofthesewords.com (CC BY 4.0)",
+      "license": "CC BY 4.0",
+      "frequency": "weekly_sampled_monthly",
+      "rows": 287,
+      "first_month": "2001-04",
+      "last_month": "2026-08",
+      "raw_file": "data/index-pit/ndx/forward-pe-weekly-source.json.gz",
+      "raw_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d",
+      "method": "12-month blended-forward consensus P/E; weekly terminal series; last observed weekly point per completed month; daily estimates excluded."
+    }
+  }
 }
