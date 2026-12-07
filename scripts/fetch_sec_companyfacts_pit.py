@@ -18,6 +18,7 @@ import os
 import random
 import tempfile
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,9 @@ META_PATH = OUT / "companyfacts-source-metadata.json"
 SEC_BASE = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 USER_AGENT = "InvestmentLabResearch/1.0 (public research dataset; https://github.com/yuweijia1992/demo)"
 MAX_WORKERS = 4
+_REQUEST_LOCK = threading.Lock()
+_LAST_REQUEST_MONO = 0.0
+SEC_MIN_INTERVAL_SECONDS = 0.13
 CONCEPTS = {
     "Revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues",
                 "SalesRevenueNet", "SalesRevenueGoodsNet", "SalesRevenueServicesNet"],
@@ -55,7 +59,7 @@ FIELDS = [
     "cik", "security_ticker_as_published", "company_name_as_published",
     "metric", "taxonomy", "concept", "value", "unit",
     "report_period_start", "report_period_end", "fiscal_year", "fiscal_period",
-    "announcement_date", "available_at_date", "availability_precision",
+    "announcement_date", "announcement_time_local", "announcement_session", "announcement_date_uncertain", "announcement_event_form", "announcement_event_url", "available_at_date", "availability_precision",
     "filing_date", "accession_id", "form_type", "frame",
     "filing_url", "source_url", "source_sha256", "qa_flags",
 ]
@@ -77,12 +81,14 @@ def write_atomic(path: Path, data: bytes):
 def load_issuers():
     if not EVENTS.exists():
         raise RuntimeError("Earnings announcement event ledger is missing")
+    issuers = {}
+    event_map = {}
     with gzip.open(EVENTS, "rt", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        issuers = {}
         for row in reader:
             cik = str(row.get("cik", "")).strip().zfill(10)
-            if not cik.strip("0"):
+            accession = str(row.get("accession", "")).strip()
+            if not cik.strip("0") or not accession:
                 continue
             item = issuers.setdefault(cik, {
                 "cik": cik, "tickers": set(), "companies": set(),
@@ -96,9 +102,26 @@ def load_issuers():
             if d:
                 item["first_event"] = min(item["first_event"], d) if item["first_event"] else d
                 item["last_event"] = max(item["last_event"], d) if item["last_event"] else d
-    return issuers
+            event_map[(cik, accession)] = {
+                "announcement_date": row.get("announcement_date", ""),
+                "announcement_time_local": row.get("time_et", ""),
+                "announcement_session": row.get("session", ""),
+                "announcement_date_uncertain": row.get("date_uncertain", ""),
+                "announcement_event_form": row.get("form", ""),
+                "announcement_event_url": row.get("sec_url", ""),
+            }
+    return issuers, event_map
 
 def fetch_companyfacts(cik):
+    global _LAST_REQUEST_MONO
+    # SEC fair-access policy caps a client at 10 requests/second. Keep a
+    # global throttle across the worker pool to stay below that limit.
+    with _REQUEST_LOCK:
+        now = time.monotonic()
+        wait = SEC_MIN_INTERVAL_SECONDS - (now - _LAST_REQUEST_MONO)
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_REQUEST_MONO = time.monotonic()
     url = SEC_BASE.format(cik=cik)
     req = Request(url, headers={
         "User-Agent": USER_AGENT,
@@ -120,7 +143,7 @@ def fetch_companyfacts(cik):
         time.sleep(min(12, (2 ** attempt) + random.random()))
     return cik, url, None, None, last_error
 
-def extract_facts(cik, issuer, url, raw, payload):
+def extract_facts(cik, issuer, event_map, url, raw, payload):
     facts = payload.get("facts", {}).get("us-gaap", {})
     reverse = {}
     for metric, concepts in CONCEPTS.items():
@@ -161,6 +184,7 @@ def extract_facts(cik, issuer, url, raw, payload):
                     qa.append("INSTANT_FACT_OR_MISSING_START")
                 if form not in {"10-K", "10-Q", "20-F", "40-F", "6-K"}:
                     qa.append("NON_STANDARD_PERIOD_FORM")
+                event = event_map.get((cik, accn), {})
                 rows.append({
                     "cik": cik,
                     "security_ticker_as_published": ";".join(sorted(issuer["tickers"])),
@@ -169,7 +193,13 @@ def extract_facts(cik, issuer, url, raw, payload):
                     "value": format(value, ".12g"), "unit": unit,
                     "report_period_start": start, "report_period_end": end,
                     "fiscal_year": obs.get("fy", ""), "fiscal_period": obs.get("fp", ""),
-                    "announcement_date": "", "available_at_date": filed,
+                    "announcement_date": event.get("announcement_date", ""),
+                    "announcement_time_local": event.get("announcement_time_local", ""),
+                    "announcement_session": event.get("announcement_session", ""),
+                    "announcement_date_uncertain": event.get("announcement_date_uncertain", ""),
+                    "announcement_event_form": event.get("announcement_event_form", ""),
+                    "announcement_event_url": event.get("announcement_event_url", ""),
+                    "available_at_date": filed,
                     "availability_precision": "date_only_SEC_filed; release time not verified",
                     "filing_date": filed, "accession_id": accn, "form_type": form,
                     "frame": obs.get("frame", ""), "filing_url": filing_url,
@@ -181,7 +211,7 @@ def extract_facts(cik, issuer, url, raw, payload):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc)
-    issuers = load_issuers()
+    issuers, event_map = load_issuers()
     results, errors = {}, {}
     rows, metadata = [], []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -197,7 +227,7 @@ def main():
             if error or raw is None:
                 errors[cik] = error or "No source response"
                 continue
-            issuer_rows, tags = extract_facts(cik, issuers[cik], url, raw, payload)
+            issuer_rows, tags = extract_facts(cik, issuers[cik], event_map, url, raw, payload)
             rows.extend(issuer_rows)
             metadata.append({
                 "cik": cik, "name_sec": payload.get("entityName"),
@@ -233,6 +263,7 @@ def main():
         "source_docs": "https://www.sec.gov/edgar/sec-api-documentation",
         "status": "OK" if not errors and len(results) == len(issuers) and rows else "PARTIAL" if rows else "ERROR",
         "issuer_universe_source": "Quant500 SEC 8-K earnings event ledger",
+        "event_date_join": "Where CIK+accession matches, issuer announcement date, provisional time_et/session and date_uncertain flag are joined to SEC facts. SEC filed date remains the conservative availability date; event time is not assumed verified.",
         "issuers_requested": len(issuers), "issuers_fetched": len(results),
         "issuers_with_errors": len(errors), "facts_rows": len(rows),
         "unique_pit_fact_keys": len(set(keys)), "duplicate_pit_fact_keys": duplicate_count,
