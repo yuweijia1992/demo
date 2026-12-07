@@ -103,7 +103,6 @@ def fetch_companyfacts(cik):
     req = Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "application/json",
-        "Accept-Encoding": "gzip, deflate",
     })
     last_error = None
     for attempt in range(5):
