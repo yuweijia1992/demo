@@ -44,28 +44,61 @@ def atomic_write(path: Path, data: bytes) -> None:
         if os.path.exists(temp):
             os.unlink(temp)
 
+def normalize_field(name):
+    value = str(name or "").replace("\ufeff", "").strip().strip('"').strip("'").lower()
+    value = value.lstrip("#").strip().replace(" ", "_").replace("-", "_")
+    aliases = {
+        "announcementdate": "announcement_date",
+        "announcement": "announcement_date",
+        "filingdate": "filing_date",
+        "filed_date": "filing_date",
+        "accession_number": "accession",
+        "accessionnumber": "accession",
+        "sec_filing_url": "sec_url",
+        "filing_url": "sec_url",
+        "url": "sec_url",
+        "symbol": "ticker",
+        "issuer_name": "company",
+        "form_type": "form",
+    }
+    return aliases.get(value, value)
+
 def parse_source(raw: bytes):
     text = raw.decode("utf-8-sig", "replace")
     lines = text.splitlines()
     header_index = None
-    for i, line in enumerate(lines[:100]):
-        parts = next(csv.reader([line]))
-        lowered = {x.strip().lower() for x in parts}
-        if {"cik", "announcement_date", "accession", "filing_date"}.issubset(lowered):
-            header_index = i
+    delimiter = ","
+    expected = {"cik", "announcement_date", "accession", "filing_date"}
+    for i, line in enumerate(lines[:500]):
+        for candidate_delimiter in (",", ";", "\\t", "|"):
+            try:
+                parts = next(csv.reader([line], delimiter=candidate_delimiter))
+            except Exception:
+                continue
+            lowered = {normalize_field(x) for x in parts}
+            if expected.issubset(lowered):
+                header_index, delimiter = i, candidate_delimiter
+                break
+        if header_index is not None:
             break
     if header_index is None:
-        raise RuntimeError("Could not find expected CSV header (cik, announcement_date, accession, filing_date)")
-    reader = csv.DictReader(io.StringIO("\n".join(lines[header_index:])))
-    fieldnames = reader.fieldnames or []
+        preview = "\\n".join(lines[:12])[:2500]
+        raise RuntimeError("Could not find CSV header; first_lines=" + repr(preview))
+    reader = csv.DictReader(io.StringIO("\\n".join(lines[header_index:])), delimiter=delimiter)
+    original_fields = reader.fieldnames or []
+    field_map = {field: normalize_field(field) for field in original_fields if field is not None}
+    rows = []
+    for original in reader:
+        row = {field_map.get(k, normalize_field(k)): v for k, v in original.items() if k is not None}
+        rows.append(row)
+    fieldnames = list(dict.fromkeys(field_map.values()))
     required = {"cik", "ticker", "company", "announcement_date", "filing_date", "accession", "form", "sec_url"}
     missing = sorted(required - set(fieldnames))
     if missing:
-        raise RuntimeError(f"Source schema missing required fields: {missing}; actual={fieldnames}")
-    rows = list(reader)
+        raise RuntimeError(f"Source schema missing required fields: {missing}; actual={fieldnames}; preview=" + repr(lines[:8]))
     if len(rows) < 30000:
         raise RuntimeError(f"Source appears truncated: only {len(rows)} data rows")
-    return fieldnames, rows, lines[:header_index]
+    return fieldnames, rows, lines[:header_index], delimiter
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
@@ -83,7 +116,13 @@ def main():
             raw = response.read()
         if len(raw) < 2_000_000:
             raise RuntimeError(f"Source payload too small to be complete: {len(raw)} bytes")
-        fieldnames, rows, comments = parse_source(raw)
+        source_hash = sha256(raw)
+        raw_gz = gzip.compress(raw, compresslevel=9, mtime=0)
+        atomic_write(ROOT / RAW_REL, raw_gz)
+        audit["source_sha256"] = source_hash
+        audit["raw_file"] = RAW_REL
+        fieldnames, rows, comments, delimiter = parse_source(raw)
+        audit["delimiter"] = repr(delimiter)
         accessions = [r.get("accession", "").strip() for r in rows]
         unique_accessions = len(set(accessions))
         if unique_accessions != len(accessions):
@@ -102,9 +141,6 @@ def main():
         if min(dates) > "2003-05-01":
             raise RuntimeError(f"Unexpectedly short event coverage: earliest={min(dates)}")
         # Save exact source bytes and a normalized compressed copy, deterministically.
-        source_hash = sha256(raw)
-        raw_gz = gzip.compress(raw, compresslevel=9, mtime=0)
-        atomic_write(ROOT / RAW_REL, raw_gz)
         output_fields = list(fieldnames) + EXTRA
         output = io.StringIO(newline="")
         writer = csv.DictWriter(output, fieldnames=output_fields, extrasaction="ignore")
