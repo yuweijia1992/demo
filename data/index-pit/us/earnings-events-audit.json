@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:37:58+00:00",
+  "generated_at": "2026-12-07T08:42:07+00:00",
   "source_url": "https://quant500.com/api/descarga/anuncios.csv",
   "source_page": "https://quant500.com/data",
   "publisher_license": "CC0 1.0",
@@ -7,5 +7,410 @@
   "source_sha256": "47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955",
   "raw_file": "data/index-pit/us/raw/quant500_earnings_announcements.csv.gz",
   "delimiter": "','",
-  "error": "RuntimeError: Duplicate accession numbers: rows=65716, unique=65605"
+  "duplicate_qa": {
+    "source_rows": 65716,
+    "unique_accessions": 65605,
+    "duplicate_accession_groups": 111,
+    "exact_duplicate_rows": 0,
+    "conflicting_accession_groups": 111,
+    "conflicting_examples": [
+      {
+        "accession": "0000950103-17-007313",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2017-07-28",
+            "filing_date": "2017-07-28",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "17:30",
+            "session": "after_close",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000095010317007313/0000950103-17-007313-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2017-07-28",
+            "filing_date": "2017-07-28",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "17:30",
+            "session": "after_close",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000095010317007313/0000950103-17-007313-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0000808362-17-000032",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2017-07-28",
+            "filing_date": "2017-07-28",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:59",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000080836217000032/0000808362-17-000032-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2017-07-28",
+            "filing_date": "2017-07-28",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:59",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000080836217000032/0000808362-17-000032-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-17-000095",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2017-10-20",
+            "filing_date": "2017-10-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:07",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160517000095/0001701605-17-000095-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2017-10-20",
+            "filing_date": "2017-10-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:07",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160517000095/0001701605-17-000095-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-18-000009",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2018-01-24",
+            "filing_date": "2018-01-24",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:58",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160518000009/0001701605-18-000009-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2018-01-24",
+            "filing_date": "2018-01-24",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:58",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160518000009/0001701605-18-000009-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-18-000042",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2018-04-20",
+            "filing_date": "2018-04-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:12",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160518000042/0001701605-18-000042-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2018-04-20",
+            "filing_date": "2018-04-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:12",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160518000042/0001701605-18-000042-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-18-000078",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2018-07-20",
+            "filing_date": "2018-07-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:49",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160518000078/0001701605-18-000078-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2018-07-20",
+            "filing_date": "2018-07-20",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:49",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160518000078/0001701605-18-000078-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-18-000098",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2018-10-30",
+            "filing_date": "2018-10-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:54",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160518000098/0001701605-18-000098-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2018-10-30",
+            "filing_date": "2018-10-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:54",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160518000098/0001701605-18-000098-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-19-000015",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2019-01-31",
+            "filing_date": "2019-01-31",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:47",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160519000015/0001701605-19-000015-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2019-01-31",
+            "filing_date": "2019-01-31",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:47",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160519000015/0001701605-19-000015-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-19-000035",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2019-04-30",
+            "filing_date": "2019-04-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:50",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160519000035/0001701605-19-000035-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2019-04-30",
+            "filing_date": "2019-04-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:50",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160519000035/0001701605-19-000035-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-19-000055",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2019-07-31",
+            "filing_date": "2019-07-31",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:49",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160519000055/0001701605-19-000055-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2019-07-31",
+            "filing_date": "2019-07-31",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:49",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160519000055/0001701605-19-000055-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-19-000087",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2019-10-30",
+            "filing_date": "2019-10-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:48",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160519000087/0001701605-19-000087-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2019-10-30",
+            "filing_date": "2019-10-30",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "06:48",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160519000087/0001701605-19-000087-index.htm"
+          }
+        ]
+      },
+      {
+        "accession": "0001701605-20-000004",
+        "rows": 2,
+        "distinct_variants": 2,
+        "examples": [
+          {
+            "cik": "0000808362",
+            "ticker": "BHI",
+            "company": "Baker Hughes Holdings LLC",
+            "announcement_date": "2020-01-22",
+            "filing_date": "2020-01-22",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:05",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/808362/000170160520000004/0001701605-20-000004-index.htm"
+          },
+          {
+            "cik": "0001701605",
+            "ticker": "BKR",
+            "company": "Baker Hughes Co",
+            "announcement_date": "2020-01-22",
+            "filing_date": "2020-01-22",
+            "form": "8-K",
+            "form_items": "",
+            "date_uncertain": "no",
+            "time_et": "07:05",
+            "session": "before_open",
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160520000004/0001701605-20-000004-index.htm"
+          }
+        ]
+      }
+    ]
+  },
+  "error": "RuntimeError: 111 accession groups have non-identical rows; sample=[{'accession': '0000950103-17-007313', 'rows': 2, 'distinct_variants': 2, 'examples': [{'cik': '0000808362', 'ticker': 'BHI', 'company': 'Baker Hughes Holdings LLC', 'announcement_date': '2017-07-28', 'filing_date': '2017-07-28', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '17:30', 'session': 'after_close', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/808362/000095010317007313/0000950103-17-007313-index.htm'}, {'cik': '0001701605', 'ticker': 'BKR', 'company': 'Baker Hughes Co', 'announcement_date': '2017-07-28', 'filing_date': '2017-07-28', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '17:30', 'session': 'after_close', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/1701605/000095010317007313/0000950103-17-007313-index.htm'}]}, {'accession': '0000808362-17-000032', 'rows': 2, 'distinct_variants': 2, 'examples': [{'cik': '0000808362', 'ticker': 'BHI', 'company': 'Baker Hughes Holdings LLC', 'announcement_date': '2017-07-28', 'filing_date': '2017-07-28', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '07:59', 'session': 'before_open', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/808362/000080836217000032/0000808362-17-000032-index.htm'}, {'cik': '0001701605', 'ticker': 'BKR', 'company': 'Baker Hughes Co', 'announcement_date': '2017-07-28', 'filing_date': '2017-07-28', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '07:59', 'session': 'before_open', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/1701605/000080836217000032/0000808362-17-000032-index.htm'}]}, {'accession': '0001701605-17-000095', 'rows': 2, 'distinct_variants': 2, 'examples': [{'cik': '0000808362', 'ticker': 'BHI', 'company': 'Baker Hughes Holdings LLC', 'announcement_date': '2017-10-20', 'filing_date': '2017-10-20', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '07:07', 'session': 'before_open', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/808362/000170160517000095/0001701605-17-000095-index.htm'}, {'cik': '0001701605', 'ticker': 'BKR', 'company': 'Baker Hughes Co', 'announcement_date': '2017-10-20', 'filing_date': '2017-10-20', 'form': '8-K', 'form_items': '', 'date_uncertain': 'no', 'time_et': '07:07', 'session': 'before_open', 'sec_url': 'https://www.sec.gov/Archives/edgar/data/1701605/000170160517000095/0001701605-17-000095-index.htm'}]}]"
 }
