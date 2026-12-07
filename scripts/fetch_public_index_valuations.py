@@ -248,6 +248,10 @@ def main():
         "5Y_n", "5Y_percentile", "5Y_min", "5Y_max",
         "10Y_n", "10Y_percentile", "10Y_min", "10Y_max",
     ]
+    # Preserve supplemental source-specific provenance columns already present
+    # in the shared matrix (e.g. official HSI report_date/page/PDF SHA256).
+    for extra in sorted({key for row in prior_rows for key in row if key not in columns}):
+        columns.append(extra)
     observations.sort(key=lambda row: (row["asset"], row["metric"], row["date"]))
     merged = prior_rows + [
         {key: ("" if value is None else str(value)) for key, value in row.items()
