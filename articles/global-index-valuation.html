@@ -448,6 +448,8 @@ $('decisionIndex').innerHTML=rows.map(r=>`<option value="${esc(r.name)}">${esc(r
 renderHistory();renderDecision();renderDecisionCoverage();
 
 render();
+// Load the audited GitHub monthly matrix on page entry; the button remains available for manual refresh.
+$('fetchPublicHistory').click();
 </script>
 </body>
 </html>
