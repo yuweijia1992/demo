@@ -12,14 +12,22 @@
       "access": "Public API; no API key",
       "license_or_rights": "Public government filings; verify SEC fair-access and document-specific use conditions",
       "frequency": "Updated through filing ingestion; bulk nightly",
-      "status": "COLLECTOR_ADDED_FIRST_RUN_RUNNING",
+      "status": "BLOCKED_HTTP_403",
       "limits": [
         "First bulk run across the 808 CIK event universe has not yet completed.",
         "Standard taxonomy only; company-specific custom tags and all contexts/dimensions may be absent.",
         "Filed date is date-only availability; release intraday time is not inferred.",
         "This issuer universe is not a historical index membership universe."
       ],
-      "method": "Curated US-GAAP standard facts joined to earnings announcement ledger by CIK+accession. SEC filed date remains conservative date-only availability."
+      "method": "Curated US-GAAP standard facts joined to earnings announcement ledger by CIK+accession. SEC filed date remains conservative date-only availability.",
+      "first_run_qa": {
+        "issuers_requested": 808,
+        "issuers_fetched": 0,
+        "issuers_with_errors": 808,
+        "facts_rows": 0,
+        "error": "HTTP 403 from data.sec.gov for all requested CIKs",
+        "interpretation": "Current declared User-Agent/access environment was not accepted. No financial facts admitted. A dedicated project contact email may be needed in the declared User-Agent; do not substitute an invented or personal address."
+      }
     },
     {
       "id": "quant500_earnings_events",
