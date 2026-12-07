@@ -71,7 +71,8 @@ def main():
  source_ok=bool(margin.get("source") and etf.get("source")) and all(
   x.get("source_endpoint") and x.get("source_unit")=="10k_shares" for x in er)
  chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
- calendar=sorted({d for d,k in keys if d})
+ # Use the market-wide margin calendar plus explicit unmatched dates.
+  calendar=sorted(set(md) | {str(x.get('date')) for x in margin_gaps if x.get('date')})
  official_floors=etf.get("official_data_available_from",ETF_OFFICIAL_STARTS)
  coverage={}; first_checks={}; listing_gaps={}
  for code in sorted(ETF_LISTING_DATES):
@@ -86,7 +87,7 @@ def main():
    if expected_first is None:
     expected_first=next((d for d in calendar if d>=floor),None)
    first_checks[code]={"observed_first":dates[0],"expected_first_market_day":expected_first,
-    "pass":expected_first is not None and dates[0]<=expected_first}
+    "pass":expected_first is not None and dates[0]==expected_first}
    listing_gaps[code]={"listing_date":listing,"official_archive_floor":floor,
     "calendar_days_before_official_archive":(date.fromisoformat(floor)-date.fromisoformat(listing)).days}
    coverage[code]={"rows":len(dates),"first":dates[0],"last":dates[-1],
