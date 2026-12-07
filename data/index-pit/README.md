@@ -16,11 +16,12 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 
 | Dataset | Status | What it supports | What it does not prove |
 |---|---|---|---|
-| US issuer earnings-announcement event ledger | Automated collector added; first workflow validation pending | CIK, 8-K accession, announcement date, SEC filing date, provisional EDGAR arrival time/session | Historical S&P 500 membership or constituent weight |
-| SEC Company Facts / Submissions API | Source approved for a no-key prototype; bulk import not yet run | Public XBRL facts, filing forms, acceptance/filing metadata | Complete historical index membership; custom XBRL tags are not all in Company Facts |
-| Nasdaq-100 forward PE | Separate PE_NTM candidate collector added; first workflow validation pending | Weekly blended-forward consensus PE, sampled monthly under its own definition | PE-TTM, official Nasdaq valuation or uninterrupted observations |
-| Hang Seng valuation | Not imported | Official reports expose historical PE charts and daily index bulletins | A machine-readable, continuous raw monthly valuation file with redistribution rights |
-| Historical index membership / weights | Not admitted yet | Candidate source register and schemas | Complete, rights-cleared, time-valid constituents/weights |
+| US issuer earnings-announcement event ledger | VALIDATED / imported | 65,716 issuer filing rows, 808 CIKs, 2003-04-25 to 2026-12-03; CIK+accession keys and announcement-date uncertainty flags | Historical S&P 500 membership, constituent weights or complete EPS |
+| SEC Company Facts / Submissions API | Collector added; first full 808-CIK run pending | Curated standard US-GAAP facts; date-only filed date, accession and source hashes | Custom taxonomy/dimensions, exact intraday announcement time, point-in-time index membership |
+| Nasdaq-100 forward PE | VALIDATED / imported with explicit gaps | 1,239 weekly records converted to 287 monthly PE_NTM observations, 2001-04 to 2026-08 | PE-TTM, official Nasdaq valuation or 18 missing months |
+| Hang Seng official monthly valuation | VALIDATED / PARTIAL_GAPS | 70 reports; HSI 70, HSTECH 69, HSCEI 70 PE_REPORTED observations (2020-06 to 2026-10); dividend yield separate | Official report does not define PE-TTM; 7–8 missing months; PE-TTM/PB remain unavailable |
+| Historical index membership / weights | Official sources located; full history not imported | HSI historical-change view, Nasdaq official notices/fact sheets, S&P client files and CSI licensed daily weights | Complete, rights-cleared monthly constituent+weight panel |
+| Analyst EPS revisions | Schema only | Future timestamped consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
 | Analyst EPS revisions | Schema only | Future as-of consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
 
 The ingestion scripts write audit JSON even on failure. A successful script commit is not a data PASS: see the audit files and retain PARTIAL until the required series, dates, rights and quality tests pass.
