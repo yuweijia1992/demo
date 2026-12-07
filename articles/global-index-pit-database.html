@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全球指数点时盈利与成分股数据库 | Investment Lab</title>
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#1c2a37;--muted:#687887;--line:#dfe6eb;--navy:#18354d;--blue:#28698d;--teal:#3a8a78;--amber:#ad7a2d;--red:#a9504a;--shadow:0 8px 24px rgba(26,48,66,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:24px 22px 56px}.hero{background:linear-gradient(125deg,#132a3e,#204a66 65%,#2c6673);color:white;padding:30px 32px;border-radius:20px;box-shadow:var(--shadow)}
+.kicker{font-size:10px;letter-spacing:2px;color:#bcd4e2}.hero h1{font-size:28px;line-height:1.25;margin:8px 0 12px}.hero p{color:#d9e6ee;max-width:850px;margin:0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{font-size:10px;border:1px solid #ffffff40;border-radius:30px;padding:4px 9px;color:#eef5f8}
+section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 11px}.head h2{font-size:17px;margin:0}.head p{font-size:11px;color:var(--muted);margin:0}
+.grid{display:grid;gap:13px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:var(--shadow)}.label{font-size:11px;color:var(--muted)}.value{font-size:22px;font-weight:750;margin:6px 0}.note{font-size:11px;color:var(--muted)}
+.status{display:inline-block;font-size:10px;font-weight:700;border-radius:30px;padding:4px 8px;background:#edf1f4;color:#62717f}.status.pass{background:#e8f4ee;color:#26775c}.status.warn{background:#fbf2df;color:#886321}.status.fail{background:#fae9e8;color:#a9504a}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:10px;color:var(--muted);background:#f8fafb}.table tr:last-child td{border-bottom:0}.source{font-weight:700}.small{font-size:10px;color:var(--muted)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.callout{background:#fff8eb;border:1px solid #efdfb9;border-radius:12px;padding:13px 15px;color:#705a30;font-size:11px;margin-top:12px}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px}.n{width:26px;height:26px;border-radius:50%;background:#eaf1f5;color:#31566e;display:grid;place-items:center;font-weight:700;font-size:11px}.step b{font-size:12px}.step p{font-size:11px;color:var(--muted);margin:3px 0 0}.footer{border-top:1px solid var(--line);margin-top:26px;padding-top:15px;color:var(--muted);font-size:10px}
+@media(max-width:880px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}}@media(max-width:520px){.wrap{padding:14px}.hero{padding:23px}.hero h1{font-size:23px}.cards{grid-template-columns:1fr 1fr}.value{font-size:18px}.table{min-width:720px}.table-wrap{overflow:auto}}
+</style></head>
+<body><main class="wrap">
+<header class="hero">
+ <div class="kicker">POINT-IN-TIME RESEARCH INFRASTRUCTURE · V1.0</div>
+ <h1>全球指数点时盈利与成分股数据库</h1>
+ <p>从“某个月估值是多少”推进到“当时投资者真正能看到什么”：把历史成分股、有效权重、财报报告期、首次公告时间、SEC/HKEX申报、盈利修正和估值序列逐项对齐。当前先搭建可审计的数据底座，不把来源候选误称为完整数据库。</p>
+ <div class="meta"><span class="pill">不回填未来信息</span><span class="pill">不做估算冒充真实数据</span><span class="pill">保留版本与SHA256</span><span class="pill">3/5/10年回报测试待PIT验收</span></div>
+</header>
+
+<section><div class="head"><h2>数据管线状态</h2><p>状态由本仓库审计JSON读取；首次运行结果以审计文件为准</p></div>
+<div class="grid cards">
+ <div class="card"><div class="label">美国财报公告事件</div><div class="value" id="usRows">待采集</div><div class="status" id="usStatus">COLLECTOR ADDED</div><div class="note" id="usNote">Quant500 8-K Item 2.02 · CC0 1.0</div></div>
+ <div class="card"><div class="label">纳指100前瞻PE</div><div class="value" id="ndxRows">待采集</div><div class="status" id="ndxStatus">COLLECTOR ADDED</div><div class="note" id="ndxNote">PE_NTM · 周频终端序列月末采样</div></div>
+ <div class="card"><div class="label">恒生估值历史</div><div class="value">原始文件未取得</div><div class="status warn">SOURCE GAP</div><div class="note">官方图表及月报可查，精确月频文件尚未验收</div></div>
+ <div class="card"><div class="label">点时成分股与权重</div><div class="value">待授权/核验</div><div class="status warn">NOT ADMITTED</div><div class="note">无历史权重就不能声称完成PIT指数盈利重建</div></div>
+</div></section>
+
+<section><div class="head"><h2>数据源准入清单</h2><p>公开访问不等于可再分发；不同指标不混用</p></div>
+<div class="card table-wrap"><table class="table">
+<thead><tr><th style="width:19%">数据源</th><th style="width:18%">许可 / 频率</th><th>当前可用内容</th><th style="width:20%">当前处理</th></tr></thead>
+<tbody>
+<tr><td class="source">SEC Company Facts / Submissions<br><span class="small">美国财报事实与申报元数据</span></td><td>免API Key；依SEC公平访问要求</td><td>标准XBRL事实、申报表类型、申报与接受时间。部分公司自定义标签仍需查原始文件。</td><td><span class="status warn">已批准原型，未批量导入</span><br><a href="https://www.sec.gov/edgar/sec-api-documentation">SEC API文档</a></td></tr>
+<tr><td class="source">Quant500 Earnings Announcements<br><span class="small">美国8-K Item 2.02</span></td><td>CC0 1.0；逐条公告事件</td><td>发布方公布65,716条、808家公司、2003-04-25至2026-12-03。以CIK、公告日期、accession和申报日期追溯。</td><td><span class="status" id="usTableStatus">等待运行验收</span><br><a href="../data/index-pit/us/earnings-events-audit.json">事件审计</a> · <a href="../data/index-pit/us/earnings-announcements.csv.gz">事件数据 gzip</a></td></tr>
+<tr><td class="source">Nasdaq-100 PE_NTM<br><span class="small">History of Market</span></td><td>CC BY 4.0；周频</td><td>12个月混合前瞻一致预期PE，保留每月最后一个真实周度观察。2025—2026部分最新日频估算因口径不同而排除。</td><td><span class="status" id="ndxTableStatus">等待运行验收</span><br><a href="../data/index-pit/ndx/forward-pe-audit.json">数据审计</a> · <a href="../data/index-pit/ndx/forward-pe-monthly.csv">月度样本</a></td></tr>
+<tr><td class="source">恒生指数公司<br><span class="small">恒生估值与历史成员</span></td><td>公开图表/公告；批量再分发许可未明确</td><td>月报包含约五年PE历史图，Index Daily Bulletin含关键财务比率；目前未取得机器可复核的完整原始月频文件。</td><td><span class="status warn">仅登记来源</span><br><a href="https://www.hsi.com.hk/eng/news/market-reports">官方市场报告</a></td></tr>
+<tr><td class="source">HKEXnews<br><span class="small">港股公司公告和财报</span></td><td>按文件核验版权与使用权</td><td>可按发行人、文件类别和日期检索公告及年报；原始文件版权可能属于港交所、发行人或第三方。</td><td><span class="status warn">元数据/链接优先</span><br><a href="https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en">HKEX公告搜索</a></td></tr>
+<tr><td class="source">CSI / 历史成分权重</td><td>授权数据/商业许可</td><td>构建A股指数历史成分、调整生效日和每日权重需要可追溯的授权数据。</td><td><span class="status warn">未导入</span><br><a href="https://www.csindex.com.cn/">中证指数公司</a></td></tr>
+<tr><td class="source">社区历史成分项目</td><td>未确认可复用许可</td><td>发现部分2014—2025的恒生、纳指及A股历史成员/价格项目，可辅助交叉核验，但项目许可不明确。</td><td><span class="status warn">仅作来源发现</span><br><a href="https://github.com/AndyLongest/HistoricalIndexPrices">候选项目</a></td></tr>
+</tbody></table></div>
+<div class="callout">关键边界：公告事件表包含发行人事件，但不能直接当作该发行人在公告当天属于标普500。必须再与独立核验的历史成分及有效日期连接；否则任何指数层面的盈利重建都可能产生幸存者偏差。</div>
+</section>
+
+<section class="grid two">
+<div class="card"><div class="head"><h2>点时数据结构</h2></div><div class="steps">
+ <div class="step"><div class="n">1</div><div><b>历史成分股与权重</b><p>区分通知日、生效日和成员有效期；每一条成员变更都要有来源文件、版本和SHA256。</p><a href="../data/index-pit/schemas/index-membership.csv">成员表 schema</a> · <a href="../data/index-pit/schemas/index-weights.csv">权重表 schema</a></div></div>
+ <div class="step"><div class="n">2</div><div><b>财报事实与首次公开时间</b><p>同时保留报告期、公告日、申报日、SEC accepted timestamp、accession、XBRL概念和context；修订报表不覆盖旧版本。</p><a href="../data/index-pit/schemas/financial-facts-pit.csv">财务事实 schema</a></div></div>
+ <div class="step"><div class="n">3</div><div><b>盈利公告和预期修正</b><p>实际EPS、公司公告和分析师一致预期分开保存。没有历史快照或发布时刻的“当前共识”不能回填到过去。</p><a href="../data/index-pit/schemas/earnings-events.csv">公告事件 schema</a> · <a href="../data/index-pit/schemas/analyst-earnings-revisions.csv">盈利修正 schema</a></div></div>
+</div></div>
+<div class="card"><div class="head"><h2>从估值到未来收益的检验设计</h2></div><div class="steps">
+ <div class="step"><div class="n">A</div><div><b>起点：每个月已公开的信息集</b><p>只允许 available_at 不晚于组合形成日的财报、成分和宏观数据。</p></div></div>
+ <div class="step"><div class="n">B</div><div><b>结果：36 / 60 / 120个月总回报</b><p>必须使用含股息再投资的总回报指数；分别报告本币与人民币实际回报、最大回撤和终值负收益概率。</p></div></div>
+ <div class="step"><div class="n">C</div><div><b>统计：分位 × 宏观状态</b><p>分别比较估值分位、利率/通胀/增长状态；重叠期限样本需使用区块Bootstrap，不把高度相关月份当作独立样本。</p></div></div>
+</div><div class="callout">在成分权重、公告日EPS、真实总回报和数据许可均未通过验收前，不输出“估值分位对应未来10年收益”的确定性数字。</div></div>
+</section>
+
+<section><div class="head"><h2>审计文件与研究入口</h2><p>原始数据、脚本和口径说明都可以逐项复核</p></div>
+<div class="card"><p><a href="../data/index-pit/README.md">点时数据库方法说明</a> · <a href="../data/index-pit/source-registry.json">数据源登记表</a> · <a href="../data/index-valuation/valuation-source-audit.json">全球估值总审计</a> · <a href="../data/index-valuation/valuation-monthly-partial.csv">统一月度估值矩阵</a></p>
+<p><a href="global-index-valuation.html">返回全球指数估值监测系统</a></p></div></section>
+<footer class="footer">Global Index Valuation & Point-in-Time Earnings Lab · Source-aware research infrastructure · No estimated observations are presented as historical facts.</footer>
+</main>
+<script>
+async function loadAudit(path, prefix, metric){
+ try{
+  const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
+  const a=await r.json();const ok=a.status==="OK"||a.status==="PARTIAL_GAPS";
+  const status=document.getElementById(prefix+"Status"), table=document.getElementById(prefix+"TableStatus"), value=document.getElementById(prefix+"Rows"), note=document.getElementById(prefix+"Note");
+  const txt=a.status||"UNKNOWN";status.textContent=txt;table.textContent=txt;
+  status.className="status "+(ok?"pass":a.status==="ERROR"?"fail":"warn");table.className=status.className;
+  if(prefix==="us"){value.textContent=a.rows?Number(a.rows).toLocaleString()+" 条":txt;note.textContent=(a.unique_ciks||"—")+" 个CIK · "+(a.first_announcement_date||"")+" 至 "+(a.last_announcement_date||"");}
+  else{value.textContent=a.monthly_observations?Number(a.monthly_observations).toLocaleString()+" 月":txt;note.textContent=(a.first_month||"")+" 至 "+(a.last_month||"")+" · "+(a.missing_months_count||0)+" 个缺月";}
+ }catch(e){document.getElementById(prefix+"Rows").textContent="审计文件尚未生成";document.getElementById(prefix+"Status").textContent="PENDING";document.getElementById(prefix+"TableStatus").textContent="PENDING";}
+}
+loadAudit("../data/index-pit/us/earnings-events-audit.json","us","events");
+loadAudit("../data/index-pit/ndx/forward-pe-audit.json","ndx","PE_NTM");
+</script>
+</body></html>
