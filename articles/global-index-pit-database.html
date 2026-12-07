@@ -69,10 +69,10 @@ section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space
 async function loadAudit(path, prefix, metric){
  try{
   const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-  const a=await r.json();const ok=a.status==="OK"||a.status==="PARTIAL_GAPS";
+  const a=await r.json();const complete=a.status==="OK";
   const status=document.getElementById(prefix+"Status"), table=document.getElementById(prefix+"TableStatus"), value=document.getElementById(prefix+"Rows"), note=document.getElementById(prefix+"Note");
   const txt=a.status||"UNKNOWN";status.textContent=txt;table.textContent=txt;
-  status.className="status "+(ok?"pass":a.status==="ERROR"?"fail":"warn");table.className=status.className;
+  status.className="status "+(complete?"pass":a.status==="ERROR"?"fail":"warn");table.className=status.className;
   if(prefix==="us"){value.textContent=a.rows?Number(a.rows).toLocaleString()+" 条":txt;note.textContent=(a.unique_ciks||"—")+" 个CIK · "+(a.first_announcement_date||"")+" 至 "+(a.last_announcement_date||"");}
   else{value.textContent=a.monthly_observations?Number(a.monthly_observations).toLocaleString()+" 月":txt;note.textContent=(a.first_month||"")+" 至 "+(a.last_month||"")+" · "+(a.missing_months_count||0)+" 个缺月";}
  }catch(e){document.getElementById(prefix+"Rows").textContent="审计文件尚未生成";document.getElementById(prefix+"Status").textContent="PENDING";document.getElementById(prefix+"TableStatus").textContent="PENDING";}
