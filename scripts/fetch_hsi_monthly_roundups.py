@@ -36,7 +36,7 @@ INDEX_SPECS = [
     ("Hang Seng TECH", "Hang Seng TECH Index"),
     ("Hang Seng China Enterprises", "Hang Seng China Enterprises Index"),
 ]
-NUMBER = r"(?:[-—–]|[+]?\d[\d,]*(?:\.\d+)?%?)"
+NUMBER = r"(?:[-—–]|[-+]?\d[\d,]*(?:\.\d+)?%?)"
 ROW_PATTERNS = {
     asset: re.compile(re.escape(label) + r"\s+" + r"\s+".join([f"({NUMBER})"] * 6), re.I)
     for asset, label in INDEX_SPECS
