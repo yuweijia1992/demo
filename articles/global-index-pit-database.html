@@ -92,7 +92,8 @@ async function loadSecFactsAudit(){
   status.className="status "+(a.status==="OK"?"pass":a.status==="ERROR"?"fail":"warn");
   table.className=status.className;
   document.getElementById("secFactRows").textContent=a.facts_rows?Number(a.facts_rows).toLocaleString()+" 条事实":"0 条";
-  document.getElementById("secFactNote").textContent=(a.issuers_fetched||0)+"/"+(a.issuers_requested||0)+" 个CIK · filed日期为日精度，不推断盘中时刻";
+  const all403=a.issuers_requested>0&&a.issuers_with_errors===a.issuers_requested&&Object.values(a.errors||{}).every(x=>String(x).includes("403"));
+  document.getElementById("secFactNote").textContent=all403?"808/808 请求返回HTTP 403；未导入任何EPS/ROE事实。需修复声明的项目联系信息后再试。":(a.issuers_fetched||0)+"/"+(a.issuers_requested||0)+" 个CIK · filed日期为日精度，不推断盘中时刻";
  }catch(e){
   document.getElementById("secFactRows").textContent="审计文件尚未生成";
   document.getElementById("secFactStatus").textContent="PENDING";
