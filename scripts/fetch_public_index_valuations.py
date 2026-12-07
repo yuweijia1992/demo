@@ -244,7 +244,7 @@ def main():
             ]
     columns = [
         "date", "asset", "metric", "value", "observed_date", "source", "source_url",
-        "method", "frequency", "raw_file", "raw_file_sha256",
+        "source_field", "method", "frequency", "raw_file", "raw_file_sha256",
         "5Y_n", "5Y_percentile", "5Y_min", "5Y_max",
         "10Y_n", "10Y_percentile", "10Y_min", "10Y_max",
     ]
