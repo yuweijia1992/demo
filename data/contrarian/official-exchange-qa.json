@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-07T06:07:39.355269+00:00",
+  "checks": {
+    "margin_unique_date": true,
+    "margin_exchange_pair_and_sum": false,
+    "margin_date_coverage_at_least_99_9pct": false,
+    "etf_unique_date_code": true,
+    "etf_positive_shares_and_exchange_mapping": true,
+    "etf_trading_day_coverage_at_least_98pct": false,
+    "etf_first_observation_matches_each_official_archive_floor": false,
+    "no_etf_observations_before_fund_listing": true,
+    "chronological_order": true,
+    "source_attribution": true,
+    "eastmoney_free_full_history_crosscheck_available": true,
+    "ths_free_recent_margin_crosscheck_available": true,
+    "ths_and_eastmoney_overlap_matches_within_5bps": false,
+    "etf_public_archive_crosscheck_available": true,
+    "159915_estimates_separated_from_official_series": true,
+    "510300_archive_overlap_available": true,
+    "510300_archive_values_reconcile_within_10000_shares": true,
+    "ths_crosscheck_matches_official_within_5bps_when_overlapping": true
+  },
+  "overall": "FAILED",
+  "margin": {
+    "rows": 0,
+    "sse_source_rows": 4052,
+    "matched_coverage": 0.0,
+    "duplicate_dates": 0,
+    "bad_rows": 0,
+    "unmatched_exchange_dates": 4052,
+    "failure_examples": [
+      {
+        "date": "2010-03-31",
+        "error": "SZSE margin columns unexpected 2010-03-31: []"
+      },
+      {
+        "date": "2010-04-01",
+        "error": "SZSE margin columns unexpected 2010-04-01: []"
+      },
+      {
+        "date": "2010-04-02",
+        "error": "SZSE margin columns unexpected 2010-04-02: []"
+      },
+      {
+        "date": "2010-04-06",
+        "error": "SZSE margin columns unexpected 2010-04-06: []"
+      },
+      {
+        "date": "2010-04-07",
+        "error": "SZSE margin columns unexpected 2010-04-07: []"
+      },
+      {
+        "date": "2010-04-08",
+        "error": "SZSE margin columns unexpected 2010-04-08: []"
+      },
+      {
+        "date": "2010-04-09",
+        "error": "SZSE margin columns unexpected 2010-04-09: []"
+      },
+      {
+        "date": "2010-04-12",
+        "error": "SZSE margin columns unexpected 2010-04-12: []"
+      },
+      {
+        "date": "2010-04-13",
+        "error": "SZSE margin columns unexpected 2010-04-13: []"
+      },
+      {
+        "date": "2010-04-14",
+        "error": "SZSE margin columns unexpected 2010-04-14: []"
+      }
+    ],
+    "start": null,
+    "end": null,
+    "expected_start": "2010-03-31",
+    "history_start_pass": false,
+    "sha256": "b2ddc6eb020f0752e84b8914465fea801c2f8bb329a04b387afbb0cf98adf816"
+  },
+  "etf": {
+    "rows": 16833,
+    "codes_seen": [
+      "159915",
+      "510050",
+      "510300",
+      "510500",
+      "512100",
+      "588000"
+    ],
+    "duplicate_date_code_keys": 0,
+    "bad_rows": 0,
+    "prelisting_rows": 0,
+    "source_metadata_present": true,
+    "per_code_coverage": {
+      "159915": {
+        "rows": 2426,
+        "first": "2016-12-08",
+        "last": "2026-12-04",
+        "official_archive_floor": "2016-12-07",
+        "trading_day_coverage": 0.99958796868562,
+        "expected_trading_days": 2427
+      },
+      "510050": {
+        "rows": 3623,
+        "first": "2012-01-04",
+        "last": "2026-12-04",
+        "official_archive_floor": "2012-01-01",
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3623
+      },
+      "510300": {
+        "rows": 3530,
+        "first": "2012-05-28",
+        "last": "2026-12-04",
+        "official_archive_floor": "2012-05-28",
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3530
+      },
+      "510500": {
+        "rows": 3335,
+        "first": "2013-03-15",
+        "last": "2026-12-04",
+        "official_archive_floor": "2013-03-15",
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3335
+      },
+      "512100": {
+        "rows": 2450,
+        "first": "2016-11-04",
+        "last": "2026-12-04",
+        "official_archive_floor": "2015-05-29",
+        "trading_day_coverage": 0.875,
+        "expected_trading_days": 2800
+      },
+      "588000": {
+        "rows": 1469,
+        "first": "2020-11-16",
+        "last": "2026-12-04",
+        "official_archive_floor": "2020-11-16",
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 1469
+      }
+    },
+    "per_code_first_day_checks": {
+      "159915": {
+        "observed_first": "2016-12-08",
+        "expected_first_market_day": "2016-12-07",
+        "pass": false
+      },
+      "510050": {
+        "observed_first": "2012-01-04",
+        "expected_first_market_day": "2012-01-04",
+        "pass": true
+      },
+      "510300": {
+        "observed_first": "2012-05-28",
+        "expected_first_market_day": "2012-05-28",
+        "pass": true
+      },
+      "510500": {
+        "observed_first": "2013-03-15",
+        "expected_first_market_day": "2013-03-15",
+        "pass": true
+      },
+      "512100": {
+        "observed_first": "2016-11-04",
+        "expected_first_market_day": "2015-05-29",
+        "pass": false
+      },
+      "588000": {
+        "observed_first": "2020-11-16",
+        "expected_first_market_day": "2020-11-16",
+        "pass": true
+      }
+    },
+    "listing_date_vs_official_archive_gap": {
+      "159915": {
+        "listing_date": "2011-09-20",
+        "official_archive_floor": "2016-12-07",
+        "calendar_days_before_official_archive": 1905
+      },
+      "510050": {
+        "listing_date": "2005-02-23",
+        "official_archive_floor": "2012-01-01",
+        "calendar_days_before_official_archive": 2503
+      },
+      "510300": {
+        "listing_date": "2012-05-28",
+        "official_archive_floor": "2012-05-28",
+        "calendar_days_before_official_archive": 0
+      },
+      "510500": {
+        "listing_date": "2013-03-15",
+        "official_archive_floor": "2013-03-15",
+        "calendar_days_before_official_archive": 0
+      },
+      "512100": {
+        "listing_date": "2015-05-29",
+        "official_archive_floor": "2015-05-29",
+        "calendar_days_before_official_archive": 0
+      },
+      "588000": {
+        "listing_date": "2020-11-16",
+        "official_archive_floor": "2020-11-16",
+        "calendar_days_before_official_archive": 0
+      }
+    },
+    "sha256": "3d0c2300974658919b2803562d96922df8e5073c97026b7dd97f03ebbca50da2"
+  },
+  "cross_checks": {
+    "eastmoney_margin": {
+      "status": "SUCCESS",
+      "rows": 4052,
+      "first": "2010-03-31",
+      "last": "2026-12-04",
+      "duplicate_dates": 0,
+      "raw_payload_sha256": "384695684f08037ddddce52d8273f6b3ee760dcf1f52027562da58b10ce7d19d",
+      "report_sha256": "f1d569c937d254c6cf1ca2cdfde37beb72dd92ac769dea75d8818a80b60b1f13"
+    },
+    "ths_vs_eastmoney": {
+      "overlap_count": 10,
+      "max_abs_difference_pct": 0.0034178055770798885,
+      "comparisons": [
+        {
+          "date": "2026-11-23",
+          "eastmoney_cny": 2141938042612.0,
+          "ths_cny": 2134807000000.0,
+          "difference_cny": -7131042612.0,
+          "difference_pct": -0.00332924784477146
+        },
+        {
+          "date": "2026-11-24",
+          "eastmoney_cny": 2142200094156.0,
+          "ths_cny": 2135028000000.0,
+          "difference_cny": -7172094156.0,
+          "difference_pct": -0.0033480038468702033
+        },
+        {
+          "date": "2026-11-25",
+          "eastmoney_cny": 2121385893225.0,
+          "ths_cny": 2114286000000.0,
+          "difference_cny": -7099893225.0,
+          "difference_pct": -0.0033468183453442837
+        },
+        {
+          "date": "2026-11-26",
+          "eastmoney_cny": 2105578910371.0,
+          "ths_cny": 2098591999999.9998,
+          "difference_cny": -6986910371.000244,
+          "difference_pct": -0.003318284741828631
+        },
+        {
+          "date": "2026-11-27",
+          "eastmoney_cny": 2114251899756.0,
+          "ths_cny": 2107112000000.0,
+          "difference_cny": -7139899756.0,
+          "difference_pct": -0.0033770336244342484
+        },
+        {
+          "date": "2026-11-30",
+          "eastmoney_cny": 2171516822306.0,
+          "ths_cny": 2164094999999.9998,
+          "difference_cny": -7421822306.000244,
+          "difference_pct": -0.0034178055770798885
+        },
+        {
+          "date": "2026-12-01",
+          "eastmoney_cny": 2187029683423.0,
+          "ths_cny": 2179626000000.0002,
+          "difference_cny": -7403683422.999756,
+          "difference_pct": -0.0033852688324796675
+        },
+        {
+          "date": "2026-12-02",
+          "eastmoney_cny": 2202276650150.0,
+          "ths_cny": 2194791000000.0,
+          "difference_cny": -7485650150.0,
+          "difference_pct": -0.0033990507729762935
+        },
+        {
+          "date": "2026-12-03",
+          "eastmoney_cny": 2207486748743.0,
+          "ths_cny": 2199965000000.0,
+          "difference_cny": -7521748743.0,
+          "difference_pct": -0.003407381152925642
+        },
+        {
+          "date": "2026-12-04",
+          "eastmoney_cny": 2192715998435.0,
+          "ths_cny": 2185316999999.9998,
+          "difference_cny": -7398998435.000244,
+          "difference_pct": -0.00337435328618987
+        }
+      ]
+    },
+    "ths_margin": {
+      "status": "SUCCESS",
+      "rows": 10,
+      "official_overlap_count": 0,
+      "max_abs_difference_pct": null,
+      "report_sha256": "7ab0c5f93fc1cea8cded68c1997adbd6b5990c24dc9c4d4d9d40a3962c78f2a1",
+      "raw_page_sha256": [
+        "9b2fe70fc2a5ccd48e3b515a9b76bce5a7dc79f9693c45c18b37380ef57ebdf7"
+      ]
+    },
+    "etf_archive": {
+      "status": "SUCCESS",
+      "raw_csv_sha256": "4dc5f38dc7f89453d11e3b937c4db4e07a4604066eb84e866d3656548befbade",
+      "report_sha256": "b3ce8671c31191e1a11009928e545c8654961ff8f5a1be34924d07475b03de40",
+      "159915": {
+        "rows": 1113,
+        "first": "2012-01-04",
+        "last": "2016-08-02",
+        "quality_counts": {
+          "estimated": 1113
+        }
+      },
+      "159915_estimated_rows": 1113,
+      "estimated_dataset_rows": 1113,
+      "estimated_159915_first": "2012-01-04",
+      "estimated_159915_last": "2016-08-02",
+      "estimated_to_official_archive_gap_days": 126,
+      "estimated_dataset_sha256": "564407bb95caed472b13558091c835695870d1644ef267f2da04ff0dabf02fcf",
+      "estimated_dataset_separate": true,
+      "official_series_contains_estimated": false,
+      "510300_official_overlap_count": 1020,
+      "510300_max_abs_difference_shares": 1.9073486328125e-06
+    }
+  }
+}
