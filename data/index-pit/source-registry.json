@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-07",
+  "policy": "Do not import or redistribute raw observations until frequency, method, coverage, license and point-in-time availability are verified.",
+  "sources": [
+    {
+      "id": "sec_companyfacts",
+      "market": "US",
+      "dataset": "Company Facts and Submissions API",
+      "provider": "US SEC",
+      "url": "https://www.sec.gov/edgar/sec-api-documentation",
+      "access": "Public API; no API key",
+      "license_or_rights": "Public government filings; verify SEC fair-access and document-specific use conditions",
+      "frequency": "Updated through filing ingestion; bulk nightly",
+      "status": "APPROVED_FOR_PROTOTYPE_NOT_IMPORTED",
+      "limits": ["Company Facts aggregates standard taxonomy facts; company-specific custom tags may require original filing review.", "Historical index membership is not provided by the company facts endpoint."]
+    },
+    {
+      "id": "quant500_earnings_events",
+      "market": "US",
+      "dataset": "8-K Item 2.02 earnings announcement event ledger",
+      "provider": "Quant500",
+      "url": "https://quant500.com/api/descarga/anuncios.csv",
+      "documentation": "https://quant500.com/data",
+      "license_or_rights": "CC0 1.0 (publisher-stated)",
+      "frequency": "Per filing event",
+      "coverage_published": "2003-04-25 through 2026-12-03",
+      "status": "COLLECTOR_ADDED_VALIDATION_PENDING",
+      "limits": ["Issuer events are not proof of S&P 500 membership on the event date.", "EDGAR time_et and session are provisional; announcement_date and accession are primary anchors.", "date_uncertain=yes must remain flagged."]
+    },
+    {
+      "id": "ndx_forward_pe",
+      "market": "US",
+      "dataset": "Nasdaq-100 weekly blended-forward consensus P/E",
+      "provider": "History of Market, distributed through charts.allofthesewords.com",
+      "url": "https://charts.allofthesewords.com/nasdaq100-fwdpe-data.json",
+      "documentation": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
+      "license_or_rights": "CC BY 4.0 (publisher-stated)",
+      "frequency": "Weekly historical terminal series; last observation per month sampled",
+      "status": "COLLECTOR_ADDED_VALIDATION_PENDING",
+      "metric": "PE_NTM",
+      "limits": ["Not PE_TTM and not an official Nasdaq valuation series.", "Upstream terminal vendor is unidentified.", "January 2005 through July 2006 is documented missing.", "Separate daily estimates use a different method and are excluded."]
+    },
+    {
+      "id": "hsi_official_valuation",
+      "market": "Hong Kong",
+      "dataset": "Hang Seng Index monthly roundup, daily index bulletin and historical P/E chart",
+      "provider": "Hang Seng Indexes Company",
+      "url": "https://www.hsi.com.hk/eng/news/market-reports",
+      "access": "Public reports and index bulletins; bulk historical data access may require subscription",
+      "license_or_rights": "Not yet cleared for bulk redistribution",
+      "frequency": "Public chart is visual and approximately five-year; exact monthly source file not acquired",
+      "status": "SOURCE_LOCATED_RAW_SERIES_NOT_VERIFIED",
+      "limits": ["Visual chart readings are not admitted as raw monthly observations.", "Official index price history subscription does not imply that valuation-ratio history is included."]
+    },
+    {
+      "id": "hkex_issuer_filings",
+      "market": "Hong Kong",
+      "dataset": "Issuer announcements and annual/interim reports",
+      "provider": "HKEXnews",
+      "url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en",
+      "access": "Searchable public issuer filings",
+      "license_or_rights": "Document-specific copyright/redistribution rights may belong to HKEX, issuers or other parties",
+      "frequency": "Per filing",
+      "status": "METADATA_AND_LINKS_ONLY_UNTIL_RIGHTS_REVIEW",
+      "limits": ["Do not bulk-republish issuer PDFs without permission.", "Announcement date must be kept separate from report period end."]
+    },
+    {
+      "id": "historical_constituents_community",
+      "market": "US/HK/China",
+      "dataset": "Community historical constituent membership and prices",
+      "provider": "Community GitHub projects",
+      "url": "https://github.com/AndyLongest/HistoricalIndexPrices",
+      "license_or_rights": "No explicit reusable license verified",
+      "frequency": "Daily point-in-time membership/price snapshots in parts of 2014-2025",
+      "status": "DISCOVERY_ONLY_NOT_COPIED",
+      "limits": ["Coverage is incomplete across requested history.", "No explicit license file found during review.", "Not a substitute for official index provider weight histories."]
+    },
+    {
+      "id": "china_index_weights",
+      "market": "China",
+      "dataset": "CSI index constituent weights and constituent files",
+      "provider": "China Securities Index Company / authorized distributors",
+      "url": "https://www.csindex.com.cn/",
+      "license_or_rights": "Licensed product; verify contract and permitted research redistribution",
+      "frequency": "Index review / daily data depending on product",
+      "status": "PAID_OR_AUTHORIZED_ACCESS_REQUIRED",
+      "limits": ["Official historical weight data must be licensed before bulk import."]
+    },
+    {
+      "id": "siblis_ndx_monthly",
+      "market": "US",
+      "dataset": "Nasdaq-100 historical monthly valuation snapshots",
+      "provider": "Siblis Research",
+      "url": "https://siblisresearch.com/data/nasdaq-100-pe-ratio/",
+      "license_or_rights": "Full historical dataset is paid; free snapshot tier is limited",
+      "frequency": "Monthly in the paid dataset",
+      "status": "PAID_CANDIDATE_NOT_IMPORTED",
+      "limits": ["Do not promote sparse free snapshots to continuous monthly data.", "Verify distribution rights before import."]
+    }
+  ]
+}
