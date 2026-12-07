@@ -1,8 +1,11 @@
 {
-  "generated_at": "2026-12-07T08:34:47+00:00",
+  "generated_at": "2026-12-07T08:37:58+00:00",
   "source_url": "https://quant500.com/api/descarga/anuncios.csv",
   "source_page": "https://quant500.com/data",
   "publisher_license": "CC0 1.0",
   "status": "ERROR",
-  "error": "RuntimeError: Could not find expected CSV header (cik, announcement_date, accession, filing_date)"
+  "source_sha256": "47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955",
+  "raw_file": "data/index-pit/us/raw/quant500_earnings_announcements.csv.gz",
+  "delimiter": "','",
+  "error": "RuntimeError: Duplicate accession numbers: rows=65716, unique=65605"
 }
