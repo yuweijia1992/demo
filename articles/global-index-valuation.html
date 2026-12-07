@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="全球主要股票指数估值监测系统：PE、PB、历史分位、估值温度与数据来源审计。" />
+<title>全球主要股票指数估值监测系统 V2.1</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#657383;--line:#e5eaf0;--navy:#12263a;--blue:#235f9b;--teal:#168b80;--red:#c65b53;--amber:#c58b31;--green:#38866b;--shadow:0 10px 28px rgba(23,42,60,.06);--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.wrap{max-width:1420px;margin:0 auto;padding:26px 28px 60px}.top{background:linear-gradient(125deg,#12263a,#1e405d 62%,#285a72);color:#fff;border-radius:22px;padding:28px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.kicker{font-size:11px;letter-spacing:2px;color:#b9d6e7;text-transform:uppercase}.top h1{font-size:30px;line-height:1.2;margin:8px 0 10px;font-weight:720;letter-spacing:.2px}.subtitle{color:#d7e4ed;font-size:14px;max-width:860px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 10px;color:#e8f1f7;font-size:11px;background:rgba(255,255,255,.07)}
+.section{margin-top:25px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}.section-head h2{font-size:17px;margin:0;font-weight:720}.section-head p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;gap:14px}.summary{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px 18px}.card-label{color:var(--muted);font-size:11px}.card-value{font-size:26px;font-weight:750;letter-spacing:-.5px;margin:7px 0 3px}.card-note{font-size:12px;color:var(--muted)}.card-note strong{color:var(--ink)}
+.two{grid-template-columns:1.4fr 1fr}.panel-title{font-size:14px;font-weight:700;margin:0 0 3px}.panel-sub{font-size:11px;color:var(--muted);margin:0 0 14px}.insight-list{display:grid;gap:10px}.insight{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd}.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}.insight b{font-size:12px}.insight p{margin:2px 0 0;font-size:11px;color:var(--muted)}.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab,button,select,input{font:inherit}.tab{border:1px solid var(--line);background:#fff;color:#506070;border-radius:99px;padding:7px 13px;font-size:11px;cursor:pointer}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.search{margin-left:auto;min-width:200px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 11px;font-size:12px;outline:none}.action{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:11px;color:#415364;cursor:pointer}.action:hover,.tab:hover{border-color:#8fa7ba}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:1060px;font-size:12px}thead{background:#f7f9fb}th{padding:12px 11px;text-align:left;font-size:10px;color:#687786;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line);cursor:pointer}td{padding:12px 11px;border-bottom:1px solid #edf0f3;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcfd}.idx{font-weight:700;color:#1d3042}.subidx{display:block;color:#8793a0;font-size:10px;font-weight:400;margin-top:2px}.num{font-variant-numeric:tabular-nums;font-weight:650}.muted{color:#8c98a4}.small{font-size:10px;color:#7a8793}.tag{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700}.t-cheap{color:#26775c;background:#e8f4ee}.t-low{color:#337b74;background:#e8f3f2}.t-fair{color:#80672f;background:#f6f0df}.t-high{color:#a56a22;background:#fbefdf}.t-exp{color:#ad4d48;background:#fae9e8}.meter{height:6px;width:78px;background:#edf0f3;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}.meter span{display:block;height:100%;border-radius:99px;background:#5d8d9d}.meter-label{font-size:10px;color:#4b5c69;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#f8fafb;border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin-bottom:13px}.control{display:flex;align-items:center;gap:8px;font-size:11px;color:#536474}.control input{width:110px;accent-color:#285f83}.control b{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}.bars{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:112px 1fr 48px;gap:10px;align-items:center;font-size:11px}.bar-bg{background:#edf1f4;height:10px;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6da79e,#2a6688)}.bar-row .value{text-align:right;font-variant-numeric:tabular-nums;color:#536474}
+.method-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.method{background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:14px}.method h3{font-size:12px;margin:0 0 5px}.method p{font-size:11px;color:var(--muted);margin:0}.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.source{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center}.source strong{font-size:11px}.source small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.source a{color:var(--blue);font-size:10px;text-decoration:none;white-space:nowrap}.source a:hover{text-decoration:underline}.alert{background:#fff8ea;border:1px solid #f0dfb8;color:#6d5628;padding:12px 14px;border-radius:12px;font-size:11px;margin-top:12px}.footer{margin-top:24px;padding:16px 4px;color:#7b8792;font-size:10px;border-top:1px solid #dfe5ea}.empty{text-align:center;padding:30px;color:#84919d}
+@media(max-width:900px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr}.wrap{padding:15px}.top{padding:23px}.top h1{font-size:24px}.source-list{grid-template-columns:1fr}}
+@media(max-width:520px){.summary{grid-template-columns:1fr 1fr}.card-value{font-size:21px}.search{margin-left:0;width:100%}.bar-row{grid-template-columns:94px 1fr 40px}}
+
+/* V2.0 modules */
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v2-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric-card{background:#fbfcfd;border:1px solid var(--line);border-radius:13px;padding:13px}.metric-card .m-label{font-size:10px;color:var(--muted)}.metric-card .m-value{font-size:22px;font-weight:760;margin:4px 0 2px;font-variant-numeric:tabular-nums}.metric-card .m-note{font-size:10px;color:var(--muted)}.status{display:inline-flex;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700}.good{background:#e8f4ee;color:#26775c}.neutral{background:#f6f0df;color:#80672f}.bad{background:#fae9e8;color:#ad4d48}.unknown{background:#edf1f4;color:#667585}.v2-control{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.v2-control label{font-size:11px;color:#536474}.v2-control select,.v2-control input[type=file]{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;font-size:11px;color:#314354;max-width:100%}.v2-control button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:11px;color:#415364;cursor:pointer}.v2-control button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.history-chart{width:100%;min-height:250px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.history-chart svg{width:100%;height:auto;display:block}.chart-caption{font-size:10px;color:var(--muted);margin-top:8px}.window-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.window-cell{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.window-cell b{display:block;font-size:17px;margin:3px 0}.window-cell small{font-size:10px;color:var(--muted)}.macro-table{min-width:700px}.macro-table td,.macro-table th{white-space:normal}.decision-grid{display:grid;grid-template-columns:1.05fr 1.35fr;gap:14px}.decision-result{display:grid;gap:9px}.decision-row{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fbfcfd}.decision-row span:first-child{font-size:11px;color:var(--muted)}.decision-row strong{font-size:12px}.decision-text{font-size:11px;color:#536474;line-height:1.6}.audit-strip{display:flex;gap:8px;flex-wrap:wrap}.audit-chip{font-size:10px;padding:5px 8px;border-radius:8px;background:#f2f5f7;color:#526373}.upload-note{background:#f8fafb;border:1px dashed #bdc9d4;border-radius:12px;padding:12px;font-size:11px;color:#5e6d7a}.risk-control{display:flex;gap:9px;align-items:center;font-size:11px;color:#536474}.risk-control input{accent-color:#285f83;width:140px}.data-table{min-width:720px}.data-table td{font-variant-numeric:tabular-nums}.notice-red{background:#fff3f2;border-color:#edc9c6;color:#8f4540}
+@media(max-width:900px){.v2-grid,.decision-grid{grid-template-columns:1fr}.v2-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2-grid3{grid-template-columns:1fr 1fr}.window-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-row{grid-template-columns:95px 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">GLOBAL EQUITY VALUATION MONITOR · V2.0</div>
+  <h1>全球主要股票指数估值监测系统</h1>
+  <div class="subtitle">把A股、港股、美股与全球市场放在同一张估值仪表盘中。重点观察估值水平、历史分位、盈利预期与数据质量；估值是长期回报的起点，不是短期涨跌预测器。</div>
+  <div class="meta"><span class="pill">估值快照：2026-12-04</span><span class="pill">宏观快照：2026-12-04</span><span class="pill">历史数据库：2006—2026样本</span><span class="pill">单文件网页 · 离线可用</span></div>
+</header>
+
+<section class="section">
+ <div class="section-head"><h2>市场估值总览</h2><p>综合分位仅在PE、PB历史分位均可用时计算</p></div>
+ <div class="grid summary" id="summaryCards">
+  <div class="card"><div class="card-label">A股宽基估值温度</div><div class="card-value" id="aTemp">—</div><div class="card-note" id="aNote">按已覆盖指数的综合分位均值</div></div>
+  <div class="card"><div class="card-label">港股主要指数估值温度</div><div class="card-value" id="hkTemp">—</div><div class="card-note" id="hkNote">恒生、恒生科技、国企指数</div></div>
+  <div class="card"><div class="card-label">标普500长期估值指标</div><div class="card-value">CAPE 40.27x</div><div class="card-note">长期历史分位 <strong>98.7%</strong> · 最新月度观察 2026-09</div></div>
+  <div class="card"><div class="card-label">全球市场（MSCI ACWI）</div><div class="card-value">PE 19.52x</div><div class="card-note">Forward PE 14.80x · 数据日 2026-11-30</div></div>
+ </div>
+</section>
+
+<section class="section grid two">
+ <div class="card">
+  <div class="panel-title">当前值得重点观察的估值信号</div><div class="panel-sub">基于各指数自身历史估值位置，不代表未来收益确定性</div>
+  <div class="insight-list">
+   <div class="insight"><i class="dot" style="background:#23846f"></i><div><b>相对低分位：恒生科技、中证1000、创业板指</b><p>恒生科技10年PE/PB分位约1.5%/0.2%；中证1000PE/PB分位约31%/8%；创业板指约3%/18%。要进一步检查盈利质量和成分股变化。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>中性至偏低：沪深300、恒生指数、恒生国企</b><p>沪深300PE分位约54%、PB分位约14%；恒生指数PE/PB分位约32%/32%。低PB不自动等于低风险。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#bb5a52"></i><div><b>估值较高：科创50、标普500长期CAPE</b><p>科创50PE/PB分位约75%/68%；标普500 Shiller CAPE约38.5倍，长期历史分位约97%。高估值可能由增长预期支撑，但对未来回报要求更高。</p></div></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="panel-title">A股与港股综合估值分位</div><div class="panel-sub">PE与PB分位各占50%；仅绘制有两项分位数据的指数</div>
+  <div class="bars" id="valuationBars"></div>
+  <div class="legend" style="margin-top:14px"><span><i style="background:#23846f"></i>低分位</span><span><i style="background:#c58b31"></i>中高分位</span><span><i style="background:#bb5a52"></i>高分位</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><h2>指数估值明细</h2><p>点击表头可排序；数据日期与估值口径按指数单独标注</p></div>
+ <div class="toolbar">
+  <div class="tabs" id="marketTabs"><button class="tab active" data-market="全部">全部市场</button><button class="tab" data-market="A股">A股</button><button class="tab" data-market="港股">港股</button><button class="tab" data-market="美股">美股</button><button class="tab" data-market="全球">全球</button></div>
+  <input class="search" id="search" placeholder="搜索指数名称或代码…" />
+  <button class="action" id="exportBtn">导出当前表格 CSV</button>
+ </div>
+ <div class="controls">
+  <div class="control">PE分位权重 <input type="range" id="peWeight" min="0" max="100" value="50"><b id="peWText">50%</b></div>
+  <div class="control">PB分位权重 <b id="pbWText">50%</b></div>
+  <div class="control"><span>估值温度 = PE分位 × 权重 + PB分位 × 权重</span></div>
+ </div>
+ <div class="table-wrap"><table id="valuationTable">
+  <thead><tr>
+   <th data-key="market">市场</th><th data-key="name">指数</th><th data-key="pe">PE-TTM</th><th data-key="forward">Forward PE</th><th data-key="pb">PB</th><th data-key="pePct">PE历史分位</th><th data-key="pbPct">PB历史分位</th><th data-key="score">综合温度</th><th data-key="date">数据日期</th><th>数据口径 / 来源</th>
+  </tr></thead><tbody id="tableBody"></tbody>
+ </table></div>
+ <div class="alert"><b>重要：</b>本页面是可交互的估值监测原型，内置的是本次核验到的公开数据快照，并非实时行情接口。不同数据商对PE（亏损股处理、TTM/静态/预测利润）、PB及历史窗口的定义可能不同；不能把跨来源数值视为完全同口径。缺失数据保留为空，不做插值。</div>
+</section>
+
+<section class="section grid two">
+ <div class="card">
+  <div class="panel-title">估值结论如何形成</div><div class="panel-sub">用历史分位判断“贵或便宜”，再用基本面和利率环境判断是否值得承担风险</div>
+  <div class="grid method-grid">
+   <div class="method"><h3>第一层：绝对估值</h3><p>PE-TTM、Forward PE、PB、股息率、盈利收益率。回答当前为每单位盈利或净资产支付多少价格。</p></div>
+   <div class="method"><h3>第二层：历史位置</h3><p>PE与PB分别和自身3/5/10年历史比较。分位越低，代表当前估值低于自身历史样本中更多观察值。</p></div>
+   <div class="method"><h3>第三层：基本面校正</h3><p>结合ROE、利润增速、盈利周期、现金流、行业权重、成分股变化；避免把低质量资产误判为便宜。</p></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="panel-title">估值温度分档</div><div class="panel-sub">仅适用于同一指数、同一口径的历史分位读数</div>
+  <div class="insight-list">
+   <div class="insight"><i class="dot" style="background:#23846f"></i><div><b>0–20：历史低估区</b><p>估值处于自身历史较低位置；还要确认盈利没有结构性恶化。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#5d9a8a"></i><div><b>20–40：偏低区</b><p>估值相对有吸引力，可进入进一步研究范围。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>40–60：中性区</b><p>估值大致处于自身历史中段，更依赖未来盈利增长。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#d18b39"></i><div><b>60–80：偏高区</b><p>安全边际下降，收益预期对盈利兑现更敏感。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#bb5a52"></i><div><b>80–100：历史高估区</b><p>长期回报起点偏贵，不等于市场即将下跌。</p></div></div>
+  </div>
+ </div>
+</section>
+
+
+<section class="section" id="historyDatabase">
+ <div class="section-head"><h2>模块一｜历史估值数据库（2006—2026）</h2><p>公开源月度自动拉取 + CSV导入；缺失数据不插值</p></div>
+ <div class="v2-grid">
+  <div class="card">
+   <div class="panel-title">估值历史曲线</div><div class="panel-sub">按需从公开CSV拉取标普500与沪深300月度历史；也支持手动导入其他指数</div>
+   <div class="v2-control">
+    <label>指数 <select id="historyIndex"><option value="SPX">标普500（SPX）</option></select></label>
+    <label>指标 <select id="historyMetric"><option value="pe">PE-TTM</option><option value="pb">PB</option><option value="cape">Shiller CAPE</option><option value="ey">盈利收益率</option><option value="dividend">股息率</option></select></label>
+    <label>窗口 <select id="historyWindow"><option value="3">近3年</option><option value="5">近5年</option><option value="10" selected>近10年</option><option value="15">近15年</option><option value="all">全样本</option></select></label>
+   </div>
+   <div id="historyChart" class="history-chart"></div>
+   <div id="historyChartCaption" class="chart-caption"></div>
+  </div>
+  <div class="card">
+   <div class="panel-title">当前估值的历史位置</div><div class="panel-sub">窗口分位按当前载入的历史样本计算；年度样本与月度样本分开标识</div>
+   <div class="grid v2-grid3" id="historyKpis">
+    <div class="metric-card"><div class="m-label">最新 PE</div><div class="m-value">25.95x</div><div class="m-note">2026-09</div></div>
+    <div class="metric-card"><div class="m-label">最新 CAPE</div><div class="m-value">40.27x</div><div class="m-note">2026-09</div></div>
+    <div class="metric-card"><div class="m-label">全历史分位</div><div class="m-value">98.7%</div><div class="m-note">CAPE · 1871年以来</div></div>
+   </div>
+   <div style="height:12px"></div>
+   <div class="window-grid" id="historyWindows"></div>
+   <div class="alert" id="historyMethodNote">当前内置样本为年度观察，不足以代表月度滚动分位；准确月度分位需导入完整月度序列。</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div><div class="panel-title">历史数据库｜原始样本与质量检查</div><div class="panel-sub">公开数据由Shiller衍生月度序列与沪深300估值数据组成；来源与覆盖缺口逐项披露</div></div>
+   <div class="v2-control"><button id="fetchPublicHistory" class="primary">拉取公开月度数据</button><button id="downloadHistoryTemplate">下载CSV模板</button><button id="exportHistoryBtn">导出当前历史数据</button></div>
+  </div>
+  <div class="v2-control">
+   <label>导入历史CSV <input type="file" id="historyCsvFile" accept=".csv,text/csv"></label>
+   <button id="clearImportedHistory">清除本次导入</button>
+  </div>
+  <div class="audit-strip" id="historyAudit"><span class="audit-chip">内置记录：21条年度观察</span><span class="audit-chip">重复记录：0</span><span class="audit-chip">缺失值：按指标单独统计</span><span class="audit-chip">完整月度覆盖：待导入</span></div>
+  <div id="historyImportStatus" class="upload-note" style="margin-top:10px">点击“拉取公开月度数据”可从GitHub公开原始CSV读取：标普500（2006-01至2026-12，252条）与沪深300（2010-01至2026-11，203条）。也可导入其他指数CSV。数据不会上传到服务器。</div>
+  <div class="source" style="margin-top:10px"><div><strong>公开原始CSV｜标普500</strong><small>Shiller月频历史：1871年至今；本系统筛选2006—2026，PE由价格/TTM盈利计算，CAPE沿用PE10列</small></div><a href="https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv" target="_blank" rel="noopener">打开原始CSV ↗</a></div>
+  <div class="source"><div><strong>公开原始CSV｜沪深300</strong><small>日频价格与可得PE/PB；本系统提取每月最后一条PE/PB非空观察</small></div><a href="https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv" target="_blank" rel="noopener">打开原始CSV ↗</a></div>
+  <div class="table-wrap" style="margin-top:12px"><table class="data-table"><thead><tr><th>日期</th><th>指数</th><th>PE</th><th>PB</th><th>CAPE</th><th>盈利收益率</th><th>股息率</th><th>来源</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+ </div>
+<div class="card" style="margin-top:14px">
+  <div class="panel-title">历史数据库覆盖审计｜已验证与待补齐</div>
+  <div class="panel-sub">下列覆盖状态区分“数据已实际取得”与“已找到来源但未取得可复核原始序列”</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>指数 / 数据域</th><th>已验证覆盖</th><th>状态</th><th>主要限制</th></tr></thead><tbody>
+   <tr><td>沪深300 PE/PB</td><td>2010-01 至 2026-11-06；203条月度观察</td><td><span class="tag good">已取得</span></td><td>2006—2009缺口；来源为公开聚合数据，非交易所原始估值文件</td></tr>
+   <tr><td>标普500 PE/CAPE/盈利/股息</td><td>2006-01 至 2026-12；252个月</td><td><span class="tag good">已取得</span></td><td>PE按月均指数价/报告盈利计算；2026-10至12盈利、股息未更新；无PB</td></tr>
+   <tr><td>上证50 / 中证500 / 中证1000</td><td>公开研究仓库报告了月度PE/PB可用范围</td><td><span class="tag warn">待取原始CSV</span></td><td>数据仓库SQLite未公开随仓库分发；不把审计报告统计当原始数据</td></tr>
+   <tr><td>恒生 / 恒生科技</td><td>可查历史估值网页与部分年度统计</td><td><span class="tag warn">待取月度序列</span></td><td>尚未获得可复核、可批量下载的2006—2026月度PE/PB；恒生科技指数历史长度较短</td></tr>
+   <tr><td>纳斯达克100</td><td>已查到部分年度PE快照及商业数据库入口</td><td><span class="tag warn">待取月度序列</span></td><td>未找到可自由再分发的完整月度PE/PB原始历史</td></tr>
+   <tr><td>点时EPS / ROE / 成分股</td><td>部分指数成分月表仅能验证2023年后</td><td><span class="tag warn">未通过PIT验收</span></td><td>缺2006年以来历史成分、财报公告时间、重述版本和历史权重</td></tr>
+   <tr><td>未来3 / 5 / 10年实际总回报</td><td>尚未启动有效样本外检验</td><td><span class="tag warn">等待总回报数据</span></td><td>必须补齐各市场总回报指数、再投资股息、当地CPI及汇率；不能用价格指数替代</td></tr>
+  </tbody></table></div>
+  <div class="alert" style="margin-top:12px">样本外研究约束：以2026年12月为观察终点，3年未来回报只有截至2023年12月及之前的起点具备完整结果；5年截至2021年12月；10年截至2016年12月。未来结果不存在的近年样本不能被提前填充或视为已验证。</div>
+ </div>
+</section>
+
+<section class="section" id="macroDashboard">
+ <div class="section-head"><h2>模块二｜估值与宏观环境</h2><p>市场利率、实际利率、信用利差、金融条件与货币环境；观察日按指标单独标注</p></div>
+ <div class="grid v2-grid3" id="macroCards">
+  <div class="metric-card"><div class="m-label">美国10年期国债收益率</div><div class="m-value">5.08%</div><div class="m-note">2026-12-03 · 名义利率</div></div>
+  <div class="metric-card"><div class="m-label">美国10年期实际利率</div><div class="m-value">2.95%</div><div class="m-note">2026-12-03 · TIPS收益率</div></div>
+  <div class="metric-card"><div class="m-label">美国高收益债OAS</div><div class="m-value">3.48%</div><div class="m-note">2026-12-03</div></div>
+  <div class="metric-card"><div class="m-label">Chicago Fed NFCI</div><div class="m-value">-0.407</div><div class="m-note">2026-11-27 · 负值代表宽松于平均</div></div>
+  <div class="metric-card"><div class="m-label">中国10年期国债收益率</div><div class="m-value">1.558%</div><div class="m-note">2026-12-04 · 中债收益率曲线</div></div>
+  <div class="metric-card"><div class="m-label">中国M2同比</div><div class="m-value">7.14%</div><div class="m-note">2026-10 · 11月数据尚未发布</div></div>
+ </div>
+ <div class="v2-grid" style="margin-top:14px">
+  <div class="card">
+   <div class="panel-title">宏观指标与市场含义</div><div class="panel-sub">不将单项指标机械翻译成买卖信号</div>
+   <div class="table-wrap"><table class="macro-table"><thead><tr><th>指标</th><th>最新值</th><th>观察日期</th><th>当前解释</th><th>来源</th></tr></thead><tbody>
+    <tr><td>美国10年期名义利率</td><td class="num">5.08%</td><td>12-03</td><td><span class="status bad">估值折现压力</span> 长端无风险利率偏高</td><td><a href="https://www.federalreserve.gov/releases/h15/current/Default.htm" target="_blank">Fed H.15</a></td></tr>
+    <tr><td>美国10年期实际利率</td><td class="num">2.95%</td><td>12-03</td><td><span class="status bad">实际利率偏高</span> 对长久期资产折现不利</td><td><a href="https://www.federalreserve.gov/releases/h15/current/Default.htm" target="_blank">Fed H.15</a></td></tr>
+    <tr><td>美国高收益债OAS</td><td class="num">3.48%</td><td>12-03</td><td><span class="status good">信用风险溢价温和</span> 暂未呈现典型信用恐慌</td><td><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank">FRED</a></td></tr>
+    <tr><td>Chicago Fed NFCI</td><td class="num">-0.407</td><td>11-27</td><td><span class="status good">金融条件偏宽松</span> 负值表示宽松于历史均值</td><td><a href="https://fred.stlouisfed.org/series/NFCI" target="_blank">Chicago Fed / FRED</a></td></tr>
+    <tr><td>有效联邦基金利率</td><td class="num">3.89%</td><td>12-03</td><td><span class="status neutral">政策利率仍有限制性</span> 与长端利率分开观察</td><td><a href="https://fred.stlouisfed.org/series/EFFR" target="_blank">NY Fed / FRED</a></td></tr>
+    <tr><td>中国10年期国债收益率</td><td class="num">1.558%</td><td>12-04</td><td><span class="status neutral">低利率环境</span> 反映债券市场定价，不等于股市必涨</td><td><a href="https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc" target="_blank">中债</a></td></tr>
+    <tr><td>中国M2同比</td><td class="num">7.14%</td><td>10月</td><td><span class="status neutral">增速放缓</span> 较一年前8.21%下降；需结合社融与信贷</td><td><a href="https://ycharts.com/indicators/china_m2_money_supply_yoy" target="_blank">PBOC数据转引</a></td></tr>
+    <tr><td>标普500 Forward PE</td><td class="num">17.5x</td><td>12-04</td><td><span class="status good">低于5/10年均值</span> FactSet 5年均值19.7x、10年均值19.1x</td><td><a href="https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf" target="_blank">FactSet</a></td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="card">
+   <div class="panel-title">股债相对估值观察</div><div class="panel-sub">使用盈利收益率减国债收益率作简化利差；不是严格的预期股权风险溢价模型</div>
+   <div class="metric-card"><div class="m-label">标普500 Forward earnings yield</div><div class="m-value">5.71%</div><div class="m-note">1 ÷ Forward PE 17.5x · FactSet 2026-12-04</div></div>
+   <div class="metric-card" style="margin-top:9px"><div class="m-label">减美国10年期名义国债收益率</div><div class="m-value">+0.63 pct-pt</div><div class="m-note">5.71% − 5.08%；跨源观察日接近但非完全同步</div></div>
+   <div class="alert"><b>解释边界：</b>盈利收益率不是股东现金回报率，国债收益率也没有反映股票风险、盈利增长、税费和通胀结构。正式ERP应使用一致口径的长期预期现金流/盈利增长模型，并做敏感性分析。</div>
+   <div class="insight-list" style="margin-top:10px">
+    <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>美国：利率与信用环境分化</b><p>长端名义/实际利率较高，构成估值压力；但OAS与NFCI尚未显示全面信用收缩。</p></div></div>
+    <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>中国：低利率与货币增速放缓并存</b><p>10年国债收益率低，M2同比回落；还需接入社融、居民/企业中长期贷款、财政支出与企业盈利。</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="decisionEngine">
+ <div class="section-head"><h2>模块三｜指数投资决策引擎</h2><p>先检查估值，再检查盈利和宏观；数据不足时明确输出“暂不评级”</p></div>
+ <div class="decision-grid">
+  <div class="card">
+   <div class="panel-title">决策参数</div><div class="panel-sub">指数级研究信号，不会连接券商或自动交易</div>
+   <div class="v2-control"><label>选择指数 <select id="decisionIndex"></select></label></div>
+   <div class="risk-control">可接受最大回撤 <input id="riskLimit" type="range" min="10" max="40" step="1" value="20"><b id="riskLimitText">20%</b></div>
+   <div class="alert">系统把最大回撤作为风险预算约束，而不是预测值。没有历史净值、波动率、相关性和压力测试数据时，不会虚构该指数的预期最大回撤。</div>
+   <div class="panel-title" style="margin-top:15px">判断规则</div>
+   <div class="insight-list">
+    <div class="insight"><i class="dot" style="background:#23846f"></i><div><b>便宜：自身历史分位 ≤20%</b><p>进入候选区；仍需盈利质量稳定或改善，且宏观环境不能显著恶化。</p></div></div>
+    <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>合理：20%—60%</b><p>以持有、跟踪盈利兑现为主；新资金不因估值中性而急于一次性投入。</p></div></div>
+    <div class="insight"><i class="dot" style="background:#bb5a52"></i><div><b>昂贵：≥80%</b><p>降低追高意愿，重点审视盈利预期能否兑现以及利率变化。</p></div></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="panel-title">当前指数决策输出</div><div class="panel-sub" id="decisionSubtitle">选定指数后刷新估值、盈利质量、宏观环境和风险收益比</div>
+   <div class="decision-result" id="decisionResult"></div>
+   <div class="alert" id="decisionAction">系统不会在盈利质量缺失时因低PE/PB自动给出买入建议。</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="panel-title">覆盖范围与数据完整度</div><div class="panel-sub">“缺数据”是审计结论，不是中性或零值</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>指数</th><th>估值状态</th><th>盈利质量</th><th>宏观映射</th><th>系统输出</th><th>数据完整性</th></tr></thead><tbody id="decisionCoverage"></tbody></table></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><h2>数据来源与审计记录</h2><p>点击来源可打开原始页面核对；每个指标保留自己的数据日期</p></div>
+ <div class="source-list">
+  <div class="source"><div><strong>申万宏源：A股指数估值周报</strong><small>PE、PB及历史分位；截至 2026-12-04</small></div><a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/strategy/rptid/849889900162/index.phtml" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>ETF基精网：主要指数估值百分位</strong><small>上证、深证及A股宽基PE/PB分位；截至 2026-12-04</small></div><a href="https://www.etf.cn/indicators/indexValuation.html" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>上海证券交易所：上证系列指数</strong><small>上证指数及科创指数静态PE等；截至 2026-12-04</small></div><a href="https://www.sse.com.cn/market/sseindex/overview/" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>StockCheck：恒生指数估值</strong><small>PE/PB及3/5/10/20年历史分位；截至 2026-12-04</small></div><a href="https://www.getstockcheck.com/en/index/HSI.HK/" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>StockCheck：恒生科技指数估值</strong><small>PE/PB及历史分位；截至 2026-12-04</small></div><a href="https://www.getstockcheck.com/en/index/HSTECH.HK/" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>StockCheck：恒生国企指数估值</strong><small>PE/PB及历史分位；截至 2026-12-04</small></div><a href="https://www.getstockcheck.com/en/index/HSCE.HK/" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>GuruFocus：纳斯达克100 PE</strong><small>PE 25.55x；截至 2026-12-04</small></div><a href="https://www.gurufocus.com/economic_indicators/6778/nasdaq-100-pe-ratio" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>S&P 500历史估值数据库</strong><small>PE 25.95x、CAPE 40.27x；最新月度观察截至 2026-09</small></div><a href="https://sp500.net/sp500_market_valuation" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>GuruFocus：标普500 PE</strong><small>PE 24.692x；截至 2026-12-04</small></div><a href="https://www.gurufocus.com/economic_indicators/57/sp-500-pe-ratio" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>StreetStats：标普500预测估值</strong><small>Forward PE 17.41x、TTM PE 20.46x；截至 2026-12-04，口径与其他数据商有差异</small></div><a href="https://streetstats.finance/valuation/market" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>MSCI：ACWI全球指数</strong><small>PE、Forward PE、PB、股息率；截至 2026-11-30</small></div><a href="https://www.msci.com/indexes/index/892400/msci-acwi-index" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>MSCI：新兴市场指数</strong><small>PE、Forward PE、PB、股息率；截至 2026-11-30</small></div><a href="https://www.msci.com/indexes/index/891800/msci-emerging-markets-index" target="_blank" rel="noopener">打开来源 ↗</a></div>
+  <div class="source"><div><strong>VCP Scanner：Russell 2000估值</strong><small>TTM PE 23.4x、Forward PE 17.9x；截至 2026-12-04，第三方模型口径</small></div><a href="https://vcpscanner.com/market-valuation/russell-2000" target="_blank" rel="noopener">打开来源 ↗</a></div>
+
+  <div class="source"><div><strong>Robert Shiller / Shiller Data</strong><small>美国股票价格、盈利、股息、CPI、利率及CAPE月度原始数据库；1871年至今</small></div><a href="https://shillerdata.com/" target="_blank" rel="noopener">原始数据 ↗</a></div>
+  <div class="source"><div><strong>S&P 500 monthly valuation dataset</strong><small>Shiller衍生历史PE/CAPE、盈利收益率、股息率；月度样本最新至2026-09，1,869条</small></div><a href="https://sp500.net/sp500_market_valuation" target="_blank" rel="noopener">数据页面 ↗</a></div>
+  <div class="source"><div><strong>Federal Reserve H.15</strong><small>美国10年期名义收益率5.08%、10年期实际收益率2.95%；2026-12-03</small></div><a href="https://www.federalreserve.gov/releases/h15/current/Default.htm" target="_blank" rel="noopener">官方公告 ↗</a></div>
+  <div class="source"><div><strong>FRED / ICE BofA High Yield OAS</strong><small>高收益债期权调整利差3.48%；2026-12-03</small></div><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">FRED序列 ↗</a></div>
+  <div class="source"><div><strong>Chicago Fed / FRED NFCI</strong><small>全国金融条件指数-0.407；截至2026-11-27；负数表示金融条件宽松于历史均值</small></div><a href="https://fred.stlouisfed.org/series/NFCI" target="_blank" rel="noopener">FRED序列 ↗</a></div>
+  <div class="source"><div><strong>NY Fed / FRED EFFR</strong><small>有效联邦基金利率3.89%；2026-12-03</small></div><a href="https://fred.stlouisfed.org/series/EFFR" target="_blank" rel="noopener">FRED序列 ↗</a></div>
+  <div class="source"><div><strong>中国债券信息网（中债）</strong><small>中国国债收益率曲线，10年期1.558%；2026-12-04</small></div><a href="https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc" target="_blank" rel="noopener">官方数据 ↗</a></div>
+  <div class="source"><div><strong>FactSet Earnings Insight</strong><small>2026-12-04：标普500 Forward PE 17.5x；Q4 2026 EPS增长预期29.5%</small></div><a href="https://go.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_120426.pdf" target="_blank" rel="noopener">研究报告 ↗</a></div>
+  <div class="source"><div><strong>中国M2同比（PBOC数据转引）</strong><small>2026年10月M2同比7.14%；较一年前8.21%放缓；下一期数据未发布</small></div><a href="https://ycharts.com/indicators/china_m2_money_supply_yoy" target="_blank" rel="noopener">序列说明 ↗</a></div>
+ </div>
+ <div class="alert"><b>数据审计说明：</b>标普500不同页面的PE口径存在差异；V2优先将Shiller衍生历史PE与FactSet Forward PE分开展示，不强行合并。道琼斯目前仅纳入指数观察名单，未取得可与其他指数同口径比较的最新PE/PB，因此不显示估值结论。沪深300等指数的PE/PB历史分位采用研究报告值，和第三方估值百分位网站可能存在样本期差异。</div>
+</section>
+
+<footer class="footer">版本 V2.0 · 快照生成日期：2026-12-07 · 历史库内置为年度样本；月度窗口需导入同口径数据 · 本页面为研究与监测工具，不构成个性化投资建议。估值分位不能预测短期顶部或底部；执行投资决策前应核查盈利质量、利率、风险溢价、指数编制规则、交易成本和自身资产配置约束。</footer>
+</div>
+<script>
+const rows = [
+ {market:'A股',name:'中证全指（剔除ST）',code:'全市场参考',pe:18.9,forward:null,pb:1.5,pePct:56,pbPct:11,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'上证指数',code:'000001',pe:15.97,forward:null,pb:null,pePct:38.7,pbPct:21.28,date:'2026-12-04',basis:'PE为上交所静态PE；分位为ETF.cn口径，分位口径不完全一致',source:'SSE/ETF.cn'},
+ {market:'A股',name:'上证50',code:'000016',pe:12.0,forward:null,pb:1.3,pePct:66,pbPct:38,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'沪深300',code:'000300',pe:13.5,forward:null,pb:1.3,pePct:54,pbPct:14,date:'2026-12-04',basis:'申万宏源估值周报；历史分位以报告口径为准',source:'SWS'},
+ {market:'A股',name:'中证500',code:'000905',pe:27.4,forward:null,pb:2.0,pePct:36,pbPct:31,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'中证1000',code:'000852',pe:36.2,forward:null,pb:1.9,pePct:31,pbPct:8,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'中证2000',code:'932000',pe:115.7,forward:null,pb:2.1,pePct:57,pbPct:23,date:'2026-12-04',basis:'申万宏源估值周报；高PE受小微盘盈利结构影响',source:'SWS'},
+ {market:'A股',name:'创业板指',code:'399006',pe:26.6,forward:null,pb:3.7,pePct:3,pbPct:18,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'科创50',code:'000688',pe:100.5,forward:null,pb:6.5,pePct:75,pbPct:68,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'A股',name:'中证红利',code:'000922',pe:9.3,forward:null,pb:0.9,pePct:68,pbPct:34,date:'2026-12-04',basis:'申万宏源估值周报',source:'SWS'},
+ {market:'港股',name:'恒生指数',code:'HSI',pe:9.96,forward:null,pb:1.01,pePct:32.39,pbPct:32.47,date:'2026-12-04',basis:'10年历史分位；周频估值',source:'StockCheck'},
+ {market:'港股',name:'恒生科技',code:'HSTECH',pe:16.40,forward:null,pb:1.81,pePct:1.47,pbPct:0.19,date:'2026-12-04',basis:'10年历史分位；周频估值',source:'StockCheck'},
+ {market:'港股',name:'恒生国企指数',code:'HSCEI',pe:8.97,forward:null,pb:0.84,pePct:53.51,pbPct:15.68,date:'2026-12-04',basis:'10年历史分位；周频估值',source:'StockCheck'},
+ {market:'美股',name:'标普500',code:'SPX',pe:25.95,forward:17.5,pb:null,pePct:92.9,pbPct:null,cape:40.27,capePct:98.7,date:'2026-09 / 2026-12-04',basis:'Shiller衍生月度数据PE 25.95（2026-09）；FactSet Forward PE 17.5（2026-12-04）；两者观察期不同',source:'Shiller-derived / FactSet'},
+ {market:'美股',name:'纳斯达克100',code:'NDX',pe:25.55,forward:null,pb:null,pePct:null,pbPct:null,date:'2026-12-04',basis:'PE低于来源所列长期均值29.81x约14.3%；非历史分位',source:'GuruFocus'},
+ {market:'美股',name:'罗素2000',code:'RUT',pe:23.4,forward:17.9,pb:null,pePct:null,pbPct:null,date:'2026-12-04',basis:'第三方估值模型口径；历史分位未核验',source:'VCP Scanner'},
+ {market:'美股',name:'道琼斯工业平均指数',code:'DJIA',pe:null,forward:null,pb:null,pePct:null,pbPct:null,date:'—',basis:'当前未取得同口径可靠PE/PB快照，暂不作估值判断',source:'待补'},
+ {market:'全球',name:'MSCI全球（ACWI）',code:'MSCI ACWI',pe:19.52,forward:14.80,pb:3.56,dividend:1.66,pePct:null,pbPct:null,date:'2026-11-30',basis:'MSCI官方指数资料；股息率1.66%',source:'MSCI'},
+ {market:'全球',name:'MSCI新兴市场',code:'MSCI EM',pe:12.05,forward:8.06,pb:2.09,dividend:2.30,pePct:null,pbPct:null,date:'2026-11-30',basis:'MSCI官方指数资料；股息率2.30%',source:'MSCI'}
+];
+let currentMarket='全部',sortKey='market',sortDir=1,peWeight=50;
+const $=id=>document.getElementById(id);
+function score(r){if(r.pePct==null||r.pbPct==null)return null;return r.pePct*peWeight/100+r.pbPct*(100-peWeight)/100}
+function label(s){if(s==null)return {text:'暂不评级',cls:'',color:'#94a0aa'};if(s<=20)return{text:'历史低估',cls:'t-cheap',color:'#23846f'};if(s<=40)return{text:'偏低',cls:'t-low',color:'#5d9a8a'};if(s<=60)return{text:'中性',cls:'t-fair',color:'#c58b31'};if(s<=80)return{text:'偏高',cls:'t-high',color:'#d18b39'};return{text:'历史高估',cls:'t-exp',color:'#bb5a52'}}
+function fmt(v,d=2){return v==null?'—':Number(v).toFixed(d)+'x'}
+function pct(v){return v==null?'—':Number(v).toFixed(1)+'%'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function filtered(){let q=$('search').value.trim().toLowerCase();return rows.filter(r=>(currentMarket==='全部'||r.market===currentMarket)&&(!q||(r.name+' '+r.code+' '+r.market).toLowerCase().includes(q))).sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(sortKey==='score'){x=score(a);y=score(b)}if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return x.localeCompare(y,'zh-CN')*sortDir;return (x-y)*sortDir})}
+function renderTable(){let data=filtered();$('tableBody').innerHTML=data.length?data.map(r=>{let s=score(r),l=label(s);return `<tr><td>${esc(r.market)}</td><td><span class="idx">${esc(r.name)}</span><span class="subidx">${esc(r.code)}</span></td><td class="num">${r.pe==null?'—':fmt(r.pe)}</td><td class="num">${r.forward==null?'—':fmt(r.forward)}</td><td class="num">${r.pb==null?'—':fmt(r.pb)}</td><td>${r.pePct==null?'<span class="muted">—</span>':`<span class="meter"><span style="width:${Math.min(100,r.pePct)}%"></span></span><span class="meter-label">${pct(r.pePct)}</span>`}</td><td>${r.pbPct==null?'<span class="muted">—</span>':`<span class="meter"><span style="width:${Math.min(100,r.pbPct)}%"></span></span><span class="meter-label">${pct(r.pbPct)}</span>`}</td><td>${s==null?'<span class="small">'+l.text+'</span>':`<span class="tag ${l.cls}">${l.text} · ${s.toFixed(1)}</span>`}</td><td>${esc(r.date)}</td><td><span class="small">${esc(r.basis)}<br>${esc(r.source)}</span></td></tr>`}).join(''):'<tr><td colspan="10" class="empty">没有符合条件的指数</td></tr>'}
+function renderSummary(){for(let m of ['A股','港股']){let vals=rows.filter(r=>r.market===m).map(score).filter(v=>v!=null);let avg=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length),lab=label(avg);$(m==='A股'?'aTemp':'hkTemp').textContent=avg.toFixed(1)+' / 100';$(m==='A股'?'aNote':'hkNote').textContent='综合温度：'+lab.text+'；覆盖 '+vals.length+' 个指数'}
+ let d=rows.filter(r=>r.pePct!=null&&r.pbPct!=null).sort((a,b)=>score(a)-score(b));$('valuationBars').innerHTML=d.map(r=>{let s=score(r),l=label(s);return `<div class="bar-row"><span>${esc(r.name)}</span><div class="bar-bg"><div class="bar-fill" style="width:${s}%;background:${l.color}"></div></div><span class="value">${s.toFixed(1)}</span></div>`}).join('')}
+function render(){renderTable();renderSummary()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentMarket=b.dataset.market;renderTable()}));
+$('search').addEventListener('input',renderTable);
+$('peWeight').addEventListener('input',e=>{peWeight=Number(e.target.value);$('peWText').textContent=peWeight+'%';$('pbWText').textContent=(100-peWeight)+'%';render()});
+document.querySelectorAll('th[data-key]').forEach(th=>th.addEventListener('click',()=>{let k=th.dataset.key;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1}renderTable()}));
+$('exportBtn').addEventListener('click',()=>{let data=filtered(),head=['市场','指数','代码','PE-TTM','Forward PE','PB','PE历史分位','PB历史分位','综合温度','数据日期','口径','来源'];let lines=[head,...data.map(r=>[r.market,r.name,r.code,r.pe??'',r.forward??'',r.pb??'',r.pePct??'',r.pbPct??'',score(r)==null?'':score(r).toFixed(2),r.date,r.basis,r.source])];let csv='\ufeff'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='global_index_valuation_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)});
+
+
+// ===== V2.0: Historical database, macro snapshot, transparent decision engine =====
+const builtinHistory = [
+ ['2006-12-01',17.38,27.28,5.75,1.76],['2007-12-01',22.35,25.96,4.47,1.87],['2008-12-01',58.98,15.38,1.70,3.24],
+ ['2009-12-01',21.78,20.32,4.59,2.02],['2010-12-01',16.05,22.40,6.23,1.83],['2011-12-01',14.30,20.52,6.99,2.13],
+ ['2012-12-01',16.44,21.24,6.08,2.20],['2013-12-01',18.04,24.86,5.54,1.94],['2014-12-01',20.08,26.79,4.98,1.92],
+ ['2015-12-01',23.74,25.97,4.21,2.11],['2016-12-01',23.76,27.87,4.21,2.03],['2017-12-01',24.25,32.09,4.12,1.84],
+ ['2018-12-01',19.39,28.29,5.16,2.09],['2019-12-01',22.78,30.33,4.39,1.83],['2020-12-01',39.26,33.77,2.55,1.58],
+ ['2021-12-01',23.63,38.30,4.23,1.29],['2022-12-01',22.65,28.32,4.42,1.71],['2023-12-01',24.35,31.45,4.11,1.50],
+ ['2024-12-01',28.60,37.71,3.50,1.24],['2025-12-01',29.06,39.59,3.44,1.14],['2026-09-01',25.95,40.27,3.85,1.07]
+].map(a=>({date:a[0],index:'SPX',pe:a[1],cape:a[2],ey:a[3],dividend:a[4],source:'Shiller-derived annual latest-month snapshot (superseded by fetched monthly data when available)'}));
+let importedHistory=[];
+let publicHistory=[];
+let importedDuplicateCount=0;
+let publicFetchStatus='尚未拉取公开数据';
+const longRunRanks={pe:92.9,cape:98.7};
+function histRecords(){const map=new Map();[...builtinHistory,...publicHistory,...importedHistory].forEach(r=>map.set(r.index+'|'+r.date,r));return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
+function getMetricVal(r,m){return m==='pe'?r.pe:m==='pb'?r.pb:m==='cape'?r.cape:m==='ey'?r.ey:r.dividend}
+function percentileOf(values,current){const v=values.filter(x=>Number.isFinite(x));if(!v.length||!Number.isFinite(current))return null;return 100*v.filter(x=>x<=current).length/v.length}
+function csvParse(text){let out=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){q=!q;}else if(c===','&&!q){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()!==''))out.push(row);row=[];cell='';}else cell+=c;}row.push(cell);if(row.some(x=>x.trim()!==''))out.push(row);return out}
+function numOrNull(v){if(v==null||String(v).trim()==='')return null;let n=Number(String(v).replace(/[%x,\s]/g,''));return Number.isFinite(n)?n:null}
+function parseHistoryCsv(text){let arr=csvParse(text);if(arr.length<2)throw new Error('CSV没有数据行');let heads=arr[0].map(x=>x.trim().toLowerCase().replace(/[\s\-]+/g,'_'));const aliases={date:['date','month','period','observation_date'],index:['index','ticker','symbol','benchmark'],pe:['pe','pe_ttm','p_e','price_earnings','pe_ratio'],pb:['pb','pb_mrq','p_b','price_book','pb_ratio'],cape:['cape','pe10','shiller_cape'],forward_pe:['forward_pe','fwd_pe','forwardpe'],ey:['ey','earnings_yield','earningsyield'],dividend:['dividend','dividend_yield','dividendyield'],earnings_growth:['earnings_growth','eps_growth','eps_yoy'],roe:['roe','return_on_equity'],source:['source','provider']};let ix={};for(let k in aliases)ix[k]=heads.findIndex(h=>aliases[k].includes(h));if(ix.date<0)throw new Error('缺少date/month日期列');const spPrice=heads.indexOf('sp500'),spEarn=heads.indexOf('earnings'),spDiv=heads.indexOf('dividend'),isShiller=spPrice>=0&&spEarn>=0,isCsi=heads.includes('pe_ttm')&&heads.includes('pb')&&heads.includes('close');let result=[];for(let i=1;i<arr.length;i++){let a=arr[i],date=(a[ix.date]||'').trim(),index=ix.index>=0?(a[ix.index]||'SPX').trim().toUpperCase():(isCsi?'CSI300':'SPX');if(!/^\d{4}[-/]\d{1,2}([-/]\d{1,2})?$/.test(date))continue;let d=date.replaceAll('/','-');if(/^\d{4}-\d{1,2}$/.test(d))d+='-01';let r={date:d,index,source:ix.source>=0?(a[ix.source]||'user-import'):(isShiller?'Shiller raw monthly CSV':isCsi?'CSI300 raw daily CSV':'user-import')};for(let k of ['pe','pb','cape','forward_pe','ey','dividend','earnings_growth','roe'])r[k]=ix[k]>=0?numOrNull(a[ix[k]]):null;if(isShiller){let price=numOrNull(a[spPrice]),earn=numOrNull(a[spEarn]),div=spDiv>=0?numOrNull(a[spDiv]):null;if(r.pe==null&&price!=null&&earn!=null&&earn>0)r.pe=price/earn;if(r.cape==null&&heads.includes('pe10'))r.cape=numOrNull(a[heads.indexOf('pe10')]);if(r.ey==null&&r.pe!=null)r.ey=100/r.pe;if(r.dividend==null&&price!=null&&div!=null)r.dividend=100*div/price;}result.push(r)}return result}
+function historyIndexOptions(){let sel=$('historyIndex');let current=sel.value||'SPX',ids=[...new Set(histRecords().map(x=>x.index))].sort();sel.innerHTML=ids.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(ids.includes(current))sel.value=current}
+function renderHistory(){if(!$('historyChart'))return;historyIndexOptions();let id=$('historyIndex').value||'SPX',metric=$('historyMetric').value||'pe',win=$('historyWindow').value||'10';let all=histRecords().filter(r=>r.index===id).filter(r=>Number.isFinite(getMetricVal(r,metric))).sort((a,b)=>a.date.localeCompare(b.date));let latest=all[all.length-1],current=latest?getMetricVal(latest,metric):null;let monthly=all.length>1&&((new Date(all[1].date)-new Date(all[0].date))/(86400000))<60;let start=null;if(win!=='all'&&latest){start=new Date(latest.date);start.setMonth(start.getMonth()-Number(win)*12);}
+ let scope=all.filter(r=>!start||new Date(r.date)>=start);let values=scope.map(r=>getMetricVal(r,metric));let pct=percentileOf(values,current);let req=monthly?({3:37,5:61,10:121,15:181}[win]||1):({3:3,5:5,10:10,15:15}[win]||1);let enough=scope.length>=req;let pctText=win==='all'&&id==='SPX'&&longRunRanks[metric]!=null?longRunRanks[metric]:pct;let nText=monthly?'月度样本':'年度样本代理';
+ const metricName={pe:'PE-TTM',pb:'PB',cape:'Shiller CAPE',ey:'盈利收益率',dividend:'股息率'}[metric];
+ $('historyChart').innerHTML=drawHistorySvg(scope,metric,metricName);
+ $('historyChartCaption').textContent=`${id}｜${metricName}｜图中${scope.length}条记录（全样本${all.length}条）｜${monthly?'月度频率':'年度频率（不可冒充月度数据）'}｜窗口起点 ${scope[0]?.date||'—'}，最新观察 ${latest?latest.date:'—'}。注意区分月均值、月末值及当月未完结观察。`;
+ let kpiPe=all.find(r=>r===latest)?.pe,kpiCape=all.find(r=>r===latest)?.cape;
+ $('historyKpis').innerHTML=`<div class="metric-card"><div class="m-label">最新 PE</div><div class="m-value">${kpiPe==null?'—':kpiPe.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div><div class="metric-card"><div class="m-label">最新 PB</div><div class="m-value">${latest?.pb==null?'—':latest.pb.toFixed(2)+'x'}</div><div class="m-note">来源无PB时留空</div></div><div class="metric-card"><div class="m-label">最新 CAPE</div><div class="m-value">${kpiCape==null?'—':kpiCape.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div>`;
+ let wins=[3,5,10,15].map(y=>{let st=new Date(latest?.date||'2026-09-01');st.setMonth(st.getMonth()-y*12);let set=all.filter(r=>new Date(r.date)>=st);let pp=percentileOf(set.map(r=>getMetricVal(r,metric)),current);let min=monthly?({3:37,5:61,10:121,15:181}[y]):y;let ok=set.length>=min;return `<div class="window-cell"><small>${y}年分位</small><b>${ok&&pp!=null?pp.toFixed(1)+'%':'覆盖不足'}</b><small>${set.length}条${monthly?'月度':'年度'}观察</small></div>`}).join('');
+ $('historyWindows').innerHTML=wins;
+ $('historyMethodNote').textContent=monthly?'已识别月度数据。分位按所选指数、指标和窗口内有效观测计算；若数据不是完整月度覆盖，系统仍会在观察数上提示缺口。':`当前使用年度最新月度观察作为展示样本，分位仅为年度样本代理，不等于要求的3/5/10/15年月度滚动分位。当前${win==='all'?'全样本':win+'年'}窗口：${scope.length}条。完整月度数据可导入CSV。`;
+ renderHistoryTable(all);renderHistoryAudit();
+}
+function drawHistorySvg(data,m,name){let vals=data.map(r=>getMetricVal(r,m)).filter(Number.isFinite);if(vals.length<2)return '<div class="empty">此指标暂时没有足够历史数据</div>';let width=820,height=260,pl=48,pr=18,pt=18,pb=34,min=Math.min(...vals),max=Math.max(...vals);if(max===min){max+=1;min-=1}let x=i=>pl+i*(width-pl-pr)/(vals.length-1),y=v=>pt+(max-v)*(height-pt-pb)/(max-min);let points=data.map((r,i)=>Number.isFinite(getMetricVal(r,m))?`${x(i).toFixed(1)},${y(getMetricVal(r,m)).toFixed(1)}`:null).filter(Boolean).join(' ');let grid='';for(let j=0;j<5;j++){let v=min+(max-min)*j/4,yy=y(v);grid+=`<line x1="${pl}" y1="${yy}" x2="${width-pr}" y2="${yy}" stroke="#e8edf1"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" fill="#7b8792" font-size="10">${v.toFixed(1)}</text>`}let last=data[data.length-1],lastY=y(getMetricVal(last,m));return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${name}历史曲线"><rect x="0" y="0" width="${width}" height="${height}" fill="#fff"/>${grid}<polyline points="${points}" fill="none" stroke="#2c7790" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(data.length-1)}" cy="${lastY}" r="4.5" fill="#bd6859"/><text x="${pl}" y="${height-8}" fill="#7b8792" font-size="10">${data[0].date.slice(0,4)}</text><text x="${width-pr}" y="${height-8}" text-anchor="end" fill="#7b8792" font-size="10">${last.date.slice(0,4)}</text><text x="${width-pr}" y="${Math.max(14,lastY-10)}" text-anchor="end" fill="#bd6859" font-size="11" font-weight="700">${getMetricVal(last,m).toFixed(2)}</text></svg>`}
+function renderHistoryTable(data){$('historyTableBody').innerHTML=data.slice(-30).reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.index)}</td><td>${r.pe==null?'—':r.pe.toFixed(2)}</td><td>${r.pb==null?'—':r.pb.toFixed(2)}</td><td>${r.cape==null?'—':r.cape.toFixed(2)}</td><td>${r.ey==null?'—':r.ey.toFixed(2)+'%'}</td><td>${r.dividend==null?'—':r.dividend.toFixed(2)+'%'}</td><td>${esc(r.source||'—')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">暂无数据</td></tr>'}
+function renderHistoryAudit(){let rec=histRecords(),ids=[...new Set(rec.map(r=>r.index))],dup=importedDuplicateCount,months=rec.filter(r=>r.index==='SPX').length;let miss=rec.filter(r=>r.pe==null&&r.pb==null&&r.cape==null).length;$('historyAudit').innerHTML=`<span class="audit-chip">有效记录：${rec.length}</span><span class="audit-chip">指数种类：${ids.length}</span><span class="audit-chip">重复主键：${dup}</span><span class="audit-chip">PE/PB/CAPE全缺失：${miss}</span><span class="audit-chip">导入记录：${importedHistory.length}</span><span class="audit-chip">SPX历史观察：${months}</span>`}
+function downloadCsv(filename,rows){let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('historyMetric').addEventListener('change',renderHistory);$('historyWindow').addEventListener('change',renderHistory);$('historyIndex').addEventListener('change',renderHistory);
+$('downloadHistoryTemplate').addEventListener('click',()=>downloadCsv('index_valuation_monthly_template.csv',[['date','index','pe','pb','cape','forward_pe','earnings_yield','dividend_yield','earnings_growth','roe','source'],['2026-12-31','CSI300','','','','','','','','','source-name']]));
+$('exportHistoryBtn').addEventListener('click',()=>{let all=histRecords(),head=['date','index','pe','pb','cape','forward_pe','earnings_yield','dividend_yield','earnings_growth','roe','source'];downloadCsv('valuation_history_database.csv',[head,...all.map(r=>[r.date,r.index,r.pe,r.pb,r.cape,r.forward_pe,r.ey,r.dividend,r.earnings_growth,r.roe,r.source])])});
+$('historyCsvFile').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{let parsed=parseHistoryCsv(await f.text());if(!parsed.length)throw new Error('没有识别到有效日期记录');let rawKeys=parsed.map(x=>x.index+'|'+x.date);importedDuplicateCount=rawKeys.length-new Set(rawKeys).size;importedHistory=parsed;$('historyImportStatus').textContent=`成功载入${parsed.length}条记录，涉及${new Set(parsed.map(x=>x.index)).size}个指数。${publicHistory.length}条公开源记录仍保留。数据仅保存在当前网页会话内，刷新页面后需重新拉取或导入。`;renderHistory();renderDecisionCoverage();}catch(err){$('historyImportStatus').textContent='导入失败：'+err.message;}e.target.value=''});
+$('clearImportedHistory').addEventListener('click',()=>{importedHistory=[];publicHistory=[];importedDuplicateCount=0;publicFetchStatus='尚未拉取公开数据';$('historyImportStatus').textContent='已清除本次导入和公开源数据，仅保留内置年度样本。';renderHistory();renderDecisionCoverage()});
+
+
+// Public monthly series: direct raw CSV sources, no API token. Fetch is user-triggered.
+const PUBLIC_CSI300_URL='https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv';
+const PUBLIC_SP500_URL='https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv';
+async function fetchText(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error(`HTTP ${res.status} ${url}`);return await res.text();}
+function headerMap(head){return Object.fromEntries(head.map((v,i)=>[String(v).trim().toLowerCase(),i]));}
+function parsePublicSp500(text){const a=csvParse(text);if(a.length<2)throw new Error('S&P CSV无数据');const ix=headerMap(a[0]);const need=['date','sp500','dividend','earnings','consumer price index','long interest rate','pe10'];for(const k of need)if(ix[k]==null)throw new Error('S&P CSV缺少列：'+k);return a.slice(1).map(row=>{const date=(row[ix.date]||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'2006-01-01'||date>'2026-12-31')return null;const n=k=>numOrNull(row[ix[k]]),price=n('sp500'),div=n('dividend'),earn=n('earnings');const pe=price!=null&&earn!=null&&earn>0?price/earn:null;return {date,index:'SPX',pe,pb:null,cape:n('pe10'),ey:pe!=null?100/pe:null,dividend:price!=null&&div!=null?100*div/price:null,source:'Shiller monthly data via datasets/s-and-p-500 (monthly-average index; PE=price/earnings)'};}).filter(Boolean);}
+function parsePublicCsi300(text){const a=csvParse(text);if(a.length<2)throw new Error('CSI300 CSV无数据');const ix=headerMap(a[0]);for(const k of ['date','close','pe_ttm','pb'])if(ix[k]==null)throw new Error('CSI300 CSV缺少列：'+k);const byMonth=new Map();for(const row of a.slice(1)){const date=(row[ix.date]||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;const pe=numOrNull(row[ix.pe_ttm]),pb=numOrNull(row[ix.pb]);if(pe==null||pb==null)continue;const rec={date,index:'CSI300',pe,pb,cape:null,ey:100/pe,dividend:null,source:'CSI300 daily source; monthly last non-null PE/PB observation'};byMonth.set(date.slice(0,7),rec);}return [...byMonth.values()].sort((x,y)=>x.date.localeCompare(y.date));}
+$('fetchPublicHistory').addEventListener('click',async()=>{const btn=$('fetchPublicHistory');btn.disabled=true;btn.textContent='正在拉取…';$('historyImportStatus').textContent='正在读取两份公开CSV。若浏览器阻止跨域访问，可使用下方原始源链接下载后手动导入。';try{const [sp,csi]=await Promise.all([fetchText(PUBLIC_SP500_URL),fetchText(PUBLIC_CSI300_URL)]);const spRows=parsePublicSp500(sp),csiRows=parsePublicCsi300(csi);publicHistory=[...spRows,...csiRows];publicFetchStatus=`公开源加载成功：S&P ${spRows.length}条，CSI300 ${csiRows.length}条`;$('historyImportStatus').textContent=publicFetchStatus+'。S&P数据为月均指数点位；最近若干月EPS/股息缺失时PE/股息率保持空值。CSI300为月末可得估值快照，最后一个月可能尚未结束。';renderHistory();renderDecisionCoverage();}catch(e){publicFetchStatus='拉取失败：'+e.message;$('historyImportStatus').textContent=publicFetchStatus+'。请改用原始源下载CSV，再通过“导入历史CSV”载入。';}finally{btn.disabled=false;btn.textContent='重新拉取公开月度数据';}});
+// Macro snapshot calculations. Dates intentionally remain attached to every observation.
+const macroSnapshot={us10y:5.08,real10y:2.95,hyOas:3.48,nfci:-0.407,effr:3.89,cn10y:1.558,cnM2:7.14,spForward:17.5,spEpsQ4:29.5};
+const marketMacro={A股:{status:'中性',explain:'中国10年期利率较低、M2增速放缓；尚缺社融、财政与企业盈利的完整验证。'},港股:{status:'中性偏不利',explain:'同时受中国盈利修复与美元实际利率影响；目前宏观数据不足以判定风险偏好趋势。'},美股:{status:'中性偏不利',explain:'美国长端名义/实际利率偏高，但信用利差温和、NFCI为负值，利率压力与金融条件宽松并存。'},全球:{status:'中性',explain:'美国折现率较高，中国利率较低；全球盈利、汇率与区域权重需要分区域拆分。'}};
+function getRowForDecision(name){return rows.find(r=>r.name===name)||rows[0]}
+function indexMarket(name){return getRowForDecision(name).market}
+function decisionValPct(r){let vals=[];if(r.pePct!=null)vals.push(r.pePct);if(r.pbPct!=null)vals.push(r.pbPct);if(r.name==='标普500')vals.push(98.7);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function decisionOutput(r){let vp=decisionValPct(r),earn=r.name==='标普500'?'改善倾向（Q4 EPS同比预期+29.5%，属于预测；ROE趋势未接入）':'缺数据（未统一取得2006—2026点时EPS、ROE与利润率序列）';let macro=marketMacro[r.market]||marketMacro.全球;let val=vp==null?'暂不评级':vp<=20?'便宜':vp<=40?'偏低':vp<=60?'合理':vp<=80?'偏高':'昂贵';let risk=vp==null?'无法判断':vp>=80?'低（估值起点偏贵）':vp<=20?'待盈利验证':'中等（仍需盈利与风险因子验证）';let action='等待补齐数据';let detail='当前缺少该指数统一口径的点时盈利增速、ROE及利润周期数据，不因单一PE/PB分位输出买入信号。';if(r.name==='标普500'){action=vp>=80?'持有为主／控制新增仓位':'结合盈利兑现分批评估';detail='Shiller CAPE长期分位98.7%显示长期估值偏贵；FactSet Forward PE 17.5x低于5年/10年均值19.7x/19.1x，两个口径传递不同信号。Q4 EPS增速29.5%仍是分析师预期，需等财报兑现。';}else if(vp!=null&&vp<=20){action='观察名单／先验证盈利';detail='历史估值位置较低，但指数层面的ROE、盈利修正、经营现金流与成分股质量未通过审计，暂不直接转为分批买入。';}else if(vp!=null&&vp>=80){action='等待／谨慎新增';detail='估值历史位置较高，新增资金应要求更高盈利兑现度与安全边际。';}else if(vp!=null){action='持有观察／等待验证';detail='估值位置不足以单独支持明显加仓或减仓，应等待盈利与宏观信号进一步确认。';}
+ let completeness=(vp!=null?1:0)+(r.pe!=null?1:0)+(r.pb!=null?1:0)+(r.name==='标普500'?1:0);let c= r.name==='标普500'?'中（仍缺长期ROE/现金流/成分股PIT）':vp!=null?'低至中（估值快照有，盈利历史缺失）':'低（关键估值/盈利字段缺失）';return {vp,val,earn,macro,risk,action,detail,c,macroExplain:macro.explain}}
+function renderDecision(){let sel=$('decisionIndex');if(!sel.options.length)sel.innerHTML=rows.map(r=>`<option>${esc(r.name)}</option>`).join('');let r=getRowForDecision(sel.value||'沪深300'),d=decisionOutput(r);$('decisionSubtitle').textContent=`${r.market}｜${r.code}｜估值快照 ${r.date}｜当前可用PE ${r.pe==null?'—':r.pe.toFixed(2)+'x'}，PB ${r.pb==null?'—':r.pb.toFixed(2)+'x'}`;$('decisionResult').innerHTML=`<div class="decision-row"><span>当前估值</span><strong>${d.val}${d.vp==null?'':' · 综合分位 '+d.vp.toFixed(1)+'%'}</strong></div><div class="decision-row"><span>盈利质量</span><strong>${d.earn}</strong></div><div class="decision-row"><span>宏观环境</span><strong>${d.macro.status}｜${d.macroExplain}</strong></div><div class="decision-row"><span>风险收益比</span><strong>${d.risk}</strong></div><div class="decision-row"><span>操作建议</span><strong>${d.action}</strong></div><div class="decision-row"><span>最大回撤预算</span><strong>${$('riskLimit').value}%（用户可调整；不是模型预测回撤）</strong></div>`;$('decisionAction').textContent=d.detail;}
+function renderDecisionCoverage(){let table=$('decisionCoverage');if(!table)return;table.innerHTML=rows.map(r=>{let d=decisionOutput(r),valuation=d.vp==null?'缺数据':d.val+'（'+d.vp.toFixed(1)+'%）',earn=d.earn.startsWith('改善')?'预测改善': '缺数据';let act=d.action;return `<tr><td>${esc(r.name)}</td><td>${esc(valuation)}</td><td>${esc(earn)}</td><td>${esc(d.macro.status)}</td><td>${esc(act)}</td><td>${esc(d.c)}</td></tr>`}).join('')}
+$('decisionIndex').innerHTML=rows.map(r=>`<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('');$('decisionIndex').value='沪深300';$('decisionIndex').addEventListener('change',renderDecision);$('riskLimit').addEventListener('input',()=>{$('riskLimitText').textContent=$('riskLimit').value+'%';renderDecision()});
+renderHistory();renderDecision();renderDecisionCoverage();
+
+render();
+</script>
+</body>
+</html>

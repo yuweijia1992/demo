@@ -1,0 +1,7 @@
+source_id,market,index,source_name,source_url,data_file_url,content,frequency,known_limitations
+S1,A股,沪深300,Index Investment Workbench / AKShare,https://github.com/ShawnLee42/index-investment-workbench,https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv,"close, PE_TTM, PE median, PB, PB median",daily,Only CSI300; valuation series starts 2010; no license file in repository
+S2,美国,标普500,Shiller dataset maintained by datasets,https://github.com/datasets/s-and-p-500,https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv,"SP500, dividends, earnings, CPI, long rate, CAPE; PE calculated in browser",monthly,Earnings/dividends lag; latest month provisional; PE has blank latest months
+S3,A股,上证50/中证500/中证1000,ashare_valuation_dashboard,https://github.com/wuyhyh/ashare_valuation_dashboard,,Repository reports local sqlite monthly data coverage,monthly,Database not published in repo; coverage is reference only
+S4,港股,恒生指数,亿牛估值,https://eniu.com/gu/hkhsi,,Historical valuation web page and annual summary,web/annual,No complete monthly flat file retrieved
+S5,美国,纳斯达克100,Siblis Research,https://siblisresearch.com/,,Annual historical snapshots and paid database,annual/paid,No complete public monthly flat file retrieved
+S6,全球,历史成分股,Historical Index Constituents,https://yfiua.github.io/index-constituents/,,Monthly constituent history for selected indices,monthly,Public history mainly from 2023-07; insufficient for full 2006-2026 PIT

@@ -1,0 +1,14 @@
+SHA256 manifest — verification date 2026-12-07
+
+Upstream source files (exact raw CSV bytes fetched from public GitHub):
+1568cfadd6f05575752585e3b1741177fcb8ad8bb7f251f651ee1e55932423a8  https://raw.githubusercontent.com/ShawnLee42/index-investment-workbench/main/data/h00300/daily.csv
+fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d  https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv
+
+Local deliverables (SHA256):
+d0ee2c812bf717e656a00de52c901f833d82c8faa6205dd5e86141cacfce379c  global_index_valuation_monitor_v2_1.html
+16a5f9ca47b24b87777b8bf4691fc0778068b03c1789c468e1ac40130a0f68b2  index_valuation_source_audit_v2_1.csv
+120bece53717f76993b2f3caaefc751942bff9866720400338fa25366e236eb9  index_valuation_sources_v2_1.csv
+ca86ea8af1d044e96d5ae2f4b6150e9f9efd4a77b7459ad9cac09e553289973c  global_index_valuation_v2_1_README.txt
+93423e6a975815d8a8d0309f0b80ca05a5cbbb90f6ad4889cd7d087896f4e16b  index_valuation_pit_fundamentals_template_v2_1.csv
+96c4f5687c015f5a08ac437ee705e2dc5903d54ff7b2f2c1b19e3efe8520e23f  index_valuation_forward_return_template_v2_1.csv
+Note: Git blob IDs in the audit CSV are Git object SHA-1 identifiers, not SHA256. The upstream SHA256 values above are calculated from the exact raw CSV bytes. This manifest intentionally does not contain a self-hash.
