@@ -11,6 +11,7 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 - 3,604 rows are flagged with uncertain announcement dates. Keep the uncertainty field; do not silently promote the publisher's provisional time_et into a verified public-release timestamp.
 - Raw source SHA256: 47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955. Normalized data SHA256: 212c9d29d819f29dcca3743e364b228b075d99e4ae15292e492f84f5089a597a.
 - This is an issuer-level earnings event ledger only. It is not a constituent history, and it does not contain the full EPS/ROE facts or point-in-time analyst revisions.
+- Official Hang Seng Monthly Roundup: 70 of 77 report months were found for report months 2020-07 through 2026-11. The resulting as-of observations run 2020-06 through 2026-10: Hang Seng 70 PE observations, Hang Seng TECH 69, Hang Seng China Enterprises 70. There are seven missing as-of months for HSI/HSCEI and eight for HSTECH. The official field is named "PE Ratio (Times)" and is stored as PE_REPORTED, not PE_TTM; dividend yields are stored separately. Extracted file SHA256: f09023e4455477be9c8cbf757e9b0f687296d171fa782a7f04633f06e64c6bb0. Per-report PDF SHA256 and page number are retained in the audit CSV; no PDF bulk files are republished.
 
 
 | Dataset | Status | What it supports | What it does not prove |
