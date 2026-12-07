@@ -120,7 +120,7 @@
    <div class="panel-title">估值历史曲线</div><div class="panel-sub">读取GitHub统一月度矩阵：A股宽基、恒生、标普500；纳斯达克100已接入独立前瞻PE（PE_NTM），不与PE-TTM混用</div>
    <div class="v2-control">
     <label>指数 <select id="historyIndex"><option value="SPX">标普500（SPX）</option></select></label>
-    <label>指标 <select id="historyMetric"><option value="pe">PE-TTM</option><option value="forward_pe">前瞻PE（PE_NTM）</option><option value="pb">PB</option><option value="cape">Shiller CAPE</option><option value="ey">盈利收益率</option><option value="dividend">股息率</option></select></label>
+    <label>指标 <select id="historyMetric"><option value="pe">PE-TTM</option><option value="forward_pe">前瞻PE（PE_NTM）</option><option value="pe_reported">官方月报PE（非PE-TTM口径）</option><option value="pb">PB</option><option value="cape">Shiller CAPE</option><option value="ey">盈利收益率</option><option value="dividend">股息率</option></select></label>
     <label>窗口 <select id="historyWindow"><option value="3">近3年</option><option value="5">近5年</option><option value="10" selected>近10年</option><option value="15">近15年</option><option value="all">全样本</option></select></label>
    </div>
    <div id="historyChart" class="history-chart"></div>
@@ -151,7 +151,7 @@
   <div id="historyImportStatus" class="upload-note" style="margin-top:10px">点击“拉取公开月度数据”从本仓库读取统一月度估值矩阵。系统按指数/指标聚合PE、PB、CAPE；源日期、口径与缺失值保留。数据只在当前浏览器会话使用，不上传到服务器。</div>
   <div class="source" style="margin-top:10px"><div><strong>本仓库统一估值矩阵</strong><small>月频长表；每行保留指数、指标、观测日期、来源、方法及原始文件SHA256</small></div><a href="https://raw.githubusercontent.com/yuweijia1992/demo/main/data/index-valuation/valuation-monthly-partial.csv" target="_blank" rel="noopener">打开月度矩阵CSV ↗</a></div>
   <div class="source"><div><strong>原始来源与审计</strong><small>完整覆盖、授权限制、缺失月份和SHA256请查看数据审计文件</small></div><a href="https://github.com/yuweijia1992/demo/tree/main/data/index-valuation" target="_blank" rel="noopener">打开GitHub数据目录 ↗</a></div>
-  <div class="table-wrap" style="margin-top:12px"><table class="data-table"><thead><tr><th>日期</th><th>指数</th><th>PE-TTM</th><th>前瞻PE（PE_NTM）</th><th>PB</th><th>CAPE</th><th>盈利收益率</th><th>股息率</th><th>来源</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+  <div class="table-wrap" style="margin-top:12px"><table class="data-table"><thead><tr><th>日期</th><th>指数</th><th>PE-TTM</th><th>前瞻PE（PE_NTM）</th><th>官方月报PE</th><th>PB</th><th>CAPE</th><th>盈利收益率</th><th>股息率</th><th>来源</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
  </div>
 <div class="card" style="margin-top:14px">
   <div class="panel-title">历史数据库覆盖审计｜已验证与待补齐</div>
@@ -326,7 +326,7 @@ let importedDuplicateCount=0;
 let publicFetchStatus='尚未拉取公开数据';
 const longRunRanks={pe:92.9,cape:98.7};
 function histRecords(){const map=new Map();[...builtinHistory,...publicHistory,...importedHistory].forEach(r=>map.set(r.index+'|'+r.date,r));return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
-function getMetricVal(r,m){return m==='pe'?r.pe:m==='forward_pe'?r.forward_pe:m==='pb'?r.pb:m==='cape'?r.cape:m==='ey'?r.ey:r.dividend}
+function getMetricVal(r,m){return m==='pe'?r.pe:m==='forward_pe'?r.forward_pe:m==='pe_reported'?r.pe_reported:m==='pb'?r.pb:m==='cape'?r.cape:m==='ey'?r.ey:r.dividend}
 function percentileOf(values,current){const v=values.filter(x=>Number.isFinite(x));if(!v.length||!Number.isFinite(current))return null;return 100*v.filter(x=>x<=current).length/v.length}
 function csvParse(text){let out=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){q=!q;}else if(c===','&&!q){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()!==''))out.push(row);row=[];cell='';}else cell+=c;}row.push(cell);if(row.some(x=>x.trim()!==''))out.push(row);return out}
 function numOrNull(v){if(v==null||String(v).trim()==='')return null;let n=Number(String(v).replace(/[%x,\s]/g,''));return Number.isFinite(n)?n:null}
@@ -334,18 +334,18 @@ function parseHistoryCsv(text){let arr=csvParse(text);if(arr.length<2)throw new 
 function historyIndexOptions(){let sel=$('historyIndex');let current=sel.value||'SPX',ids=[...new Set(histRecords().map(x=>x.index))].sort();sel.innerHTML=ids.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(ids.includes(current))sel.value=current}
 function renderHistory(){if(!$('historyChart'))return;historyIndexOptions();let id=$('historyIndex').value||'SPX',metric=$('historyMetric').value||'pe',win=$('historyWindow').value||'10';let all=histRecords().filter(r=>r.index===id).filter(r=>Number.isFinite(getMetricVal(r,metric))).sort((a,b)=>a.date.localeCompare(b.date));let latest=all[all.length-1],current=latest?getMetricVal(latest,metric):null;let monthly=all.length>1&&((new Date(all[1].date)-new Date(all[0].date))/(86400000))<60;let start=null;if(win!=='all'&&latest){start=new Date(latest.date);start.setMonth(start.getMonth()-Number(win)*12);}
  let scope=all.filter(r=>!start||new Date(r.date)>=start);let values=scope.map(r=>getMetricVal(r,metric));let pct=percentileOf(values,current);let req=monthly?({3:37,5:61,10:121,15:181}[win]||1):({3:3,5:5,10:10,15:15}[win]||1);let enough=scope.length>=req;let pctText=pct;let nText=monthly?'月度样本':'年度样本代理';
- const metricName={pe:'PE-TTM',forward_pe:'前瞻PE（PE_NTM）',pb:'PB',cape:'Shiller CAPE',ey:'盈利收益率',dividend:'股息率'}[metric];
+ const metricName={pe:'PE-TTM',forward_pe:'前瞻PE（PE_NTM）',pe_reported:'官方月报PE（非PE-TTM口径）',pb:'PB',cape:'Shiller CAPE',ey:'盈利收益率',dividend:'股息率'}[metric];
  $('historyChart').innerHTML=drawHistorySvg(scope,metric,metricName);
  $('historyChartCaption').textContent=`${id}｜${metricName}｜图中${scope.length}条记录（全样本${all.length}条）｜${monthly?'月度频率':'年度频率（不可冒充月度数据）'}｜窗口起点 ${scope[0]?.date||'—'}，最新观察 ${latest?latest.date:'—'}。注意区分月均值、月末值及当月未完结观察。`;
- let kpiPe=all.find(r=>r===latest)?.pe,kpiCape=all.find(r=>r===latest)?.cape;
- $('historyKpis').innerHTML=`<div class="metric-card"><div class="m-label">最新 PE</div><div class="m-value">${kpiPe==null?'—':kpiPe.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div><div class="metric-card"><div class="m-label">最新 PB</div><div class="m-value">${latest?.pb==null?'—':latest.pb.toFixed(2)+'x'}</div><div class="m-note">来源无PB时留空</div></div><div class="metric-card"><div class="m-label">最新 CAPE</div><div class="m-value">${kpiCape==null?'—':kpiCape.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div>`;
+ let kpiPe=latest?getMetricVal(latest,metric):null,kpiCape=all.find(r=>r===latest)?.cape;
+ $('historyKpis').innerHTML=`<div class="metric-card"><div class="m-label">当前 ${metricName}</div><div class="m-value">${kpiPe==null?'—':kpiPe.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div><div class="metric-card"><div class="m-label">最新 PB</div><div class="m-value">${latest?.pb==null?'—':latest.pb.toFixed(2)+'x'}</div><div class="m-note">来源无PB时留空</div></div><div class="metric-card"><div class="m-label">最新 CAPE</div><div class="m-value">${kpiCape==null?'—':kpiCape.toFixed(2)+'x'}</div><div class="m-note">${latest?.date||'—'}</div></div>`;
  let wins=[3,5,10,15].map(y=>{let st=new Date(latest?.date||'2026-09-01');st.setMonth(st.getMonth()-y*12);let set=all.filter(r=>new Date(r.date)>=st);let pp=percentileOf(set.map(r=>getMetricVal(r,metric)),current);let min=monthly?({3:37,5:61,10:121,15:181}[y]):y;let ok=set.length>=min;return `<div class="window-cell"><small>${y}年分位</small><b>${ok&&pp!=null?pp.toFixed(1)+'%':'覆盖不足'}</b><small>${set.length}条${monthly?'月度':'年度'}观察</small></div>`}).join('');
  $('historyWindows').innerHTML=wins;
  $('historyMethodNote').textContent=monthly?'已识别月度数据。分位按所选指数、指标和窗口内有效观测计算；若数据不是完整月度覆盖，系统仍会在观察数上提示缺口。':`当前使用年度最新月度观察作为展示样本，分位仅为年度样本代理，不等于要求的3/5/10/15年月度滚动分位。当前${win==='all'?'全样本':win+'年'}窗口：${scope.length}条。完整月度数据可导入CSV。`;
  renderHistoryTable(all);renderHistoryAudit();
 }
 function drawHistorySvg(data,m,name){let vals=data.map(r=>getMetricVal(r,m)).filter(Number.isFinite);if(vals.length<2)return '<div class="empty">此指标暂时没有足够历史数据</div>';let width=820,height=260,pl=48,pr=18,pt=18,pb=34,min=Math.min(...vals),max=Math.max(...vals);if(max===min){max+=1;min-=1}let x=i=>pl+i*(width-pl-pr)/(vals.length-1),y=v=>pt+(max-v)*(height-pt-pb)/(max-min);let points=data.map((r,i)=>Number.isFinite(getMetricVal(r,m))?`${x(i).toFixed(1)},${y(getMetricVal(r,m)).toFixed(1)}`:null).filter(Boolean).join(' ');let grid='';for(let j=0;j<5;j++){let v=min+(max-min)*j/4,yy=y(v);grid+=`<line x1="${pl}" y1="${yy}" x2="${width-pr}" y2="${yy}" stroke="#e8edf1"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" fill="#7b8792" font-size="10">${v.toFixed(1)}</text>`}let last=data[data.length-1],lastY=y(getMetricVal(last,m));return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${name}历史曲线"><rect x="0" y="0" width="${width}" height="${height}" fill="#fff"/>${grid}<polyline points="${points}" fill="none" stroke="#2c7790" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(data.length-1)}" cy="${lastY}" r="4.5" fill="#bd6859"/><text x="${pl}" y="${height-8}" fill="#7b8792" font-size="10">${data[0].date.slice(0,4)}</text><text x="${width-pr}" y="${height-8}" text-anchor="end" fill="#7b8792" font-size="10">${last.date.slice(0,4)}</text><text x="${width-pr}" y="${Math.max(14,lastY-10)}" text-anchor="end" fill="#bd6859" font-size="11" font-weight="700">${getMetricVal(last,m).toFixed(2)}</text></svg>`}
-function renderHistoryTable(data){$('historyTableBody').innerHTML=data.slice(-30).reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.index)}</td><td>${r.pe==null?'—':r.pe.toFixed(2)}</td><td>${r.forward_pe==null?'—':r.forward_pe.toFixed(2)}</td><td>${r.pb==null?'—':r.pb.toFixed(2)}</td><td>${r.cape==null?'—':r.cape.toFixed(2)}</td><td>${r.ey==null?'—':r.ey.toFixed(2)+'%'}</td><td>${r.dividend==null?'—':r.dividend.toFixed(2)+'%'}</td><td>${esc(r.source||'—')}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">暂无数据</td></tr>'}
+function renderHistoryTable(data){$('historyTableBody').innerHTML=data.slice(-30).reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.index)}</td><td>${r.pe==null?'—':r.pe.toFixed(2)}</td><td>${r.forward_pe==null?'—':r.forward_pe.toFixed(2)}</td><td>${r.pe_reported==null?'—':r.pe_reported.toFixed(2)}</td><td>${r.pb==null?'—':r.pb.toFixed(2)}</td><td>${r.cape==null?'—':r.cape.toFixed(2)}</td><td>${r.ey==null?'—':r.ey.toFixed(2)+'%'}</td><td>${r.dividend==null?'—':r.dividend.toFixed(2)+'%'}</td><td>${esc(r.source||'—')}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">暂无数据</td></tr>'}
 function renderHistoryAudit(){let rec=histRecords(),ids=[...new Set(rec.map(r=>r.index))],dup=importedDuplicateCount,months=rec.filter(r=>r.index==='SPX').length;let miss=rec.filter(r=>r.pe==null&&r.forward_pe==null&&r.pb==null&&r.cape==null).length;$('historyAudit').innerHTML=`<span class="audit-chip">有效记录：${rec.length}</span><span class="audit-chip">指数种类：${ids.length}</span><span class="audit-chip">重复主键：${dup}</span><span class="audit-chip">PE/PB/CAPE全缺失：${miss}</span><span class="audit-chip">导入记录：${importedHistory.length}</span><span class="audit-chip">SPX历史观察：${months}</span>`}
 function downloadCsv(filename,rows){let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('historyMetric').addEventListener('change',renderHistory);$('historyWindow').addEventListener('change',renderHistory);$('historyIndex').addEventListener('change',renderHistory);
@@ -363,8 +363,8 @@ function parseUnifiedValuationMatrix(text){
  if(a.length<2)throw new Error('统一估值矩阵没有数据行');
  const ix=Object.fromEntries(a[0].map((v,i)=>[String(v).trim().toLowerCase(),i]));
  for(const k of ['date','asset','metric','value'])if(ix[k]==null)throw new Error('估值矩阵缺少字段：'+k);
- const indexMap={'SSE 50':'000016','CSI 300':'000300','CSI 500':'000905','CSI 1000':'000852','Hang Seng':'HSI','NASDAQ 100':'NDX','S&P 500':'SPX'};
- const metricMap={PE_TTM:'pe',PE_NTM:'forward_pe',PB:'pb',CAPE:'cape',EARNINGS_YIELD:'ey',DIVIDEND_YIELD:'dividend'};
+ const indexMap={'SSE 50':'000016','CSI 300':'000300','CSI 500':'000905','CSI 1000':'000852','Hang Seng':'HSI','Hang Seng TECH':'HSTECH','Hang Seng China Enterprises':'HSCEI','NASDAQ 100':'NDX','S&P 500':'SPX'};
+ const metricMap={PE_TTM:'pe',PE_NTM:'forward_pe',PE_REPORTED:'pe_reported',PB:'pb',CAPE:'cape',EARNINGS_YIELD:'ey',DIVIDEND_YIELD:'dividend'};
  const grouped=new Map();
  for(const row of a.slice(1)){
   const asset=(row[ix.asset]||'').trim(),index=indexMap[asset],metric=(row[ix.metric]||'').trim().toUpperCase(),field=metricMap[metric],value=numOrNull(row[ix.value]);
@@ -374,7 +374,7 @@ function parseUnifiedValuationMatrix(text){
   const date=/^\d{4}-\d{2}-\d{2}$/.test(observed)?observed:(/^\d{4}-\d{2}$/.test(month)?month+'-01':month);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
   const key=index+'|'+date;
-  if(!grouped.has(key))grouped.set(key,{date,index,pe:null,forward_pe:null,pb:null,cape:null,ey:null,dividend:null,source:[],observedDate:date,pePct5:null,pePct10:null,pbPct5:null,pbPct10:null,capePct5:null,capePct10:null});
+  if(!grouped.has(key))grouped.set(key,{date,index,pe:null,forward_pe:null,pe_reported:null,pb:null,cape:null,ey:null,dividend:null,source:[],observedDate:date,pePct5:null,pePct10:null,pbPct5:null,pbPct10:null,capePct5:null,capePct10:null});
   const rec=grouped.get(key);rec[field]=value;rec.observedDate=observed||date;
   const p5=ix['5y_percentile']!=null?numOrNull(row[ix['5y_percentile']]):null,p10=ix['10y_percentile']!=null?numOrNull(row[ix['10y_percentile']]):null;
   if(field==='pe'){rec.ey=100/value;rec.pePct5=p5;rec.pePct10=p10;}
@@ -387,7 +387,7 @@ function parseUnifiedValuationMatrix(text){
 }
 function historyIndexOptions(){
  let sel=$('historyIndex'),current=sel.value||'SPX',ids=[...new Set(histRecords().map(x=>x.index))].sort();
- const labels={'000016':'上证50','000300':'沪深300','000905':'中证500','000852':'中证1000','HSI':'恒生指数','NDX':'纳斯达克100','SPX':'标普500'};
+ const labels={'000016':'上证50','000300':'沪深300','000905':'中证500','000852':'中证1000','HSI':'恒生指数','HSTECH':'恒生科技','HSCEI':'恒生国企','NDX':'纳斯达克100','SPX':'标普500'};
  sel.innerHTML=ids.map(x=>'<option value="'+esc(x)+'">'+esc((labels[x]||x)+'（'+x+'）')+'</option>').join('');
  if(ids.includes(current))sel.value=current;
 }
