@@ -218,6 +218,7 @@ def merge_matrix(rows):
         writer.writeheader()
         writer.writerows(combined)
     os.replace(tmp, MATRIX_PATH)
+    return combined
 
 def update_valuation_audit(combined, hsi_audit):
     path = ROOT / "data/index-valuation/valuation-source-audit.json"
@@ -261,9 +262,10 @@ def update_valuation_audit(combined, hsi_audit):
         missing.add(f"{asset}|PE_TTM")
         missing.add(f"{asset}|PB")
     audit["missing_index_metrics"] = sorted(missing)
-    audit.setdefault("limitations", []).append(
-        "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
-    )
+    limitation = "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
+    audit.setdefault("limitations", [])
+    if limitation not in audit["limitations"]:
+        audit["limitations"].append(limitation)
     audit["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
 
