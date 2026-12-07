@@ -1,117 +1,356 @@
 {
-  "schema_version": "0.4",
+  "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-05T10:53:51+00:00",
+  "generated_at": "2026-12-07T07:23:24+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
-    "assets_metrics": 4,
-    "observations": 1021,
-    "start": "2005-04",
+    "assets_metrics": 11,
+    "observations": 2568,
+    "start": "2005-01",
     "end": "2026-11"
   },
   "sources": {
     "sp500_cape": {
-      "status": "ERROR",
-      "error": "<urlopen error [Errno 111] Connection refused>"
+      "parsed_months": 1752,
+      "used_months": 251,
+      "first_month": "1881-01",
+      "last_month": "2026-12",
+      "source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+      "source_name": "Robert Shiller monthly data via datasets/s-and-p-500",
+      "raw_file": "data/index-valuation/raw/sp500_shiller_monthly.csv",
+      "raw_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+      "status": "OK"
     },
     "sp500_pe_ttm": {
       "parsed_months": 1871,
       "used_months": 251,
       "first_month": "1871-01",
       "last_month": "2026-11",
-      "status": "OK"
-    },
-    "csi300_legu": {
-      "PE_TTM": "data/index-valuation/raw/csi300_legu_pe_ttm_daily.csv",
-      "PB": "data/index-valuation/raw/csi300_legu_pb_daily.csv",
-      "monthly_file": "data/index-valuation/csi300-legu-monthly.csv",
+      "source_url": "https://dqydj.com/sp-500-pe-ratio/",
+      "source_name": "DQYDJ S&P 500 trailing PE monthly table",
+      "raw_file": "data/index-valuation/raw/sp500_pe_ttm_dqydj.html",
+      "raw_sha256": "9f95ef4d6cac2b320f1e15384d611c67f5e27f0c159dd0156dd641e1c104c647",
       "status": "OK"
     }
   },
   "latest": {
+    "CSI 1000|PB": {
+      "date": "2026-11",
+      "value": "1.98",
+      "5Y_n": "60",
+      "5Y_percentile": "26.6667",
+      "10Y_n": "120",
+      "10Y_percentile": "16.6667",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
+      "raw_file_sha256": "126ff74de48dabd60d041e503ec3acbbe175ace66500469ba46118b30aa02d79"
+    },
+    "CSI 1000|PE_TTM": {
+      "date": "2026-11",
+      "value": "24.52",
+      "5Y_n": "60",
+      "5Y_percentile": "54.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "41.25",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
+      "raw_file_sha256": "aab95ed9115f397d52dca06c32329e68cb2f1505729d69b36d163ce6abbd3cee"
+    },
     "CSI 300|PB": {
       "date": "2026-11",
       "value": "1.35",
       "5Y_n": "60",
       "5Y_percentile": "46.6667",
-      "5Y_min": "1.16",
-      "5Y_max": "1.69",
       "10Y_n": "120",
       "10Y_percentile": "28.75",
-      "10Y_min": "1.16",
-      "10Y_max": "1.79",
-      "source": "Legu via AkShare",
-      "source_url": "https://legulegu.com/stockdata/sz50-pb"
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
+      "raw_file_sha256": "6650e082e77e312d6df26e953fb341346aa79d02c923b34fc5de5166fca5d05b"
     },
     "CSI 300|PE_TTM": {
       "date": "2026-11",
       "value": "12.91",
       "5Y_n": "60",
       "5Y_percentile": "75.8333",
-      "5Y_min": "9.61",
-      "5Y_max": "13.85",
       "10Y_n": "120",
       "10Y_percentile": "67.9167",
-      "10Y_min": "9.61",
-      "10Y_max": "15.95",
-      "source": "Legu via AkShare",
-      "source_url": "https://legulegu.com/stockdata/sz50-ttm-lyr"
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
+      "raw_file_sha256": "5cc280c3732a63f16ddb6ca783d0a74a11d9a60372857b74c8b98323e5eaee18"
+    },
+    "CSI 500|PB": {
+      "date": "2026-11",
+      "value": "2.05",
+      "5Y_n": "60",
+      "5Y_percentile": "75.8333",
+      "10Y_n": "120",
+      "10Y_percentile": "61.6667",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
+      "raw_file_sha256": "adc246d7c2304518ebe3a0a648ebed6db91fc8a4f7b274a1b59f8a3c5a2d4f52"
+    },
+    "CSI 500|PE_TTM": {
+      "date": "2026-11",
+      "value": "22.65",
+      "5Y_n": "60",
+      "5Y_percentile": "74.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "62.9167",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
+      "raw_file_sha256": "261fa843753b477238b5155827e648cf6bfaf217d56b3a67fefafd4738760f68"
     },
     "Gold (CNY)|CNY_per_troy_ounce": {
       "date": "2026-10",
       "value": "27439.462",
       "5Y_n": "60",
       "5Y_percentile": "79.1667",
-      "5Y_min": "11401.047",
-      "5Y_max": "34670.128",
       "10Y_n": "120",
-      "10Y_percentile": "89.5833",
-      "10Y_min": "8006.2086",
-      "10Y_max": "34670.128",
+      "10Y_percentile": "62.0833",
       "source": "World Bank Pink Sheet gold monthly average × monthly USD/CNY",
-      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet"
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
+      "raw_file_sha256": ""
+    },
+    "S&P 500|CAPE": {
+      "date": "2026-11",
+      "value": "38.37",
+      "5Y_n": "60",
+      "5Y_percentile": "79.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "88.75",
+      "source": "Robert Shiller monthly data via datasets/s-and-p-500",
+      "source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+      "raw_file_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d"
     },
     "S&P 500|PE_TTM": {
       "date": "2026-11",
       "value": "25.01",
       "5Y_n": "60",
       "5Y_percentile": "45.0",
-      "5Y_min": "20.28",
-      "5Y_max": "29.13",
       "10Y_n": "120",
       "10Y_percentile": "57.5",
-      "10Y_min": "19.39",
-      "10Y_max": "39.26",
-      "source": "sp500_pe_ttm",
-      "source_url": "https://dqydj.com/sp-500-pe-ratio/"
+      "source": "DQYDJ",
+      "source_url": "https://dqydj.com/sp-500-pe-ratio/",
+      "raw_file_sha256": "9f95ef4d6cac2b320f1e15384d611c67f5e27f0c159dd0156dd641e1c104c647"
+    },
+    "SSE 50|PB": {
+      "date": "2026-11",
+      "value": "1.26",
+      "5Y_n": "60",
+      "5Y_percentile": "73.3333",
+      "10Y_n": "120",
+      "10Y_percentile": "64.1667",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
+      "raw_file_sha256": "11fe428a9304bc02bb6665bfc981d99e59b74c5a817ec6f31b2616178388603d"
+    },
+    "SSE 50|PE_TTM": {
+      "date": "2026-11",
+      "value": "12.01",
+      "5Y_n": "60",
+      "5Y_percentile": "99.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "92.9167",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
+      "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b"
     }
   },
-  "errors": {
-    "sp500_cape": "<urlopen error [Errno 111] Connection refused>"
-  },
-  "limitations": [
-    "Only S&P 500 CAPE, S&P 500 trailing PE and RMB gold spot-price valuation are included in this tranche.",
-    "CSI 300 and Hang Seng monthly index valuation history require a verifiable public raw data feed or licensed provider; a Lixinger API token is required for its documented historical index fundamentals endpoint.",
-    "Nasdaq-100 complete monthly valuation history is not available in Siblis free tier; full historical database is subscription data. Public page snapshots are not treated as a continuous monthly series.",
-    "CAPE and trailing PE are different metrics and must not be compared as if identical.",
-    "Gold has no PE/PB; monthly CNY spot price percentile is a price-history indicator, not intrinsic-value valuation.",
-    "No interpolation, forward filling, or extrapolation is applied; rolling percentile is blank until a full 60/120-month window exists.",
-    "Only completed calendar months are included; the in-progress current month is excluded. The Multpl CAPE source labels monthly observations on the first calendar day of the month; the month label is retained and not misrepresented as a month-end close.",
-    "CSI 300 PE/PB are Legu aggregate historical series retrieved through AkShare public endpoints; daily raw source files are retained, and monthly values are the last real source observation in each month.",
-    "HSI and Nasdaq-100 continuous monthly PE/PB series remain unavailable in the public raw-data archive; annual values and snapshots are separate and are not interpolated.",
-    "S&P 500 PB sources located in this pass provide annual history and only a short recent monthly panel, not a full monthly raw series."
-  ],
-  "index_metrics_collected": [
-    "CSI 300|PB",
-    "CSI 300|PE_TTM",
-    "S&P 500|PE_TTM"
-  ],
-  "expected_index_metrics": 8,
+  "errors": {},
   "missing_index_metrics": [
-    "Hang Seng|PB",
     "Hang Seng|PE_TTM",
-    "NASDAQ 100|PB",
+    "Hang Seng|PB",
     "NASDAQ 100|PE_TTM",
+    "NASDAQ 100|PB",
     "S&P 500|PB"
-  ]
+  ],
+  "limitations": [
+    "The matrix includes only observed public data series; no missing monthly values are interpolated or forward-filled.",
+    "S&P 500 trailing PE and CAPE are separate metrics from different source series and must not be compared as identical definitions.",
+    "CAPE prefers the public Robert Shiller CSV mirror (ODC-PDDL); Multpl is a fallback if the raw mirror is unavailable.",
+    "S&P 500 PB lacks a verified continuous monthly raw source and remains missing.",
+    "Nasdaq-100 complete monthly PE/PB history is unavailable in Siblis free tier; sparse snapshots are not promoted to monthly observations.",
+    "HSI values, if fetched, are from Eniu's public index chart endpoint via AKShare; its redistribution/licensing terms need independent review.",
+    "A-share PE/PB values come from Legulegu's explicitly selected rolling TTM PE and PB fields; each index/provider/metric is kept distinct.",
+    "Only completed calendar months enter the matrix; incomplete current month is excluded.",
+    "Gold is a spot-price history indicator, not a stock index PE/PB valuation metric.",
+    "A-share historical PE/PB uses Legulegu via AKShare and explicitly selected rolling TTM PE / PB fields; each index remains a separate series.",
+    "Hang Seng Eniu endpoint is best-effort. Its public display and chart access do not by themselves establish redistribution rights; audit keeps the provider and license caveat visible.",
+    "Nasdaq-100 continuous monthly PE/PB remains unavailable in the public non-commercial free tier; nine Siblis month-end snapshots are not interpolated or included in rolling percentiles.",
+    "S&P 500 CAPE uses the Robert Shiller monthly CSV fallback when Multpl is unavailable; CAPE remains separate from trailing PE.",
+    "S&P 500 PB lacks a verified continuous monthly source and stays missing.",
+    "Only completed calendar months are included; there is no interpolation, forward filling or extrapolation."
+  ],
+  "collector_audit": {
+    "generated_at": "2026-12-07T07:22:58+00:00",
+    "cutoff_month": "2026-11",
+    "a_share": {
+      "000016": {
+        "asset": "SSE 50",
+        "akshare_symbol": "上证50",
+        "metrics": {
+          "PE_TTM": {
+            "source_rows": 264,
+            "valid_daily_rows": 263,
+            "monthly_rows": 263,
+            "first_month": "2005-01",
+            "last_month": "2026-11",
+            "observations_date_start": "2005-01-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "滚动市盈率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000016_pe_daily.csv",
+            "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b",
+            "status": "OK"
+          },
+          "PB": {
+            "source_rows": 264,
+            "valid_daily_rows": 263,
+            "monthly_rows": 263,
+            "first_month": "2005-01",
+            "last_month": "2026-11",
+            "observations_date_start": "2005-01-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "市净率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000016_pb_daily.csv",
+            "raw_file_sha256": "11fe428a9304bc02bb6665bfc981d99e59b74c5a817ec6f31b2616178388603d",
+            "status": "OK"
+          }
+        }
+      },
+      "000300": {
+        "asset": "CSI 300",
+        "akshare_symbol": "沪深300",
+        "metrics": {
+          "PE_TTM": {
+            "source_rows": 261,
+            "valid_daily_rows": 260,
+            "monthly_rows": 260,
+            "first_month": "2005-04",
+            "last_month": "2026-11",
+            "observations_date_start": "2005-04-29",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "滚动市盈率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000300_pe_daily.csv",
+            "raw_file_sha256": "5cc280c3732a63f16ddb6ca783d0a74a11d9a60372857b74c8b98323e5eaee18",
+            "status": "OK"
+          },
+          "PB": {
+            "source_rows": 261,
+            "valid_daily_rows": 260,
+            "monthly_rows": 260,
+            "first_month": "2005-04",
+            "last_month": "2026-11",
+            "observations_date_start": "2005-04-29",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "市净率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000300_pb_daily.csv",
+            "raw_file_sha256": "6650e082e77e312d6df26e953fb341346aa79d02c923b34fc5de5166fca5d05b",
+            "status": "OK"
+          }
+        }
+      },
+      "000905": {
+        "asset": "CSI 500",
+        "akshare_symbol": "中证500",
+        "metrics": {
+          "PE_TTM": {
+            "source_rows": 240,
+            "valid_daily_rows": 239,
+            "monthly_rows": 239,
+            "first_month": "2007-01",
+            "last_month": "2026-11",
+            "observations_date_start": "2007-01-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "滚动市盈率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000905_pe_daily.csv",
+            "raw_file_sha256": "261fa843753b477238b5155827e648cf6bfaf217d56b3a67fefafd4738760f68",
+            "status": "OK"
+          },
+          "PB": {
+            "source_rows": 240,
+            "valid_daily_rows": 239,
+            "monthly_rows": 239,
+            "first_month": "2007-01",
+            "last_month": "2026-11",
+            "observations_date_start": "2007-01-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "市净率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000905_pb_daily.csv",
+            "raw_file_sha256": "adc246d7c2304518ebe3a0a648ebed6db91fc8a4f7b274a1b59f8a3c5a2d4f52",
+            "status": "OK"
+          }
+        }
+      },
+      "000852": {
+        "asset": "CSI 1000",
+        "akshare_symbol": "中证1000",
+        "metrics": {
+          "PE_TTM": {
+            "source_rows": 147,
+            "valid_daily_rows": 146,
+            "monthly_rows": 146,
+            "first_month": "2014-10",
+            "last_month": "2026-11",
+            "observations_date_start": "2014-10-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "滚动市盈率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000852_pe_daily.csv",
+            "raw_file_sha256": "aab95ed9115f397d52dca06c32329e68cb2f1505729d69b36d163ce6abbd3cee",
+            "status": "OK"
+          },
+          "PB": {
+            "source_rows": 147,
+            "valid_daily_rows": 146,
+            "monthly_rows": 146,
+            "first_month": "2014-10",
+            "last_month": "2026-11",
+            "observations_date_start": "2014-10-31",
+            "observations_date_end": "2026-11-30",
+            "source_date_column": "日期",
+            "source_value_column": "市净率",
+            "duplicate_month_rows_removed": 0,
+            "raw_file": "data/index-valuation/raw/a_share_000852_pb_daily.csv",
+            "raw_file_sha256": "126ff74de48dabd60d041e503ec3acbbe175ace66500469ba46118b30aa02d79",
+            "status": "OK"
+          }
+        }
+      }
+    },
+    "hang_seng": {
+      "asset": "Hang Seng",
+      "symbol": "hkhsi",
+      "source": "Eniu via AKShare stock_hk_indicator_eniu",
+      "note": "Public chart endpoint; redistribution/licensing terms are not explicit. Verify before treating this as a redistributable production dataset.",
+      "metrics": {
+        "PE_TTM": {
+          "status": "ERROR",
+          "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        },
+        "PB": {
+          "status": "ERROR",
+          "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        }
+      }
+    },
+    "errors": {
+      "HSI_PE_TTM": "Expecting value: line 1 column 1 (char 0)",
+      "HSI_PB": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
+  },
+  "expected_index_metrics": 15
 }
