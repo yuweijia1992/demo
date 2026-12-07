@@ -136,7 +136,10 @@ def fetch_companyfacts(cik):
             return cik, url, raw, payload, None
         except HTTPError as exc:
             last_error = f"HTTP {exc.code}"
-            if exc.code not in (403, 408, 429, 500, 502, 503, 504):
+            # A 403 usually means the SEC has not accepted the declared
+            # User-Agent or has denied the request; retrying will not fix it.
+            # Retry only transient throttling/server responses.
+            if exc.code not in (408, 429, 500, 502, 503, 504):
                 break
         except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             last_error = f"{type(exc).__name__}: {exc}"
