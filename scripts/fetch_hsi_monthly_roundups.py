@@ -189,7 +189,7 @@ def merge_matrix(rows):
         fields = list(reader.fieldnames or [])
         existing = list(reader)
     required = ["date", "asset", "metric", "value", "observed_date", "source", "source_url",
-                "source_field", "method", "frequency", "raw_file", "raw_file_sha256"]
+                "source_field", "method", "frequency", "raw_file", "raw_file_sha256", "report_date", "page", "pdf_sha256"]
     for field in required:
         if field not in fields:
             fields.append(field)
@@ -214,7 +214,7 @@ def merge_matrix(rows):
     combined.sort(key=lambda x: (x.get("asset", ""), x.get("metric", ""), x.get("date", "")))
     tmp = MATRIX_PATH.with_suffix(".tmp")
     with tmp.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(combined)
     os.replace(tmp, MATRIX_PATH)
