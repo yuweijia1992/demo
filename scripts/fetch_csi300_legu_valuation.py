@@ -276,6 +276,10 @@ shared_cols = [
     "5Y_n", "5Y_percentile", "5Y_min", "5Y_max", "10Y_n", "10Y_percentile",
     "10Y_min", "10Y_max",
 ]
+# Preserve supplemental source-specific provenance columns from the shared
+# matrix, including official Hang Seng report date, PDF page and PDF hash.
+for extra in sorted({key for row in base_rows for key in row if key not in shared_cols}):
+    shared_cols.append(extra)
 merged = base_rows + [
     {k: ("" if v is None else str(v)) for k, v in row.items() if k in shared_cols}
     for row in all_new_rows
