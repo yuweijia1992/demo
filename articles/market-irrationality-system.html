@@ -122,7 +122,8 @@ $("coverMonths").textContent=m.row_count+"个月";
 $("valuationObs").textContent=v.coverage.observations.toLocaleString("zh-CN");
 $("macroDate").textContent=mac.generated_at.slice(0,10);
 $("portfolioStatus").textContent=m.coverage_audit.portfolio_return_cny_pct.count+"条";
-$("topStatus").innerHTML='<span class="tag warn">研究预览 / 非交易指令</span> 最新宏观快照：'+mac.generated_at.slice(0,10)+'；估值已完成月：'+v.completed_month_cutoff+'；月度矩阵：'+m.date_start+' 至 '+m.date_end+'。采集任务：VIX '+collection.vix.status+'；融资余额 '+collection.margin.status+'；ETF份额 '+collection.etf.status+'。页面不会将过期快照显示为实时行情。';
+const officialGenerated=officialStatus?.generated_at||"无官方采集快照";
+$("topStatus").innerHTML='<span class="tag warn">研究预览 / 非交易指令</span> 宏观快照：'+mac.generated_at.slice(0,10)+'；估值已完成月：'+v.completed_month_cutoff+'；月度矩阵：'+m.date_start+' 至 '+m.date_end+'。官方采集快照：'+officialGenerated+'；融资余额 '+(officialStatus?.margin?.status||"未发布")+'；ETF份额 '+(officialStatus?.etf?.status||"未发布")+'；独立QA '+(officialQa?.overall||"NOT_RUN")+'。页面不会将过期快照显示为实时行情。';
 const s=mac.series;
 const mk=(title,value,desc,level)=>'<div class="panel"><span class="tag '+(level==="bad"?"bad":level==="warn"?"warn":"good")+'">'+level+'</span><h3 style="margin:10px 0 5px">'+title+'</h3><strong style="font:24px Georgia">'+value+'</strong><p class="muted" style="font-size:12px">'+desc+'</p></div>';
 $("stateCards").innerHTML=[
@@ -161,14 +162,16 @@ const audit=[
 ["估值来源审计","1009条；2005-04至2026-10","部分完整；仅4类资产指标","../data/index-valuation/valuation-source-audit.json"],
 ["标普/纳指/恒生估值模型","估算路径与锚点快照","模型估算，非观测历史","../data/index-valuation/ndx-hsi-estimated-audit.json"],
 ["配置代理回测","241个共同月份；2006-01至2026-07","暂定研究代理，不是正式组合","../data/research/strategy_backtest_summary.json"],
-["标普宏观模型OOS","训练48个月；测试32个月","严格样本外但样本很短，结论不确定","../data/index-valuation/sp500-macro-model-oos-summary.json"]
+["标普宏观模型OOS","训练48个月；测试32个月","严格样本外但样本很短，结论不确定","../data/index-valuation/sp500-macro-model-oos-summary.json"],
+["官方融资/ETF数据状态","快照："+(officialStatus?.generated_at||"缺失"),"状态文件不是实时行情；QA PASS前不得用于正式信号","../data/contrarian/official-exchange-status.json"],
+["独立审核报告","2026-12-07","列明已知缺陷、修复项与正式验收门槛","../docs/research/market-irrationality-independent-review-2026-12-07.md"]
 ];
 $("auditRows").innerHTML=audit.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td><a href="'+x[3]+'">查看文件</a></td></tr>').join("");
 // Decision calculator is deterministic and intentionally transparent.
 const calculate=()=>{
 const p=Number($("price").value),f=Number($("fair").value),w=Number($("weight").value),m=Number($("margin").value),cap=Number($("maxWeight").value),fund=$("fundamental").value,sent=$("sentiment").value,name=$("assetName").value||"该资产";
 const out=$("decisionOutput");
-if(!(p>0&&f>0)||![w,m,cap].every(Number.isFinite)){out.innerHTML="请填写有效的价格、估值与仓位数字。";return;}
+if(!(p>0&&f>0)||$("weight").value.trim()===""||![w,m,cap].every(Number.isFinite)||w<0||w>100||m<0||m>80||cap<0||cap>100){out.innerHTML="请填写有效的价格、合理价值、当前仓位；仓位须为0—100%，安全边际须为0—80%，个股上限须为0—100%。";return;}
 const discount=1-p/f,entry=f*(1-m/100);let title,cls,why=[];
 if(fund==="bad"){title="回避新增买入，先重估基本面";cls="bad";why.push("基本面被标记为明显恶化，不能把低价直接解释为错杀。");}
 else if(discount>=m/100&&fund==="good"&&(sent==="panic"||sent==="negative")&&w<cap){title="分批研究买入";cls="good";why.push("价格相对合理价值折价达到安全边际，基本面稳定，市场情绪偏弱。");}
