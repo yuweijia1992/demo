@@ -103,21 +103,20 @@
       "id": "historical_constituents_community",
       "market": "US/HK/China",
       "dataset": "Community historical constituent membership and prices",
-      "provider": "Community GitHub projects",
-      "url": "https://github.com/AndyLongest/HistoricalIndexPrices",
+      "provider": "yfiua/index-constituents community project",
+      "url": "https://github.com/yfiua/index-constituents",
       "license_or_rights": "No explicit reusable license verified",
       "frequency": "Daily point-in-time membership/price snapshots in parts of 2014-2025",
-      "status": "LICENSED_CODE_DISCOVERY_ONLY_DATA_RIGHTS_UNRESOLVED",
+      "status": "DISCOVERY_ONLY_DATA_RIGHTS_UNRESOLVED",
       "limits": [
-        "The repository's software license is Apache-2.0, but that does not automatically clear rights in third-party Bloomberg/Slickcharts/CSI source data.",
-        "No constituent weights are included.",
-        "Snapshot effective date, announcement date and historical change event are not uniformly supplied.",
-        "Use as an internal comparison candidate only until underlying data redistribution and source terms are cleared."
+        "Apache-2.0 licenses the repository code; it does not automatically grant rights to redistribute scraped third-party facts.",
+        "No constituent weights or separate announcement/effective dates in the monthly Symbol,Name snapshots.",
+        "Use as a research cross-check only after source rights review; do not copy to the public valuation repository yet."
       ],
-      "repository_license": "Apache-2.0 (repository license)",
-      "provider_provenance": "HSI snapshots scrape Bloomberg; Nasdaq-100 and S&P 500 snapshots scrape Slickcharts; CSI snapshots use CSIndex official constituent files",
-      "coverage_published": "2023-07 onward for HSI/Nasdaq-100/S&P500; S&P500 archival directory includes 2018-07",
-      "data_schema": "Monthly Symbol,Name lists; no constituent weights"
+      "repository_license": "Apache-2.0",
+      "provider_provenance": "get-constituents-historical.py uses Bloomberg members page for HSI and Slickcharts for Nasdaq-100/S&P500; CSI data pulled from CSIndex",
+      "coverage_published": "Nasdaq-100, HSI and S&P 500 from 2023-07; S&P500 archive includes 2018-07",
+      "data_schema": "Monthly Symbol,Name member snapshots in docs/YYYY/MM/constituents-{nasdaq100,sp500,hsi}.csv; no weights"
     },
     {
       "id": "china_index_weights",
@@ -290,6 +289,38 @@
       "status": "LICENSE_REQUIRED_FOR_COMPLETE_WEIGHT_HISTORY",
       "limits": [
         "Best-matched source for exact constituent weights and index divisor/corporate actions, but not a free public series."
+      ]
+    },
+    {
+      "id": "hsi_official_constituent_history",
+      "market": "Hong Kong",
+      "dataset": "Current constituents and Historical Change of Constituents; month-end Constituent Performance report",
+      "provider": "Hang Seng Indexes Company",
+      "url": "https://www.hsi.com.hk/index360/eng/indexes/?id=00014.00",
+      "access": "Current list visible on index detail pages; historical change view is gated / requires Index360 access depending on index",
+      "license_or_rights": "Official index data; bulk redistribution rights not confirmed",
+      "frequency": "Daily updated current constituents; monthly constituent performance report; historical change access gated",
+      "status": "OFFICIAL_SOURCE_CONFIRMED_HISTORY_ACCESS_RESTRICTED",
+      "limits": [
+        "Historical Change of Constituents is visible as an official feature but is not freely downloadable on all index pages.",
+        "Constituent Performance month-end report availability does not itself prove that weights and effective dates are included.",
+        "A point-in-time membership/weight series still requires authorized data access and QA."
+      ]
+    },
+    {
+      "id": "nasdaq_official_index_fact_sheet",
+      "market": "US",
+      "dataset": "Nasdaq-100 Index Fact Sheet",
+      "provider": "Nasdaq Global Indexes",
+      "url": "https://indexes.nasdaq.com/Index/Overview/NDX",
+      "access": "Public fact sheet; periodic point-in-time current weight snapshot",
+      "license_or_rights": "Public document; historical bulk constituent/weight series not included",
+      "frequency": "Periodic fact sheet; top holdings table",
+      "status": "OFFICIAL_SNAPSHOT_ONLY",
+      "example": "2026-03-31 fact sheet includes 101 securities, top 10 weights and index history back to 1985-02-01",
+      "limits": [
+        "Only partial current top-10 weights are shown, not full point-in-time index member/weight histories.",
+        "Do not use fact sheet snapshot as a full constituents time series."
       ]
     }
   ]
