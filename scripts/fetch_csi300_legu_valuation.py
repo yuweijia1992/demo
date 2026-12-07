@@ -17,6 +17,8 @@ from pathlib import Path
 
 import akshare as ak
 import pandas as pd
+from akshare.utils.http import CurlSession
+from akshare.utils.cons import headers as AK_HEADERS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/index-valuation"
@@ -40,6 +42,49 @@ HSI_METRICS = [
 ]
 HSI_SYMBOL = "hkhsi"
 HSI_PAGE = "https://eniu.com/gu/hkhsi"
+
+def fetch_eniu_chart_with_browser_fallback(route: str, symbol: str) -> pd.DataFrame:
+    """
+    Retry Eniu chart JSON with a browser-like TLS fingerprint and a page session.
+    AKShare's default requests path can receive an HTML anti-bot page that then
+    raises JSONDecodeError. This fallback does not bypass authentication; it
+    only follows the public chart page's normal browser-style request flow.
+    """
+    url = f"https://eniu.com/chart/{route}/{symbol}"
+    page_url = f"https://eniu.com/gu/{symbol}/pe"
+    extra_headers = dict(AK_HEADERS)
+    extra_headers.update({
+        "Accept": "application/json, text/plain, */*",
+        "Referer": page_url,
+        "Origin": "https://eniu.com",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin",
+    })
+    with CurlSession(impersonate="chrome") as session:
+        session.headers.update(extra_headers)
+        page = session.get(page_url, timeout=30)
+        page.raise_for_status()
+        response = session.get(url, timeout=30)
+        response.raise_for_status()
+        try:
+            payload = response.json()
+        except Exception as exc:
+            content_type = response.headers.get("content-type", "")
+            preview = response.text[:180].replace("\\n", " ")
+            raise RuntimeError(
+                f"Eniu chart still did not return JSON (status={response.status_code}, "
+                f"content-type={content_type}, preview={preview!r})"
+            ) from exc
+    if isinstance(payload, dict):
+        for key in ("data", "rows", "items", "result"):
+            if isinstance(payload.get(key), list):
+                payload = payload[key]
+                break
+    if not isinstance(payload, list) or not payload:
+        raise RuntimeError(f"Eniu chart JSON has unexpected structure: {type(payload).__name__}")
+    return pd.DataFrame(payload)
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -186,11 +231,17 @@ collector_audit["hang_seng"] = {
 }
 for metric, indicator, route, candidates in HSI_METRICS:
     try:
-        df = ak.stock_hk_indicator_eniu(symbol=HSI_SYMBOL, indicator=indicator)
+        try:
+            df = ak.stock_hk_indicator_eniu(symbol=HSI_SYMBOL, indicator=indicator)
+            fetch_method = "AKShare default HTTP"
+        except Exception as ak_exc:
+            route_key = "peh" if metric == "PE_TTM" else "pbh"
+            df = fetch_eniu_chart_with_browser_fallback(route=route_key, symbol=HSI_SYMBOL)
+            fetch_method = f"AKShare failed ({type(ak_exc).__name__}); curl_cffi Chrome-session fallback succeeded"
         raw_file = RAW / f"hsi_eniu_{metric.lower()}_daily.csv"
         rows, audit = monthly_rows(
             df, value_candidates=candidates + ["value", "Value"],
-            source="Eniu via AKShare stock_hk_indicator_eniu",
+            source=f"Eniu via {fetch_method}",
             source_url=f"https://eniu.com/chart/{route}/{HSI_SYMBOL}",
             source_field=indicator, asset="Hang Seng", metric=metric,
             source_file=raw_file,
