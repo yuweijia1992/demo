@@ -177,15 +177,48 @@
       "access": "Public monthly PDF reports; automated candidate URL discovery probes report dates in days 1-10",
       "license_or_rights": "PDFs are public; bulk redistribution rights not separately asserted. Repository stores extracted factual ratios, report URLs and PDF SHA256, not the PDF files.",
       "frequency": "Monthly report snapshot; valuation as-of date extracted from the PDF",
-      "status": "COLLECTOR_ADDED_FIRST_RUN_PENDING",
+      "status": "PARTIAL_GAPS_VALIDATED",
       "metrics": [
         "PE_REPORTED",
         "DIVIDEND_YIELD"
       ],
       "limits": [
-        "The report labels the field PE Ratio (Times), not PE-TTM; preserve PE_REPORTED as a separate definition.",
-        "Only reports with an explicit as-of date and parseable table rows are admitted.",
-        "Months without a found report remain missing; no interpolation."
+        "No imputation for missing report months.",
+        "PE_REPORTED is not relabelled as PE-TTM because the report does not specify a TTM methodology.",
+        "Bulk redistribution rights for the PDFs are not separately asserted; store extracted factual data, report URLs and SHA256 only."
+      ],
+      "coverage_verified": {
+        "reports_found": 70,
+        "reports_expected": 77,
+        "hsi_pe_observations": 70,
+        "hstech_pe_observations": 69,
+        "hscei_pe_observations": 70,
+        "first_asof_month": "2020-06",
+        "last_asof_month": "2026-10",
+        "hsi_missing_asof_months": [
+          "2020-11",
+          "2020-12",
+          "2024-07",
+          "2024-10",
+          "2025-01",
+          "2025-03",
+          "2025-04"
+        ],
+        "hstech_missing_asof_months": [
+          "2020-06",
+          "2020-11",
+          "2020-12",
+          "2024-07",
+          "2024-10",
+          "2025-01",
+          "2025-03",
+          "2025-04"
+        ]
+      },
+      "method": "Official Monthly Roundup table, PE Ratio (Times); as-of date extracted from the PDF; not assumed PE-TTM.",
+      "files": [
+        "data/index-pit/hk/hsi-monthly-roundup-values.csv",
+        "data/index-pit/hk/hsi-monthly-roundup-audit.json"
       ]
     }
   ]
