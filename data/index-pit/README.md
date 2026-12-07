@@ -1,0 +1,82 @@
+# Point-in-Time Earnings & Index Constituents Database
+
+This directory establishes the audited data model for a point-in-time (PIT) research database. It is intentionally separate from the monthly valuation matrix: an issuer-level event is not an index-membership observation, and a financial statement period is not the date on which its information became public.
+
+## Current data status (2026-12-07)
+
+| Dataset | Status | What it supports | What it does not prove |
+|---|---|---|---|
+| US issuer earnings-announcement event ledger | Automated collector added; first workflow validation pending | CIK, 8-K accession, announcement date, SEC filing date, provisional EDGAR arrival time/session | Historical S&P 500 membership or constituent weight |
+| SEC Company Facts / Submissions API | Source approved for a no-key prototype; bulk import not yet run | Public XBRL facts, filing forms, acceptance/filing metadata | Complete historical index membership; custom XBRL tags are not all in Company Facts |
+| Nasdaq-100 forward PE | Separate PE_NTM candidate collector added; first workflow validation pending | Weekly blended-forward consensus PE, sampled monthly under its own definition | PE-TTM, official Nasdaq valuation or uninterrupted observations |
+| Hang Seng valuation | Not imported | Official reports expose historical PE charts and daily index bulletins | A machine-readable, continuous raw monthly valuation file with redistribution rights |
+| Historical index membership / weights | Not admitted yet | Candidate source register and schemas | Complete, rights-cleared, time-valid constituents/weights |
+| Analyst EPS revisions | Schema only | Future as-of consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
+
+The ingestion scripts write audit JSON even on failure. A successful script commit is not a data PASS: see the audit files and retain PARTIAL until the required series, dates, rights and quality tests pass.
+
+## Core point-in-time rule
+
+A fact may be used only from the time it was publicly available, not from its fiscal period end.
+
+Every fact should retain at least:
+- report_period_end: the economic period the fact describes;
+- announcement_date / available_at_utc: when the information first became public;
+- filing_date / accepted_at_utc: regulatory filing metadata;
+- accession_id, filing_url, source version, raw-file SHA256 and restatement flag.
+
+When the exact release timestamp is unavailable, use the most conservative verified availability time (normally SEC acceptance time) and mark uncertainty. Never backdate a fact to quarter-end. A later amendment/restatement creates a new version; it must not silently overwrite what investors knew previously.
+
+## Data model and keys
+
+1. index-membership.csv: one row per index/security membership spell. valid_from and valid_to describe when membership was effective; announcement_date and effective_date are separate.
+2. index-weights.csv: one row per security/index/as-of date. Preserve exact source units and methodology version. Do not treat market-cap weights and free-float weights as interchangeable.
+3. financial-facts-pit.csv: one row per disclosed financial concept/context/version. Use CIK + accession + taxonomy/concept/context as the SEC-side identity. For non-US issuers, retain exchange and security identifiers.
+4. earnings-announcements.csv.gz: issuer announcement events, anchored on CIK and SEC accession. It is an issuer event universe, not a substitute for historical constituent files.
+5. analyst-earnings-revisions.csv: one row per security, estimate metric, fiscal period and timestamped consensus snapshot. Keep actual reported EPS separate from analyst estimates and revisions.
+
+Ticker is not a durable key: it can change or be recycled. Prefer CIK for US issuers and exchange-qualified security identifiers for other markets. Maintain an explicit security-identity crosswalk with effective dates.
+
+## Valuation construction rules
+
+- Do not average constituent P/E or P/B ratios arithmetically to produce index P/E/PB.
+- Rebuild aggregate index valuation from contemporaneous constituent market values and financial denominators, using provider-consistent share classes, float factors, index weights, currency and negative-earnings treatment.
+- If index aggregate EPS is reconstructed, align the denominator with the exact index membership and effective weights at each date. Preserve loss-making constituents according to a documented method; do not silently omit them.
+- Aggregate ROE should generally be calculated as total net income divided by average aggregate equity for a consistent universe and period, not as the simple average of company ROEs.
+- Record index methodology changes. Rebased, restated or reconstituted histories must carry a method/version identifier.
+
+## Return test design (not yet complete)
+
+For each monthly valuation observation at time t, future 36/60/120-month outcomes must be calculated from an appropriate total-return index, with dividends reinvested and currency conversion handled explicitly. For each horizon, retain:
+- annualized and cumulative real total return;
+- maximum drawdown during the holding period;
+- whether terminal real return was negative;
+- local and RMB return, with FX contribution separately identified;
+- starting valuation percentile and macro-state classification.
+
+Avoid survivorship bias by applying the point-in-time membership and weight files that were effective on each date. Avoid look-ahead bias by enforcing available_at <= t. Overlapping horizon observations are statistically dependent; use block bootstrap / time-series-aware inference and report sample size and coverage. A price index is not a substitute for a total-return index.
+
+## Source and licensing policy
+
+- SEC EDGAR APIs (data.sec.gov) expose company facts and filing submissions without an API key. SEC data should be requested with a descriptive User-Agent and within fair-access limits. Company Facts currently aggregates standard taxonomy facts; custom tags may require reading the original filing.
+- The Quant500 earnings-announcement dataset is labelled CC0 1.0 by its publisher and is stored with attribution and source SHA256. Its time_et and session are explicitly provisional; date_uncertain=yes must remain visible.
+- The Nasdaq-100 forward PE candidate is attributed to History of Market and labelled CC BY 4.0. The upstream vendor is unidentified; it is a weekly terminal consensus series and not an official Nasdaq metric. The separately calculated daily series is excluded. Preserve attribution and license.
+- HKEX issuer filings contain issuer-provided documents; the exchange's legal notice warns that copyright/usage rights may belong to HKEX, authors or other parties. This project should retain source metadata and links, not republish bulk documents until permissions are cleared.
+- Community historical constituent/weight datasets without an explicit license remain discovery references only. Do not copy their data into this repository.
+- Commercial sources such as Siblis or licensed index constituent/weight providers must be marked as paid/licensed; no non-commercial free-tier snapshots are to be represented as a continuous monthly history.
+
+## Automated ingestion and QA
+
+data/index-pit/us/earnings-events-audit.json and data/index-pit/ndx/forward-pe-audit.json are generated by the collectors. Raw downloads are compressed with deterministic gzip (mtime=0); source SHA256 is computed over the exact uncompressed response bytes. Monthly matrix observations retain observed date, source, frequency, source field, raw-file path and hash.
+
+Required future gates before the 3/5/10-year research stage:
+1. rights and redistribution review;
+2. unique key / duplicate check;
+3. complete date coverage report, including explicit gaps;
+4. membership and weight reconciliation to official notices;
+5. fact availability / accession / restatement QA;
+6. aggregate EPS, ROE and book-value reconstruction validation;
+7. independent total-return series verification;
+8. point-in-time backtest and out-of-sample / block-bootstrap validation.
+
+A missing field remains missing. No interpolation, forward-fill, backcasting or model-estimated value is admitted as a realized historical observation.
