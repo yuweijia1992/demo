@@ -1,9 +1,9 @@
 Point-in-Time Research SHA256 manifest
-Generated: 2026-12-07T08:42:09+00:00
+Generated: 2026-12-07T08:44:33+00:00
 Hashes below cover exact bytes stored in this repository (compressed files are hashed in compressed form).
 
 bff71461135a7cf6acae0ec37ff3b52643851779c7fda4f4feec82103d222c8b  data/index-pit/README.md
-0dd3410a85cc4e1fd93b6fcee0032149a107d8750cce81703bfb86b2b275296e  data/index-pit/ndx/forward-pe-audit.json
+3bfaa1ba6ab940e16d98e09aba965793555079a39e9fa1e1a6802af9d195b54a  data/index-pit/ndx/forward-pe-audit.json
 3468c7d4a91f3aa5744fe2753c7b400b41ded64dc77141197f10a359598648ff  data/index-pit/ndx/forward-pe-monthly.csv
 f8e7b987e18b2ae657b76bfd438c77490985abd7e01ce03ff8a08b641e6cc1a8  data/index-pit/ndx/forward-pe-weekly-source.json.gz
 c085d73d821e57dc305d4a16591cde4a95f8ebd586268690d3d9f011c404d6c7  data/index-pit/schemas/analyst-earnings-revisions.csv
@@ -12,5 +12,6 @@ b50655e77dc13edf18b10444ddb19b6c87adafbac9daa94494626a3116274a21  data/index-pit
 15bd6de45e3c4fa63d2362c9bb7aaf25b34468138bc20f5de9e63e80dc02e6aa  data/index-pit/schemas/index-membership.csv
 e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7  data/index-pit/schemas/index-weights.csv
 9c17a4055e0d36c84508fe1ecf07fd8afb01155e48542c5a5ec73d7eab08b2a5  data/index-pit/source-registry.json
-88f9a8fcea2edfffb7a236566e00cc1297d634a7376b108829b60c04cce0bc9c  data/index-pit/us/earnings-events-audit.json
+06cc7dbe5677fce554c28fa6d6152c3da39523462b2ee792af45d9db4aa26e5e  data/index-pit/us/earnings-announcements.csv.gz
+58e2409afba7bd0e7a29b5b0cf26ee273d9ef2e96c109136063f288c335d6766  data/index-pit/us/earnings-events-audit.json
 5270b24759477ed54fb098de34fb41ecfe7fa06dedae0ab45d68d34e1af98447  data/index-pit/us/raw/quant500_earnings_announcements.csv.gz
