@@ -44,6 +44,10 @@ section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space
 <tr><td class="source">HKEXnews<br><span class="small">港股公司公告和财报</span></td><td>按文件核验版权与使用权</td><td>可按发行人、文件类别和日期检索公告及年报；原始文件版权可能属于港交所、发行人或第三方。</td><td><span class="status warn">元数据/链接优先</span><br><a href="https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en">HKEX公告搜索</a></td></tr>
 <tr><td class="source">CSI / 历史成分权重</td><td>授权数据/商业许可</td><td>构建A股指数历史成分、调整生效日和每日权重需要可追溯的授权数据。</td><td><span class="status warn">未导入</span><br><a href="https://www.csindex.com.cn/">中证指数公司</a></td></tr>
 <tr><td class="source">社区历史成分项目</td><td>未确认可复用许可</td><td>发现部分2014—2025的恒生、纳指及A股历史成员/价格项目，可辅助交叉核验，但项目许可不明确。</td><td><span class="status warn">仅作来源发现</span><br><a href="https://github.com/AndyLongest/HistoricalIndexPrices">候选项目</a></td></tr>
+<tr><td class="source">恒生指数官方成分报告</td><td>官方月末成分表现PDF；历史变更详情需进一步确认访问权限</td><td>官方报告页明确提供月度成分表现数据，指数页面另有当前成分与历史变更查询；需核实报告是否包含可重建权重及准确生效日。</td><td><span class="status warn">待获取样本验收</span><br><a href="https://www.hsi.com.hk/en-hk/index-resources/index-reports/">官方指数报告</a> · <a href="https://www.hsi.com.hk/media-room/">新闻稿/检讨</a></td></tr>
+<tr><td class="source">Nasdaq-100官方调整公告</td><td>公开年度重组/季度再平衡公告</td><td>可核验纳指100成分变更公告和生效日期，但公开公告本身不是完整月度成员及权重历史。</td><td><span class="status warn">事件核验源</span><br><a href="https://ir.nasdaq.com/news-releases">Nasdaq公告</a></td></tr>
+<tr><td class="source">S&amp;P Dow Jones Index</td><td>客户授权文件；日频 .SDE 与调整前 pro-forma</td><td>官方方法文件说明客户文件含成分、权重、指数股数，适合作为S&amp;P历史权重的权威来源，但需要许可。</td><td><span class="status warn">授权数据</span><br><a href="https://www.spglobal.com/spdji/en/">官方数据入口</a></td></tr>
+<tr><td class="source">CSI Fundamental Data / CIIS</td><td>授权SFTP；每日收盘权重、次日开盘权重</td><td>官方代理产品说明包含成分权重、公司行动与指数除数，是A股指数PIT权重最匹配的数据产品之一。</td><td><span class="status warn">需数据许可</span><br><a href="https://www.ciis.com.hk/hongkong/en/idata/csifundamentaldata/index.shtml">产品说明</a></td></tr>
 </tbody></table></div>
 <div class="callout">关键边界：公告事件表包含发行人事件，但不能直接当作该发行人在公告当天属于标普500。必须再与独立核验的历史成分及有效日期连接；否则任何指数层面的盈利重建都可能产生幸存者偏差。</div>
 </section>
