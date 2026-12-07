@@ -26,7 +26,7 @@ section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space
 <div class="grid cards">
  <div class="card"><div class="label">美国财报公告事件</div><div class="value" id="usRows">待采集</div><div class="status" id="usStatus">COLLECTOR ADDED</div><div class="note" id="usNote">Quant500 8-K Item 2.02 · CC0 1.0</div></div>
  <div class="card"><div class="label">纳指100前瞻PE</div><div class="value" id="ndxRows">待采集</div><div class="status" id="ndxStatus">COLLECTOR ADDED</div><div class="note" id="ndxNote">PE_NTM · 周频终端序列月末采样</div></div>
- <div class="card"><div class="label">恒生估值历史</div><div class="value">原始文件未取得</div><div class="status warn">SOURCE GAP</div><div class="note">官方图表及月报可查，精确月频文件尚未验收</div></div>
+ <div class="card"><div class="label">恒生官方月报估值</div><div class="value" id="hsiRows">读取审计中</div><div class="status warn" id="hsiStatus">PARTIAL</div><div class="note" id="hsiNote">PE_REPORTED · 官方月报原始字段，不冒充PE-TTM</div></div>
  <div class="card"><div class="label">点时成分股与权重</div><div class="value">待授权/核验</div><div class="status warn">NOT ADMITTED</div><div class="note">无历史权重就不能声称完成PIT指数盈利重建</div></div>
 </div></section>
 
@@ -37,7 +37,7 @@ section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space
 <tr><td class="source">SEC Company Facts / Submissions<br><span class="small">美国财报事实与申报元数据</span></td><td>免API Key；依SEC公平访问要求</td><td>标准XBRL事实、申报表类型、申报与接受时间。部分公司自定义标签仍需查原始文件。</td><td><span class="status warn">已批准原型，未批量导入</span><br><a href="https://www.sec.gov/edgar/sec-api-documentation">SEC API文档</a></td></tr>
 <tr><td class="source">Quant500 Earnings Announcements<br><span class="small">美国8-K Item 2.02</span></td><td>CC0 1.0；逐条公告事件</td><td>发布方公布65,716条、808家公司、2003-04-25至2026-12-03。以CIK、公告日期、accession和申报日期追溯。</td><td><span class="status" id="usTableStatus">等待运行验收</span><br><a href="../data/index-pit/us/earnings-events-audit.json">事件审计</a> · <a href="../data/index-pit/us/earnings-announcements.csv.gz">事件数据 gzip</a></td></tr>
 <tr><td class="source">Nasdaq-100 PE_NTM<br><span class="small">History of Market</span></td><td>CC BY 4.0；周频</td><td>12个月混合前瞻一致预期PE，保留每月最后一个真实周度观察。2025—2026部分最新日频估算因口径不同而排除。</td><td><span class="status" id="ndxTableStatus">等待运行验收</span><br><a href="../data/index-pit/ndx/forward-pe-audit.json">数据审计</a> · <a href="../data/index-pit/ndx/forward-pe-monthly.csv">月度样本</a></td></tr>
-<tr><td class="source">恒生指数公司<br><span class="small">恒生估值与历史成员</span></td><td>公开图表/公告；批量再分发许可未明确</td><td>月报包含约五年PE历史图，Index Daily Bulletin含关键财务比率；目前未取得机器可复核的完整原始月频文件。</td><td><span class="status warn">仅登记来源</span><br><a href="https://www.hsi.com.hk/eng/news/market-reports">官方市场报告</a></td></tr>
+<tr><td class="source">恒生指数公司 Monthly Roundup<br><span class="small">HSI / HSTECH / HSCEI 官方PE与股息率</span></td><td>官方月报PDF；每月截面；批量再分发权利未单独确认</td><td>已自动提取70期报告；HSI 70个PE观察、HSTECH 69个PE观察，覆盖约2020-06至2026-10。原文只称PE Ratio (Times)，按PE_REPORTED保存，不改称PE-TTM。</td><td><span class="status warn" id="hsiTableStatus">部分缺月</span><br><a href="../data/index-pit/hk/hsi-monthly-roundup-values.csv">提取数据CSV</a> · <a href="../data/index-pit/hk/hsi-monthly-roundup-audit.json">审计与PDF SHA256</a></td></tr>
 <tr><td class="source">理杏仁 · 恒生指数基本面接口<br><span class="small">PE-TTM / PB 日频历史</span></td><td>需个人Token；授权/再分发条款待核</td><td>文档支持按日期范围取恒生指数日频PE-TTM、PB等；单次范围最长10年。因当前项目优先免Token来源，暂不调用。</td><td><span class="status warn">候选源 · 不采集</span><br><a href="https://www.lixinger.com/api/open-api/html-doc/hk/index/fundamental">接口文档</a></td></tr>
 <tr><td class="source">恒生指数官方季度审查公告<br><span class="small">最近一次：2026-11-20</span></td><td>官方新闻稿；单次审查事件</td><td>该公告对应2026-09-30审查，恒生指数本身无成分调整，维持95只；本次审查变动的生效日为2026-12-07。它是单次成员核验点，不是完整历史成员数据库。</td><td><span class="status warn">官方单期核验</span><br><a href="https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/press_releases/content/20261120_press_release_e.pdf">官方审查公告</a></td></tr>
 <tr><td class="source">HKEXnews<br><span class="small">港股公司公告和财报</span></td><td>按文件核验版权与使用权</td><td>可按发行人、文件类别和日期检索公告及年报；原始文件版权可能属于港交所、发行人或第三方。</td><td><span class="status warn">元数据/链接优先</span><br><a href="https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en">HKEX公告搜索</a></td></tr>
@@ -79,5 +79,23 @@ async function loadAudit(path, prefix, metric){
 }
 loadAudit("../data/index-pit/us/earnings-events-audit.json","us","events");
 loadAudit("../data/index-pit/ndx/forward-pe-audit.json","ndx","PE_NTM");
+async function loadHsiAudit(){
+ try{
+  const r=await fetch("../data/index-pit/hk/hsi-monthly-roundup-audit.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const a=await r.json(),hsi=a.coverage?.["Hang Seng"],tech=a.coverage?.["Hang Seng TECH"];
+  const status=document.getElementById("hsiStatus"),table=document.getElementById("hsiTableStatus");
+  status.textContent=a.status||"UNKNOWN";table.textContent=a.status||"UNKNOWN";
+  status.className="status "+(a.status==="OK"?"pass":a.status==="ERROR"?"fail":"warn");
+  table.className=status.className;
+  document.getElementById("hsiRows").textContent=(a.reports_found||0)+"/"+(a.reports_expected||0)+" 份报告";
+  document.getElementById("hsiNote").textContent="HSI "+(hsi?.pe_observations||0)+"月 · HSTECH "+(tech?.pe_observations||0)+"月 · 缺月不填";
+ }catch(e){
+  document.getElementById("hsiRows").textContent="审计文件尚未生成";
+  document.getElementById("hsiStatus").textContent="PENDING";
+  document.getElementById("hsiTableStatus").textContent="PENDING";
+ }
+}
+loadHsiAudit();
 </script>
 </body></html>
