@@ -4,6 +4,15 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 
 ## Current data status (2026-12-07)
 
+### First automated event-data QA
+
+- Quant500 source response: 65,716 issuer/filing rows, 808 CIKs, 2003-04-25 to 2026-12-03.
+- Composite event key: CIK + accession. The source contains 111 accession values associated with more than one CIK; all 65,716 issuer rows are retained, all composite keys are unique, and no accession-to-URL mismatches were detected.
+- 3,604 rows are flagged with uncertain announcement dates. Keep the uncertainty field; do not silently promote the publisher's provisional time_et into a verified public-release timestamp.
+- Raw source SHA256: 47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955. Normalized data SHA256: 212c9d29d819f29dcca3743e364b228b075d99e4ae15292e492f84f5089a597a.
+- This is an issuer-level earnings event ledger only. It is not a constituent history, and it does not contain the full EPS/ROE facts or point-in-time analyst revisions.
+
+
 | Dataset | Status | What it supports | What it does not prove |
 |---|---|---|---|
 | US issuer earnings-announcement event ledger | Automated collector added; first workflow validation pending | CIK, 8-K accession, announcement date, SEC filing date, provisional EDGAR arrival time/session | Historical S&P 500 membership or constituent weight |
