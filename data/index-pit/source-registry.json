@@ -12,11 +12,14 @@
       "access": "Public API; no API key",
       "license_or_rights": "Public government filings; verify SEC fair-access and document-specific use conditions",
       "frequency": "Updated through filing ingestion; bulk nightly",
-      "status": "APPROVED_FOR_PROTOTYPE_NOT_IMPORTED",
+      "status": "COLLECTOR_ADDED_FIRST_RUN_RUNNING",
       "limits": [
-        "Company Facts aggregates standard taxonomy facts; company-specific custom tags may require original filing review.",
-        "Historical index membership is not provided by the company facts endpoint."
-      ]
+        "First bulk run across the 808 CIK event universe has not yet completed.",
+        "Standard taxonomy only; company-specific custom tags and all contexts/dimensions may be absent.",
+        "Filed date is date-only availability; release intraday time is not inferred.",
+        "This issuer universe is not a historical index membership universe."
+      ],
+      "method": "Curated US-GAAP standard facts joined to earnings announcement ledger by CIK+accession. SEC filed date remains conservative date-only availability."
     },
     {
       "id": "quant500_earnings_events",
@@ -46,14 +49,25 @@
       "documentation": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
       "license_or_rights": "CC BY 4.0 (publisher-stated)",
       "frequency": "Weekly historical terminal series; last observation per month sampled",
-      "status": "COLLECTOR_ADDED_VALIDATION_PENDING",
+      "status": "VALIDATED_IMPORTED_PARTIAL_GAPS",
       "metric": "PE_NTM",
       "limits": [
         "Not PE_TTM and not an official Nasdaq valuation series.",
         "Upstream terminal vendor is unidentified.",
         "January 2005 through July 2006 is documented missing.",
         "Separate daily estimates use a different method and are excluded."
-      ]
+      ],
+      "coverage_verified": {
+        "raw_weekly_observations": 1239,
+        "monthly_observations": 287,
+        "first_month": "2001-04",
+        "last_month": "2026-08",
+        "missing_months": 18,
+        "latest_value": 22.37,
+        "latest_asof": "2026-08",
+        "raw_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d"
+      },
+      "method": "Weekly 12-month blended-forward consensus PE; last observed weekly point per completed month; daily estimates excluded."
     },
     {
       "id": "hsi_official_valuation",
@@ -63,11 +77,11 @@
       "url": "https://www.hsi.com.hk/eng/news/market-reports",
       "access": "Public reports and index bulletins; bulk historical data access may require subscription",
       "license_or_rights": "Not yet cleared for bulk redistribution",
-      "frequency": "Public chart is visual and approximately five-year; exact monthly source file not acquired",
-      "status": "SOURCE_LOCATED_RAW_SERIES_NOT_VERIFIED",
+      "frequency": "Official monthly PDF tables extracted from 2020-07 reports through 2026-11 reports",
+      "status": "SUPERSEDED_BY_OFFICIAL_MONTHLY_ROUNDUP_IMPORT",
       "limits": [
-        "Visual chart readings are not admitted as raw monthly observations.",
-        "Official index price history subscription does not imply that valuation-ratio history is included."
+        "Monthly PE observations are now separately imported from the official monthly roundup as PE_REPORTED, not PE-TTM.",
+        "PE-TTM and PB continuous monthly historical series remain unavailable."
       ]
     },
     {
@@ -200,25 +214,17 @@
         "hscei_pe_observations": 70,
         "first_asof_month": "2020-06",
         "last_asof_month": "2026-10",
-        "hsi_missing_asof_months": [
-          "2020-11",
-          "2020-12",
-          "2024-07",
-          "2024-10",
-          "2025-01",
-          "2025-03",
-          "2025-04"
-        ],
-        "hstech_missing_asof_months": [
-          "2020-06",
-          "2020-11",
-          "2020-12",
-          "2024-07",
-          "2024-10",
-          "2025-01",
-          "2025-03",
-          "2025-04"
-        ]
+        "latest_asof_date": "2026-10-30",
+        "latest_pe_reported": {
+          "hsi": 13.04,
+          "hstech": 25.43,
+          "hscei": 11.64
+        },
+        "missing_asof_months_count": {
+          "hsi": 7,
+          "hstech": 8,
+          "hscei": 7
+        }
       },
       "method": "Official Monthly Roundup table, PE Ratio (Times); as-of date extracted from the PDF; not assumed PE-TTM.",
       "files": [
