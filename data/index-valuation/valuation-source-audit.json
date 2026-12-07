@@ -1,7 +1,7 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-07T08:57:44+00:00",
+  "generated_at": "2026-12-07T09:15:37+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
     "assets_metrics": 18,
@@ -111,57 +111,6 @@
       "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
       "raw_file_sha256": ""
     },
-    "NASDAQ 100|PE_NTM": {
-      "date": "2026-08",
-      "value": "22.37",
-      "source": "History of Market via charts.allofthesewords.com (CC BY 4.0)",
-      "source_url": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
-      "raw_file_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d"
-    },
-    "S&P 500|CAPE": {
-      "date": "2026-11",
-      "value": "38.37",
-      "5Y_n": "60",
-      "5Y_percentile": "79.1667",
-      "10Y_n": "120",
-      "10Y_percentile": "88.75",
-      "source": "Robert Shiller monthly data via datasets/s-and-p-500",
-      "source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
-      "raw_file_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d"
-    },
-    "S&P 500|PE_TTM": {
-      "date": "2026-11",
-      "value": "25.01",
-      "5Y_n": "60",
-      "5Y_percentile": "45.0",
-      "10Y_n": "120",
-      "10Y_percentile": "57.5",
-      "source": "DQYDJ",
-      "source_url": "https://dqydj.com/sp-500-pe-ratio/",
-      "raw_file_sha256": "9f95ef4d6cac2b320f1e15384d611c67f5e27f0c159dd0156dd641e1c104c647"
-    },
-    "SSE 50|PB": {
-      "date": "2026-11",
-      "value": "1.26",
-      "5Y_n": "60",
-      "5Y_percentile": "73.3333",
-      "10Y_n": "120",
-      "10Y_percentile": "64.1667",
-      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
-      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
-      "raw_file_sha256": "11fe428a9304bc02bb6665bfc981d99e59b74c5a817ec6f31b2616178388603d"
-    },
-    "SSE 50|PE_TTM": {
-      "date": "2026-11",
-      "value": "12.01",
-      "5Y_n": "60",
-      "5Y_percentile": "99.1667",
-      "10Y_n": "120",
-      "10Y_percentile": "92.9167",
-      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
-      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
-      "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b"
-    },
     "Hang Seng|DIVIDEND_YIELD": {
       "date": "2026-10",
       "observed_date": "2026-10-30",
@@ -215,6 +164,57 @@
       "source_url": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261102T000000.pdf",
       "raw_file_sha256": "cbc4aced8e679ece7670228fea4b27e840f234de5d7d7feac9d4c5664b73eaa2",
       "metric_definition": "PE_REPORTED is the provider's published PE Ratio (Times), not assumed to be PE-TTM."
+    },
+    "NASDAQ 100|PE_NTM": {
+      "date": "2026-08",
+      "value": "22.37",
+      "source": "History of Market via charts.allofthesewords.com (CC BY 4.0)",
+      "source_url": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
+      "raw_file_sha256": "e955bdc9c0aa84ad0b20750710bae4d549822543dd627046639c339e87c8c38d"
+    },
+    "S&P 500|CAPE": {
+      "date": "2026-11",
+      "value": "38.37",
+      "5Y_n": "60",
+      "5Y_percentile": "79.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "88.75",
+      "source": "Robert Shiller monthly data via datasets/s-and-p-500",
+      "source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+      "raw_file_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d"
+    },
+    "S&P 500|PE_TTM": {
+      "date": "2026-11",
+      "value": "25.01",
+      "5Y_n": "60",
+      "5Y_percentile": "45.0",
+      "10Y_n": "120",
+      "10Y_percentile": "57.5",
+      "source": "DQYDJ",
+      "source_url": "https://dqydj.com/sp-500-pe-ratio/",
+      "raw_file_sha256": "9f95ef4d6cac2b320f1e15384d611c67f5e27f0c159dd0156dd641e1c104c647"
+    },
+    "SSE 50|PB": {
+      "date": "2026-11",
+      "value": "1.26",
+      "5Y_n": "60",
+      "5Y_percentile": "73.3333",
+      "10Y_n": "120",
+      "10Y_percentile": "64.1667",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPB",
+      "raw_file_sha256": "11fe428a9304bc02bb6665bfc981d99e59b74c5a817ec6f31b2616178388603d"
+    },
+    "SSE 50|PE_TTM": {
+      "date": "2026-11",
+      "value": "12.01",
+      "5Y_n": "60",
+      "5Y_percentile": "99.1667",
+      "10Y_n": "120",
+      "10Y_percentile": "92.9167",
+      "source": "Legulegu via AKShare stock_index_pe_lg/stock_index_pb_lg",
+      "source_url": "https://legulegu.com/stockdata/shanghaiPE",
+      "raw_file_sha256": "5142806c9fdbfeff3c9bd77c453a7c4e96ef7f1aff5146432ed66946e17d855b"
     }
   },
   "errors": {},
@@ -249,7 +249,7 @@
     "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-07T08:56:48+00:00",
+    "generated_at": "2026-12-07T09:14:39+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
