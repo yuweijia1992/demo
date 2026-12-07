@@ -15,6 +15,6 @@ fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d  data/index-val
 
 Notes:
 - SHA256 values are computed from the exact raw file bytes by the GitHub Actions collectors.
-- HSI Eniu collection failed with JSONDecodeError; no HSI raw file or SHA256 is claimed.
+- HSI Eniu collection (including curl_cffi Chrome-session fallback) returned HTTP 200 text/html with an empty body; no HSI raw file or SHA256 is claimed.
 - NDX free-tier snapshots are metadata-only and are not copied into this manifest.
 - S&P 500 CAPE raw file is the public Shiller CSV mirror; trailing PE raw file is the DQYDJ source page.
