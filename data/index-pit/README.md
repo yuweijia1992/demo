@@ -11,13 +11,20 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 - 3,604 rows are flagged with uncertain announcement dates. Keep the uncertainty field; do not silently promote the publisher's provisional time_et into a verified public-release timestamp.
 - Raw source SHA256: 47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955. Normalized data SHA256: 212c9d29d819f29dcca3743e364b228b075d99e4ae15292e492f84f5089a597a.
 - This is an issuer-level earnings event ledger only. It is not a constituent history, and it does not contain the full EPS/ROE facts or point-in-time analyst revisions.
+### SEC Company Facts access test
+
+- The first automated run requested the SEC Company Facts endpoint for all 808 CIKs in the event ledger.
+- Result: 808/808 HTTP 403; 0 issuers fetched; 0 factual observations imported. The collector wrote an explicit ERROR audit and a header-only compressed placeholder, which must not be treated as an EPS/ROE database.
+- SEC's developer guidance asks automated callers to identify the vendor/software and shows an administrator contact address in the declared User-Agent example; the endpoint also has a 10-requests/second fair-access cap. The collector includes a descriptive project User-Agent and a global throttle, but the request was still denied.
+- No personal or invented email address has been inserted. To retry the SEC fact layer, the repository needs a real non-personal project contact address in its Actions secret/environment and the User-Agent; until then this source remains BLOCKED_HTTP_403.
+
 - Official Hang Seng Monthly Roundup: 70 of 77 report months were found for report months 2020-07 through 2026-11. The resulting as-of observations run 2020-06 through 2026-10: Hang Seng 70 PE observations, Hang Seng TECH 69, Hang Seng China Enterprises 70. There are seven missing as-of months for HSI/HSCEI and eight for HSTECH. The official field is named "PE Ratio (Times)" and is stored as PE_REPORTED, not PE_TTM; dividend yields are stored separately. Extracted file SHA256: f09023e4455477be9c8cbf757e9b0f687296d171fa782a7f04633f06e64c6bb0. Per-report PDF SHA256 and page number are retained in the audit CSV; no PDF bulk files are republished.
 
 
 | Dataset | Status | What it supports | What it does not prove |
 |---|---|---|---|
 | US issuer earnings-announcement event ledger | VALIDATED / imported | 65,716 issuer filing rows, 808 CIKs, 2003-04-25 to 2026-12-03; CIK+accession keys and announcement-date uncertainty flags | Historical S&P 500 membership, constituent weights or complete EPS |
-| SEC Company Facts / Submissions API | Collector added; first full 808-CIK run pending | Curated standard US-GAAP facts; date-only filed date, accession and source hashes | Custom taxonomy/dimensions, exact intraday announcement time, point-in-time index membership |
+| SEC Company Facts / Submissions API | BLOCKED: all 808 CIK requests returned HTTP 403; zero facts imported | Endpoint and schema collector built, but current User-Agent/access environment was not accepted | No EPS/ROE facts are admitted until SEC access is fixed; no invented contact email is used |
 | Nasdaq-100 forward PE | VALIDATED / imported with explicit gaps | 1,239 weekly records converted to 287 monthly PE_NTM observations, 2001-04 to 2026-08 | PE-TTM, official Nasdaq valuation or 18 missing months |
 | Hang Seng official monthly valuation | VALIDATED / PARTIAL_GAPS | 70 reports; HSI 70, HSTECH 69, HSCEI 70 PE_REPORTED observations (2020-06 to 2026-10); dividend yield separate | Official report does not define PE-TTM; 7–8 missing months; PE-TTM/PB remain unavailable |
 | Historical index membership / weights | Official sources located; full history not imported | HSI historical-change view, Nasdaq official notices/fact sheets, S&P client files and CSI licensed daily weights | Complete, rights-cleared monthly constituent+weight panel |
