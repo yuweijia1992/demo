@@ -49,10 +49,12 @@
 <section class="section grid two">
  <div class="card">
   <div class="panel-title">当前值得重点观察的估值信号</div><div class="panel-sub">基于各指数自身历史估值位置，不代表未来收益确定性</div>
+  
   <div class="insight-list">
-   <div class="insight"><i class="dot" style="background:#23846f"></i><div><b>相对低分位：恒生科技、中证1000、创业板指</b><p>恒生科技10年PE/PB分位约1.5%/0.2%；中证1000PE/PB分位约31%/8%；创业板指约3%/18%。要进一步检查盈利质量和成分股变化。</p></div></div>
-   <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>中性至偏低：沪深300、恒生指数、恒生国企</b><p>沪深300PE分位约54%、PB分位约14%；恒生指数PE/PB分位约32%/32%。低PB不自动等于低风险。</p></div></div>
-   <div class="insight"><i class="dot" style="background:#bb5a52"></i><div><b>估值较高：科创50、标普500长期CAPE</b><p>科创50PE/PB分位约75%/68%；标普500 Shiller CAPE约38.5倍，长期历史分位约97%。高估值可能由增长预期支撑，但对未来回报要求更高。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#23846f"></i><div><b>A股PB相对较低：中证1000、沪深300</b><p>2026-11月度矩阵：中证1000 PB的10年分位16.7%，沪深300 PB的10年分位28.8%；两者PE的10年分位分别为41.3%和67.9%。PB低不代表盈利质量已经改善。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#c58b31"></i><div><b>上证50 / 中证500估值位置并不低</b><p>上证50 PE的10年分位92.9%；中证500 PE/PB的10年分位62.9%/61.7%。四个指数都已取得2005/2007/2014年以来的月度历史，不再使用旧的报告截图分位替代。</p></div></div>
+   <div class="insight"><i class="dot" style="background:#bb5a52"></i><div><b>标普500：CAPE与PE传递不同信息</b><p>2026-11标普500 DQYDJ PE-TTM为25.01倍、10年分位57.5%；Shiller CAPE为38.37倍、10年分位88.8%。两种指标口径不同，应分开观察；港股和纳指月频数据未通过验收，暂不参与全球便宜度排名。</p></div></div>
+  </div>
   </div>
  </div>
  <div class="card">
@@ -105,7 +107,7 @@
 
 
 <section class="section" id="historyDatabase">
- <div class="section-head"><h2>模块一｜历史估值数据库（2006—2026）</h2><p>公开源月度自动拉取 + CSV导入；缺失数据不插值</p></div>
+ <div class="section-head"><h2>模块一｜历史估值数据库（2005—2026）</h2><p>公开源月度自动拉取 + CSV导入；缺失数据不插值</p></div>
  <div class="v2-grid">
   <div class="card">
    <div class="panel-title">估值历史曲线</div><div class="panel-sub">读取GitHub统一月度矩阵：A股宽基、恒生、标普500；纳斯达克100仅在取得合格历史值后显示</div>
@@ -148,13 +150,17 @@
   <div class="panel-title">历史数据库覆盖审计｜已验证与待补齐</div>
   <div class="panel-sub">下列覆盖状态区分“数据已实际取得”与“已找到来源但未取得可复核原始序列”</div>
   <div class="table-wrap"><table class="data-table"><thead><tr><th>指数 / 数据域</th><th>已验证覆盖</th><th>状态</th><th>主要限制</th></tr></thead><tbody>
-   <tr><td>沪深300 PE/PB</td><td>2010-01 至 2026-11-06；203条月度观察</td><td><span class="tag good">已取得</span></td><td>2006—2009缺口；来源为公开聚合数据，非交易所原始估值文件</td></tr>
-   <tr><td>标普500 PE/CAPE/盈利/股息</td><td>2006-01 至 2026-12；252个月</td><td><span class="tag good">已取得</span></td><td>PE按月均指数价/报告盈利计算；2026-10至12盈利、股息未更新；无PB</td></tr>
-   <tr><td>上证50 / 中证500 / 中证1000</td><td>公开研究仓库报告了月度PE/PB可用范围</td><td><span class="tag warn">待取原始CSV</span></td><td>数据仓库SQLite未公开随仓库分发；不把审计报告统计当原始数据</td></tr>
-   <tr><td>恒生 / 恒生科技</td><td>可查历史估值网页与部分年度统计</td><td><span class="tag warn">待取月度序列</span></td><td>尚未获得可复核、可批量下载的2006—2026月度PE/PB；恒生科技指数历史长度较短</td></tr>
-   <tr><td>纳斯达克100</td><td>已查到部分年度PE快照及商业数据库入口</td><td><span class="tag warn">待取月度序列</span></td><td>未找到可自由再分发的完整月度PE/PB原始历史</td></tr>
-   <tr><td>点时EPS / ROE / 成分股</td><td>部分指数成分月表仅能验证2023年后</td><td><span class="tag warn">未通过PIT验收</span></td><td>缺2006年以来历史成分、财报公告时间、重述版本和历史权重</td></tr>
-   <tr><td>未来3 / 5 / 10年实际总回报</td><td>尚未启动有效样本外检验</td><td><span class="tag warn">等待总回报数据</span></td><td>必须补齐各市场总回报指数、再投资股息、当地CPI及汇率；不能用价格指数替代</td></tr>
+   <tr><td>上证50 PE-TTM / PB</td><td>2005-01 至 2026-11；263个月/指标</td><td><span class="tag good">已验证</span></td><td>Legulegu via AKShare；每月最后一条真实观测；PE为滚动TTM</td></tr>
+   <tr><td>沪深300 PE-TTM / PB</td><td>2005-04 至 2026-11；260个月/指标</td><td><span class="tag good">已验证</span></td><td>Legulegu via AKShare；本轮比旧数据源多覆盖2005—2009</td></tr>
+   <tr><td>中证500 PE-TTM / PB</td><td>2007-01 至 2026-11；239个月/指标</td><td><span class="tag good">已验证</span></td><td>Legulegu via AKShare；月度连续、缺月0、重复月0</td></tr>
+   <tr><td>中证1000 PE-TTM / PB</td><td>2014-10 至 2026-11；146个月/指标</td><td><span class="tag good">已验证</span></td><td>指数可用历史从2014-10开始；月度连续、缺月0、重复月0</td></tr>
+   <tr><td>标普500 PE-TTM / CAPE</td><td>2006-01 至 2026-11；251个月/指标</td><td><span class="tag good">已验证</span></td><td>PE来自DQYDJ；CAPE来自Shiller PE10；口径分开；PB仍缺</td></tr>
+   <tr><td>恒生指数 PE-TTM / PB</td><td>本轮尝试公开Eniu接口</td><td><span class="tag warn">采集失败</span></td><td>AKShare请求返回非JSON内容；未生成月度记录，不用年度统计或估值截图补齐</td></tr>
+   <tr><td>恒生科技 / 恒生国企</td><td>仅有第三方估值快照或零散历史点</td><td><span class="tag warn">月频未验证</span></td><td>没有取得可复核、连续、同口径月度PE/PB；不计算5/10年分位</td></tr>
+   <tr><td>纳斯达克100 PE / PB</td><td>Siblis免费层9个离散月末观察</td><td><span class="tag warn">月频未验证</span></td><td>非连续月度序列；完整历史需要授权数据；不插值、不用于滚动分位</td></tr>
+   <tr><td>标普500 PB</td><td>未取得连续月频原始序列</td><td><span class="tag warn">待补齐</span></td><td>保留空值，不根据PE或行业构成推算PB</td></tr>
+   <tr><td>点时EPS / ROE / 历史成分股</td><td>2006—2026完整点时面板未建立</td><td><span class="tag warn">未通过PIT验收</span></td><td>缺历史成分权重、公告日、重述版本和点时财务数据</td></tr>
+   <tr><td>未来3 / 5 / 10年实际总回报</td><td>尚未启动合格样本外检验</td><td><span class="tag warn">等待数据</span></td><td>必须使用含股息再投资总回报指数、当地CPI、汇率及点时估值</td></tr>
   </tbody></table></div>
   <div class="alert" style="margin-top:12px">样本外研究约束：以2026年12月为观察终点，3年未来回报只有截至2023年12月及之前的起点具备完整结果；5年截至2021年12月；10年截至2016年12月。未来结果不存在的近年样本不能被提前填充或视为已验证。</div>
  </div>
@@ -254,7 +260,7 @@
  <div class="alert"><b>数据审计说明：</b>标普500不同页面的PE口径存在差异；V2优先将Shiller衍生历史PE与FactSet Forward PE分开展示，不强行合并。道琼斯目前仅纳入指数观察名单，未取得可与其他指数同口径比较的最新PE/PB，因此不显示估值结论。沪深300等指数的PE/PB历史分位采用研究报告值，和第三方估值百分位网站可能存在样本期差异。</div>
 </section>
 
-<footer class="footer">版本 V2.0 · 快照生成日期：2026-12-07 · 历史库内置为年度样本；月度窗口需导入同口径数据 · 本页面为研究与监测工具，不构成个性化投资建议。估值分位不能预测短期顶部或底部；执行投资决策前应核查盈利质量、利率、风险溢价、指数编制规则、交易成本和自身资产配置约束。</footer>
+<footer class="footer">版本 V2.2 · 数据库更新：2026-12-07 · A股四指数与标普500月度矩阵已接入；港股/纳指及PIT数据仍有缺口 · 本页面为研究与监测工具，不构成个性化投资建议。估值分位不能预测短期顶部或底部；执行投资决策前应核查盈利质量、利率、风险溢价、指数编制规则、交易成本和自身资产配置约束。</footer>
 </div>
 <script>
 const rows = [
@@ -361,10 +367,13 @@ function parseUnifiedValuationMatrix(text){
   const date=/^\d{4}-\d{2}-\d{2}$/.test(observed)?observed:(/^\d{4}-\d{2}$/.test(month)?month+'-01':month);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
   const key=index+'|'+date;
-  if(!grouped.has(key))grouped.set(key,{date,index,pe:null,pb:null,cape:null,ey:null,dividend:null,source:[]});
-  const rec=grouped.get(key);rec[field]=value;
+  if(!grouped.has(key))grouped.set(key,{date,index,pe:null,pb:null,cape:null,ey:null,dividend:null,source:[],observedDate:date,pePct5:null,pePct10:null,pbPct5:null,pbPct10:null,capePct5:null,capePct10:null});
+  const rec=grouped.get(key);rec[field]=value;rec.observedDate=observed||date;
+  const p5=ix['5y_percentile']!=null?numOrNull(row[ix['5y_percentile']]):null,p10=ix['10y_percentile']!=null?numOrNull(row[ix['10y_percentile']]):null;
+  if(field==='pe'){rec.ey=100/value;rec.pePct5=p5;rec.pePct10=p10;}
+  if(field==='pb'){rec.pbPct5=p5;rec.pbPct10=p10;}
+  if(field==='cape'){rec.capePct5=p5;rec.capePct10=p10;}
   if(ix.source!=null&&row[ix.source])rec.source.push(row[ix.source]);
-  if(field==='pe')rec.ey=100/value;
  }
  return [...grouped.values()].map(r=>({...r,source:[...new Set(r.source)].join(' / ')})).sort((x,y)=>x.date.localeCompare(y.date));
 }
@@ -374,6 +383,37 @@ function historyIndexOptions(){
  sel.innerHTML=ids.map(x=>'<option value="'+esc(x)+'">'+esc((labels[x]||x)+'（'+x+'）')+'</option>').join('');
  if(ids.includes(current))sel.value=current;
 }
+
+function applyVerifiedMatrixToRows(records){
+ const latest=new Map();
+ for(const item of records){const prev=latest.get(item.index);if(!prev||item.date>prev.date)latest.set(item.index,item);}
+ const aShareCodes=['000016','000300','000905','000852'];
+ for(const code of aShareCodes){
+  const item=latest.get(code),target=rows.find(r=>r.code===code);
+  if(!item||!target)continue;
+  if(item.pe!=null)target.pe=item.pe;
+  if(item.pb!=null)target.pb=item.pb;
+  target.pePct=item.pePct10;
+  target.pbPct=item.pbPct10;
+  target.date=item.observedDate||item.date;
+  target.source='Legulegu via AKShare';
+  target.basis='月度最后真实观测；PE为滚动TTM；表内历史分位为10年窗口；无插值。来源：'+(item.source||'Legulegu');
+  target.matrixVerified=true;
+ }
+ const sp=latest.get('SPX'),spRow=rows.find(r=>r.code==='SPX');
+ if(sp&&spRow){
+  if(sp.pe!=null)spRow.pe=sp.pe;
+  if(sp.cape!=null)spRow.cape=sp.cape;
+  spRow.pePct=sp.pePct10;
+  spRow.capePct10=sp.capePct10;
+  spRow.pb=null;spRow.pbPct=null;
+  spRow.date=(sp.observedDate||sp.date)+' (PE/CAPE month)';
+  spRow.source='DQYDJ / Robert Shiller';
+  spRow.basis='PE-TTM来自DQYDJ；CAPE来自Shiller PE10；两种利润口径分开报告；PB未取得连续月度序列。';
+  spRow.matrixVerified=true;
+ }
+}
+
 $('fetchPublicHistory').addEventListener('click',async()=>{
  const btn=$('fetchPublicHistory');btn.disabled=true;btn.textContent='正在拉取…';
  $('historyImportStatus').textContent='正在读取GitHub统一月度估值矩阵；加载完成后显示实际取得的指数与有效样本数。';
@@ -382,11 +422,12 @@ $('fetchPublicHistory').addEventListener('click',async()=>{
   const rows=parseUnifiedValuationMatrix(text);
   if(rows.length<2)throw new Error('矩阵中没有可识别的指数估值记录');
   publicHistory=rows;
+  applyVerifiedMatrixToRows(rows);
   const summary={};for(const r of rows)summary[r.index]=(summary[r.index]||0)+1;
   const desc=Object.entries(summary).map(([k,v])=>k+': '+v+'条').join('；');
   publicFetchStatus='GitHub估值矩阵加载成功：'+rows.length+'条（'+desc+'）';
   $('historyImportStatus').textContent=publicFetchStatus+'。月频日期保留上游实际观察日；缺失PE/PB/CAPE不填补。纳指只有离散快照时不会被误算成连续月度历史。';
-  renderHistory();renderDecisionCoverage();
+  renderHistory();render();renderDecision();renderDecisionCoverage();
  }catch(e){
   publicFetchStatus='拉取失败：'+e.message;
   $('historyImportStatus').textContent=publicFetchStatus+'。可从GitHub数据目录下载valuation-monthly-partial.csv后通过“导入历史CSV”载入。';
@@ -398,8 +439,8 @@ const macroSnapshot={us10y:5.08,real10y:2.95,hyOas:3.48,nfci:-0.407,effr:3.89,cn
 const marketMacro={A股:{status:'中性',explain:'中国10年期利率较低、M2增速放缓；尚缺社融、财政与企业盈利的完整验证。'},港股:{status:'中性偏不利',explain:'同时受中国盈利修复与美元实际利率影响；目前宏观数据不足以判定风险偏好趋势。'},美股:{status:'中性偏不利',explain:'美国长端名义/实际利率偏高，但信用利差温和、NFCI为负值，利率压力与金融条件宽松并存。'},全球:{status:'中性',explain:'美国折现率较高，中国利率较低；全球盈利、汇率与区域权重需要分区域拆分。'}};
 function getRowForDecision(name){return rows.find(r=>r.name===name)||rows[0]}
 function indexMarket(name){return getRowForDecision(name).market}
-function decisionValPct(r){let vals=[];if(r.pePct!=null)vals.push(r.pePct);if(r.pbPct!=null)vals.push(r.pbPct);if(r.name==='标普500')vals.push(98.7);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
-function decisionOutput(r){let vp=decisionValPct(r),earn=r.name==='标普500'?'改善倾向（Q4 EPS同比预期+29.5%，属于预测；ROE趋势未接入）':'缺数据（未统一取得2006—2026点时EPS、ROE与利润率序列）';let macro=marketMacro[r.market]||marketMacro.全球;let val=vp==null?'暂不评级':vp<=20?'便宜':vp<=40?'偏低':vp<=60?'合理':vp<=80?'偏高':'昂贵';let risk=vp==null?'无法判断':vp>=80?'低（估值起点偏贵）':vp<=20?'待盈利验证':'中等（仍需盈利与风险因子验证）';let action='等待补齐数据';let detail='当前缺少该指数统一口径的点时盈利增速、ROE及利润周期数据，不因单一PE/PB分位输出买入信号。';if(r.name==='标普500'){action=vp>=80?'持有为主／控制新增仓位':'结合盈利兑现分批评估';detail='Shiller CAPE长期分位98.7%显示长期估值偏贵；FactSet Forward PE 17.5x低于5年/10年均值19.7x/19.1x，两个口径传递不同信号。Q4 EPS增速29.5%仍是分析师预期，需等财报兑现。';}else if(vp!=null&&vp<=20){action='观察名单／先验证盈利';detail='历史估值位置较低，但指数层面的ROE、盈利修正、经营现金流与成分股质量未通过审计，暂不直接转为分批买入。';}else if(vp!=null&&vp>=80){action='等待／谨慎新增';detail='估值历史位置较高，新增资金应要求更高盈利兑现度与安全边际。';}else if(vp!=null){action='持有观察／等待验证';detail='估值位置不足以单独支持明显加仓或减仓，应等待盈利与宏观信号进一步确认。';}
+function decisionValPct(r){let vals=[];if(r.pePct!=null)vals.push(r.pePct);if(r.pbPct!=null)vals.push(r.pbPct);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}
+function decisionOutput(r){let vp=decisionValPct(r),earn=r.name==='标普500'?'改善倾向（Q4 EPS同比预期+29.5%，属于预测；ROE趋势未接入）':'缺数据（未统一取得2006—2026点时EPS、ROE与利润率序列）';let macro=marketMacro[r.market]||marketMacro.全球;let val=vp==null?'暂不评级':vp<=20?'便宜':vp<=40?'偏低':vp<=60?'合理':vp<=80?'偏高':'昂贵';let risk=vp==null?'无法判断':vp>=80?'低（估值起点偏贵）':vp<=20?'待盈利验证':'中等（仍需盈利与风险因子验证）';let action='等待补齐数据';let detail='当前缺少该指数统一口径的点时盈利增速、ROE及利润周期数据，不因单一PE/PB分位输出买入信号。';if(r.name==='标普500'){let capeNote=r.cape!=null?'Shiller CAPE '+r.cape.toFixed(2)+'x'+(r.capePct10!=null?'，10年分位 '+r.capePct10.toFixed(1)+'%':''):'CAPE待载入';action=(r.capePct10!=null&&r.capePct10>=80)?'持有为主／控制新增仓位':'结合盈利兑现分批评估';detail='PE-TTM '+(r.pe==null?'—':r.pe.toFixed(2)+'x')+'（DQYDJ；10年分位 '+(r.pePct==null?'—':r.pePct.toFixed(1)+'%')+'）；'+capeNote+'。PE与CAPE采用不同利润口径，不合并成单一估值温度；Forward PE与ROE/现金流点时历史仍需单独验证。';}else if(vp!=null&&vp<=20){action='观察名单／先验证盈利';detail='历史估值位置较低，但指数层面的ROE、盈利修正、经营现金流与成分股质量未通过审计，暂不直接转为分批买入。';}else if(vp!=null&&vp>=80){action='等待／谨慎新增';detail='估值历史位置较高，新增资金应要求更高盈利兑现度与安全边际。';}else if(vp!=null){action='持有观察／等待验证';detail='估值位置不足以单独支持明显加仓或减仓，应等待盈利与宏观信号进一步确认。';}
  let completeness=(vp!=null?1:0)+(r.pe!=null?1:0)+(r.pb!=null?1:0)+(r.name==='标普500'?1:0);let c= r.name==='标普500'?'中（仍缺长期ROE/现金流/成分股PIT）':vp!=null?'低至中（估值快照有，盈利历史缺失）':'低（关键估值/盈利字段缺失）';return {vp,val,earn,macro,risk,action,detail,c,macroExplain:macro.explain}}
 function renderDecision(){let sel=$('decisionIndex');if(!sel.options.length)sel.innerHTML=rows.map(r=>`<option>${esc(r.name)}</option>`).join('');let r=getRowForDecision(sel.value||'沪深300'),d=decisionOutput(r);$('decisionSubtitle').textContent=`${r.market}｜${r.code}｜估值快照 ${r.date}｜当前可用PE ${r.pe==null?'—':r.pe.toFixed(2)+'x'}，PB ${r.pb==null?'—':r.pb.toFixed(2)+'x'}`;$('decisionResult').innerHTML=`<div class="decision-row"><span>当前估值</span><strong>${d.val}${d.vp==null?'':' · 综合分位 '+d.vp.toFixed(1)+'%'}</strong></div><div class="decision-row"><span>盈利质量</span><strong>${d.earn}</strong></div><div class="decision-row"><span>宏观环境</span><strong>${d.macro.status}｜${d.macroExplain}</strong></div><div class="decision-row"><span>风险收益比</span><strong>${d.risk}</strong></div><div class="decision-row"><span>操作建议</span><strong>${d.action}</strong></div><div class="decision-row"><span>最大回撤预算</span><strong>${$('riskLimit').value}%（用户可调整；不是模型预测回撤）</strong></div>`;$('decisionAction').textContent=d.detail;}
 function renderDecisionCoverage(){let table=$('decisionCoverage');if(!table)return;table.innerHTML=rows.map(r=>{let d=decisionOutput(r),valuation=d.vp==null?'缺数据':d.val+'（'+d.vp.toFixed(1)+'%）',earn=d.earn.startsWith('改善')?'预测改善': '缺数据';let act=d.action;return `<tr><td>${esc(r.name)}</td><td>${esc(valuation)}</td><td>${esc(earn)}</td><td>${esc(d.macro.status)}</td><td>${esc(act)}</td><td>${esc(d.c)}</td></tr>`}).join('')}
