@@ -70,7 +70,7 @@ def parse_source(raw: bytes):
     delimiter = ","
     expected = {"cik", "announcement_date", "accession", "filing_date"}
     for i, line in enumerate(lines[:500]):
-        for candidate_delimiter in (",", ";", "\\t", "|"):
+        for candidate_delimiter in (",", ";", "\t", "|"):
             try:
                 parts = next(csv.reader([line], delimiter=candidate_delimiter))
             except Exception:
@@ -82,9 +82,9 @@ def parse_source(raw: bytes):
         if header_index is not None:
             break
     if header_index is None:
-        preview = "\\n".join(lines[:12])[:2500]
+        preview = "\n".join(lines[:12])[:2500]
         raise RuntimeError("Could not find CSV header; first_lines=" + repr(preview))
-    reader = csv.DictReader(io.StringIO("\\n".join(lines[header_index:])), delimiter=delimiter)
+    reader = csv.DictReader(io.StringIO("\n".join(lines[header_index:])), delimiter=delimiter)
     original_fields = reader.fieldnames or []
     field_map = {field: normalize_field(field) for field in original_fields if field is not None}
     rows = []
