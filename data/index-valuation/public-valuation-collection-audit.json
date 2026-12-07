@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:22:58+00:00",
+  "generated_at": "2026-12-07T07:39:40+00:00",
   "cutoff_month": "2026-11",
   "a_share": {
     "000016": {
@@ -155,17 +155,17 @@
     "metrics": {
       "PE_TTM": {
         "status": "ERROR",
-        "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        "error": "RuntimeError: Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
       },
       "PB": {
         "status": "ERROR",
-        "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        "error": "RuntimeError: Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
       }
     }
   },
   "errors": {
-    "HSI_PE_TTM": "Expecting value: line 1 column 1 (char 0)",
-    "HSI_PB": "Expecting value: line 1 column 1 (char 0)"
+    "HSI_PE_TTM": "Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')",
+    "HSI_PB": "Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
   },
   "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
 }
