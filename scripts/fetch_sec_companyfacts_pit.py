@@ -32,7 +32,12 @@ CSV_PATH = OUT / "financial-facts-pit.csv.gz"
 AUDIT_PATH = OUT / "financial-facts-pit-audit.json"
 META_PATH = OUT / "companyfacts-source-metadata.json"
 SEC_BASE = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
-USER_AGENT = "InvestmentLabResearch/1.0 (public research dataset; https://github.com/yuweijia1992/demo)"
+SEC_CONTACT_EMAIL = os.environ.get("SEC_CONTACT_EMAIL", "").strip()
+USER_AGENT = (
+    f"InvestmentLabResearch/1.1 {SEC_CONTACT_EMAIL} (+https://github.com/yuweijia1992/demo)"
+    if SEC_CONTACT_EMAIL
+    else "InvestmentLabResearch/1.1 (+https://github.com/yuweijia1992/demo)"
+)
 MAX_WORKERS = 4
 _REQUEST_LOCK = threading.Lock()
 _LAST_REQUEST_MONO = 0.0
@@ -215,6 +220,21 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc)
     issuers, event_map = load_issuers()
+    if not SEC_CONTACT_EMAIL:
+        audit = {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "source": "SEC EDGAR Company Facts API; us-gaap standard taxonomy only",
+            "source_docs": "https://www.sec.gov/edgar/sec-api-documentation",
+            "status": "BLOCKED_CONTACT_NOT_CONFIGURED",
+            "issuers_requested": len(issuers), "issuers_fetched": 0,
+            "issuers_with_errors": 0, "facts_rows": 0,
+            "error": "SEC_CONTACT_EMAIL is not configured. The previous attempt returned HTTP 403 for all 808 CIKs. No requests were sent in this run.",
+            "availability_rule": "When enabled, SEC filed date is date-only conservative availability; exact intraday release time is not inferred.",
+            "required_configuration": "Add a non-personal project contact email as GitHub Actions repository secret SEC_CONTACT_EMAIL, then rerun the public valuation history workflow.",
+        }
+        AUDIT_PATH.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
     results, errors = {}, {}
     rows, metadata = [], []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
