@@ -93,12 +93,17 @@
       "url": "https://github.com/AndyLongest/HistoricalIndexPrices",
       "license_or_rights": "No explicit reusable license verified",
       "frequency": "Daily point-in-time membership/price snapshots in parts of 2014-2025",
-      "status": "DISCOVERY_ONLY_NOT_COPIED",
+      "status": "LICENSED_CODE_DISCOVERY_ONLY_DATA_RIGHTS_UNRESOLVED",
       "limits": [
-        "Coverage is incomplete across requested history.",
-        "No explicit license file found during review.",
-        "Not a substitute for official index provider weight histories."
-      ]
+        "The repository's software license is Apache-2.0, but that does not automatically clear rights in third-party Bloomberg/Slickcharts/CSI source data.",
+        "No constituent weights are included.",
+        "Snapshot effective date, announcement date and historical change event are not uniformly supplied.",
+        "Use as an internal comparison candidate only until underlying data redistribution and source terms are cleared."
+      ],
+      "repository_license": "Apache-2.0 (repository license)",
+      "provider_provenance": "HSI snapshots scrape Bloomberg; Nasdaq-100 and S&P 500 snapshots scrape Slickcharts; CSI snapshots use CSIndex official constituent files",
+      "coverage_published": "2023-07 onward for HSI/Nasdaq-100/S&P500; S&P500 archival directory includes 2018-07",
+      "data_schema": "Monthly Symbol,Name lists; no constituent weights"
     },
     {
       "id": "china_index_weights",
@@ -219,6 +224,66 @@
       "files": [
         "data/index-pit/hk/hsi-monthly-roundup-values.csv",
         "data/index-pit/hk/hsi-monthly-roundup-audit.json"
+      ]
+    },
+    {
+      "id": "hsi_official_monthly_constituent_performance",
+      "market": "Hong Kong",
+      "dataset": "Constituent Performance (Month-end) reports",
+      "provider": "Hang Seng Indexes Company",
+      "url": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+      "access": "Monthly PDF report available from Index Reports; daily reports and historical constituent-change details indicate HSI Index360 registration / restricted access",
+      "license_or_rights": "Official publisher; bulk redistribution rights to be reviewed",
+      "frequency": "Monthly",
+      "status": "OFFICIAL_SOURCE_LOCATED_ACCESS_AND_HISTORY_REVIEW_REQUIRED",
+      "content": "Monthly constituent performance. Official index pages also expose current constituents and a Historical Change of Constituents view.",
+      "limits": [
+        "The public reports page describes monthly constituent performance data, but weights and constituent validity dates must be confirmed from an actual report before ingestion.",
+        "Index methodology reviews quarterly, with results announced within eight weeks of quarterly data cutoffs."
+      ]
+    },
+    {
+      "id": "nasdaq_official_membership_announcements",
+      "market": "US",
+      "dataset": "Nasdaq-100 annual reconstitution notices and methodology",
+      "provider": "Nasdaq Global Indexes",
+      "url": "https://ir.nasdaq.com/news-releases",
+      "access": "Public index-change press releases and official methodology",
+      "license_or_rights": "Public notices; full historical constituent/weight data rights not established",
+      "frequency": "Annual reconstitution plus quarterly rebalance",
+      "status": "OFFICIAL_EVENT_SOURCE_NOT_A_FULL_HISTORY",
+      "latest_example": "2025-12-12 annual reconstitution announcement; effective 2025-12-22",
+      "limits": [
+        "Not a full monthly membership database; constituent-level weights are not included in every public announcement."
+      ]
+    },
+    {
+      "id": "spdj_official_constituent_files",
+      "market": "US",
+      "dataset": "S&P DJI constituent corporate-events and pro-forma files",
+      "provider": "S&P Dow Jones Indices",
+      "url": "https://www.spglobal.com/spdji/en/",
+      "access": "Daily .SDE corporate events and pro-forma files are delivered to clients",
+      "license_or_rights": "Licensed client data",
+      "frequency": "Daily announcements and rebalancing files",
+      "status": "PAID_OR_AUTHORIZED_CLIENT_ACCESS_REQUIRED",
+      "content": "Pro-forma files include constituents, corresponding weights and index shares effective for upcoming rebalancing.",
+      "limits": [
+        "Public press releases do not replace licensed daily weight history."
+      ]
+    },
+    {
+      "id": "ciis_csi_daily_constituent_weights",
+      "market": "China",
+      "dataset": "CSI Fundamental Data - daily constituent weights",
+      "provider": "China Investment Information Services (authorized overseas agent for CSI data)",
+      "url": "https://www.ciis.com.hk/hongkong/en/idata/csifundamentaldata/index.shtml",
+      "access": "SFTP / CSI / authorized vendor delivery after data license",
+      "license_or_rights": "Explicit license required",
+      "frequency": "Daily close weights and next-trading-day opening weights",
+      "status": "LICENSE_REQUIRED_FOR_COMPLETE_WEIGHT_HISTORY",
+      "limits": [
+        "Best-matched source for exact constituent weights and index divisor/corporate actions, but not a free public series."
       ]
     }
   ]
