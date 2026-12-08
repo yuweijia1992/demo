@@ -352,28 +352,88 @@ def load_chinabond_wealth(rows):
     return {"index_code":"CBA00201","index_name":"中债-综合财富（总值）指数","months":len(monthly),"coverage_start":min(monthly),"coverage_end":max(monthly),
             "source":"ChinaBond official CFZS_00 daily total-wealth index, sampled at final trading day each month"}
 def load_fred(rows):
-    results={}
-    for sid,field in FRED_MAP.items():
-        url=f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
-        parsed={}
-        try:
-            fred_csv=fetch(url,timeout=25)
-        except Exception as exc:
-            results[sid]={"months":0,"error":f"{type(exc).__name__}: {exc}"}
-            continue
-        for r in csv.DictReader(io.StringIO(fred_csv)):
-            dt=r.get("observation_date") or r.get("DATE") or r.get("date") or ""
-            value=num(r.get(sid))
-            if len(dt)<7 or value is None:continue
-            # Rows are chronologically ordered; overwrite each month with its final
-            # observation. EXCHUS/FEDFUNDS/CPIAUCSL are monthly source observations.
-            parsed[dt[:7]]=value
-        for month,value in parsed.items():
-            if month in rows:rows[month][field]=f"{value:.8f}"
-        results[sid]={"months":len(parsed),"start":min(parsed) if parsed else None,
-                      "end":max(parsed) if parsed else None}
-        time.sleep(.1)
-    return results
+    """Fetch FRED macro series in one wide CSV request, with bounded individual fallbacks."""
+    import urllib.error
+    from urllib.parse import quote
+
+    results = {}
+    series_ids = list(FRED_MAP)
+    start_date = "2005-12-01"
+    end_date = TODAY.strftime("%Y-%m-%d")
+    batch_url = (
+        "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        f"?id={quote(','.join(series_ids))}&cosd={start_date}&coed={end_date}"
+    )
+    parsed_by_id = {sid: {} for sid in series_ids}
+    batch_error = None
+    try:
+        payload = fetch(batch_url, timeout=120)
+        reader = csv.DictReader(io.StringIO(payload))
+        for record in reader:
+            dt = record.get("observation_date") or record.get("DATE") or record.get("date") or ""
+            if len(dt) < 7:
+                continue
+            for sid in series_ids:
+                value = num(record.get(sid))
+                if value is not None:
+                    parsed_by_id[sid][dt[:7]] = value
+        if not any(parsed_by_id.values()):
+            raise RuntimeError("FRED multi-series CSV returned no parseable observations")
+    except Exception as exc:
+        batch_error = f"{type(exc).__name__}: {exc}"
+
+    # If the combined endpoint is unavailable or omits a series, retry that
+    # series individually. Never forward-fill and never replace missing values.
+    for sid in series_ids:
+        if not parsed_by_id[sid]:
+            url = (
+                "https://fred.stlouisfed.org/graph/fredgraph.csv"
+                f"?id={sid}&cosd={start_date}&coed={end_date}"
+            )
+            last_error = None
+            for attempt in range(3):
+                try:
+                    payload = fetch(url, timeout=90)
+                    for record in csv.DictReader(io.StringIO(payload)):
+                        dt = record.get("observation_date") or record.get("DATE") or record.get("date") or ""
+                        value = num(record.get(sid))
+                        if len(dt) >= 7 and value is not None:
+                            parsed_by_id[sid][dt[:7]] = value
+                    if parsed_by_id[sid]:
+                        last_error = None
+                        break
+                    last_error = "No parseable observations"
+                except Exception as exc:
+                    last_error = f"{type(exc).__name__}: {exc}"
+                time.sleep(2 ** attempt)
+            if last_error:
+                results[sid] = {
+                    "months": 0, "start": None, "end": None,
+                    "status": "FAIL", "error": last_error,
+                    "batch_error": batch_error,
+                }
+                continue
+
+        parsed = parsed_by_id[sid]
+        field = FRED_MAP[sid]
+        for month, value in parsed.items():
+            if month in rows:
+                rows[month][field] = f"{value:.8f}"
+        results[sid] = {
+            "months": len(parsed),
+            "start": min(parsed) if parsed else None,
+            "end": max(parsed) if parsed else None,
+            "status": "PASS" if parsed else "FAIL",
+            "method": "multi_series_csv" if not batch_error else "individual_fallback",
+            "batch_error": batch_error,
+        }
+    return {
+        "series": results,
+        "batch_request_url": batch_url,
+        "batch_error": batch_error,
+        "successful_series": sum(1 for x in results.values() if x.get("status") == "PASS"),
+        "expected_series": len(series_ids),
+    }
 
 def derive_rmb_returns(rows):
     for month,item in rows.items():
