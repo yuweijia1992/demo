@@ -18,7 +18,7 @@
 <h2>实际人民币收益：36 / 60 / 120个月滚动检验</h2>
 <p class="muted">按中国CPI月度变化，将各资产人民币名义收益转换为实际购买力收益。当前先报告资产层面的官方指数/可投资代理对照；不把2800.HK或IEF冒充官方指数，也不在内部权重未定时伪造52/28/10/10组合收益。</p>
 <div id="realReturnStatus" class="notice">正在读取实际收益检验报告…</div>
-<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>资产</th><th>样本区间</th><th>月数</th><th>全样本最大回撤</th><th>36个月中位年化 / 负收益概率</th><th>60个月中位年化 / 负收益概率</th><th>120个月中位年化 / 负收益概率</th><th>24个月区块Bootstrap（120个月P5—P95）</th></tr></thead><tbody id="realReturnRows"></tbody></table></div>
+<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>资产</th><th>样本区间</th><th>月数</th><th>连续段</th><th>最差连续段最大回撤</th><th>36个月中位年化 / 负收益概率</th><th>60个月中位年化 / 负收益概率</th><th>120个月中位年化 / 负收益概率</th><th>24个月区块Bootstrap（120个月P5—P95）</th></tr></thead><tbody id="realReturnRows"></tbody></table></div>
 <p class="muted" style="margin-top:12px">滚动窗口存在重叠，不是独立样本。Bootstrap按12、24、36个月连续区块重采样；完整结果包含每种区块长度的分布。黄金为现货价格回报，不含利息或分红。</p>
 <p class="muted">数据文件：<a href="../data/investment-real-return-monthly.csv" download>实际人民币月收益CSV</a> · <a href="../data/investment-real-return-tests.json" download>36/60/120个月检验及Bootstrap JSON</a></p>
 </div></section>
@@ -123,8 +123,8 @@ document.getElementById("csvInput").addEventListener("change",async e=>{const f=
       const b=h120.block_bootstrap&&h120.block_bootstrap["24"];
       const boot=b?pct(b.annualized_return_p05)+" 至 "+pct(b.annualized_return_p95):"—";
       const cell=x=>x.status==="PASS"?pct(x.annualized_return_median)+" / "+pct(x.probability_negative_total_return)+" ("+x.windows+")":"样本不足";
-      return "<tr><td><b>"+esc(a.name)+"</b><br><small>"+esc(a.type)+"</small></td><td>"+esc(a.coverage_start)+"—"+esc(a.coverage_end)+"</td><td>"+a.observations+"</td><td>"+pct(a.full_sample_max_drawdown)+"</td><td>"+cell(h36)+"</td><td>"+cell(h60)+"</td><td>"+cell(h120)+"</td><td>"+boot+"</td></tr>";
-    }).join("")||'<tr><td colspan="8">暂无通过检验的资产样本。</td></tr>';
+      return "<tr><td><b>"+esc(a.name)+"</b><br><small>"+esc(a.type)+"</small></td><td>"+esc(a.coverage_start)+"—"+esc(a.coverage_end)+"</td><td>"+a.observations+"</td><td>"+a.segments_found+"</td><td>"+pct(a.worst_segment_max_drawdown??a.full_sample_max_drawdown)+"</td><td>"+cell(h36)+"</td><td>"+cell(h60)+"</td><td>"+cell(h120)+"</td><td>"+boot+"</td></tr>";
+    }).join("")||'<tr><td colspan="9">暂无通过检验的资产样本。</td></tr>';
   }catch(e){
     status.textContent="实际人民币收益报告尚不可用："+e.message+"。月度矩阵和CPI源数据仍在更新。";
     body.innerHTML='<tr><td colspan="8">等待数据构建完成。</td></tr>';
