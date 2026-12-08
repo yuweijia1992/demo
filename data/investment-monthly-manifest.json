@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-08T08:24:41Z",
+  "generated_at": "2026-12-08T08:26:52Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -279,16 +279,22 @@
       "end": null
     },
     {
+      "field": "china_cpi_oecd_index_2015_100",
+      "count": 232,
+      "start": "2006-01",
+      "end": "2025-04"
+    },
+    {
       "field": "china_cpi_mom_pct",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 232,
+      "start": "2006-01",
+      "end": "2025-04"
     },
     {
       "field": "china_cpi_yoy_pct",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 221,
+      "start": "2006-12",
+      "end": "2025-04"
     },
     {
       "field": "us_cpi_index",
@@ -630,6 +636,17 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -793,15 +810,20 @@
       "start": null,
       "end": null
     },
+    "china_cpi_oecd_index_2015_100": {
+      "count": 232,
+      "start": "2006-01",
+      "end": "2025-04"
+    },
     "china_cpi_mom_pct": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 232,
+      "start": "2006-01",
+      "end": "2025-04"
     },
     "china_cpi_yoy_pct": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 221,
+      "start": "2006-12",
+      "end": "2025-04"
     },
     "us_cpi_index": {
       "count": 249,
@@ -996,6 +1018,12 @@
       "coverage_end": "2026-11",
       "source": "datasets/exchange-rates monthly.csv; China, CNY per USD; Fed G.5 monthly average"
     },
+    "csindex_h11025_cash": {
+      "months": 248,
+      "coverage_start": "2005-12",
+      "coverage_end": "2026-12",
+      "source": "CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"
+    },
     "yahoo_511010_china_treasury_etf": {
       "ticker": "511010.SS",
       "months": 166,
@@ -1022,11 +1050,11 @@
           "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DGS10": {
-          "months": 253,
-          "start": "2005-12",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "HTTPError: HTTP Error 404: Not Found",
           "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DFII10": {
@@ -1076,12 +1104,20 @@
           "status": "PASS",
           "method": "individual_fallback",
           "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "CHNCPIALLMINMEI": {
+          "months": 233,
+          "start": "2005-12",
+          "end": "2025-04",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         }
       },
-      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU&cosd=2005-12-01&coed=2026-12-08",
+      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-08",
       "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte",
       "successful_series": 8,
-      "expected_series": 8
+      "expected_series": 9
     },
     "yahoo_2800_hk_total_return_proxy": {
       "ticker": "2800.HK",
@@ -1106,9 +1142,7 @@
       "role": "independent_cross_check_not_primary_series"
     }
   },
-  "refresh_errors": {
-    "csindex_h11025_cash": "TimeoutError: The read operation timed out"
-  },
+  "refresh_errors": {},
   "portfolio_return_ready": false,
   "source_additions": {
     "hkd_per_usd": {
