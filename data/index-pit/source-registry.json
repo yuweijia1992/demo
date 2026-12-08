@@ -413,7 +413,7 @@
       "license_or_rights": "SEC government-created content and public EDGAR filing data are free to access and reuse; preserve source and as-filed provenance",
       "frequency": "Quarterly",
       "coverage_published": "2009-01 through 2026-09 (latest page listing observed)",
-      "status": "PRIORITY_BULK_ALTERNATIVE_NOT_YET_DOWNLOADED",
+      "status": "PARTIAL_2026Q3_MIRROR_PASS_2009Q2_ACCESS_BLOCKED",
       "strengths": [
         "SUB includes accession and filed date for point-in-time availability",
         "NUM contains as-filed primary statement facts including standard and custom tags",
@@ -424,9 +424,23 @@
         "Bulk ZIPs are large (many recent quarters around 60–120 MB compressed) and must be downloaded/filtered in CI rather than committed wholesale",
         "Contains primary financial statements only, not every note disclosure",
         "2024-12 reprocessing changed NUM to primary statements as rendered and added segments; version this methodology break",
-        "As-filed data can contain duplicates, inconsistencies, amendments and multiple comparative periods; deduplicate carefully while retaining amendments"
+        "As-filed data can contain duplicates, inconsistencies, amendments and multiple comparative periods; deduplicate carefully while retaining amendments",
+        "GitHub Actions direct SEC downloads returned HTTP 403. The 2026Q3 pilot was retrieved from a DoltHub mirror with archive SHA256 recorded; 2009Q2 mirror retrieval remains pending."
       ],
-      "method": "Prefer quarterly as-filed snapshots joined by accession to event ledger. Use SUB.filed as date availability; where available, parse filing acceptance timestamp from original submission metadata separately."
+      "method": "Quarterly as-filed snapshots joined by accession and CIK to the 8-K earnings-event ledger (808 issuer CIKs, not historical index membership). Preserve filed date, fact date (ddate), taxonomy version, duration, co-registrant and segment fields; do not treat filing date as exact first-publication timestamp.",
+      "first_pilot_qa": {
+        "archives_expected": 2,
+        "archives_passed": 1,
+        "latest_archive_period": "2026Q3",
+        "latest_archive_source_type": "DOLTHUB_MIRROR",
+        "latest_archive_sha256": "7cde13894dd021c2980c1768964aec5723249fb9c8094bf0a1cc0f5a76cce779",
+        "latest_archive_bytes": 71837225,
+        "matched_filings": 618,
+        "selected_standard_tag_rows": 90830,
+        "old_archive_period": "2009Q2",
+        "old_archive_status": "SEC direct HTTP 403; Wayback fallback rerun pending",
+        "caveat": "Initial fact-key audit omitted fact date; collector now preserves ddate, taxonomy version and segments, and a corrected duplicate-key audit is queued."
+      }
     },
     {
       "id": "sec_companyfacts_bulk_zip",
@@ -460,7 +474,7 @@
       "license_or_rights": "Mirror dataset states ODC-PDDL-1.0; verify upstream terms when redistributing; source mirror is transport, Shiller is the underlying compilation",
       "frequency": "Monthly",
       "coverage_published": "1871-01 onward; exact latest month verified by each collector run",
-      "status": "COLLECTOR_ADDED_PENDING_FIRST_ACTIONS_RUN",
+      "status": "PASS_RAW_HISTORY_AND_TOTAL_RETURN_DERIVATION",
       "metrics": [
         "SP500",
         "Dividend",
@@ -479,7 +493,109 @@
       "method": "Use as long-history index-level valuation predictor. Keep separate from modern investable total-return proxy. Audit raw source hash, coverage, duplicate months and schema on every refresh.",
       "files": [
         "data/index-pit/us/shiller-sp500-monthly.csv",
-        "data/index-pit/us/shiller-sp500-monthly-audit.json"
+        "data/index-pit/us/shiller-sp500-monthly-audit.json",
+        "data/index-pit/us/shiller-sp500-long-total-return.csv",
+        "data/index-pit/us/shiller-sp500-long-total-return-audit.json"
+      ],
+      "first_run_qa": {
+        "rows": 1872,
+        "coverage_start": "1871-01",
+        "coverage_end": "2026-12",
+        "valid_monthly_returns": 1868,
+        "months_missing_dividend": 3,
+        "cumulative_index_valid_through": "2026-09",
+        "status": "PASS_DERIVATION_QA"
+      }
+    },
+    {
+      "id": "shiller_sp500_long_total_return_reconstruction",
+      "market": "US",
+      "dataset": "Shiller-based reconstructed monthly S&P 500 predecessor/modern-market total-return proxy",
+      "provider": "Yale Shiller monthly data via datasets/s-and-p-500 mirror",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv",
+      "access": "Public monthly source file",
+      "frequency": "Monthly",
+      "coverage": "1871-01 through 2026-12; cumulative index valid through 2026-09",
+      "status": "PASS_DERIVATION_QA",
+      "method": "Nominal monthly gross return=(P_t+D_t/12)/P_(t-1); real gross return divides by monthly CPI ratio. Missing dividends remain blank; cumulative indices stop at first missing dividend. This is not official S&P 500 TR.",
+      "qa": {
+        "rows": 1872,
+        "valid_returns": 1868,
+        "missing_dividend_months": 3,
+        "cumulative_index_valid_through": "2026-09"
+      },
+      "files": [
+        "data/index-pit/us/shiller-sp500-long-total-return.csv",
+        "data/index-pit/us/shiller-sp500-long-total-return-audit.json"
+      ],
+      "limitations": [
+        "Monthly average price and annualized dividends are approximations; D/12 is not an exact ex-dividend reinvestment series.",
+        "Pre-1957 values are predecessor US market history, not the modern S&P 500.",
+        "No constituent-level point-in-time data or exact dividend reinvestment dates."
+      ]
+    },
+    {
+      "id": "china_cpi_monthly_composite",
+      "market": "CN",
+      "dataset": "Monthly China CPI level for realized real-CNY return deflation",
+      "provider": "OECD Main Economic Indicators via FRED, extended by UN Statistics Division Monthly Bulletin of Statistics",
+      "url": "https://fred.stlouisfed.org/series/CHNCPIALLMINMEI",
+      "secondary_url": "https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026",
+      "access": "Public monthly data",
+      "frequency": "Monthly",
+      "coverage": "2006-01 through 2026-09",
+      "status": "PASS_CROSSCHECK_AND_SPLICE",
+      "method": "OECD/FRED monthly CPI index through 2025-04; UN MBS series 5001, country M49 156, extended after 2025-04 only after 172-month overlap and stable latest-12-month level ratio (1.0000). 2016-01 UN series break is flagged; no interpolation or forward-fill.",
+      "qa": {
+        "matrix_cpi_months": 249,
+        "un_mbs_observations": 189,
+        "un_mbs_coverage": "2011-01 to 2026-09",
+        "overlap_months": 172,
+        "latest_12m_ratio": 1,
+        "relative_range": 0,
+        "un_series_break": "2016-01",
+        "status": "PASS_CROSSCHECK_AND_SPLICE"
+      },
+      "files": [
+        "data/index-pit/cn/china-cpi-un-mbs-response.xml",
+        "data/index-pit/cn/CHINA-CPI-MONTHLY-DATA.md",
+        "data/investment-monthly-manifest.json"
+      ]
+    },
+    {
+      "id": "hang_seng_official_total_return_index",
+      "market": "HK",
+      "dataset": "Hang Seng official Gross and Net Total Return Index history",
+      "provider": "Hang Seng Indexes",
+      "url": "https://www.hsi.com.hk/index-resources/total-return-index-series/",
+      "access": "Historical series requires licensed subscription",
+      "frequency": "Daily",
+      "coverage": "Gross TRI from 2004-10-11; Net TRI from 2009-02-25",
+      "status": "LICENSED_HISTORICAL_DATA_NOT_OPEN",
+      "limitations": [
+        "Historical data subscription pricing is HK$1,000 per consecutive five-year block according to the official subscription schedule.",
+        "No complete open historical download verified; official TRI remains missing in the monthly matrix.",
+        "2800.HK adjusted ETF return is maintained separately as an investable proxy and is not spliced into official TRI history."
+      ],
+      "proxy_field": "hang_seng_etf_2800_total_return_cny_pct",
+      "proxy_coverage": "2008-02 through 2026-09"
+    },
+    {
+      "id": "us_treasury_7_10y_total_return",
+      "market": "US",
+      "dataset": "US Treasury 7-10 Year total-return index",
+      "provider": "S&P Dow Jones Indices / Safe Rate",
+      "url": "https://www.spglobal.com/spdji/en/indices/fixed-income/sp-us-treasury-bond-7-10-year-index/",
+      "access": "No free complete monthly historical CSV verified",
+      "frequency": "Monthly target frequency",
+      "status": "OFFICIAL_MONTHLY_HISTORY_NOT_VERIFIED_PROXY_AVAILABLE",
+      "proxy_field": "us_ief_7_10y_etf_total_return_cny_pct",
+      "proxy_name": "iShares 7-10 Year Treasury Bond ETF IEF",
+      "proxy_coverage": "2006-01 through 2026-07",
+      "limitations": [
+        "IEF is an investable ETF proxy, not the official Treasury 7-10y index.",
+        "Do not substitute DGS10 yield for total return.",
+        "Safe Rate public free history is annual; it does not supply a verified monthly index-level CSV."
       ]
     }
   ]
