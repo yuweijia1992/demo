@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_on": "2026-12-07",
+  "generated_on": "2026-12-08",
   "policy": "Do not import or redistribute raw observations until frequency, method, coverage, license and point-in-time availability are verified.",
   "sources": [
     {
@@ -448,6 +448,38 @@
         "Archive size and CI download feasibility not yet measured",
         "Still hosted on SEC infrastructure and may encounter the same HTTP 403 network block",
         "Company Facts still has standard taxonomy/context limitations; historical filed dates do not equal exact first public availability"
+      ]
+    },
+    {
+      "id": "shiller_us_monthly_index_history",
+      "market": "US",
+      "dataset": "Monthly US stock-market price, dividends, earnings, CPI, long interest rate and CAPE",
+      "provider": "Robert J. Shiller (Yale University compilation); datasets/s-and-p-500 GitHub mirror",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv",
+      "primary_source": "https://www.econ.yale.edu/~shiller/data.htm",
+      "license_or_rights": "Mirror dataset states ODC-PDDL-1.0; verify upstream terms when redistributing; source mirror is transport, Shiller is the underlying compilation",
+      "frequency": "Monthly",
+      "coverage_published": "1871-01 onward; exact latest month verified by each collector run",
+      "status": "COLLECTOR_ADDED_PENDING_FIRST_ACTIONS_RUN",
+      "metrics": [
+        "SP500",
+        "Dividend",
+        "Earnings",
+        "Consumer Price Index",
+        "Long Interest Rate",
+        "PE10"
+      ],
+      "limits": [
+        "Index-level historical series, not constituent-level point-in-time financial facts.",
+        "Monthly earnings/dividends are interpolated from quarterly S&P four-quarter totals since 1926; pre-1926 data use earlier reconstructed sources.",
+        "Modern S&P 500 launched in 1957; earlier observations are predecessor US market history.",
+        "Source does not supply exact earnings-publication timestamps; use an explicit conservative lag sensitivity rather than month-end availability.",
+        "Do not use as a replacement for official historical S&P index weights or a constituent-weighted EPS reconstruction."
+      ],
+      "method": "Use as long-history index-level valuation predictor. Keep separate from modern investable total-return proxy. Audit raw source hash, coverage, duplicate months and schema on every refresh.",
+      "files": [
+        "data/index-pit/us/shiller-sp500-monthly.csv",
+        "data/index-pit/us/shiller-sp500-monthly-audit.json"
       ]
     }
   ]
