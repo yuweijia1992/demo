@@ -596,7 +596,7 @@ def build_manifest(rows,source_stats,errors):
         "dataset_file":"data/investment-monthly.csv","frequency":"monthly",
         "row_count":len(rows),"date_start":min(rows),"date_end":max(rows),
         "coverage":coverage,
-        "coverage_audit":{k:v for k,v in coverage.items() if k in ["csi300_price_return_pct","csi300_total_return_pct","sp500_total_return_cny_pct","gold_cny_return_pct","usd_cny","hang_seng_total_return_pct","hang_seng_etf_2800_total_return_cny_pct","china_bond_wealth_return_cny_pct","cny_cash_return_pct","portfolio_return_cny_pct","efa_developed_markets_etf_total_return_cny_pct","eem_emerging_markets_etf_total_return_cny_pct","china_treasury_etf_511010_total_return_cny_pct","hkd_per_usd","us_ief_7_10y_etf_total_return_cny_pct"]},
+        "coverage_audit":{k:v for k,v in coverage.items() if k in ["csi300_price_return_pct","csi300_total_return_pct","sp500_total_return_cny_pct","gold_cny_return_pct","usd_cny","hang_seng_total_return_pct","hang_seng_etf_2800_total_return_cny_pct","china_bond_wealth_return_cny_pct","cny_cash_return_pct","portfolio_return_cny_pct","efa_developed_markets_etf_total_return_cny_pct","eem_emerging_markets_etf_total_return_cny_pct","china_treasury_etf_511010_total_return_cny_pct","hkd_per_usd","us_ief_7_10y_etf_total_return_cny_pct","china_cpi_index_2015_100","china_cpi_mom_pct","china_cpi_yoy_pct"]},
         "refresh_sources":source_stats,"refresh_errors":errors,
         "portfolio_return_ready":False,
         "matrix_policy":[
@@ -609,6 +609,7 @@ def build_manifest(rows,source_stats,errors):
             "CNY cash proxy uses official CSIndex H11025 money-market fund total-return index; base date 2005-12-30, publication date 2016-08-31; pre-publication history is backfilled.",
             "US intermediate Treasury exposure has a 7-10y IEF ETF total-return proxy from Yahoo auto-adjusted data; it is investable and includes fund fee/tracking effects, but is not an official 7-10y Treasury index. Keep the official-index field blank until licensed/free auditable monthly levels are obtained.",
             "China government-bond investable proxy uses Yahoo auto-adjusted 511010.SS ETF close; CNY denominated, starts 2013; separate from official ChinaBond wealth index.",
+            "China CPI real-return deflator uses monthly OECD/FRED CPI (2015=100) and a UN MBS extension only after a 12-month overlap scale-stability check; CPI month-on-month and year-on-year changes are derived from the joined index levels.",
             "USD asset CNY return=(1+rUSD)*(FX_t/FX_t-1)-1.",
             "Gold CNY monthly-average valuation=Gold USD monthly average*USD/CNY monthly average; it is an approximation.",
             "Official HSI gross TRI (HSIDV) remains separate from 2800.HK adjusted ETF proxy; 2800.HK includes fund fees and tracking difference.",
@@ -639,6 +640,10 @@ def build_manifest(rows,source_stats,errors):
             "method":"Monthly auto-adjusted ETF returns from Yahoo Finance; CNY conversion=(1+rUSD)*(EXCHUS_t/EXCHUS_t-1)-1.",
             "caveat":"AGG/IEF/SHY/FXI are investable ETF proxies, not official ChinaBond or Hang Seng total-return indices. The repository code is MIT but market data remains subject to Yahoo Finance terms."
         })
+    if not any("CHNCPIALLMINMEI" in str(x.get("series",[])) for x in sources):
+        sources.append({"series":["china_cpi_oecd_index_2015_100"],"name":"China monthly CPI (OECD via FRED)","source":"OECD Main Economic Indicators via FRED","url":"https://fred.stlouisfed.org/series/CHNCPIALLMINMEI","data_url":"https://fred.stlouisfed.org/data/CHNCPIALLMINMEI","method":"Monthly not-seasonally-adjusted CPI index, 2015=100; used through the latest published observation and cross-checked against UN MBS.","caveat":"OECD source series currently ends 2025-04; the later extension is sourced separately from UN MBS and is scaled only after overlap QA."})
+    if not any("UN MBS" in str(x.get("source","")) for x in sources):
+        sources.append({"series":["china_cpi_un_mbs_index_raw"],"name":"China monthly all-items CPI index","source":"UN Statistics Division Monthly Bulletin of Statistics","url":"https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026","data_url":"https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx","method":"MBS web service series 5001, country M49 156; monthly observations; used only after scale validation against OECD/FRED overlap.","caveat":"UN MBS compiles official national-source statistics and notes revisions/breaks; raw XML and SHA256 are preserved under data/index-pit/cn."})
     if not any("H11025" in str(x.get("name","")) for x in sources):
         sources.append({"series":["cny_cash_index_h11025","cny_cash_return_pct"],"name":"中证货币基金指数 H11025","source":"中证指数有限公司","url":"https://www.csindex.com.cn/","data_url":"https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025","factsheet":"https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H11025factsheet.pdf","method":"每日官方全收益指数水平取月末值；月收益=本月末指数/上月末指数-1","caveat":"指数发布日期2016-08-31，基日2005-12-30；发布日期前属于回溯历史，不等于当时可投资的实时指数产品。"})
     if not any("CBA00201" in str(x.get("name","")) for x in sources):
