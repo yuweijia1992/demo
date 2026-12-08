@@ -31,6 +31,17 @@ Two U.S. membership research candidates have now been imported as source snapsho
 
 These files are admitted as **research candidates**, not official truth. They enable a first survivorship-aware membership reconstruction, but not cap-weighted index EPS/ROE or exact historical index aggregate P/E.
 
+### SEC bulk-data alternative discovered (2026-12-08)
+
+The SEC documents two routes that are better suited to bulk PIT research than 808 individual Company Facts requests:
+
+1. **Company Facts bulk ZIP**: `https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip`. The SEC API page explicitly says the ZIP is rebuilt nightly and is the most efficient way to fetch large amounts of API data. It still needs an access test because it is hosted on SEC infrastructure and may receive the same 403 response.
+2. **Financial Statement Data Sets**: `https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets`. Quarterly ZIPs cover January 2009 through September 2026. The SUB table contains accession and filed date; NUM contains as-filed numeric facts from primary financial statements; TAG provides tag/taxonomy mapping. This is a particularly useful historical-vintage source for point-in-time work.
+
+The second route has large quarter ZIPs (many recent files are roughly 60–120 MB compressed). The plan is to download only the needed quarterly files in CI, filter to the target CIK/accession universe, preserve each source vintage and SHA256, and retain amendments rather than overwriting earlier facts. The SEC warns these extracted datasets can contain redundancies and discrepancies and are not substitutes for original filings.
+
+No bulk ZIP has yet been downloaded or parsed; these are registered priority alternatives, not completed financial facts.
+
 ### SEC Company Facts access test
 
 - The first automated run requested the SEC Company Facts endpoint for all 808 CIKs in the event ledger.
@@ -52,7 +63,6 @@ These files are admitted as **research candidates**, not official truth. They en
 | Hang Seng historical membership | Official current and historical-change portal located; not imported | Official Index360 current constituents and historical-change/report entry points | Free bulk historical membership/weight export; some historical change access requires account |
 | Index constituent weights | Not imported | Official fact sheets and daily/month-end constituent reports are discovery sources | Complete, rights-cleared point-in-time weights for all three markets |
 | Analyst EPS revisions | Schema only | Future timestamped consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
-| Analyst EPS revisions | Schema only | Future as-of consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
 
 The ingestion scripts write audit JSON even on failure. A successful script commit is not a data PASS: see the audit files and retain PARTIAL until the required series, dates, rights and quality tests pass.
 
