@@ -20,7 +20,7 @@ Two U.S. membership research candidates have now been imported as source snapsho
 - 1,262 ticker membership spells; first start date 1996-01-02; latest start date 2026-08-18.
 - QA: 1,262 unique ticker+start keys; zero duplicate keys; zero invalid intervals; 503 open-ended/current spells.
 - Source file is from fja05680/sp500 and carries an MIT license. Retain the license notice and cite the source compiler.
-- End-date semantics, historical corporate actions, share-class identity and membership transitions must be checked before building an as-of constituent panel. No index weights are supplied.
+- The source defines nonblank end_date as the last day in the index (inclusive); blank means still current. The source maintainer flags possible missing symbols in 1996–2000, so early history needs separate cross-validation. Corporate actions and ticker/security identity still require mapping. No index weights are supplied.
 
 **Nasdaq-100**
 - File: `us/nasdaq100-membership-snapshots-wikipedia.csv`
