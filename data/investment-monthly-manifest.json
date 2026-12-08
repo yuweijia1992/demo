@@ -1,11 +1,11 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-11-20T11:46:52Z",
+  "generated_at": "2026-12-08T07:20:56Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
-  "row_count": 250,
+  "row_count": 251,
   "date_start": "2006-01",
-  "date_end": "2026-10",
+  "date_end": "2026-11",
   "latest_csi300_observation": "2026-09-09",
   "latest_complete_csi300_month": "2026-08",
   "coverage_audit": {
@@ -25,14 +25,14 @@
       "end": "2026-07"
     },
     "gold_cny_return_pct": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "usd_cny": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hang_seng_total_return_pct": {
       "count": 0,
@@ -40,29 +40,29 @@
       "end": null
     },
     "hang_seng_etf_2800_total_return_cny_pct": {
-      "count": 225,
+      "count": 226,
       "start": "2008-02",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hkd_per_usd": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_bond_wealth_return_cny_pct": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_treasury_etf_511010_total_return_cny_pct": {
-      "count": 163,
+      "count": 164,
       "start": "2013-04",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "cny_cash_return_pct": {
-      "count": 244,
+      "count": 245,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "portfolio_return_cny_pct": {
       "count": 0,
@@ -131,33 +131,33 @@
     },
     {
       "field": "gold_usd_oz",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "gold_cny_per_oz_monthly_avg",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "gold_cny_return_pct",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "usd_cny",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "usd_cny_change_pct",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "hang_seng_total_return_index_hkd",
@@ -179,57 +179,57 @@
     },
     {
       "field": "hang_seng_etf_2800_total_return_index_hkd",
-      "count": 226,
+      "count": 227,
       "start": "2008-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "hang_seng_etf_2800_total_return_hkd_pct",
-      "count": 225,
+      "count": 226,
       "start": "2008-02",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "hang_seng_etf_2800_total_return_cny_pct",
-      "count": 225,
+      "count": 226,
       "start": "2008-02",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "hkd_per_usd",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "china_bond_wealth_index_cny",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "china_bond_wealth_return_cny_pct",
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "cny_cash_index_h11025",
-      "count": 245,
+      "count": 246,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "china_treasury_etf_511010_adj_total_return_index_cny",
-      "count": 164,
+      "count": 165,
       "start": "2013-03",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "china_treasury_etf_511010_total_return_cny_pct",
-      "count": 163,
+      "count": 164,
       "start": "2013-04",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "us_treasury_7_10y_total_return_index_usd",
@@ -257,9 +257,9 @@
     },
     {
       "field": "cny_cash_return_pct",
-      "count": 244,
+      "count": 245,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     {
       "field": "us_tbill_1m_return_pct",
@@ -287,9 +287,9 @@
     },
     {
       "field": "us_cpi_index",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 249,
+      "start": "2006-01",
+      "end": "2026-10"
     },
     {
       "field": "us_cpi_yoy_pct",
@@ -299,39 +299,39 @@
     },
     {
       "field": "dgs10_pct",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "dfii10_pct",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "dxy_index",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "vix_index",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "brent_usd_bbl",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "fedfunds_pct",
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     {
       "field": "china10y_pct",
@@ -602,6 +602,17 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -646,29 +657,29 @@
       "end": "2026-07"
     },
     "gold_usd_oz": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "gold_cny_per_oz_monthly_avg": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "gold_cny_return_pct": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "usd_cny": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "usd_cny_change_pct": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hang_seng_total_return_index_hkd": {
       "count": 0,
@@ -686,49 +697,49 @@
       "end": null
     },
     "hang_seng_etf_2800_total_return_index_hkd": {
-      "count": 226,
+      "count": 227,
       "start": "2008-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hang_seng_etf_2800_total_return_hkd_pct": {
-      "count": 225,
+      "count": 226,
       "start": "2008-02",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hang_seng_etf_2800_total_return_cny_pct": {
-      "count": 225,
+      "count": 226,
       "start": "2008-02",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "hkd_per_usd": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_bond_wealth_index_cny": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_bond_wealth_return_cny_pct": {
-      "count": 250,
+      "count": 251,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "cny_cash_index_h11025": {
-      "count": 245,
+      "count": 246,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_treasury_etf_511010_adj_total_return_index_cny": {
-      "count": 164,
+      "count": 165,
       "start": "2013-03",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "china_treasury_etf_511010_total_return_cny_pct": {
-      "count": 163,
+      "count": 164,
       "start": "2013-04",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "us_treasury_7_10y_total_return_index_usd": {
       "count": 0,
@@ -751,9 +762,9 @@
       "end": null
     },
     "cny_cash_return_pct": {
-      "count": 244,
+      "count": 245,
       "start": "2006-01",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "us_tbill_1m_return_pct": {
       "count": 0,
@@ -776,9 +787,9 @@
       "end": null
     },
     "us_cpi_index": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 249,
+      "start": "2006-01",
+      "end": "2026-10"
     },
     "us_cpi_yoy_pct": {
       "count": 0,
@@ -786,34 +797,34 @@
       "end": null
     },
     "dgs10_pct": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "dfii10_pct": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "dxy_index": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "vix_index": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "brent_usd_bbl": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "fedfunds_pct": {
-      "count": 0,
-      "start": null,
-      "end": null
+      "count": 251,
+      "start": "2006-01",
+      "end": "2026-11"
     },
     "china10y_pct": {
       "count": 0,
@@ -954,68 +965,114 @@
       "coverage_end": "2026-07"
     },
     "world_bank_gold": {
-      "monthly_observations": 2326,
+      "monthly_observations": 2327,
       "coverage_start": "1833-01",
-      "coverage_end": "2026-10"
+      "coverage_end": "2026-11"
     },
     "monthly_usd_cny": {
-      "months": 550,
+      "months": 551,
       "coverage_start": "1981-01",
-      "coverage_end": "2026-10",
+      "coverage_end": "2026-11",
       "source": "datasets/exchange-rates monthly.csv; China, CNY per USD; Fed G.5 monthly average"
     },
     "csindex_h11025_cash": {
-      "months": 247,
+      "months": 248,
       "coverage_start": "2005-12",
-      "coverage_end": "2026-11",
+      "coverage_end": "2026-12",
       "source": "CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"
     },
     "yahoo_511010_china_treasury_etf": {
       "ticker": "511010.SS",
-      "months": 165,
+      "months": 166,
       "coverage_start": "2013-03",
-      "coverage_end": "2026-11",
+      "coverage_end": "2026-12",
       "source": "Yahoo Finance adjusted close; CNY-listed 5-year China government bond ETF; ETF proxy, not ChinaBond wealth index"
     },
+    "chinabond_aggregate_wealth": {
+      "index_code": "CBA00201",
+      "index_name": "中债-综合财富（总值）指数",
+      "months": 300,
+      "coverage_start": "2002-01",
+      "coverage_end": "2026-12",
+      "source": "ChinaBond official CFZS_00 daily total-wealth index, sampled at final trading day each month"
+    },
     "fred_macro_only": {
-      "EXHKUS": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
+      "series": {
+        "EXHKUS": {
+          "months": 252,
+          "start": "2005-12",
+          "end": "2026-11",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "DGS10": {
+          "months": 253,
+          "start": "2005-12",
+          "end": "2026-12",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "DFII10": {
+          "months": 253,
+          "start": "2005-12",
+          "end": "2026-12",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "DTWEXBGS": {
+          "months": 252,
+          "start": "2006-01",
+          "end": "2026-12",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "VIXCLS": {
+          "months": 253,
+          "start": "2005-12",
+          "end": "2026-12",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "CPIAUCSL": {
+          "months": 250,
+          "start": "2005-12",
+          "end": "2026-10",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "FEDFUNDS": {
+          "months": 252,
+          "start": "2005-12",
+          "end": "2026-11",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        },
+        "DCOILBRENTEU": {
+          "months": 253,
+          "start": "2005-12",
+          "end": "2026-12",
+          "status": "PASS",
+          "method": "individual_fallback",
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
+        }
       },
-      "DGS10": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "DFII10": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "DTWEXBGS": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "VIXCLS": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "CPIAUCSL": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "FEDFUNDS": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      },
-      "DCOILBRENTEU": {
-        "months": 0,
-        "error": "TimeoutError: The read operation timed out"
-      }
+      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU&cosd=2005-12-01&coed=2026-12-08",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte",
+      "successful_series": 8,
+      "expected_series": 8
     },
     "yahoo_2800_hk_total_return_proxy": {
       "ticker": "2800.HK",
-      "months": 227,
+      "months": 228,
       "coverage_start": "2008-01",
-      "coverage_end": "2026-11",
+      "coverage_end": "2026-12",
       "source": "Yahoo Finance adjusted close; Tracker Fund of Hong Kong; HKD total-return ETF proxy, not official Hang Seng TRI"
     },
     "yahoo_etf_total_returns": {
@@ -1034,9 +1091,7 @@
       "role": "independent_cross_check_not_primary_series"
     }
   },
-  "refresh_errors": {
-    "chinabond_aggregate_wealth": "HTTPError: HTTP Error 504: Gateway Time-out"
-  },
+  "refresh_errors": {},
   "portfolio_return_ready": false,
   "source_additions": {
     "hkd_per_usd": {
