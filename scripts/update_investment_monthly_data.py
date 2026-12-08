@@ -13,7 +13,7 @@ No interpolation, forward-fill or missing-as-zero is permitted. Incomplete lates
 months remain marked partial and their monthly return is blank.
 """
 from __future__ import annotations
-import csv, io, json, math, time
+import csv, io, json, math, time, hashlib, re, statistics, xml.etree.ElementTree as ET
 from calendar import monthrange
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
@@ -36,7 +36,7 @@ HEADERS = [
     "cny_cash_index_h11025","china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct",
     "us_treasury_7_10y_total_return_index_usd","us_treasury_7_10y_total_return_pct","us_treasury_7_10y_total_return_cny_pct",
     "cny_cash_rate_pct","cny_cash_return_pct","us_tbill_1m_return_pct","us_tbill_1m_return_cny_pct",
-    "china_cpi_oecd_index_2015_100","china_cpi_mom_pct","china_cpi_yoy_pct","us_cpi_index","us_cpi_yoy_pct",
+    "china_cpi_index_2015_100","china_cpi_oecd_index_2015_100","china_cpi_un_mbs_index_raw","china_cpi_mom_pct","china_cpi_yoy_pct","us_cpi_index","us_cpi_yoy_pct",
     "dgs10_pct","dfii10_pct","dxy_index","vix_index","brent_usd_bbl","fedfunds_pct","china10y_pct",
     "portfolio_return_cny_pct",
     "sp500_shiller_total_return_pct","sp500_shiller_cpi_index",
@@ -351,6 +351,123 @@ def load_chinabond_wealth(rows):
         row["china_bond_wealth_return_cny_pct"]=f"{(cur/old-1)*100:.8f}" if cur is not None and old is not None and old>0 else ""
     return {"index_code":"CBA00201","index_name":"中债-综合财富（总值）指数","months":len(monthly),"coverage_start":min(monthly),"coverage_end":max(monthly),
             "source":"ChinaBond official CFZS_00 daily total-wealth index, sampled at final trading day each month"}
+
+def load_un_mbs_cpi(rows):
+    """Fetch China all-items monthly CPI from UN Statistics Division MBS web service."""
+    endpoint = "https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx"
+    body = f'''<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body><GetDataSeriesXML xmlns="http://unstats.un.org/unsd/mbs">
+    <sid>5001</sid><cid>156</cid><yearfrom>2006</yearfrom><yearto>{TODAY.year}</yearto><p>M</p>
+  </GetDataSeriesXML></soap:Body>
+</soap:Envelope>'''.encode("utf-8")
+    req = Request(endpoint, data=body, headers={
+        "User-Agent": USER_AGENT,
+        "Content-Type": "text/xml; charset=utf-8",
+        "SOAPAction": '"http://unstats.un.org/unsd/mbs/GetDataSeriesXML"'
+    }, method="POST")
+    raw = urlopen(req, timeout=120).read()
+    raw_dir = ROOT / "data/index-pit/cn"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = raw_dir / "china-cpi-un-mbs-response.xml"
+    raw_path.write_bytes(raw)
+    outer = ET.fromstring(raw)
+    result = next((e for e in outer.iter() if e.tag.split("}")[-1] == "GetDataSeriesXMLResult"), None)
+    if result is None:
+        raise RuntimeError("UN MBS response missing GetDataSeriesXMLResult")
+    inner_text = (result.text or "").strip()
+    if inner_text.startswith("<"):
+        inner = ET.fromstring(inner_text)
+    elif list(result):
+        inner = result
+    else:
+        raise RuntimeError(f"UN MBS returned no inner XML: {inner_text[:250]}")
+    month_names = {"JAN":1,"FEB":2,"MAR":3,"APR":4,"MAY":5,"JUN":6,"JUL":7,"AUG":8,"SEP":9,"OCT":10,"NOV":11,"DEC":12}
+    monthly, sample_fields = {}, []
+    for node in inner.iter():
+        children = [c for c in list(node) if c.text and c.text.strip()]
+        if len(children) < 2:
+            continue
+        fields = {c.tag.split("}")[-1].strip().lower(): c.text.strip() for c in children}
+        if not sample_fields:
+            sample_fields = sorted(fields)
+        country = fields.get("country") or fields.get("countryname") or fields.get("areaname") or ""
+        if country and country.lower() not in ("china", "156", "china, mainland"):
+            continue
+        period = next((fields[k] for k in ("period","time","date","timeperiod","yearmonth") if k in fields), "")
+        match = re.fullmatch(r"(\d{4})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)", period.upper())
+        if match:
+            month = f"{match.group(1)}-{month_names[match.group(2)]:02d}"
+        else:
+            match = re.fullmatch(r"(\d{4})[-/](\d{1,2})", period)
+            if match:
+                month = f"{match.group(1)}-{int(match.group(2)):02d}"
+            else:
+                match = re.fullmatch(r"(\d{4})(\d{2})", period)
+                if not match:
+                    continue
+                month = f"{match.group(1)}-{int(match.group(2)):02d}"
+        raw_value = next((fields[k] for k in ("value","obs_value","observationvalue","datavalue","indexvalue","cpi") if k in fields), "")
+        value = num(raw_value)
+        if value is not None and value > 0:
+            monthly[month] = value
+    if not monthly:
+        raise RuntimeError(f"UN MBS parser found no monthly rows; sample fields={sample_fields}")
+    for month, value in monthly.items():
+        if month in rows:
+            rows[month]["china_cpi_un_mbs_index_raw"] = f"{value:.8f}"
+    return {
+        "series_code":"5001", "country_m49":"156", "months":len(monthly),
+        "coverage_start":min(monthly), "coverage_end":max(monthly),
+        "raw_response_file":"data/index-pit/cn/china-cpi-un-mbs-response.xml",
+        "raw_response_sha256":hashlib.sha256(raw).hexdigest(),
+        "sample_fields":sample_fields,
+        "source":"UN Statistics Division Monthly Bulletin of Statistics; China all-items CPI monthly index"
+    }
+
+def derive_china_cpi(rows):
+    """Use OECD/FRED CPI through its last month and validate UN MBS as an extension."""
+    oecd = {m:num(r.get("china_cpi_oecd_index_2015_100")) for m,r in rows.items() if num(r.get("china_cpi_oecd_index_2015_100")) is not None}
+    un = {m:num(r.get("china_cpi_un_mbs_index_raw")) for m,r in rows.items() if num(r.get("china_cpi_un_mbs_index_raw")) is not None}
+    if not oecd:
+        raise RuntimeError("No OECD/FRED monthly China CPI observations")
+    composite = dict(oecd)
+    overlap = sorted(set(oecd) & set(un))
+    scale = None
+    spread = None
+    extension_status = "OECD_ONLY_NO_VALIDATED_UN_EXTENSION"
+    if len(overlap) >= 12:
+        ratios = [oecd[m]/un[m] for m in overlap if un[m] and oecd[m]]
+        recent = ratios[-12:]
+        scale = statistics.median(recent)
+        spread = (max(recent)-min(recent))/scale if scale else 1
+        if spread <= 0.015:
+            cutoff = max(oecd)
+            for month,value in un.items():
+                if month > cutoff:
+                    composite[month] = value * scale
+            extension_status = "PASS_CROSSCHECK_AND_SPLICE"
+        else:
+            cutoff = max(oecd)
+            extension_status = "UN_EXTENSION_REJECTED_SCALE_UNSTABLE"
+    else:
+        cutoff = max(oecd)
+    for month,row in rows.items():
+        current = composite.get(month)
+        previous = composite.get(prev_month(month))
+        prior_year = composite.get(f"{int(month[:4])-1:04d}-{month[5:7]}")
+        row["china_cpi_index_2015_100"] = f"{current:.8f}" if current is not None else ""
+        row["china_cpi_mom_pct"] = f"{(current/previous-1)*100:.8f}" if current is not None and previous else ""
+        row["china_cpi_yoy_pct"] = f"{(current/prior_year-1)*100:.8f}" if current is not None and prior_year else ""
+    return {
+        "status":extension_status, "composite_months":len(composite),
+        "coverage_start":min(composite), "coverage_end":max(composite),
+        "oecd_months":len(oecd), "un_mbs_months":len(un), "overlap_months":len(overlap),
+        "splice_scale_oecd_over_un_mbs":scale, "recent_12m_relative_scale_range":spread,
+        "oecd_cutoff":cutoff,
+        "policy":"OECD/FRED monthly CPI is used through its final observation. UN MBS extends the series only if the latest 12 overlapping months have a stable level ratio with relative range <=1.5%. No interpolation or forward-fill."
+    }
+
 def load_fred(rows):
     """Fetch FRED macro series in one wide CSV request, with bounded individual fallbacks."""
     import urllib.error
@@ -544,6 +661,7 @@ def main():
         ("yahoo_511010_china_treasury_etf",lambda:load_yahoo_511010(rows)),
         ("chinabond_aggregate_wealth",lambda:load_chinabond_wealth(rows)),
         ("fred_macro_only",lambda:load_fred(rows)),
+        ("china_cpi_un_mbs",lambda:load_un_mbs_cpi(rows)),
         ("yahoo_2800_hk_total_return_proxy",lambda:load_hsi_2800_proxy(rows)),
         ("yahoo_etf_total_returns",lambda:load_yahoo_etf_monthly_returns(rows)),
         ("shiller_cross_check",lambda:load_shiller_validation(rows))
@@ -554,12 +672,11 @@ def main():
             errors[name]=f"{type(exc).__name__}: {exc}"
             print(f"[WARN] {name} refresh failed; retained existing observations: {errors[name]}")
     derive_rmb_returns(rows)
-    for month,row in rows.items():
-        level=num(row.get("china_cpi_oecd_index_2015_100"))
-        previous=num(rows.get(prev_month(month),{}).get("china_cpi_oecd_index_2015_100"))
-        prior_year=num(rows.get(f"{int(month[:4])-1:04d}-{month[5:7]}",{}).get("china_cpi_oecd_index_2015_100"))
-        row["china_cpi_mom_pct"]=f"{(level/previous-1)*100:.8f}" if level is not None and previous is not None and previous>0 else ""
-        row["china_cpi_yoy_pct"]=f"{(level/prior_year-1)*100:.8f}" if level is not None and prior_year is not None and prior_year>0 else ""
+    try:
+        source_stats["china_cpi_composite"] = derive_china_cpi(rows)
+    except Exception as exc:
+        errors["china_cpi_composite"] = f"{type(exc).__name__}: {exc}"
+        print(f"[WARN] China CPI composite not built: {errors['china_cpi_composite']}")
     if not rows:raise RuntimeError("No monthly rows; refusing to write empty dataset.")
     months=target_months()
     output_rows={m:rows[m] for m in months}
