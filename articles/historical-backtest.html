@@ -14,7 +14,15 @@
 <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>真实月度序列</th><th>有效月份</th><th>覆盖区间</th><th>收益/估值口径</th><th>年化/观察指标</th></tr></thead><tbody id="monthlyCoverageRows"></tbody></table></div>
 <div class="notice" style="margin-top:14px" id="matrixStatus">正在读取覆盖审计…</div>
 <p class="muted">ETF代理AGG、IEF、SHY和FXI是可投资产品的自动复权总回报，不是官方资产指数；它们与中债财富指数、恒生TRI仍分列。当前不是完整战略组合回测。年度六资产代理仍保留在下方作为旧结果对照，禁止与这份月度矩阵混用。可下载 <a href="../data/investment-monthly.csv" download>月度矩阵CSV</a> 和 <a href="../data/investment-monthly-manifest.json" download>来源及覆盖审计JSON</a>。</p>
-</div></section><section class="panel"><div class="grid"><div class="metric"><span class="muted">完整年度窗口</span><div class="v">2006—2025</div></div><div class="metric"><span class="muted">2026状态</span><div class="v">YTD</div></div><div class="metric"><span class="muted">资产序列</span><div class="v">6</div></div><div class="metric"><span class="muted">组合本金</span><div class="v">¥400万</div></div></div></section>
+</div></section><section class="section"><div class="panel">
+<h2>实际人民币收益：36 / 60 / 120个月滚动检验</h2>
+<p class="muted">按中国CPI月度变化，将各资产人民币名义收益转换为实际购买力收益。当前先报告资产层面的官方指数/可投资代理对照；不把2800.HK或IEF冒充官方指数，也不在内部权重未定时伪造52/28/10/10组合收益。</p>
+<div id="realReturnStatus" class="notice">正在读取实际收益检验报告…</div>
+<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>资产</th><th>样本区间</th><th>月数</th><th>全样本最大回撤</th><th>36个月中位年化 / 负收益概率</th><th>60个月中位年化 / 负收益概率</th><th>120个月中位年化 / 负收益概率</th><th>24个月区块Bootstrap（120个月P5—P95）</th></tr></thead><tbody id="realReturnRows"></tbody></table></div>
+<p class="muted" style="margin-top:12px">滚动窗口存在重叠，不是独立样本。Bootstrap按12、24、36个月连续区块重采样；完整结果包含每种区块长度的分布。黄金为现货价格回报，不含利息或分红。</p>
+<p class="muted">数据文件：<a href="../data/investment-real-return-monthly.csv" download>实际人民币月收益CSV</a> · <a href="../data/investment-real-return-tests.json" download>36/60/120个月检验及Bootstrap JSON</a></p>
+</div></section>
+<section class="panel"><div class="grid"><div class="metric"><span class="muted">完整年度窗口</span><div class="v">2006—2025</div></div><div class="metric"><span class="muted">2026状态</span><div class="v">YTD</div></div><div class="metric"><span class="muted">资产序列</span><div class="v">6</div></div><div class="metric"><span class="muted">组合本金</span><div class="v">¥400万</div></div></div></section>
 <section class="section"><div class="panel"><h2>六资产数据层</h2><div class="table-wrap"><table><thead><tr><th>资产</th><th>2006—2025 CAGR</th><th>年化波动</th><th>最大回撤</th><th>最差年份</th><th>2026 YTD</th></tr></thead><tbody id="assetStats"></tbody></table></div><p class="muted">注意：S&P 500为总回报；沪深300为价格回报；TLT为总回报；黄金为价格回报；美国1个月国债为收益率代理而非严格总回报；中国长期国债为总回报。口径差异已在数据层标注。</p></div></section>
 <section class="section"><div class="panel"><h2>400万元组合回测</h2><p class="muted">战略基准统一为股票52% / 债券28% / 黄金10% / 现金10%。为映射现有六条年度序列，本页暂以S&P 500与沪深300各26%、TLT与中国长期国债各14%构造研究代理；不含其他市场股票。原始序列存在美元/人民币、总回报/价格回报/收益率代理差异，且缺失年份会按可用资产重新归一。该结果仅用于检查旧数据与策略逻辑，不是完整全球组合的人民币正式回测。</p><div class="controls" id="weights"></div><div class="grid" id="portfolioMetrics"></div></div></section>
 <section class="section"><div class="panel"><h2>年度组合路径</h2><div id="yearBars"></div></div></section>
@@ -97,4 +105,30 @@ document.getElementById("csvInput").addEventListener("change",async e=>{const f=
  document.getElementById("matrixStatus").textContent=
   "数据边界：沪深300全收益截至2026-08完整月；2026-09来源只到9月9日，故不生成该月收益。S&P 500人民币总回报截至2026-07；EFA/EEM为全球股票ETF代理；黄金人民币月均价回报与USD/CNY月均汇率截至2026-10。";
 })();
-</script></body></html>
+</script>
+<script>
+(async function(){
+  const status=document.getElementById("realReturnStatus");
+  const body=document.getElementById("realReturnRows");
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pct=v=>v==null?"—":(v*100).toFixed(1)+"%";
+  try{
+    const res=await fetch("../data/investment-real-return-tests.json",{cache:"no-store"});
+    if(!res.ok)throw new Error("报告尚未生成（HTTP "+res.status+"）");
+    const d=await res.json();
+    const assets=(d.assets||[]).filter(a=>a.status==="PASS_ASSET_SAMPLE");
+    status.textContent="报告状态："+d.status+"；中国CPI覆盖："+(d.cpi_coverage?.start||"—")+" 至 "+(d.cpi_coverage?.end||"—")+"；资产样本："+assets.length+"；组合层："+(d.portfolio_level?.status||"未计算");
+    body.innerHTML=assets.map(a=>{
+      const h=a.horizons||{},h36=h["36"]||{},h60=h["60"]||{},h120=h["120"]||{};
+      const b=h120.block_bootstrap&&h120.block_bootstrap["24"];
+      const boot=b?pct(b.annualized_return_p05)+" 至 "+pct(b.annualized_return_p95):"—";
+      const cell=x=>x.status==="PASS"?pct(x.annualized_return_median)+" / "+pct(x.probability_negative_total_return)+" ("+x.windows+")":"样本不足";
+      return "<tr><td><b>"+esc(a.name)+"</b><br><small>"+esc(a.type)+"</small></td><td>"+esc(a.coverage_start)+"—"+esc(a.coverage_end)+"</td><td>"+a.observations+"</td><td>"+pct(a.full_sample_max_drawdown)+"</td><td>"+cell(h36)+"</td><td>"+cell(h60)+"</td><td>"+cell(h120)+"</td><td>"+boot+"</td></tr>";
+    }).join("")||'<tr><td colspan="8">暂无通过检验的资产样本。</td></tr>';
+  }catch(e){
+    status.textContent="实际人民币收益报告尚不可用："+e.message+"。月度矩阵和CPI源数据仍在更新。";
+    body.innerHTML='<tr><td colspan="8">等待数据构建完成。</td></tr>';
+  }
+})();
+</script>
+</body></html>
