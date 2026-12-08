@@ -70,6 +70,14 @@ for field in etf_fields:
     if actual:
         expected_start="2006-01"
         require(cov.get("start")==expected_start and cov.get("end")=="2026-07",f"manifest ETF coverage range incorrect for {field}")
+cpi_index_n=sum(bool(r.get("china_cpi_index_2015_100")) for r in rows)
+cpi_mom_n=sum(bool(r.get("china_cpi_mom_pct")) for r in rows)
+cpi_yoy_n=sum(bool(r.get("china_cpi_yoy_pct")) for r in rows)
+require(cpi_index_n>=220,"China CPI monthly index must cover at least 220 months for real RMB return research")
+require(cpi_mom_n>=200,"China CPI month-on-month inflation must cover at least 200 months")
+require(cpi_yoy_n>=180,"China CPI year-on-year inflation must cover at least 180 months")
+for field,actual in [("china_cpi_index_2015_100",cpi_index_n),("china_cpi_mom_pct",cpi_mom_n),("china_cpi_yoy_pct",cpi_yoy_n)]:
+    require(manifest.get("coverage",{}).get(field,{}).get("count")==actual,f"manifest China CPI coverage differs for {field}")
 cash_n=sum(bool(r.get("cny_cash_return_pct")) for r in rows)
 require(0<cash_n<=len(rows),"H11025 cash total-return coverage must be positive and no greater than matrix months")
 require(manifest.get("coverage",{}).get("cny_cash_return_pct",{}).get("count")==cash_n,"H11025 cash coverage differs from manifest")
@@ -114,6 +122,7 @@ require("port.length>=120" in sim,"block bootstrap must require at least 120 mon
 print(json.dumps({
     "status":"PASS","strategic_weights":weights,"monthly_rows":len(rows),
     "monthly_start":dates[0],"monthly_end":dates[-1],
+    "china_cpi_index_months":cpi_index_n,"china_cpi_mom_months":cpi_mom_n,"china_cpi_yoy_months":cpi_yoy_n,
     "csi300_full_month_return_observations":sum(bool(r.get("csi300_price_return_pct")) for r in rows),
-    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","Python syntax","shared JS syntax","inline JS syntax","module wiring"]
+    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","Python syntax","shared JS syntax","inline JS syntax","module wiring"]
 },ensure_ascii=False,indent=2))
