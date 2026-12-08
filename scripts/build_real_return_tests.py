@@ -305,7 +305,7 @@ def main():
         "methodology": [
             "Real CNY monthly return=(1+nominal CNY return)/(1+China CPI month-on-month inflation)-1.",
             "Only months with both a valid nominal return and CPI observation are included; no interpolation, forward-fill or missing-as-zero.",
-            "For each asset, the longest contiguous common sample is used; the sample dates and segment count are reported.",
+            "All contiguous common-sample segments are retained; rolling windows are calculated inside segments only. Bootstrap paths select one eligible segment and never bridge a missing-data gap.",
             "36/60/120-month rolling windows overlap; their negative-return probabilities are descriptive and are not independent Bernoulli trials.",
             "Block bootstrap resamples contiguous monthly blocks of 12, 24 and 36 months with replacement; 3,000 paths per horizon/block-length case and fixed deterministic seeds.",
             "Gold is a spot-price return, not a dividend/coupon total return. ETF proxies include fund fee/tracking effects. Official index fields remain distinct from ETF proxies.",
