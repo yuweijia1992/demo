@@ -111,8 +111,8 @@ def main() -> None:
             "cape_pe10": "" if cape is None else f"{cape:.8f}",
             "nominal_total_return_pct": "" if nominal_ret is None else f"{nominal_ret:.10f}",
             "real_total_return_pct": "" if real_ret is None else f"{real_ret:.10f}",
-            "nominal_total_return_index_base100": f"{nominal_index:.10f}",
-            "real_total_return_index_base100": f"{real_index:.10f}",
+            "nominal_total_return_index_base100": f"{nominal_index:.10f}" if index_chain_valid else "",
+            "real_total_return_index_base100": f"{real_index:.10f}" if index_chain_valid else "",
         })
         previous_price, previous_cpi = price, cpi
 
