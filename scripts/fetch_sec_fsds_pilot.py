@@ -121,10 +121,12 @@ def main() -> None:
             archive_path = Path(tmp) / f"{item['period']}.zip"
             source_url = item["url"]
             source_type = "SEC_OFFICIAL"
+            primary_download_error = ""
             try:
                 try:
                     digest, size = download(item["url"], archive_path)
-                except Exception:
+                except Exception as primary_error:
+                    primary_download_error = f"{type(primary_error).__name__}: {primary_error}"
                     mirror_url = item.get("mirror_url")
                     if not mirror_url:
                         raise
@@ -182,6 +184,7 @@ def main() -> None:
                 archive_audits.append({
                     "period": item["period"], "url": source_url,
                     "official_url": item["url"], "source_type": source_type,
+                    "primary_download_error": primary_download_error,
                     "archive_sha256": digest, "archive_bytes": size,
                     "sub_rows_total": len(sub), "matched_filings": len(selected),
                     "selected_standard_tag_rows": extracted,
