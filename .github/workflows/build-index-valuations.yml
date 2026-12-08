@@ -13,6 +13,8 @@ on:
       - "scripts/fetch_ndx_forward_pe.py"
       - "scripts/fetch_hsi_monthly_roundups.py"
       - "scripts/fetch_sec_companyfacts_pit.py"
+      - "scripts/fetch_sec_fsds_pilot.py"
+      - "scripts/build_shiller_long_total_return.py"
       - "scripts/fetch_shiller_sp500_history.py"
       - "scripts/fetch_us_pit_earnings_events.py"
       - "scripts/build_research_sha256_manifests.py"
@@ -48,7 +50,9 @@ jobs:
           python scripts/fetch_ndx_forward_pe.py || echo 'Nasdaq-100 PE_NTM collector failed; see PIT audit JSON.'
           python scripts/fetch_hsi_monthly_roundups.py || echo 'Official HSI monthly roundup collector failed; see HSI audit JSON.'
           python scripts/fetch_sec_companyfacts_pit.py || echo 'SEC Company Facts collector failed; see PIT audit JSON.'
+          python scripts/fetch_sec_fsds_pilot.py || echo 'SEC FSDS pilot failed; see FSDS audit JSON.'
           python scripts/fetch_shiller_sp500_history.py || echo 'Shiller long-history collector failed; see PIT audit JSON.'
+          python scripts/build_shiller_long_total_return.py || echo 'Shiller total-return derivation failed; see derivation audit JSON.'
           python scripts/build_research_sha256_manifests.py
       - name: Commit raw source snapshots and audit
         run: |
