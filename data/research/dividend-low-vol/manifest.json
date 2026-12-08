@@ -1,8 +1,8 @@
 {
   "project": "红利低波ETF 2006—2026历史回测与估值研究",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "as_of": "2026-12-08",
-  "status": "data-acquisition-and-qa-pipeline",
+  "status": "public-source-acquisition-automation-added",
   "principles": [
     "全收益指数优先；价格指数不得冒充全收益指数",
     "指数正式发布日期之前的历史数据标记为回溯数据",
@@ -78,12 +78,12 @@
     {
       "item": "五类指数完整历史全收益原始序列",
       "status": "未完成",
-      "note": "不可用价格指数代替；标普500 SPTR 20年日频需要确认可公开取得性。"
+      "note": "已新增Shiller衍生标普500月频总回报自动采集脚本；该序列为第三方月频，不等同官方SPTR。其余四类中证全收益序列仍待采集。"
     },
     {
       "item": "2006—2026 USD/CNY 历史序列",
       "status": "来源已确认，文件未采集",
-      "note": "中国货币网历史查询自2006-01-04起。"
+      "note": "中国货币网与SAFE来源已确认；原始文件尚未落库，需补齐2006—2026并统一频率。"
     },
     {
       "item": "历史估值与股息率",
@@ -112,6 +112,8 @@
     "标普500官方网页免费导出历史区间有限；SPTR的完整历史数据可能涉及授权或付费数据服务。若无法取得，必须披露替代方案，不得以价格指数冒充总回报。",
     "中证红利低波、红利低波100在正式发布日期之前的历史序列属于回溯历史，不属于当时可实时投资的业绩。",
     "2026-12-08：新增 scripts/dividend_low_vol/research_pipeline.py、原始数据接收规范及GitHub Actions QA工作流。当前仓库尚无五类指数原始CSV与USD/CNY CSV，因此尚未产生PASS审计或正式回测。",
-    "QA脚本采用fail-closed：缺少任一指数或汇率文件即FAIL；指数文件只接受全收益水平字段，不允许用价格指数替代。"
+    "QA脚本采用fail-closed：缺少任一指数或汇率文件即FAIL；指数文件只接受全收益水平字段，不允许用价格指数替代。",
+    "新增 scripts/dividend_low_vol/acquire_shiller_monthly.py：从Firenum公开CSV下载Shiller衍生月度名义总回报，生成月频累计指数水平及来源SHA256清单；明确不是官方SPTR，月均价构造比收盘到收盘序列平滑。",
+    "新增 .github/workflows/dividend-low-vol-shiller-acquire.yml：手动或每月运行采集；本次尚未实际运行该Actions，故原始CSV尚未确认落库。"
   ]
 }
