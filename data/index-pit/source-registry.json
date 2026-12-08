@@ -355,11 +355,18 @@
         "duplicate_keys": 0,
         "invalid_intervals": 0
       },
-      "schema": "ticker,start_date,end_date; end_date is retained exactly as source and requires semantic validation before converting to effective membership dates",
+      "schema": "ticker,start_date,end_date; start_date and nonblank end_date are inclusive membership dates; blank end_date means still current at source snapshot date",
       "limitations": [
         "No historical index weights or float factors.",
         "Not official S&P licensed constituent data; independently validate transitions against S&P announcements.",
         "Ticker history may require corporate-action/security-identity mapping.",
+        "Do not calculate cap-weighted historical index fundamentals from membership alone."
+      ],
+      "limits": [
+        "No historical index weights or float factors.",
+        "Not official S&P licensed constituent data; independently validate transitions against S&P announcements.",
+        "Ticker history may require corporate-action/security-identity mapping.",
+        "Early 1996-2000 history may have missing symbols according to the source maintainer; prefer excluding or separately flagging this period until cross-validated.",
         "Do not calculate cap-weighted historical index fundamentals from membership alone."
       ]
     },
