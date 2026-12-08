@@ -21,7 +21,7 @@ This monthly CPI level is used only to convert nominal CNY asset returns into re
    - DataView: https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026
    - Parsed source coverage: 2011-01 through 2026-09; 189 observations
    - Raw response: `data/index-pit/cn/china-cpi-un-mbs-response.xml`
-   - Raw response SHA256: `8f96a9025ce652cf8b8270c4f3afcf6841bd8ee20cb6781d8b7c5df4f691a295`
+   - Raw response SHA256: recorded on every refresh at `refresh_sources.china_cpi_un_mbs.raw_response_sha256` in `data/investment-monthly-manifest.json` (the XML includes extraction metadata, so the hash changes between runs even when observations do not).
 
 ## Cross-source splice
 
