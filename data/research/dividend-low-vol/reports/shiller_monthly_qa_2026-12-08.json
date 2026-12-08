@@ -1,0 +1,46 @@
+{
+  "project": "红利低波ETF 2006—2026历史回测与估值研究",
+  "run_at": "2026-12-08",
+  "asset": "S&P 500 Shiller-derived monthly nominal total return",
+  "status": "PASS_WITH_LIMITATIONS",
+  "source": {
+    "url": "https://firenum.com/data/shiller-monthly.csv",
+    "original_research_source": "Robert J. Shiller, Yale Online Data",
+    "frequency": "monthly",
+    "source_rows": 1869,
+    "coverage_start": "1871-02-01",
+    "coverage_end": "2026-10-01",
+    "source_sha256": "7503ffdf23fe6071de326f79dcfb608f540dd59a25affff7ecc05e795f21f28e",
+    "github_blob_sha": "a10a38c50f705f7b2e13935524a1510d38c390e6"
+  },
+  "normalized_file": {
+    "path": "data/research/dividend-low-vol/raw/sp500_total_return.csv",
+    "github_blob_sha": "f7768f740cecf809596cd6c768e54523c5e6aa2f",
+    "observations": 1869,
+    "base_level": 100
+  },
+  "audit": {
+    "sample_start": "2006-01",
+    "sample_end": "2026-10",
+    "monthly_observations": 250,
+    "duplicate_months": 0,
+    "missing_months": 0,
+    "schema": "PASS",
+    "positive_index_levels": "PASS",
+    "sha256_recorded": "PASS"
+  },
+  "provisional_performance": {
+    "total_return_multiple": 8.991416971859017,
+    "nominal_cagr": 0.1111782976564255,
+    "annualized_monthly_volatility": 0.12702136065736422,
+    "monthly_observation_max_drawdown": -0.4903891720641207,
+    "approximate_real_cagr_using_source_cpi": 0.08343990311637706
+  },
+  "limitations": [
+    "This is a third-party Shiller-derived monthly total-return series, not official S&P DJI SPTR.",
+    "Monthly-average price construction smooths returns relative to close-to-close daily data; drawdown is monthly-observation drawdown and must not be interpreted as daily maximum drawdown.",
+    "CPI real CAGR is approximate and uses source CPI at the first and last monthly observations.",
+    "USD/CNY has not yet been aligned; all performance figures above are USD nominal except approximate US-CPI real CAGR.",
+    "This single-asset diagnostic is not a completed five-index comparison, ETF investable backtest, or 52/28/10/10 portfolio result."
+  ]
+}
