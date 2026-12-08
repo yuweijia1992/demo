@@ -479,7 +479,7 @@ def build_manifest(rows,source_stats,errors):
         "dataset_file":"data/investment-monthly.csv","frequency":"monthly",
         "row_count":len(rows),"date_start":min(rows),"date_end":max(rows),
         "coverage":coverage,
-        "coverage_audit":{k:v for k,v in coverage.items() if k in ["csi300_price_return_pct","csi300_total_return_pct","sp500_total_return_cny_pct","gold_cny_return_pct","usd_cny","hang_seng_total_return_pct","hang_seng_etf_2800_total_return_cny_pct","china_bond_wealth_return_cny_pct","cny_cash_return_pct","portfolio_return_cny_pct","efa_developed_markets_etf_total_return_cny_pct","eem_emerging_markets_etf_total_return_cny_pct","china_treasury_etf_511010_total_return_cny_pct","hkd_per_usd"]},
+        "coverage_audit":{k:v for k,v in coverage.items() if k in ["csi300_price_return_pct","csi300_total_return_pct","sp500_total_return_cny_pct","gold_cny_return_pct","usd_cny","hang_seng_total_return_pct","hang_seng_etf_2800_total_return_cny_pct","china_bond_wealth_return_cny_pct","cny_cash_return_pct","portfolio_return_cny_pct","efa_developed_markets_etf_total_return_cny_pct","eem_emerging_markets_etf_total_return_cny_pct","china_treasury_etf_511010_total_return_cny_pct","hkd_per_usd","us_ief_7_10y_etf_total_return_cny_pct"]},
         "refresh_sources":source_stats,"refresh_errors":errors,
         "portfolio_return_ready":False,
         "matrix_policy":[
@@ -490,6 +490,7 @@ def build_manifest(rows,source_stats,errors):
             "USD/CNY uses the Federal Reserve G.5 monthly average EXCHUS series via the archived datasets/exchange-rates monthly panel.",
             "HKD/CNY conversion uses Federal Reserve G.5 monthly-average EXHKUS (HKD per USD) and USD/CNY: (1+rHKD)*(USD/CNY_t/USD/CNY_prev)*(HKDUSD_prev/HKDUSD_t)-1.",
             "CNY cash proxy uses official CSIndex H11025 money-market fund total-return index; base date 2005-12-30, publication date 2016-08-31; pre-publication history is backfilled.",
+            "US intermediate Treasury exposure has a 7-10y IEF ETF total-return proxy from Yahoo auto-adjusted data; it is investable and includes fund fee/tracking effects, but is not an official 7-10y Treasury index. Keep the official-index field blank until licensed/free auditable monthly levels are obtained.",
             "China government-bond investable proxy uses Yahoo auto-adjusted 511010.SS ETF close; CNY denominated, starts 2013; separate from official ChinaBond wealth index.",
             "USD asset CNY return=(1+rUSD)*(FX_t/FX_t-1)-1.",
             "Gold CNY monthly-average valuation=Gold USD monthly average*USD/CNY monthly average; it is an approximation.",
@@ -500,6 +501,14 @@ def build_manifest(rows,source_stats,errors):
     })
     manifest["series"]=[{"field":f,**coverage[f]} for f in HEADERS[1:]]
     manifest["gaps"]=[g for g in manifest.get("gaps",[]) if coverage.get(g.get("field"),{}).get("count",0)==0]
+    for gap in manifest["gaps"]:
+        if gap.get("field")=="us_treasury_7_10y_total_return_pct":
+            proxy=coverage.get("us_ief_7_10y_etf_total_return_cny_pct",{})
+            gap["proxy_field"]="us_ief_7_10y_etf_total_return_cny_pct"
+            gap["proxy_count"]=proxy.get("count",0)
+            gap["proxy_start"]=proxy.get("start")
+            gap["proxy_end"]=proxy.get("end")
+            gap["reason"]="Official 7-10y Treasury index monthly history is not yet available in this matrix; an IEF 7-10y investable ETF total-return proxy is separately available and must not be relabeled as the official index."
     sources=manifest.get("sources",[])
     if not any("HerdingAI" in str(x.get("source","")) for x in sources):
         sources.append({
