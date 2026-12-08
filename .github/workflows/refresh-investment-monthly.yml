@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/update_investment_monthly_data.py'
+      - 'scripts/build_real_return_tests.py'
       - '.github/workflows/refresh-investment-monthly.yml'
   workflow_dispatch:
   schedule:
@@ -25,11 +26,13 @@ jobs:
           python-version: "3.12"
       - name: Refresh monthly source observations
         run: python scripts/update_investment_monthly_data.py
+      - name: Build asset-level real RMB return tests
+        run: python scripts/build_real_return_tests.py
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/investment-monthly.csv data/investment-monthly-manifest.json data/index-pit/cn/
+          git add data/investment-monthly.csv data/investment-monthly-manifest.json data/investment-real-return-monthly.csv data/investment-real-return-tests.json data/index-pit/cn/
           if git diff --cached --quiet; then
             echo "No monthly data changes."
           else
