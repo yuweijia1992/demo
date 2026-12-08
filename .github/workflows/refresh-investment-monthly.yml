@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/investment-monthly.csv data/investment-monthly-manifest.json
+          git add data/investment-monthly.csv data/investment-monthly-manifest.json data/index-pit/cn/
           if git diff --cached --quiet; then
             echo "No monthly data changes."
           else
