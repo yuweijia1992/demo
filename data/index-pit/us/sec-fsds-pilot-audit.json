@@ -1,34 +1,60 @@
 {
-  "generated_at": "2026-12-08T08:23:46+00:00",
+  "generated_at": "2026-12-08T08:33:03+00:00",
   "source": "US SEC DERA Financial Statement Data Sets (quarterly ZIP; as-filed primary-statement numeric facts)",
   "source_landing_page": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
-  "status": "BLOCKED_OR_FAILED",
+  "status": "PARTIAL",
   "issuer_universe": "CIKs present in Quant500 8-K event ledger; not a historical index membership universe",
   "issuer_ciks_in_universe": 808,
   "archive_audits": [
     {
-      "period": "2009Q1",
-      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip",
+      "period": "2009Q2",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip",
+      "official_url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip",
+      "source_type": "SEC_OFFICIAL",
       "status": "FAIL",
       "error": "HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "period": "2026Q3",
-      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
-      "status": "FAIL",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "url": "https://www.dolthub.com/csv/timsehn/sec-fsds-2026q3/main",
+      "official_url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
+      "source_type": "DOLTHUB_MIRROR",
+      "primary_download_error": "HTTPError: HTTP Error 403: Forbidden",
+      "archive_sha256": "7cde13894dd021c2980c1768964aec5723249fb9c8094bf0a1cc0f5a76cce779",
+      "archive_bytes": 71837225,
+      "sub_rows_total": 6516,
+      "matched_filings": 618,
+      "selected_standard_tag_rows": 90830,
+      "status": "PASS_ARCHIVE_AND_FILTER"
     }
   ],
-  "archives_passed": 0,
+  "archives_passed": 1,
   "archives_expected": 2,
-  "rows": 0,
-  "unique_fact_keys": 0,
-  "duplicate_fact_keys": 0,
-  "metrics": {},
+  "rows": 90830,
+  "unique_fact_keys": 11937,
+  "duplicate_fact_keys": 78893,
+  "metrics": {
+    "Assets": 4541,
+    "Cash": 1914,
+    "Dividends": 659,
+    "EPSBasic": 2444,
+    "EPSDiluted": 2460,
+    "Equity": 11895,
+    "LongTermDebt": 2359,
+    "NetIncome": 10327,
+    "OperatingCashFlow": 1456,
+    "OperatingIncome": 5591,
+    "Revenue": 42620,
+    "SharesBasic": 1963,
+    "SharesDiluted": 1942,
+    "ShortTermBorrowings": 659
+  },
   "output_file": "data/index-pit/us/sec-fsds-pilot.csv.gz",
-  "output_sha256": "31f703e1aefc76cfe4a701ee31f44270a2cc81c9cfa3929a05218f10cdcf5523",
+  "output_sha256": "b620a8103d79eafc2d090ed679ddb45d4b2b7d5d7dd3b0245b16b527f9a17b56",
   "limitations": [
-    "Pilot uses only 2009Q1 and 2026Q3 archives; it is not a complete quarterly history.",
+    "Pilot uses only 2009Q2 and 2026Q3 archives; it is not a complete quarterly history.",
+    "2009Q1 is intentionally excluded because SEC documentation says it contains headers only and no filing rows.",
+    "When SEC direct download is blocked, the 2026Q3 archive may be sourced from the DoltHub mirror; mirror provenance is explicitly recorded and is not labeled as a direct SEC download.",
     "Only selected standard US-GAAP tags are extracted; custom tags, all contexts and full dimensional detail are not modeled.",
     "The archive's filed date is date-only. It is not an exact public-release timestamp.",
     "The archive is as-filed, but this pilot does not yet resolve later amendments, comparative periods, or first-publication availability at the fact level.",
@@ -38,13 +64,8 @@
   ],
   "errors": [
     {
-      "period": "2009Q1",
-      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
-    },
-    {
-      "period": "2026Q3",
-      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
+      "period": "2009Q2",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip",
       "error": "HTTPError: HTTP Error 403: Forbidden"
     }
   ]
