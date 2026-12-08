@@ -36,7 +36,7 @@ HEADERS = [
     "cny_cash_index_h11025","china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct",
     "us_treasury_7_10y_total_return_index_usd","us_treasury_7_10y_total_return_pct","us_treasury_7_10y_total_return_cny_pct",
     "cny_cash_rate_pct","cny_cash_return_pct","us_tbill_1m_return_pct","us_tbill_1m_return_cny_pct",
-    "china_cpi_mom_pct","china_cpi_yoy_pct","us_cpi_index","us_cpi_yoy_pct",
+    "china_cpi_oecd_index_2015_100","china_cpi_mom_pct","china_cpi_yoy_pct","us_cpi_index","us_cpi_yoy_pct",
     "dgs10_pct","dfii10_pct","dxy_index","vix_index","brent_usd_bbl","fedfunds_pct","china10y_pct",
     "portfolio_return_cny_pct",
     "sp500_shiller_total_return_pct","sp500_shiller_cpi_index",
@@ -53,7 +53,7 @@ FRED_MAP = {
     "EXHKUS":"hkd_per_usd",
     "DGS10":"dgs10_pct","DFII10":"dfii10_pct","DTWEXBGS":"dxy_index",
     "VIXCLS":"vix_index","CPIAUCSL":"us_cpi_index","FEDFUNDS":"fedfunds_pct",
-    "DCOILBRENTEU":"brent_usd_bbl"
+    "DCOILBRENTEU":"brent_usd_bbl","CHNCPIALLMINMEI":"china_cpi_oecd_index_2015_100"
 }
 URLS = {
     "csi_index_levels":"https://raw.githubusercontent.com/dongzhaohe321418-lab/csi300-spmo-index/main/output/performance/index_levels.csv",
@@ -554,6 +554,12 @@ def main():
             errors[name]=f"{type(exc).__name__}: {exc}"
             print(f"[WARN] {name} refresh failed; retained existing observations: {errors[name]}")
     derive_rmb_returns(rows)
+    for month,row in rows.items():
+        level=num(row.get("china_cpi_oecd_index_2015_100"))
+        previous=num(rows.get(prev_month(month),{}).get("china_cpi_oecd_index_2015_100"))
+        prior_year=num(rows.get(f"{int(month[:4])-1:04d}-{month[5:7]}",{}).get("china_cpi_oecd_index_2015_100"))
+        row["china_cpi_mom_pct"]=f"{(level/previous-1)*100:.8f}" if level is not None and previous is not None and previous>0 else ""
+        row["china_cpi_yoy_pct"]=f"{(level/prior_year-1)*100:.8f}" if level is not None and prior_year is not None and prior_year>0 else ""
     if not rows:raise RuntimeError("No monthly rows; refusing to write empty dataset.")
     months=target_months()
     output_rows={m:rows[m] for m in months}
