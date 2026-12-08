@@ -20,7 +20,8 @@
         "Rate limit is 10 requests/second; collector already applies a global throttle.",
         "Standard taxonomy only; company-specific custom tags and all contexts/dimensions may be absent.",
         "SEC filed date is date-only in Company Facts; the Submissions filing acceptance time can be more precise but is not necessarily first public availability.",
-        "This issuer universe is not a historical index membership universe."
+        "This issuer universe is not a historical index membership universe.",
+        "Single-archive bulk alternative and quarterly as-filed Financial Statement Data Sets have been registered to avoid 808 individual requests; not yet downloaded or tested."
       ],
       "method": "Curated US-GAAP standard facts joined to earnings announcement ledger by CIK+accession. SEC filed date remains conservative date-only availability.",
       "first_run_qa": {
@@ -392,6 +393,54 @@
         "README flags two missing removals in pre-2017 history (ENDP and CMCSK) and several ticker/security identity caveats.",
         "No historical weights or float factors.",
         "Membership counts above 100 can reflect multiple share classes and should not be forcibly normalized."
+      ]
+    },
+    {
+      "id": "sec_financial_statement_data_sets",
+      "market": "US",
+      "dataset": "SEC Financial Statement Data Sets (SUB/TAG/NUM/PRE)",
+      "provider": "US SEC",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+      "documentation": "https://www.sec.gov/files/financial-statement-data-sets.pdf",
+      "access": "Public quarterly ZIP bulk downloads; no API key",
+      "license_or_rights": "SEC government-created content and public EDGAR filing data are free to access and reuse; preserve source and as-filed provenance",
+      "frequency": "Quarterly",
+      "coverage_published": "2009-01 through 2026-09 (latest page listing observed)",
+      "status": "PRIORITY_BULK_ALTERNATIVE_NOT_YET_DOWNLOADED",
+      "strengths": [
+        "SUB includes accession and filed date for point-in-time availability",
+        "NUM contains as-filed primary statement facts including standard and custom tags",
+        "TAG maps tags and taxonomy/version",
+        "Can join to the existing issuer event ledger by accession and CIK"
+      ],
+      "limitations": [
+        "Bulk ZIPs are large (many recent quarters around 60–120 MB compressed) and must be downloaded/filtered in CI rather than committed wholesale",
+        "Contains primary financial statements only, not every note disclosure",
+        "2024-12 reprocessing changed NUM to primary statements as rendered and added segments; version this methodology break",
+        "As-filed data can contain duplicates, inconsistencies, amendments and multiple comparative periods; deduplicate carefully while retaining amendments"
+      ],
+      "method": "Prefer quarterly as-filed snapshots joined by accession to event ledger. Use SUB.filed as date availability; where available, parse filing acceptance timestamp from original submission metadata separately."
+    },
+    {
+      "id": "sec_companyfacts_bulk_zip",
+      "market": "US",
+      "dataset": "Company Facts bulk ZIP (all issuers)",
+      "provider": "US SEC",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+      "documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "access": "Public bulk archive; SEC says bulk ZIP is the most efficient way to fetch large amounts of API data",
+      "license_or_rights": "Public SEC filing data; subject to SEC fair-access and website security policy",
+      "frequency": "Nightly rebuilt archive",
+      "status": "PRIORITY_SINGLE_BULK_REQUEST_TEST_PENDING",
+      "strengths": [
+        "One bulk archive replaces 808 per-CIK requests",
+        "Contains companyfacts data across issuers; can filter to event-universe CIKs locally",
+        "SEC explicitly recommends bulk ZIP for large-scale API data access"
+      ],
+      "limitations": [
+        "Archive size and CI download feasibility not yet measured",
+        "Still hosted on SEC infrastructure and may encounter the same HTTP 403 network block",
+        "Company Facts still has standard taxonomy/context limitations; historical filed dates do not equal exact first public availability"
       ]
     }
   ]
