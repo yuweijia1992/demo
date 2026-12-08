@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-08T08:31:29Z",
+  "generated_at": "2026-12-08T08:31:45Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1151,7 +1151,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DGS10": {
           "months": 253,
@@ -1159,7 +1159,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DFII10": {
           "months": 253,
@@ -1167,7 +1167,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DTWEXBGS": {
           "months": 252,
@@ -1175,7 +1175,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "VIXCLS": {
           "months": 253,
@@ -1183,7 +1183,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "CPIAUCSL": {
           "months": 250,
@@ -1191,7 +1191,7 @@
           "end": "2026-10",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "FEDFUNDS": {
           "months": 252,
@@ -1199,7 +1199,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "DCOILBRENTEU": {
           "months": 253,
@@ -1207,7 +1207,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         },
         "CHNCPIALLMINMEI": {
           "months": 233,
@@ -1215,11 +1215,11 @@
           "end": "2025-04",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte"
         }
       },
       "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-08",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x88 in position 12: invalid start byte",
       "successful_series": 9,
       "expected_series": 9
     },
@@ -1285,7 +1285,9 @@
       "policy": "OECD/FRED monthly CPI is used through its final observation. UN MBS extends the series only if the latest 12 overlapping months have a stable level ratio with relative range <=1.5%. No interpolation or forward-fill."
     }
   },
-  "refresh_errors": {},
+  "refresh_errors": {
+    "china_cpi_un_mbs": "RuntimeError: UN MBS parser found no monthly rows; sample_fields=['dataprovider', 'extractiondate', 'extractiontime', 'footnoteslanguage', 'mbsdatapublicationdate', 'mbswebservice', 'requestedcountrylist', 'requestedseries', 'requestedyearfrom', 'requestedyearto', 'totaldatapoints', 'totalfootnotes', 'website']; structure=[{'tag': 'GetDataSeriesXMLResult', 'children': ['MbsSeriesSet'], 'text': ''}, {'tag': 'MbsSeriesSet', 'children': ['MbsPackageInfo', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries', 'MbsDataSeries'], 'text': ''}, {'tag': 'MbsPackageInfo', 'children': ['DataProvider', 'WebSite', 'MbsWebService', 'MbsDataPublicationDate', 'RequestedYearFrom', 'RequestedYearTo', 'RequestedSeries', 'RequestedCountryList', 'TotalDataPoints', 'TotalFootnotes', 'FootnotesLanguage', 'ExtractionDate'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}, {'tag': 'MbsDataSeries', 'children': ['MbsId', 'SeriesCode', 'CountryCode', 'PeriodYr', 'DateCode', 'Measure', 'D1', 'D2', 'D3', 'Data', 'FootnoteRef'], 'text': ''}]; raw_preview=<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><soap:Body><GetDataSeriesXMLResponse xmlns=\"http://unstats.un.org/unsd/mbs\"><GetDataSeriesXMLResult><MbsSeriesSet xmlns=\"\"><MbsPackageInfo><DataProvider>UNSD/MBS</DataProvider><WebSite>unstats.un.org/unsd/mbs/api/wsMbsServices.asmx</WebSite><MbsWebService>GetDataSeriesXml</MbsWebService><MbsDataPublicationDate>2026-12-04T21:29:00+01:00</MbsDataPublicationDate><RequestedYearFrom>2006</RequestedYearFrom><RequestedYearTo>2026</RequestedYearTo><RequestedSeries>5001</RequestedSeries><RequestedCountryList>156</RequestedCountryList><TotalDataPoints>189</TotalDataPoints><TotalFootnotes>2</TotalFootnotes><FootnotesLanguage>English</FootnotesLanguage><ExtractionDate>8 December 2026</ExtractionDate><ExtractionTime>09:31:43</ExtractionTime></MbsPackageInfo><MbsDataSeries><MbsId>9450637</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M1</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>115.826500</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9453590</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M2</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.874900</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9454433</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M3</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.303300</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9454578</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M4</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.410100</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9457967</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M5</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.410000</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9458101</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M6</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.060000</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9463107</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M7</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>115.940000</Data><FootnoteRef>/2086</FootnoteRef></MbsDataSeries><MbsDataSeries><MbsId>9463190</MbsId><SeriesCode>5001</SeriesCode><CountryCode>156</CountryCode><PeriodYr>2026</PeriodYr><DateCode>M8</DateCode><Measure>2010=100</Measure><D1 /><D2 /><D3 /><Data>116.290000</Data><Footn"
+  },
   "portfolio_return_ready": false,
   "source_additions": {
     "hkd_per_usd": {
