@@ -2,7 +2,7 @@
 """Pilot collector for SEC quarterly Financial Statement Data Sets (FSDS).
 
 Downloads two pilot archives (first non-empty 2009Q2 and latest 2026Q3),
-prefers SEC and falls back to a verifiable DoltHub CSV mirror for 2026Q3,
+prefers SEC, uses a DoltHub CSV mirror for 2026Q3, and tries Wayback for 2009Q2,
 filters to issuers already present in the earnings-event ledger, and writes a
 compact, auditable as-filed extract. Raw ZIPs stay in the runner temp directory.
 This is not a historical index-membership universe and does not capture custom
@@ -18,6 +18,8 @@ import json
 import os
 import tempfile
 import urllib.request
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
