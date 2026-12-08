@@ -1,5 +1,10 @@
 name: Acquire public Shiller monthly total returns
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dividend-low-vol-shiller-acquire.yml'
+      - 'scripts/dividend_low_vol/acquire_shiller_monthly.py'
   workflow_dispatch:
   schedule:
     - cron: '30 2 5 * *'
