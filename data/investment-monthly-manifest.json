@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-08T07:21:16Z",
+  "generated_at": "2026-12-08T08:24:41Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -68,6 +68,11 @@
       "count": 0,
       "start": null,
       "end": null
+    },
+    "us_ief_7_10y_etf_total_return_cny_pct": {
+      "count": 247,
+      "start": "2006-01",
+      "end": "2026-07"
     },
     "efa_developed_markets_etf_total_return_cny_pct": {
       "count": 247,
@@ -448,6 +453,7 @@
     "USD/CNY uses the Federal Reserve G.5 monthly average EXCHUS series via the archived datasets/exchange-rates monthly panel.",
     "HKD/CNY conversion uses Federal Reserve G.5 monthly-average EXHKUS (HKD per USD) and USD/CNY: (1+rHKD)*(USD/CNY_t/USD/CNY_prev)*(HKDUSD_prev/HKDUSD_t)-1.",
     "CNY cash proxy uses official CSIndex H11025 money-market fund total-return index; base date 2005-12-30, publication date 2016-08-31; pre-publication history is backfilled.",
+    "US intermediate Treasury exposure has a 7-10y IEF ETF total-return proxy from Yahoo auto-adjusted data; it is investable and includes fund fee/tracking effects, but is not an official 7-10y Treasury index. Keep the official-index field blank until licensed/free auditable monthly levels are obtained.",
     "China government-bond investable proxy uses Yahoo auto-adjusted 511010.SS ETF close; CNY denominated, starts 2013; separate from official ChinaBond wealth index.",
     "USD asset CNY return=(1+rUSD)*(FX_t/FX_t-1)-1.",
     "Gold CNY monthly-average valuation=Gold USD monthly average*USD/CNY monthly average; it is an approximation.",
@@ -580,6 +586,17 @@
       "url": "https://finance.yahoo.com/quote/2800.HK/history/",
       "method": "月末adjusted close构造含分红再投资ETF回报，再按HKD/CNY换算",
       "caveat": "可投资ETF代理，不是恒生官方HSIDV总股息累计指数；包含基金费用、跟踪误差及Yahoo数据源风险。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     },
     {
       "series": [
@@ -916,7 +933,11 @@
     {
       "field": "us_treasury_7_10y_total_return_pct",
       "status": "missing",
-      "reason": "Safe Rate 7-10年美国国债总回报公开数据存在，但本矩阵尚未获得月度指数水平CSV"
+      "reason": "Official 7-10y Treasury index monthly history is not yet available in this matrix; an IEF 7-10y investable ETF total-return proxy is separately available and must not be relabeled as the official index.",
+      "proxy_field": "us_ief_7_10y_etf_total_return_cny_pct",
+      "proxy_count": 247,
+      "proxy_start": "2006-01",
+      "proxy_end": "2026-07"
     },
     {
       "field": "portfolio_return_cny_pct",
@@ -974,12 +995,6 @@
       "coverage_start": "1981-01",
       "coverage_end": "2026-11",
       "source": "datasets/exchange-rates monthly.csv; China, CNY per USD; Fed G.5 monthly average"
-    },
-    "csindex_h11025_cash": {
-      "months": 248,
-      "coverage_start": "2005-12",
-      "coverage_end": "2026-12",
-      "source": "CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"
     },
     "yahoo_511010_china_treasury_etf": {
       "ticker": "511010.SS",
@@ -1091,7 +1106,9 @@
       "role": "independent_cross_check_not_primary_series"
     }
   },
-  "refresh_errors": {},
+  "refresh_errors": {
+    "csindex_h11025_cash": "TimeoutError: The read operation timed out"
+  },
   "portfolio_return_ready": false,
   "source_additions": {
     "hkd_per_usd": {
