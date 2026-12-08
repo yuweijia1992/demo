@@ -12,11 +12,14 @@
       "access": "Public API; no API key",
       "license_or_rights": "Public government filings; verify SEC fair-access and document-specific use conditions",
       "frequency": "Updated through filing ingestion; bulk nightly",
-      "status": "BLOCKED_HTTP_403",
+      "status": "BLOCKED_ACCESS_DENIED_CONTACT_SEC",
       "limits": [
-        "First bulk run across the 808 CIK event universe has not yet completed.",
+        "First bulk run across 808 CIKs returned HTTP 403 for every issuer; zero facts imported.",
+        "SEC FAQ says an Access Denied response should be reported to webmaster@sec.gov with screenshot/error text and the originating IP; the CI runner's egress IP must be included if requesting investigation.",
+        "SEC sample declared User-Agent includes a responsible administrator contact email. A real project-domain contact may be required; do not invent or substitute a personal email.",
+        "Rate limit is 10 requests/second; collector already applies a global throttle.",
         "Standard taxonomy only; company-specific custom tags and all contexts/dimensions may be absent.",
-        "Filed date is date-only availability; release intraday time is not inferred.",
+        "SEC filed date is date-only in Company Facts; the Submissions filing acceptance time can be more precise but is not necessarily first public availability.",
         "This issuer universe is not a historical index membership universe."
       ],
       "method": "Curated US-GAAP standard facts joined to earnings announcement ledger by CIK+accession. SEC filed date remains conservative date-only availability.",
@@ -329,6 +332,66 @@
       "limits": [
         "Only partial current top-10 weights are shown, not full point-in-time index member/weight histories.",
         "Do not use fact sheet snapshot as a full constituents time series."
+      ]
+    },
+    {
+      "id": "sp500_membership_fja_mit",
+      "market": "US",
+      "dataset": "S&P 500 historical constituent membership intervals",
+      "provider": "Farrell J. Aultman / fja05680/sp500",
+      "url": "https://raw.githubusercontent.com/fja05680/sp500/master/sp500_ticker_start_end.csv",
+      "source_repository": "https://github.com/fja05680/sp500",
+      "repository_license": "MIT",
+      "data_rights": "Source file carries MIT license; preserve copyright/license notice. Underlying historical membership facts are attributed to the source compiler.",
+      "frequency": "Membership intervals (one row per ticker spell)",
+      "status": "IMPORTED_RESEARCH_CANDIDATE_QA_PASS_WEIGHTS_MISSING",
+      "coverage_verified": {
+        "rows": 1262,
+        "first_start": "1996-01-02",
+        "last_start": "2026-08-18",
+        "unique_ticker_start_keys": 1262,
+        "active_rows": 503,
+        "duplicate_keys": 0,
+        "invalid_intervals": 0
+      },
+      "schema": "ticker,start_date,end_date; end_date is retained exactly as source and requires semantic validation before converting to effective membership dates",
+      "limitations": [
+        "No historical index weights or float factors.",
+        "Not official S&P licensed constituent data; independently validate transitions against S&P announcements.",
+        "Ticker history may require corporate-action/security-identity mapping.",
+        "Do not calculate cap-weighted historical index fundamentals from membership alone."
+      ]
+    },
+    {
+      "id": "nasdaq100_membership_wikipedia",
+      "market": "US",
+      "dataset": "Nasdaq-100 point-in-time constituent membership snapshots",
+      "provider": "thuningxu/sp500nq100; reconstructed from Wikipedia structured component-change tables",
+      "url": "https://raw.githubusercontent.com/thuningxu/sp500nq100/main/nasdaq100_components_history.csv",
+      "source_repository": "https://github.com/thuningxu/sp500nq100",
+      "upstream_sources": [
+        "https://en.wikipedia.org/wiki/Nasdaq-100",
+        "https://en.wikipedia.org/wiki/List_of_Nasdaq-100_companies"
+      ],
+      "license_or_rights": "Derived from Wikipedia content; attribution and CC BY-SA 4.0 share-alike obligations apply to adaptations. The repository itself has no explicit LICENSE file verified.",
+      "frequency": "Change-date snapshots; latest state carries forward until next change",
+      "status": "IMPORTED_RESEARCH_CANDIDATE_PARTIAL_QA_PASS",
+      "coverage_verified": {
+        "snapshots": 112,
+        "first_date": "2007-02-01",
+        "last_date": "2026-05-18",
+        "members_min": 100,
+        "members_max": 108,
+        "mean_members": 103,
+        "strictly_increasing_dates": true,
+        "duplicate_symbols": 0
+      },
+      "schema": "date,tickers; each row is a complete membership state effective on date; use latest date <= query date",
+      "limitations": [
+        "Not official Nasdaq data; reconstructed from Wikipedia change tables.",
+        "README flags two missing removals in pre-2017 history (ENDP and CMCSK) and several ticker/security identity caveats.",
+        "No historical weights or float factors.",
+        "Membership counts above 100 can reflect multiple share classes and should not be forcibly normalized."
       ]
     }
   ]
