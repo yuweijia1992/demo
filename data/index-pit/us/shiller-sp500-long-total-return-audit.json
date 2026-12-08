@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-08T08:03:43+00:00",
+  "status": "PASS_DERIVATION_QA",
+  "source_file": "data/index-pit/us/shiller-sp500-monthly.csv",
+  "source_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+  "output_file": "data/index-pit/us/shiller-sp500-long-total-return.csv",
+  "output_sha256": "fb3739d56d9bbbd52567a8beeb8f6ae6d0320f360348006772af64e88a0843d4",
+  "rows": 1872,
+  "valid_monthly_returns": 1868,
+  "months_missing_dividend": 3,
+  "cumulative_index_valid_through": "2026-12",
+  "coverage_start": "1871-01",
+  "coverage_end": "2026-12",
+  "duplicate_months": 0,
+  "missing_calendar_months": 0,
+  "formula": {
+    "nominal_monthly_gross_return": "(P_t + D_t/12) / P_(t-1)",
+    "real_monthly_gross_return": "nominal_monthly_gross_return / (CPI_t/CPI_(t-1))",
+    "index": "previous index level multiplied by monthly gross return; base 100 at first month"
+  },
+  "interpretation": "Shiller-based reconstructed long-run US equity total-return proxy; not the official S&P 500 Total Return index and not directly investable.",
+  "limitations": [
+    "Uses monthly average prices and an annualized dividend series; D/12 is an approximation to monthly cash dividends.",
+    "No tax, transaction cost, withholding or fund fee adjustment.",
+    "Months without an observed dividend retain blank returns; no dividend forward-fill or zero imputation is performed. Cumulative indices stop after the first such gap.",
+    "Shiller source is a historical index-level compilation, not a constituent-level point-in-time database.",
+    "Dividend/earnings public-release timestamps are unavailable; this file is for realized return measurement, not by itself a PIT predictor panel.",
+    "Pre-1957 observations represent predecessor US market history, not the modern S&P 500.",
+    "Real returns use the source CPI series as currently revised; historical vintage CPI is not reconstructed."
+  ]
+}

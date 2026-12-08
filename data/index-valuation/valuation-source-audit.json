@@ -1,11 +1,11 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-08T07:22:14+00:00",
+  "generated_at": "2026-12-08T08:03:42+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
     "assets_metrics": 18,
-    "observations": 3273,
+    "observations": 3274,
     "start": "2001-04",
     "end": "2026-11"
   },
@@ -101,12 +101,12 @@
       "raw_file_sha256": "b3eaf5ab451aa68b83e8770bb502f8d91e59d9b8189d085071952beeae82af52"
     },
     "Gold (CNY)|CNY_per_troy_ounce": {
-      "date": "2026-10",
-      "value": "27439.462",
+      "date": "2026-11",
+      "value": "25479.5743",
       "5Y_n": "60",
-      "5Y_percentile": "79.1667",
+      "5Y_percentile": "75.8333",
       "10Y_n": "120",
-      "10Y_percentile": "62.0833",
+      "10Y_percentile": "61.25",
       "source": "World Bank Pink Sheet gold monthly average × monthly USD/CNY",
       "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
       "raw_file_sha256": ""
@@ -249,7 +249,7 @@
     "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-08T07:20:12+00:00",
+    "generated_at": "2026-12-08T08:01:35+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
@@ -409,13 +409,13 @@
         },
         "PB": {
           "status": "ERROR",
-          "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+          "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
         }
       }
     },
     "errors": {
       "HSI_PE_TTM": "Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "HSI_PB": "Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      "HSI_PB": "Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
   },

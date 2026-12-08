@@ -1,13 +1,13 @@
 Point-in-Time Research SHA256 manifest
-Generated: 2026-12-08T07:22:15+00:00
+Generated: 2026-12-08T08:03:43+00:00
 Hashes below cover exact bytes stored in this repository (compressed files are hashed in compressed form).
 
 730800ad96ba4941b58c521cf0fd44f86bbc4a664d81c767065820926e9a7940  data/index-pit/ALTERNATIVE-RESEARCH-DESIGN.md
 8c5f259ba23496f528ad996ba8bb4f21d128370279859d0f309c28e476e8086d  data/index-pit/README.md
 98266e65721c1dcee3939dee16559b66824c1dcf8f9ccfd26979d7e5f8084355  data/index-pit/hk/HSI-TRI-DATA-AVAILABILITY.md
-5750b5f1c8b877b8bb739fab70a7238157d2f9b4d938ec93d627e9826e6b04c9  data/index-pit/hk/hsi-monthly-roundup-audit.json
+6c1f2b18747a24b2f484af3f3553a399d430eede955a6a66aa56bf229168e641  data/index-pit/hk/hsi-monthly-roundup-audit.json
 f09023e4455477be9c8cbf757e9b0f687296d171fa782a7f04633f06e64c6bb0  data/index-pit/hk/hsi-monthly-roundup-values.csv
-9102e5bd620fee351be2b88b10d9b56b51c2167b134e5f0daa47abb3e8837e6d  data/index-pit/ndx/forward-pe-audit.json
+bb87cd84131733921594f28d970a6d7315d3a28585aa81d54911f91893add9ce  data/index-pit/ndx/forward-pe-audit.json
 3468c7d4a91f3aa5744fe2753c7b400b41ded64dc77141197f10a359598648ff  data/index-pit/ndx/forward-pe-monthly.csv
 97630037a107fc49e0b696f7c44bc4e9ca68a99cb17e436f223a1783037e35f2  data/index-pit/ndx/forward-pe-weekly-source.json.gz
 cce2734206f9a7b17118644329c0e8049d5d901c96ca3dee35eaabea68238c99  data/index-pit/one-shot-acceptance-2026-12-08.md
@@ -19,13 +19,15 @@ e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7  data/index-pit
 ba997312c656d023b3823c8a133765a65d6ea4b5c21df83239ce7308be52272f  data/index-pit/source-registry.json
 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  data/index-pit/us/companyfacts-source-metadata.json
 06cc7dbe5677fce554c28fa6d6152c3da39523462b2ee792af45d9db4aa26e5e  data/index-pit/us/earnings-announcements.csv.gz
-d2eb0803dac5c89a877c9c797b08755a51d4168e939aabe8c1d6b8db7f33672b  data/index-pit/us/earnings-events-audit.json
-a074b0312b85d71f3384d306674cefb63ed5fc709d80bfbab20c1fd24614bc36  data/index-pit/us/financial-facts-pit-audit.json
+10bdd0958efe8e8d243b0bcdfdbe5579420ed1efe9ccdd6352a852d4b967e8d8  data/index-pit/us/earnings-events-audit.json
+5432fe6dae6eeabd3fd271034ac2c4e6dd716d89084ebcad30e1b33f1b84f545  data/index-pit/us/financial-facts-pit-audit.json
 c2f9e35d679779d5f99a7e217cc0605989254af0859a65ca93fc029e90acb5bc  data/index-pit/us/financial-facts-pit.csv.gz
 c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8  data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv
 5270b24759477ed54fb098de34fb41ecfe7fa06dedae0ab45d68d34e1af98447  data/index-pit/us/raw/quant500_earnings_announcements.csv.gz
-8d5fde1a83c3b8d13154d8a12b757cfb188286f38cf08b3a348f62aedafe016b  data/index-pit/us/sec-fsds-pilot-audit.json
+7ba1207da647464f05d17ecadef8a29583db5551685a7a57293ff4e72abcc079  data/index-pit/us/sec-fsds-pilot-audit.json
 31f703e1aefc76cfe4a701ee31f44270a2cc81c9cfa3929a05218f10cdcf5523  data/index-pit/us/sec-fsds-pilot.csv.gz
-57d6736716d4eb4d343d3564813b3c187c896c2ead5304e53b1a6c8bb3432b34  data/index-pit/us/shiller-sp500-monthly-audit.json
+6b365d2f3a6976f429fda33bad2c4857bb95b3b716dd26c59a5377128b9e33b6  data/index-pit/us/shiller-sp500-long-total-return-audit.json
+fb3739d56d9bbbd52567a8beeb8f6ae6d0320f360348006772af64e88a0843d4  data/index-pit/us/shiller-sp500-long-total-return.csv
+65408df9bcd5b1ae46a343595b2020d5e957ca70d58cd63d170ba7df04479685  data/index-pit/us/shiller-sp500-monthly-audit.json
 fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d  data/index-pit/us/shiller-sp500-monthly.csv
 b2f4fe2f2e4dce8eaf0eb4fbd3946a32a20c1ddfe69687dfca3b6b59a0b71f9f  data/index-pit/us/sp500-membership-intervals-fja.csv
