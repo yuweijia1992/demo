@@ -18,6 +18,7 @@ on:
       - "data/index-valuation/public-valuation-snapshots.csv"
       - ".github/workflows/build-index-valuations.yml"
       - "data/investment-monthly.csv"
+      - "data/index-pit/**"
 permissions:
   contents: write
 concurrency:
