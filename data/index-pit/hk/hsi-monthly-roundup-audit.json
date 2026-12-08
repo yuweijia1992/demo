@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:20:28+00:00",
+  "generated_at": "2026-12-08T05:27:07+00:00",
   "source": "Hang Seng Indexes Monthly Roundup official PDF",
   "source_page": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
   "status": "PARTIAL_GAPS",
@@ -8784,6 +8784,68 @@
       "status": "OK",
       "parse_note": null
     },
+    "2025-04": {
+      "status": "NO_REPORT_FOUND",
+      "report_month": "2025-04",
+      "errors": [
+        {
+          "date": "20250401",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20250402",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20250403",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20250404",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20250405",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        }
+      ]
+    },
+    "2021-01": {
+      "status": "NO_REPORT_FOUND",
+      "report_month": "2021-01",
+      "errors": [
+        {
+          "date": "20210101",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20210102",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20210103",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20210104",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        },
+        {
+          "date": "20210105",
+          "reason": "response is not PDF",
+          "bytes": 6843
+        }
+      ]
+    },
     "2024-11": {
       "status": "NO_REPORT_FOUND",
       "report_month": "2024-11",
@@ -8872,68 +8934,6 @@
         },
         {
           "date": "20240805",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        }
-      ]
-    },
-    "2021-01": {
-      "status": "NO_REPORT_FOUND",
-      "report_month": "2021-01",
-      "errors": [
-        {
-          "date": "20210101",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20210102",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20210103",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20210104",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20210105",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        }
-      ]
-    },
-    "2025-04": {
-      "status": "NO_REPORT_FOUND",
-      "report_month": "2025-04",
-      "errors": [
-        {
-          "date": "20250401",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250402",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250403",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250404",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250405",
           "reason": "response is not PDF",
           "bytes": 6843
         }

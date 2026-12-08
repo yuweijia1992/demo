@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-08T05:27:08.327846+00:00",
+  "status": "PASS_SOURCE_AND_SCHEMA_QA",
+  "primary_compilation": "Robert J. Shiller, Yale University, US Stock Markets 1871-Present",
+  "transport_mirror": "datasets/s-and-p-500 GitHub repository",
+  "source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv",
+  "source_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+  "stored_file": "data/index-pit/us/shiller-sp500-monthly.csv",
+  "stored_sha256": "fbc16004c823bea62372940ca733ead0a84a1f24d8a55862ef059f63551ecf1d",
+  "rows": 1872,
+  "first_month": "1871-01-01",
+  "last_month": "2026-12-01",
+  "duplicate_months": 0,
+  "monthly_date_rule": "All observations are dated on the first calendar day of each month.",
+  "columns": [
+    "Date",
+    "SP500",
+    "Dividend",
+    "Earnings",
+    "Consumer Price Index",
+    "Long Interest Rate",
+    "Real Price",
+    "Real Dividend",
+    "Real Earnings",
+    "PE10"
+  ],
+  "methodology_caveats": [
+    "This is an index-level historical compilation, not constituent-level point-in-time financial data.",
+    "Monthly earnings and dividends are interpolated from quarterly S&P four-quarter totals since 1926; earlier values are reconstructed from historical sources.",
+    "The modern S&P 500 began in 1957; earlier observations are predecessor US market index history and must be flagged in analysis.",
+    "Shiller's real series are rebased at each update and may change when the source workbook is refreshed.",
+    "No exact historical public-release timestamp is supplied for earnings. For PIT tests, apply a conservative explicit reporting lag and sensitivity analysis; never assume the month-start date is the publication date.",
+    "The source mirror may update; preserve each downloaded source hash in the audit."
+  ],
+  "point_in_time_policy": {
+    "earnings_and_dividend_availability": "NOT_PROVIDED_BY_SOURCE",
+    "default_conservative_lag_months_for_initial_sensitivity": 4,
+    "lag_is_assumption_not_observed_release_timestamp": true
+  }
+}
