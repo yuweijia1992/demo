@@ -90,6 +90,7 @@ require("china_bond_wealth_return_cny_pct" in headers,"ChinaBond wealth field mi
 
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
+ast.parse((ROOT/"scripts/build_real_return_tests.py").read_text(encoding="utf-8"))
 node_check((ROOT/"assets/investment-data-core.js").read_text(encoding="utf-8"),"investment-data-core.js")
 
 pages=[
@@ -113,6 +114,8 @@ for i,match in enumerate(re.finditer(r"<script\\b([^>]*)>(.*?)</script\\s*>",dec
     if re.search(r"\\bsrc\\s*=",attrs,re.I) or not body.strip(): continue
     node_check(body,f"investment-decision-engine.html inline script #{i}")
 
+backtest_page=(ROOT/"articles/historical-backtest.html").read_text(encoding="utf-8")
+require("investment-real-return-tests.json" in backtest_page and "realReturnRows" in backtest_page,"historical backtest page must display the real RMB return report")
 home=(ROOT/"articles/investment-lab.html").read_text(encoding="utf-8")
 require("financial-independence-simulator.html" in home,"homepage does not link to the 50-year simulator")
 risk=(ROOT/"articles/risk-monitor.html").read_text(encoding="utf-8")
@@ -124,5 +127,5 @@ print(json.dumps({
     "monthly_start":dates[0],"monthly_end":dates[-1],
     "china_cpi_index_months":cpi_index_n,"china_cpi_mom_months":cpi_mom_n,"china_cpi_yoy_months":cpi_yoy_n,
     "csi300_full_month_return_observations":sum(bool(r.get("csi300_price_return_pct")) for r in rows),
-    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","Python syntax","shared JS syntax","inline JS syntax","module wiring"]
+    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","Python syntax including real-return engine","shared JS syntax","inline JS syntax","module wiring"]
 },ensure_ascii=False,indent=2))
