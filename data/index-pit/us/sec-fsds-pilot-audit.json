@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:33:03+00:00",
+  "generated_at": "2026-12-08T08:42:26+00:00",
   "source": "US SEC DERA Financial Statement Data Sets (quarterly ZIP; as-filed primary-statement numeric facts)",
   "source_landing_page": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
   "status": "PARTIAL",
@@ -31,8 +31,8 @@
   "archives_passed": 1,
   "archives_expected": 2,
   "rows": 90830,
-  "unique_fact_keys": 11937,
-  "duplicate_fact_keys": 78893,
+  "unique_fact_keys": 90830,
+  "duplicate_fact_keys": 0,
   "metrics": {
     "Assets": 4541,
     "Cash": 1914,
@@ -50,12 +50,12 @@
     "ShortTermBorrowings": 659
   },
   "output_file": "data/index-pit/us/sec-fsds-pilot.csv.gz",
-  "output_sha256": "b620a8103d79eafc2d090ed679ddb45d4b2b7d5d7dd3b0245b16b527f9a17b56",
+  "output_sha256": "16f1e9fa9c6f65e4d5544fbf5941984ef1db6f717a79e7a64b3b1400a0486245",
   "limitations": [
     "Pilot uses only 2009Q2 and 2026Q3 archives; it is not a complete quarterly history.",
     "2009Q1 is intentionally excluded because SEC documentation says it contains headers only and no filing rows.",
     "When SEC direct download is blocked, the 2026Q3 archive may be sourced from the DoltHub mirror; mirror provenance is explicitly recorded and is not labeled as a direct SEC download.",
-    "Only selected standard US-GAAP tags are extracted; custom tags, all contexts and full dimensional detail are not modeled.",
+    "Only selected standard US-GAAP tags are extracted; custom tags and all presentation contexts are not modeled. Fact date (ddate), taxonomy version, duration, co-registrant and segments are preserved in the extract and duplicate key.",
     "The archive's filed date is date-only. It is not an exact public-release timestamp.",
     "The archive is as-filed, but this pilot does not yet resolve later amendments, comparative periods, or first-publication availability at the fact level.",
     "The issuer universe is the 8-K event-ledger CIK set, not historical S&P 500 membership.",
