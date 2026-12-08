@@ -143,7 +143,15 @@ def main():
         raise RuntimeError("Monthly matrix or manifest missing")
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     with MATRIX.open("r", encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        rows = list(reader)
+    if len(rows) != manifest.get("row_count"):
+        raise RuntimeError("Monthly matrix row count does not match manifest; refusing to build stale real-return report")
+    for field in ("china_cpi_index_2015_100","china_cpi_mom_pct","china_cpi_yoy_pct"):
+        actual = sum(1 for row in rows if number(row.get(field)) is not None)
+        expected = manifest.get("coverage",{}).get(field,{}).get("count")
+        if actual != expected:
+            raise RuntimeError(f"Monthly matrix/manifest coverage mismatch for {field}: csv={actual}, manifest={expected}")
     monthly_output, report_assets = [], []
     for field, name, kind, caveat in ASSETS:
         raw = []
@@ -227,6 +235,8 @@ def main():
         "status": "PASS_ASSET_LEVEL_ONLY" if any(a.get("status") == "PASS_ASSET_SAMPLE" for a in report_assets) else "BLOCKED",
         "matrix_file": "data/investment-monthly.csv",
         "matrix_generated_at": manifest.get("generated_at"),
+        "matrix_sha256": sha256(MATRIX),
+        "manifest_sha256": sha256(MANIFEST),
         "cpi_coverage": manifest.get("coverage", {}).get("china_cpi_mom_pct", {}),
         "real_return_monthly_file": "data/investment-real-return-monthly.csv",
         "real_return_monthly_sha256": sha256(MONTHLY_OUT),
