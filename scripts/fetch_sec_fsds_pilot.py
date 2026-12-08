@@ -33,8 +33,8 @@ USER_AGENT = (
     "InvestmentLabResearch/1.2 (+https://github.com/yuweijia1992/demo; public research dataset)"
 )
 ARCHIVES = [
-    {"period": "2009Q1", "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip"},
-    {"period": "2026Q3", "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip"},
+    {"period": "2009Q2", "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip"},
+    {"period": "2026Q3", "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip", "mirror_url": "https://www.dolthub.com/csv/timsehn/sec-fsds-2026q3/main"},
 ]
 # Standard face-statement tags only; exact source tags are retained in output.
 TAG_TO_METRIC = {
@@ -116,8 +116,18 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="sec-fsds-pilot-") as tmp:
         for item in ARCHIVES:
             archive_path = Path(tmp) / f"{item['period']}.zip"
+            source_url = item["url"]
+            source_type = "SEC_OFFICIAL"
             try:
-                digest, size = download(item["url"], archive_path)
+                try:
+                    digest, size = download(item["url"], archive_path)
+                except Exception:
+                    mirror_url = item.get("mirror_url")
+                    if not mirror_url:
+                        raise
+                    source_url = mirror_url
+                    source_type = "DOLTHUB_MIRROR"
+                    digest, size = download(mirror_url, archive_path)
                 with zipfile.ZipFile(archive_path) as zf:
                     sub = read_table(zf, "sub.txt")
                     selected = {}
@@ -161,12 +171,13 @@ def main() -> None:
                                 "co_registrant": str(nrow.get("coreg", "")).strip(),
                                 "value": str(nrow.get("value", "")).strip(),
                                 "segments_present": str(nrow.get("segments", "")).strip(),
-                                "source_url": item["url"],
+                                "source_url": source_url,
                                 "source_archive_sha256": digest,
                             })
                             extracted += 1
                 archive_audits.append({
-                    "period": item["period"], "url": item["url"],
+                    "period": item["period"], "url": source_url,
+                    "official_url": item["url"], "source_type": source_type,
                     "archive_sha256": digest, "archive_bytes": size,
                     "sub_rows_total": len(sub), "matched_filings": len(selected),
                     "selected_standard_tag_rows": extracted,
@@ -175,7 +186,8 @@ def main() -> None:
             except Exception as exc:
                 errors.append({"period": item["period"], "url": item["url"], "error": f"{type(exc).__name__}: {exc}"})
                 archive_audits.append({
-                    "period": item["period"], "url": item["url"],
+                    "period": item["period"], "url": source_url,
+                    "official_url": item["url"], "source_type": source_type,
                     "status": "FAIL", "error": f"{type(exc).__name__}: {exc}",
                 })
 
@@ -205,7 +217,9 @@ def main() -> None:
         "output_file": "data/index-pit/us/sec-fsds-pilot.csv.gz",
         "output_sha256": hashlib.sha256(compressed).hexdigest(),
         "limitations": [
-            "Pilot uses only 2009Q1 and 2026Q3 archives; it is not a complete quarterly history.",
+            "Pilot uses only 2009Q2 and 2026Q3 archives; it is not a complete quarterly history.",
+            "2009Q1 is intentionally excluded because SEC documentation says it contains headers only and no filing rows.",
+            "When SEC direct download is blocked, the 2026Q3 archive may be sourced from the DoltHub mirror; mirror provenance is explicitly recorded and is not labeled as a direct SEC download.",
             "Only selected standard US-GAAP tags are extracted; custom tags, all contexts and full dimensional detail are not modeled.",
             "The archive's filed date is date-only. It is not an exact public-release timestamp.",
             "The archive is as-filed, but this pilot does not yet resolve later amendments, comparative periods, or first-publication availability at the fact level.",
