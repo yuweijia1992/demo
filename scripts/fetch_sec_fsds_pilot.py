@@ -100,12 +100,14 @@ def download(url: str, dest: Path) -> tuple[str, int]:
     return h.hexdigest(), size
 
 def read_table(zf: zipfile.ZipFile, suffix: str) -> list[dict[str, str]]:
-    name = next((n for n in zf.namelist() if n.lower().endswith(suffix.lower())), None)
+    stem = suffix.lower().removesuffix(".txt").removesuffix(".csv")
+    name = next((n for n in zf.namelist() if Path(n).name.lower() in (stem + ".txt", stem + ".csv")), None)
     if not name:
-        raise RuntimeError(f"Archive is missing {suffix}: {zf.namelist()}")
+        raise RuntimeError(f"Archive is missing {stem}.txt/.csv: {zf.namelist()}")
+    delimiter = "\t" if name.lower().endswith(".txt") else ","
     with zf.open(name) as raw:
         text = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")
-        return list(csv.DictReader(text, delimiter="\t"))
+        return list(csv.DictReader(text, delimiter=delimiter))
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -139,12 +141,13 @@ def main() -> None:
                                 selected[adsh] = row
                     if not selected:
                         raise RuntimeError("No SUB filings matched the 808-issuer event-ledger universe")
-                    num_name = next((n for n in zf.namelist() if n.lower().endswith("num.txt")), None)
+                    num_name = next((n for n in zf.namelist() if Path(n).name.lower() in ("num.txt", "num.csv")), None)
                     if not num_name:
-                        raise RuntimeError("Archive is missing num.txt")
+                        raise RuntimeError("Archive is missing num.txt/num.csv")
+                    num_delimiter = "\t" if num_name.lower().endswith(".txt") else ","
                     extracted = 0
                     with zf.open(num_name) as raw:
-                        reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""), delimiter="\t")
+                        reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", newline=""), delimiter=num_delimiter)
                         for nrow in reader:
                             adsh = str(nrow.get("adsh", "")).strip()
                             subrow = selected.get(adsh)
