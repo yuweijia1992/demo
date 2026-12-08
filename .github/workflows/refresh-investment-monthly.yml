@@ -34,5 +34,6 @@ jobs:
             echo "No monthly data changes."
           else
             git commit -m "Refresh Investment Lab monthly market data"
+            git pull --rebase -X theirs origin main
             git push
           fi
