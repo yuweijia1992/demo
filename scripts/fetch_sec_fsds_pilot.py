@@ -57,7 +57,7 @@ TAG_TO_METRIC = {
 }
 FIELDS = [
     "archive_period", "cik", "company_name_as_published", "sic",
-    "accession_id", "form_type", "filing_date", "report_period_end",
+    "accession_id", "form_type", "filing_date", "report_period_end", "fact_date",
     "fiscal_year", "fiscal_period", "tag", "version", "metric",
     "unit", "duration_quarters", "co_registrant", "value",
     "segments_present", "source_url", "source_archive_sha256",
@@ -167,6 +167,7 @@ def main() -> None:
                                 "form_type": str(subrow.get("form", "")).strip(),
                                 "filing_date": str(subrow.get("filed", "")).strip(),
                                 "report_period_end": str(subrow.get("period", "")).strip(),
+                                "fact_date": str(nrow.get("ddate", "")).strip(),
                                 "fiscal_year": str(subrow.get("fy", "")).strip(),
                                 "fiscal_period": str(subrow.get("fp", "")).strip(),
                                 "tag": tag,
@@ -198,7 +199,7 @@ def main() -> None:
                     "status": "FAIL", "error": f"{type(exc).__name__}: {exc}",
                 })
 
-    all_rows.sort(key=lambda r: (r["cik"], r["filing_date"], r["accession_id"], r["tag"], r["unit"], r["duration_quarters"]))
+    all_rows.sort(key=lambda r: (r["cik"], r["filing_date"], r["accession_id"], r["fact_date"], r["tag"], r["version"], r["unit"], r["duration_quarters"], r["segments_present"]))
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=FIELDS)
     writer.writeheader()
@@ -206,7 +207,7 @@ def main() -> None:
     raw_csv = output.getvalue().encode("utf-8")
     compressed = gzip.compress(raw_csv, compresslevel=9, mtime=0)
     CSV_OUT.write_bytes(compressed)
-    unique_keys = {(r["cik"], r["accession_id"], r["tag"], r["unit"], r["duration_quarters"], r["co_registrant"]) for r in all_rows}
+    unique_keys = {(r["cik"], r["accession_id"], r["fact_date"], r["tag"], r["version"], r["unit"], r["duration_quarters"], r["co_registrant"], r["segments_present"]) for r in all_rows}
     audit = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "US SEC DERA Financial Statement Data Sets (quarterly ZIP; as-filed primary-statement numeric facts)",
@@ -227,7 +228,7 @@ def main() -> None:
             "Pilot uses only 2009Q2 and 2026Q3 archives; it is not a complete quarterly history.",
             "2009Q1 is intentionally excluded because SEC documentation says it contains headers only and no filing rows.",
             "When SEC direct download is blocked, the 2026Q3 archive may be sourced from the DoltHub mirror; mirror provenance is explicitly recorded and is not labeled as a direct SEC download.",
-            "Only selected standard US-GAAP tags are extracted; custom tags, all contexts and full dimensional detail are not modeled.",
+            "Only selected standard US-GAAP tags are extracted; custom tags and all presentation contexts are not modeled. Fact date (ddate), taxonomy version, duration, co-registrant and segments are preserved in the extract and duplicate key.",
             "The archive's filed date is date-only. It is not an exact public-release timestamp.",
             "The archive is as-filed, but this pilot does not yet resolve later amendments, comparative periods, or first-publication availability at the fact level.",
             "The issuer universe is the 8-K event-ledger CIK set, not historical S&P 500 membership.",
