@@ -1,0 +1,29 @@
+name: Acquire CSI total-return candidates and SAFE USD-CNY history
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dividend-low-vol-csi-fx-acquire.yml'
+      - 'scripts/dividend_low_vol/acquire_csi_fx.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workbook parser
+        run: pip install pandas openpyxl
+      - name: Acquire official CSI index candidates and SAFE FX workbook
+        run: python scripts/dividend_low_vol/acquire_csi_fx.py
+      - name: Commit source files and diagnostics
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/research/dividend-low-vol/raw data/research/dividend-low-vol/reports
+          git diff --cached --quiet || git commit -m "Acquire CSI total-return candidates and SAFE FX history"
+          git push
