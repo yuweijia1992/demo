@@ -1,0 +1,1872 @@
+{
+  "generated_at": "2026-12-08T08:31:29Z",
+  "status": "PASS_ASSET_LEVEL_ONLY",
+  "matrix_file": "data/investment-monthly.csv",
+  "matrix_generated_at": "2026-12-08T08:31:29Z",
+  "cpi_coverage": {
+    "count": 249,
+    "start": "2006-01",
+    "end": "2026-09"
+  },
+  "real_return_monthly_file": "data/investment-real-return-monthly.csv",
+  "real_return_monthly_sha256": "f3af657ca09fd7554c0fb9f1f8f58b73f474d742543ad35144dca7ea34653d58",
+  "bootstrap_paths_per_case": 3000,
+  "block_lengths_months": [
+    12,
+    24,
+    36
+  ],
+  "horizons_months": [
+    36,
+    60,
+    120
+  ],
+  "assets": [
+    {
+      "field": "csi300_total_return_pct",
+      "name": "CSI 300 total return",
+      "type": "index_total_return",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Third-party monthly copy of CSI 300 total-return index; source and methodology are documented in the monthly manifest.",
+      "observations": 248,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-08",
+      "segments_found": 1,
+      "full_sample_total_real_return": 3.8865661387589316,
+      "full_sample_annualized_real_return": 0.07978898437855753,
+      "full_sample_max_drawdown": -0.7161560748010931,
+      "full_sample_annualized_volatility": 0.2710473298093807,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 213,
+          "overlapping_windows": true,
+          "total_return_median": 0.12532243444810387,
+          "total_return_p05": -0.3554858546295502,
+          "total_return_p95": 0.8755884311810458,
+          "probability_negative_total_return": 0.37089201877934275,
+          "annualized_return_median": 0.04014126361698933,
+          "annualized_return_p05": -0.1362061624320975,
+          "annualized_return_p95": 0.23323130680469734,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.04415598839086743,
+              "annualized_return_p05": -0.21353274306959386,
+              "annualized_return_p95": 0.55421120157643,
+              "total_return_median": 0.13840341862596905,
+              "probability_negative_total_return": 0.394
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.025183691651947115,
+              "annualized_return_p05": -0.17218095700623243,
+              "annualized_return_p95": 0.4525211893272966,
+              "total_return_median": 0.07746970390309871,
+              "probability_negative_total_return": 0.4246666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.04012713033269111,
+              "annualized_return_p05": -0.13530024576895372,
+              "annualized_return_p95": 0.22544397988377085,
+              "total_return_median": 0.12527656293138967,
+              "probability_negative_total_return": 0.37433333333333335
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 189,
+          "overlapping_windows": true,
+          "total_return_median": 0.11644027061642981,
+          "total_return_p05": -0.4112624993535814,
+          "total_return_p95": 0.8614668703026536,
+          "probability_negative_total_return": 0.2962962962962963,
+          "annualized_return_median": 0.022273490055645162,
+          "annualized_return_p05": -0.10053491947720698,
+          "annualized_return_p95": 0.1323184512055337,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.059653052432015685,
+              "annualized_return_p05": -0.16866208597309876,
+              "annualized_return_p95": 0.4218917485631324,
+              "total_return_median": 0.3360372097170725,
+              "probability_negative_total_return": 0.3413333333333333
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.03159107098848679,
+              "annualized_return_p05": -0.1327083753070871,
+              "annualized_return_p95": 0.3099750114674387,
+              "total_return_median": 0.16825560304561238,
+              "probability_negative_total_return": 0.39366666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.022567714834506702,
+              "annualized_return_p05": -0.11344134953565894,
+              "annualized_return_p95": 0.20494600097735108,
+              "total_return_median": 0.11804783266507046,
+              "probability_negative_total_return": 0.39966666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 129,
+          "overlapping_windows": true,
+          "total_return_median": 0.5641313867783169,
+          "total_return_p05": -0.1891800788714651,
+          "total_return_p95": 1.1561826674450837,
+          "probability_negative_total_return": 0.13178294573643412,
+          "annualized_return_median": 0.04574867525357962,
+          "annualized_return_p05": -0.020765391522775588,
+          "annualized_return_p95": 0.0798613592335975,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.06557670477554989,
+              "annualized_return_p05": -0.11707059393889804,
+              "annualized_return_p95": 0.3019769575554015,
+              "total_return_median": 0.8873270995977237,
+              "probability_negative_total_return": 0.27566666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.031793663062189226,
+              "annualized_return_p05": -0.07866735643884203,
+              "annualized_return_p95": 0.19889075529190114,
+              "total_return_median": 0.367504397599718,
+              "probability_negative_total_return": 0.339
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.029073982794107445,
+              "annualized_return_p05": -0.07982084412612821,
+              "annualized_return_p95": 0.15102416867663715,
+              "total_return_median": 0.33188274185524647,
+              "probability_negative_total_return": 0.33766666666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "sp500_total_return_cny_pct",
+      "name": "S&P 500 total return, CNY",
+      "type": "index_total_return_fx_converted",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "S&P 500 total-return index converted to CNY; third-party historical collector, not an investable fund.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 3.8671728057034587,
+      "full_sample_annualized_real_return": 0.07991597170073361,
+      "full_sample_max_drawdown": -0.5845846253430103,
+      "full_sample_annualized_volatility": 0.15369464806632926,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": 0.3911013515634194,
+          "total_return_p05": -0.36189815799147884,
+          "total_return_p95": 0.7161553623922172,
+          "probability_negative_total_return": 0.16037735849056603,
+          "annualized_return_median": 0.11631258773095154,
+          "annualized_return_p05": -0.13907894039618357,
+          "annualized_return_p95": 0.19724723497646232,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.10111856575876343,
+              "annualized_return_p05": -0.1132490780322115,
+              "annualized_return_p95": 0.2243876270416699,
+              "total_return_median": 0.3350645250212648,
+              "probability_negative_total_return": 0.18166666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.10525834587181926,
+              "annualized_return_p05": -0.1364579430122997,
+              "annualized_return_p95": 0.21244478119659993,
+              "total_return_median": 0.35017923064436485,
+              "probability_negative_total_return": 0.18533333333333332
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.11490470296482891,
+              "annualized_return_p05": -0.14764494982728915,
+              "annualized_return_p95": 0.19985899613720437,
+              "total_return_median": 0.38584047840718405,
+              "probability_negative_total_return": 0.17833333333333334
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": 0.7359832386687271,
+          "total_return_p05": -0.2643862946579467,
+          "total_return_p95": 1.064499723304629,
+          "probability_negative_total_return": 0.14361702127659576,
+          "annualized_return_median": 0.11662947390993494,
+          "annualized_return_p05": -0.05956305763637226,
+          "annualized_return_p95": 0.1560135873043883,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.09235993928386066,
+              "annualized_return_p05": -0.058405233892589115,
+              "annualized_return_p95": 0.19438127143420253,
+              "total_return_median": 0.5553525784963481,
+              "probability_negative_total_return": 0.146
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.09781829608988302,
+              "annualized_return_p05": -0.0788012234079626,
+              "annualized_return_p95": 0.18890104076618683,
+              "total_return_median": 0.5946020679032608,
+              "probability_negative_total_return": 0.179
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.10496107507418151,
+              "annualized_return_p05": -0.07441812654905336,
+              "annualized_return_p95": 0.17746673995496684,
+              "total_return_median": 0.6471566628212431,
+              "probability_negative_total_return": 0.18333333333333332
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 1.9926159947169317,
+          "total_return_p05": 0.25547407853437815,
+          "total_return_p95": 2.8222799642220746,
+          "probability_negative_total_return": 0.0,
+          "annualized_return_median": 0.1158481522109035,
+          "annualized_return_p05": 0.023011454575359958,
+          "annualized_return_p95": 0.143489452719288,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.08302730030854877,
+              "annualized_return_p05": -0.02075508028461464,
+              "annualized_return_p95": 0.16779128507718288,
+              "total_return_median": 1.220209944308493,
+              "probability_negative_total_return": 0.09
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.09100388905682477,
+              "annualized_return_p05": -0.029998840137594452,
+              "annualized_return_p95": 0.16309148470664805,
+              "total_return_median": 1.3892576633948,
+              "probability_negative_total_return": 0.10533333333333333
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.09636704092761972,
+              "annualized_return_p05": -0.02787398190393998,
+              "annualized_return_p95": 0.1573490066393876,
+              "total_return_median": 1.5093412033541254,
+              "probability_negative_total_return": 0.08666666666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "gold_cny_return_pct",
+      "name": "Gold price, CNY",
+      "type": "price_return",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Monthly-average gold spot-price return; price return only, not a coupon/dividend total-return asset.",
+      "observations": 249,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-09",
+      "segments_found": 1,
+      "full_sample_total_real_return": 3.5687763729558135,
+      "full_sample_annualized_real_return": 0.0759636155257879,
+      "full_sample_max_drawdown": -0.43508558141415854,
+      "full_sample_annualized_volatility": 0.13161619524701137,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 214,
+          "overlapping_windows": true,
+          "total_return_median": 0.20432664962511649,
+          "total_return_p05": -0.33889126421311166,
+          "total_return_p95": 1.04949894860916,
+          "probability_negative_total_return": 0.19158878504672897,
+          "annualized_return_median": 0.06393259140759089,
+          "annualized_return_p05": -0.12885409532499448,
+          "annualized_return_p95": 0.27023053190920715,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.07289102217714549,
+              "annualized_return_p05": -0.07267219434793816,
+              "annualized_return_p95": 0.24789339745887973,
+              "total_return_median": 0.23499964923543581,
+              "probability_negative_total_return": 0.21766666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.06636352319935168,
+              "annualized_return_p05": -0.09807595921332475,
+              "annualized_return_p95": 0.25493539746001914,
+              "total_return_median": 0.21259519535442795,
+              "probability_negative_total_return": 0.234
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.06523691941281107,
+              "annualized_return_p05": -0.1286049078854795,
+              "annualized_return_p95": 0.28352035876170434,
+              "total_return_median": 0.20875596411421782,
+              "probability_negative_total_return": 0.19133333333333333
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 190,
+          "overlapping_windows": true,
+          "total_return_median": 0.28316805548144053,
+          "total_return_p05": -0.2826311361897443,
+          "total_return_p95": 1.2682767993654234,
+          "probability_negative_total_return": 0.28421052631578947,
+          "annualized_return_median": 0.051130665645239715,
+          "annualized_return_p05": -0.0642744148305208,
+          "annualized_return_p95": 0.1779809672076046,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.07675010190897014,
+              "annualized_return_p05": -0.050675373554002284,
+              "annualized_return_p95": 0.20960403332781202,
+              "total_return_median": 0.4473534856768907,
+              "probability_negative_total_return": 0.15033333333333335
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.06821728433255725,
+              "annualized_return_p05": -0.06028809993962173,
+              "annualized_return_p95": 0.21867994382654923,
+              "total_return_median": 0.3909067166521728,
+              "probability_negative_total_return": 0.19566666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.06123043943186823,
+              "annualized_return_p05": -0.06997719682296565,
+              "annualized_return_p95": 0.20139645079697532,
+              "total_return_median": 0.34601064470342857,
+              "probability_negative_total_return": 0.225
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 130,
+          "overlapping_windows": true,
+          "total_return_median": 0.23264754192330073,
+          "total_return_p05": -0.10361062536726987,
+          "total_return_p95": 2.354445888191565,
+          "probability_negative_total_return": 0.16923076923076924,
+          "annualized_return_median": 0.02113669677511487,
+          "annualized_return_p05": -0.010878820543327289,
+          "annualized_return_p95": 0.12864926451936648,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.07225369532784554,
+              "annualized_return_p05": -0.011525541434469383,
+              "annualized_return_p95": 0.1651852227153437,
+              "total_return_median": 1.0089795658151075,
+              "probability_negative_total_return": 0.07766666666666666
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.06932973095025974,
+              "annualized_return_p05": -0.027019286824421538,
+              "annualized_return_p95": 0.17266625170208796,
+              "total_return_median": 0.9548634140551114,
+              "probability_negative_total_return": 0.12066666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.05854073944020566,
+              "annualized_return_p05": -0.03282922082701138,
+              "annualized_return_p95": 0.158534446185191,
+              "total_return_median": 0.7663460098928854,
+              "probability_negative_total_return": 0.15633333333333332
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "hang_seng_etf_2800_total_return_cny_pct",
+      "name": "Tracker Fund 2800.HK, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Investable ETF proxy for Hong Kong equities; not official Hang Seng TRI.",
+      "observations": 224,
+      "coverage_start": "2008-02",
+      "coverage_end": "2026-09",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.10574491641729122,
+      "full_sample_annualized_real_return": 0.005399484258146181,
+      "full_sample_max_drawdown": -0.5024107198611569,
+      "full_sample_annualized_volatility": 0.2070053118621698,
+      "effective_nonoverlapping_120m_windows_floor": 1,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 189,
+          "overlapping_windows": true,
+          "total_return_median": 0.03082464835479115,
+          "total_return_p05": -0.26041662621709144,
+          "total_return_p95": 0.4725358744952313,
+          "probability_negative_total_return": 0.4444444444444444,
+          "annualized_return_median": 0.010171081157217987,
+          "annualized_return_p05": -0.09566564126034975,
+          "annualized_return_p95": 0.1376845775320023,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.022748869183223275,
+              "annualized_return_p05": -0.15980560847205508,
+              "annualized_return_p95": 0.2177910430684541,
+              "total_return_median": 0.06981091438763543,
+              "probability_negative_total_return": 0.4103333333333333
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.01529791729656127,
+              "annualized_return_p05": -0.1263827534999743,
+              "annualized_return_p95": 0.19420278279529238,
+              "total_return_median": 0.04659941082544439,
+              "probability_negative_total_return": 0.43566666666666665
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.011279353591478358,
+              "annualized_return_p05": -0.09580285417473233,
+              "annualized_return_p95": 0.1406364007304921,
+              "total_return_median": 0.034221167229182115,
+              "probability_negative_total_return": 0.43933333333333335
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 165,
+          "overlapping_windows": true,
+          "total_return_median": 0.11444206951929381,
+          "total_return_p05": -0.27531758527520256,
+          "total_return_p95": 0.5256782028490217,
+          "probability_negative_total_return": 0.37575757575757573,
+          "annualized_return_median": 0.021907295455103393,
+          "annualized_return_p05": -0.06237465595726721,
+          "annualized_return_p95": 0.08815955651333875,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.020949426256552495,
+              "annualized_return_p05": -0.11303672877442643,
+              "annualized_return_p95": 0.1669089521039764,
+              "total_return_median": 0.10922887215304167,
+              "probability_negative_total_return": 0.39466666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.018373204946391386,
+              "annualized_return_p05": -0.08671905695097286,
+              "annualized_return_p95": 0.15677563001920253,
+              "total_return_median": 0.09530437124555513,
+              "probability_negative_total_return": 0.39566666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.012425239345905004,
+              "annualized_return_p05": -0.08151834838184718,
+              "annualized_return_p95": 0.12831188154048992,
+              "total_return_median": 0.06368937316600609,
+              "probability_negative_total_return": 0.42133333333333334
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 105,
+          "overlapping_windows": true,
+          "total_return_median": 0.23812289408151832,
+          "total_return_p05": 0.006468125115586922,
+          "total_return_p95": 0.7969750620448284,
+          "probability_negative_total_return": 0.0380952380952381,
+          "annualized_return_median": 0.021589393825722558,
+          "annualized_return_p05": 0.0006445830749317596,
+          "annualized_return_p95": 0.06036198734039315,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.022053704555668463,
+              "annualized_return_p05": -0.07639829723439538,
+              "annualized_return_p95": 0.12230816713794214,
+              "total_return_median": 0.24376166573078695,
+              "probability_negative_total_return": 0.36733333333333335
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.021424837092667293,
+              "annualized_return_p05": -0.054082990553581525,
+              "annualized_return_p95": 0.10877098973832872,
+              "total_return_median": 0.23612998334092095,
+              "probability_negative_total_return": 0.33366666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.012438180378171015,
+              "annualized_return_p05": -0.05889182098356994,
+              "annualized_return_p95": 0.09126183931619314,
+              "total_return_median": 0.13157969962776805,
+              "probability_negative_total_return": 0.3923333333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "china_bond_wealth_return_cny_pct",
+      "name": "ChinaBond Aggregate Wealth",
+      "type": "bond_total_wealth_index",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "ChinaBond CBA00201 total-wealth index; source redistribution terms require separate confirmation.",
+      "observations": 249,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-09",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.47797103847525,
+      "full_sample_annualized_real_return": 0.019005835412983618,
+      "full_sample_max_drawdown": -0.09866310524140764,
+      "full_sample_annualized_volatility": 0.02832579662703173,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 214,
+          "overlapping_windows": true,
+          "total_return_median": 0.0701735073854991,
+          "total_return_p05": -0.014146226109130727,
+          "total_return_p95": 0.14143227028109168,
+          "probability_negative_total_return": 0.11214953271028037,
+          "annualized_return_median": 0.02286440364100817,
+          "annualized_return_p05": -0.004737820741225596,
+          "annualized_return_p95": 0.0450812048496957,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.01925067512181078,
+              "annualized_return_p05": -0.01836477603195582,
+              "annualized_return_p95": 0.05346789993577558,
+              "total_return_median": 0.058870929273130534,
+              "probability_negative_total_return": 0.21133333333333335
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.02171513136396863,
+              "annualized_return_p05": -0.01705941535645285,
+              "annualized_return_p95": 0.052278538519057866,
+              "total_return_median": 0.06657027512663105,
+              "probability_negative_total_return": 0.17133333333333334
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.02285130921883871,
+              "annualized_return_p05": -0.004720685938675362,
+              "annualized_return_p95": 0.04605189387021702,
+              "total_return_median": 0.07013240720552139,
+              "probability_negative_total_return": 0.106
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 190,
+          "overlapping_windows": true,
+          "total_return_median": 0.11939532794615715,
+          "total_return_p05": -0.026415397340368824,
+          "total_return_p95": 0.1982747350894451,
+          "probability_negative_total_return": 0.11578947368421053,
+          "annualized_return_median": 0.022813969206533002,
+          "annualized_return_p05": -0.005339804079270866,
+          "annualized_return_p95": 0.03683884109018057,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.019043458749123165,
+              "annualized_return_p05": -0.010258368249824911,
+              "annualized_return_p95": 0.04602627668850838,
+              "total_return_median": 0.09891354879275394,
+              "probability_negative_total_return": 0.14433333333333334
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.021329985902605708,
+              "annualized_return_p05": -0.006286870240718957,
+              "annualized_return_p95": 0.04522967270783855,
+              "total_return_median": 0.11129769736951012,
+              "probability_negative_total_return": 0.105
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.021292547856493593,
+              "annualized_return_p05": -0.003234547726701679,
+              "annualized_return_p95": 0.041358201885532166,
+              "total_return_median": 0.11109403300933673,
+              "probability_negative_total_return": 0.06866666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 130,
+          "overlapping_windows": true,
+          "total_return_median": 0.2505454677662744,
+          "total_return_p05": 0.1299609711928443,
+          "total_return_p95": 0.3565328063719826,
+          "probability_negative_total_return": 0.0,
+          "annualized_return_median": 0.02260979349459713,
+          "annualized_return_p05": 0.01229325780644398,
+          "annualized_return_p95": 0.030962849787908732,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.01929869192785072,
+              "annualized_return_p05": -0.00042895420299895386,
+              "annualized_return_p95": 0.03861338821438086,
+              "total_return_median": 0.21063902359032904,
+              "probability_negative_total_return": 0.05366666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.020973221986732682,
+              "annualized_return_p05": 0.002083608705383089,
+              "annualized_return_p95": 0.03823931074652624,
+              "total_return_median": 0.23067539189741748,
+              "probability_negative_total_return": 0.03266666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.021153970512282183,
+              "annualized_return_p05": 0.005843314568845759,
+              "annualized_return_p95": 0.035732644037817576,
+              "total_return_median": 0.23285585951986354,
+              "probability_negative_total_return": 0.011666666666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "cny_cash_return_pct",
+      "name": "CSI Money Market Index H11025",
+      "type": "cash_total_return_index",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Official CSIndex money-market total-return index; pre-publication history is backfilled.",
+      "observations": 129,
+      "coverage_start": "2006-01",
+      "coverage_end": "2016-09",
+      "segments_found": 2,
+      "full_sample_total_real_return": 0.04412374496152016,
+      "full_sample_annualized_real_return": 0.004024636449169838,
+      "full_sample_max_drawdown": -0.07772645923524568,
+      "full_sample_annualized_volatility": 0.020489970770452816,
+      "effective_nonoverlapping_120m_windows_floor": 1,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 94,
+          "overlapping_windows": true,
+          "total_return_median": -0.00504021388650866,
+          "total_return_p05": -0.03231142745551715,
+          "total_return_p95": 0.0672657935698579,
+          "probability_negative_total_return": 0.5531914893617021,
+          "annualized_return_median": -0.0016829047324938284,
+          "annualized_return_p05": -0.010888648780730353,
+          "annualized_return_p95": 0.02193717260654767,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.0030337900241954596,
+              "annualized_return_p05": -0.021393147270189414,
+              "annualized_return_p95": 0.025011138122891078,
+              "total_return_median": 0.009129009792646303,
+              "probability_negative_total_return": 0.4086666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.0037798188979611957,
+              "annualized_return_p05": -0.02236018954622827,
+              "annualized_return_p95": 0.024954863607819285,
+              "total_return_median": 0.011382371919559042,
+              "probability_negative_total_return": 0.4036666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.001746289709745108,
+              "annualized_return_p05": -0.01116481737574937,
+              "annualized_return_p95": 0.021944531981558324,
+              "total_return_median": -0.005229725871343183,
+              "probability_negative_total_return": 0.5693333333333334
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 70,
+          "overlapping_windows": true,
+          "total_return_median": 0.005415681275364959,
+          "total_return_p05": -0.059854162512328474,
+          "total_return_p95": 0.09088077456250218,
+          "probability_negative_total_return": 0.4142857142857143,
+          "annualized_return_median": 0.0010806872272828283,
+          "annualized_return_p05": -0.012268199496846426,
+          "annualized_return_p95": 0.01754894187444161,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.0030770482618648343,
+              "annualized_return_p05": -0.016063422928873156,
+              "annualized_return_p95": 0.021125178769913877,
+              "total_return_median": 0.015480215553187793,
+              "probability_negative_total_return": 0.3923333333333333
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.0036471731094397386,
+              "annualized_return_p05": -0.016357144705647773,
+              "annualized_return_p95": 0.021523318036027493,
+              "total_return_median": 0.01836937055344645,
+              "probability_negative_total_return": 0.386
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.002963792661788922,
+              "annualized_return_p05": -0.013379641795942858,
+              "annualized_return_p95": 0.01956801909538594,
+              "total_return_median": 0.014907064710338536,
+              "probability_negative_total_return": 0.35833333333333334
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 10,
+          "overlapping_windows": true,
+          "total_return_median": 0.027204724007276693,
+          "total_return_p05": 0.022951667620731333,
+          "total_return_p95": 0.03846388612325915,
+          "probability_negative_total_return": 0.0,
+          "annualized_return_median": 0.002687730762892415,
+          "annualized_return_p05": 0.002271791643811716,
+          "annualized_return_p95": 0.0037812744354716373,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.003146664819166145,
+              "annualized_return_p05": -0.010484519961413107,
+              "annualized_return_p95": 0.015493055879008295,
+              "total_return_median": 0.031915975337609814,
+              "probability_negative_total_return": 0.3426666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.0038591352690323655,
+              "annualized_return_p05": -0.009882733097999351,
+              "annualized_return_p95": 0.01641517934965757,
+              "total_return_median": 0.039268478097990944,
+              "probability_negative_total_return": 0.313
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.003075171620324002,
+              "annualized_return_p05": -0.007122955068830633,
+              "annualized_return_p95": 0.015135737440429727,
+              "total_return_median": 0.031180775454156096,
+              "probability_negative_total_return": 0.327
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "china_treasury_etf_511010_total_return_cny_pct",
+      "name": "China Treasury ETF 511010",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Investable China government-bond ETF proxy; not the ChinaBond aggregate wealth index.",
+      "observations": 162,
+      "coverage_start": "2013-04",
+      "coverage_end": "2026-09",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.21514187508764815,
+      "full_sample_annualized_real_return": 0.014538811436686228,
+      "full_sample_max_drawdown": -0.06328493087788534,
+      "full_sample_annualized_volatility": 0.028968249057561023,
+      "effective_nonoverlapping_120m_windows_floor": 1,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 127,
+          "overlapping_windows": true,
+          "total_return_median": 0.04119947312330097,
+          "total_return_p05": -0.01218821032823587,
+          "total_return_p95": 0.10351054592511286,
+          "probability_negative_total_return": 0.14173228346456693,
+          "annualized_return_median": 0.013548759772782804,
+          "annualized_return_p05": -0.0040794026772389075,
+          "annualized_return_p95": 0.03337692110797282,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.016618611373484526,
+              "annualized_return_p05": -0.010892454111725087,
+              "annualized_return_p95": 0.040775064496781255,
+              "total_return_median": 0.05068895889589442,
+              "probability_negative_total_return": 0.15233333333333332
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.017714759262987934,
+              "annualized_return_p05": -0.008302397776601623,
+              "annualized_return_p95": 0.04215803209566826,
+              "total_return_median": 0.0540912751367818,
+              "probability_negative_total_return": 0.14
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.013156136942345409,
+              "annualized_return_p05": -0.005145135026552228,
+              "annualized_return_p95": 0.03365104343159486,
+              "total_return_median": 0.03998993976078058,
+              "probability_negative_total_return": 0.145
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 103,
+          "overlapping_windows": true,
+          "total_return_median": 0.06814102618218776,
+          "total_return_p05": -0.0005947347252690503,
+          "total_return_p95": 0.13674095252924362,
+          "probability_negative_total_return": 0.05825242718446602,
+          "annualized_return_median": 0.013271247300381983,
+          "annualized_return_p05": -0.00011912187517100165,
+          "annualized_return_p95": 0.025964364605952923,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.016850519597949032,
+              "annualized_return_p05": -0.004801618186834616,
+              "annualized_return_p95": 0.036002711011534315,
+              "total_return_median": 0.08714024793239639,
+              "probability_negative_total_return": 0.09533333333333334
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.017346736065911195,
+              "annualized_return_p05": -0.002034662312545837,
+              "annualized_return_p95": 0.03640109853798834,
+              "total_return_median": 0.08979542796754703,
+              "probability_negative_total_return": 0.07166666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.01559114016129537,
+              "annualized_return_p05": -0.0018863453748086288,
+              "annualized_return_p95": 0.03300080042796716,
+              "total_return_median": 0.08042473320417098,
+              "probability_negative_total_return": 0.07266666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 43,
+          "overlapping_windows": true,
+          "total_return_median": 0.1445813976495849,
+          "total_return_p05": 0.10556792085675201,
+          "total_return_p95": 0.1910019289874847,
+          "probability_negative_total_return": 0.0,
+          "annualized_return_median": 0.013595487294686848,
+          "annualized_return_p05": 0.010086347703093867,
+          "annualized_return_p95": 0.01763313810234737,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.0164272665249503,
+              "annualized_return_p05": 0.0018576132266299062,
+              "annualized_return_p95": 0.030353550708164815,
+              "total_return_median": 0.1769637018058855,
+              "probability_negative_total_return": 0.030666666666666665
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.016975016183876646,
+              "annualized_return_p05": 0.003658719717477067,
+              "annualized_return_p95": 0.030373339128818542,
+              "total_return_median": 0.18332172621509257,
+              "probability_negative_total_return": 0.017333333333333333
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.0151349261408259,
+              "annualized_return_p05": 0.0030851734402045253,
+              "annualized_return_p95": 0.026671067386098653,
+              "total_return_median": 0.16208448017653765,
+              "probability_negative_total_return": 0.018
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "us_agg_etf_total_return_cny_pct",
+      "name": "US Aggregate Bond ETF AGG, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "US aggregate bond ETF total-return proxy converted to CNY.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.019517059371598755,
+      "full_sample_annualized_real_return": 0.0009395039224713297,
+      "full_sample_max_drawdown": -0.2186694839159382,
+      "full_sample_annualized_volatility": 0.056438892656472735,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": 0.00929681805405258,
+          "total_return_p05": -0.1188417275005988,
+          "total_return_p95": 0.15666535949270932,
+          "probability_negative_total_return": 0.42452830188679247,
+          "annualized_return_median": 0.003089172361464998,
+          "annualized_return_p05": -0.04129583509944254,
+          "annualized_return_p95": 0.04970930396240117,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.0021458599081670693,
+              "annualized_return_p05": -0.05553084367853017,
+              "annualized_return_p95": 0.06211836041592327,
+              "total_return_median": 0.0064514037796851165,
+              "probability_negative_total_return": 0.4736666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.004614512382620006,
+              "annualized_return_p05": -0.05226051885888613,
+              "annualized_return_p95": 0.06368498715047863,
+              "total_return_median": 0.013907518844811895,
+              "probability_negative_total_return": 0.45066666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.004111517586465663,
+              "annualized_return_p05": -0.041905183785565736,
+              "annualized_return_p95": 0.0511906942939544,
+              "total_return_median": 0.012385335993453594,
+              "probability_negative_total_return": 0.41133333333333333
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": 0.004160433446025569,
+          "total_return_p05": -0.08831446714530639,
+          "total_return_p95": 0.17899053393313372,
+          "probability_negative_total_return": 0.4574468085106383,
+          "annualized_return_median": 0.0008307053090699235,
+          "annualized_return_p05": -0.018322226673771758,
+          "annualized_return_p95": 0.03347996928929844,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.0034179621156283924,
+              "annualized_return_p05": -0.04111803475316648,
+              "annualized_return_p95": 0.04999162513104441,
+              "total_return_median": 0.017207035356078815,
+              "probability_negative_total_return": 0.45266666666666666
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.0035996210922475402,
+              "annualized_return_p05": -0.04221836019388123,
+              "annualized_return_p95": 0.049048946140681456,
+              "total_return_median": 0.01812815131990142,
+              "probability_negative_total_return": 0.44766666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.003790853173731512,
+              "annualized_return_p05": -0.035255082117791506,
+              "annualized_return_p95": 0.044693977949340206,
+              "total_return_median": 0.019098517796926284,
+              "probability_negative_total_return": 0.44533333333333336
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 0.10910341231584553,
+          "total_return_p05": -0.019972375451180618,
+          "total_return_p95": 0.17808303586319704,
+          "probability_negative_total_return": 0.125,
+          "annualized_return_median": 0.010408735197508623,
+          "annualized_return_p05": -0.0020162121200574586,
+          "annualized_return_p95": 0.01652388566488796,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.002816922390630805,
+              "annualized_return_p05": -0.03057492467777386,
+              "annualized_return_p95": 0.03524196626962773,
+              "total_return_median": 0.02852899742370718,
+              "probability_negative_total_return": 0.43633333333333335
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.003652816508056489,
+              "annualized_return_p05": -0.030477640190435577,
+              "annualized_return_p95": 0.03586900479860794,
+              "total_return_median": 0.0371344899667897,
+              "probability_negative_total_return": 0.42833333333333334
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.005241046503980051,
+              "annualized_return_p05": -0.0217727646666087,
+              "annualized_return_p95": 0.031218855955631074,
+              "total_return_median": 0.053663985775814105,
+              "probability_negative_total_return": 0.375
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "us_ief_7_10y_etf_total_return_cny_pct",
+      "name": "US Treasury 7-10y ETF IEF, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "US Treasury 7-10y investable ETF proxy; not an official 7-10y Treasury index.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.050070797469066175,
+      "full_sample_annualized_real_return": 0.0023764673354693677,
+      "full_sample_max_drawdown": -0.2528330654162564,
+      "full_sample_annualized_volatility": 0.07359436280226678,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": 0.02344886326339124,
+          "total_return_p05": -0.1584861412450048,
+          "total_return_p95": 0.17164517141576746,
+          "probability_negative_total_return": 0.39622641509433965,
+          "annualized_return_median": 0.007755972798212718,
+          "annualized_return_p05": -0.0558980548948492,
+          "annualized_return_p95": 0.0542218956437315,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.005594701184341244,
+              "annualized_return_p05": -0.06235532606902611,
+              "annualized_return_p95": 0.07234352859569927,
+              "total_return_median": 0.016878184788479578,
+              "probability_negative_total_return": 0.44633333333333336
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.006741494883292454,
+              "annualized_return_p05": -0.06216760325680593,
+              "annualized_return_p95": 0.07041254134937416,
+              "total_return_median": 0.020361138100427945,
+              "probability_negative_total_return": 0.436
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.009494431551362092,
+              "annualized_return_p05": -0.057858416469958374,
+              "annualized_return_p95": 0.05432858174649313,
+              "total_return_median": 0.028754583213762563,
+              "probability_negative_total_return": 0.37466666666666665
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": 0.0146270489378455,
+          "total_return_p05": -0.10491646307948502,
+          "total_return_p95": 0.19979895019783606,
+          "probability_negative_total_return": 0.4308510638297872,
+          "annualized_return_median": 0.002908442096346775,
+          "annualized_return_p05": -0.02192707568035849,
+          "annualized_return_p95": 0.03710135027206143,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.005601754700198858,
+              "annualized_return_p05": -0.04640278121438347,
+              "annualized_return_p95": 0.05868286833438784,
+              "total_return_median": 0.028324332798609242,
+              "probability_negative_total_return": 0.43466666666666665
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.006294235844395701,
+              "annualized_return_p05": -0.04394617612094348,
+              "annualized_return_p95": 0.05512999293431812,
+              "total_return_median": 0.031869859392189004,
+              "probability_negative_total_return": 0.41233333333333333
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.006822407591476565,
+              "annualized_return_p05": -0.03958941769771347,
+              "annualized_return_p95": 0.05033717072574457,
+              "total_return_median": 0.03458067772840112,
+              "probability_negative_total_return": 0.39966666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 0.10331427301449347,
+          "total_return_p05": -0.02298780737269027,
+          "total_return_p95": 0.23461981930779213,
+          "probability_negative_total_return": 0.09375,
+          "annualized_return_median": 0.009880332034506889,
+          "annualized_return_p05": -0.002323230661628078,
+          "annualized_return_p95": 0.021296608953598403,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.006173995047046299,
+              "annualized_return_p05": -0.031160548343998437,
+              "annualized_return_p95": 0.043548919922100304,
+              "total_return_median": 0.06348382100060557,
+              "probability_negative_total_return": 0.39966666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.005886424647435384,
+              "annualized_return_p05": -0.0303337589658408,
+              "annualized_return_p95": 0.0416410765322378,
+              "total_return_median": 0.06044822795984384,
+              "probability_negative_total_return": 0.38566666666666666
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.0065631498236208285,
+              "annualized_return_p05": -0.024324049488563138,
+              "annualized_return_p95": 0.034548793033514526,
+              "total_return_median": 0.06760418932273471,
+              "probability_negative_total_return": 0.3516666666666667
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "us_shy_1_3y_etf_total_return_cny_pct",
+      "name": "US Treasury 1-3y ETF SHY, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "US Treasury 1-3y investable ETF proxy.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": -0.18007567349429254,
+      "full_sample_annualized_real_return": -0.009599453078441456,
+      "full_sample_max_drawdown": -0.31445020432114346,
+      "full_sample_annualized_volatility": 0.039879999699347926,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": -0.033711777101257334,
+          "total_return_p05": -0.15322006165916296,
+          "total_return_p95": 0.1499162471848617,
+          "probability_negative_total_return": 0.5801886792452831,
+          "annualized_return_median": -0.011366421457825349,
+          "annualized_return_p05": -0.05393086849301171,
+          "annualized_return_p95": 0.047663266059090735,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": -0.00709606639657695,
+              "annualized_return_p05": -0.05741631598687984,
+              "annualized_return_p95": 0.04314461915499816,
+              "total_return_median": -0.021137493251181583,
+              "probability_negative_total_return": 0.5903333333333334
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": -0.0091265479563713,
+              "annualized_return_p05": -0.058014308458763396,
+              "annualized_return_p95": 0.04641637469591653,
+              "total_return_median": -0.02713052231410823,
+              "probability_negative_total_return": 0.6013333333333334
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.012045856065882599,
+              "annualized_return_p05": -0.0528858320021236,
+              "annualized_return_p95": 0.04680840674941544,
+              "total_return_median": -0.03570400813818475,
+              "probability_negative_total_return": 0.5803333333333334
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": -0.024208596068906962,
+          "total_return_p05": -0.198851549915304,
+          "total_return_p95": 0.10997770994466413,
+          "probability_negative_total_return": 0.5851063829787234,
+          "annualized_return_median": -0.004890812090369512,
+          "annualized_return_p05": -0.04337308477106718,
+          "annualized_return_p95": 0.021087226659802772,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": -0.008195754041027181,
+              "annualized_return_p05": -0.046906615944581606,
+              "annualized_return_p95": 0.03058020330465794,
+              "total_return_median": -0.04031254729362305,
+              "probability_negative_total_return": 0.6376666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": -0.009234047124955569,
+              "annualized_return_p05": -0.04721049472308806,
+              "annualized_return_p95": 0.0343959897475732,
+              "total_return_median": -0.04532539513368766,
+              "probability_negative_total_return": 0.637
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.0099917334596209,
+              "annualized_return_p05": -0.046000623502571066,
+              "annualized_return_p95": 0.034434873222875584,
+              "total_return_median": -0.04897024530259092,
+              "probability_negative_total_return": 0.6563333333333333
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": -0.09658000860888521,
+          "total_return_p05": -0.22408585359770183,
+          "total_return_p95": 0.14856368947227788,
+          "probability_negative_total_return": 0.6875,
+          "annualized_return_median": -0.01010543738340991,
+          "annualized_return_p05": -0.025052332504532253,
+          "annualized_return_p95": 0.013947583075616998,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": -0.008530266335384062,
+              "annualized_return_p05": -0.03662825912152075,
+              "annualized_return_p95": 0.01755937497019369,
+              "total_return_median": -0.08210160276809797,
+              "probability_negative_total_return": 0.6986666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": -0.008690862296617308,
+              "annualized_return_p05": -0.03553781901373399,
+              "annualized_return_p95": 0.021564254394669115,
+              "total_return_median": -0.08358729004913684,
+              "probability_negative_total_return": 0.685
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.008737984053219239,
+              "annualized_return_p05": -0.03484335777300966,
+              "annualized_return_p95": 0.020192799896610797,
+              "total_return_median": -0.08402282793081955,
+              "probability_negative_total_return": 0.6923333333333334
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "fxi_china_largecap_etf_total_return_cny_pct",
+      "name": "China Large-Cap ETF FXI, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Offshore China large-cap ETF proxy; not a Hang Seng TRI substitute.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.4307930961917066,
+      "full_sample_annualized_real_return": 0.01755616248459524,
+      "full_sample_max_drawdown": -0.7271107362320746,
+      "full_sample_annualized_volatility": 0.26119868670278124,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": 0.008597561883981086,
+          "total_return_p05": -0.3527958041534527,
+          "total_return_p95": 0.4133823093743968,
+          "probability_negative_total_return": 0.4811320754716981,
+          "annualized_return_median": 0.0028576797081441008,
+          "annualized_return_p05": -0.13500515060014273,
+          "annualized_return_p95": 0.12223567336725125,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.01758456766305616,
+              "annualized_return_p05": -0.2168016374647208,
+              "annualized_return_p95": 0.2870836825966599,
+              "total_return_median": 0.05368679318421876,
+              "probability_negative_total_return": 0.44866666666666666
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.0046814121584835,
+              "annualized_return_p05": -0.16874276203191335,
+              "annualized_return_p95": 0.21516125654967905,
+              "total_return_median": 0.014110086026615676,
+              "probability_negative_total_return": 0.48533333333333334
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.002844983321201866,
+              "annualized_return_p05": -0.13440766090766298,
+              "annualized_return_p95": 0.11722582832078254,
+              "total_return_median": 0.00855925478312436,
+              "probability_negative_total_return": 0.4836666666666667
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": -0.04208878006925543,
+          "total_return_p05": -0.38847388119910586,
+          "total_return_p95": 0.42484723146582537,
+          "probability_negative_total_return": 0.5638297872340425,
+          "annualized_return_median": -0.008563162499585608,
+          "annualized_return_p05": -0.09367756580914761,
+          "annualized_return_p95": 0.07338039946422134,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.015047855564733315,
+              "annualized_return_p05": -0.17463228712153916,
+              "annualized_return_p95": 0.21019787408031995,
+              "total_return_median": 0.07753799682495977,
+              "probability_negative_total_return": 0.4483333333333333
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": -0.0020641243395626563,
+              "annualized_return_p05": -0.13709349486435865,
+              "annualized_return_p95": 0.16085472869611947,
+              "total_return_median": -0.010278101609618007,
+              "probability_negative_total_return": 0.51
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.01291680055622052,
+              "annualized_return_p05": -0.12722741452889166,
+              "annualized_return_p95": 0.10974966288840775,
+              "total_return_median": -0.06293697521871794,
+              "probability_negative_total_return": 0.5686666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 0.002656054286852394,
+          "total_return_p05": -0.21582681678872895,
+          "total_return_p95": 0.45228972381373467,
+          "probability_negative_total_return": 0.5,
+          "annualized_return_median": 0.00026474121291114594,
+          "annualized_return_p05": -0.024021734731920562,
+          "annualized_return_p95": 0.03801904894152305,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.014212495588760587,
+              "annualized_return_p05": -0.12256649504802325,
+              "annualized_return_p95": 0.15199405422857964,
+              "total_return_median": 0.15156795152949998,
+              "probability_negative_total_return": 0.43066666666666664
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": -0.0034160425615564205,
+              "annualized_return_p05": -0.0953079133246339,
+              "annualized_return_p95": 0.10775828121161728,
+              "total_return_median": -0.03363925967058462,
+              "probability_negative_total_return": 0.519
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.008033929753543112,
+              "annualized_return_p05": -0.09189771620083029,
+              "annualized_return_p95": 0.07477039187008641,
+              "total_return_median": -0.07749616267981663,
+              "probability_negative_total_return": 0.5566666666666666
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "efa_developed_markets_etf_total_return_cny_pct",
+      "name": "Developed Markets ETF EFA, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Developed-markets ex-US/Canada ETF proxy; country and issuer overlap must be reviewed.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.7393233706598739,
+      "full_sample_annualized_real_return": 0.02725531440191853,
+      "full_sample_max_drawdown": -0.6262004328045994,
+      "full_sample_annualized_volatility": 0.16915125243380352,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": 0.1117240090792534,
+          "total_return_p05": -0.3939758309451194,
+          "total_return_p95": 0.5079736360610586,
+          "probability_negative_total_return": 0.27358490566037735,
+          "annualized_return_median": 0.035934488193247516,
+          "annualized_return_p05": -0.15375397419123557,
+          "annualized_return_p95": 0.14673437716287618,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.038865640730228024,
+              "annualized_return_p05": -0.16416546959772502,
+              "annualized_return_p95": 0.17888427089464123,
+              "total_return_median": 0.12118725925365847,
+              "probability_negative_total_return": 0.3446666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.030863137335213287,
+              "annualized_return_p05": -0.19096854062106772,
+              "annualized_return_p95": 0.15893011712705388,
+              "total_return_median": 0.09547644164199098,
+              "probability_negative_total_return": 0.364
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.03629679794224128,
+              "annualized_return_p05": -0.15366315146446896,
+              "annualized_return_p95": 0.1411123172035025,
+              "total_return_median": 0.11289058593946177,
+              "probability_negative_total_return": 0.2613333333333333
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": 0.20773408367932245,
+          "total_return_p05": -0.4443331023907934,
+          "total_return_p95": 0.6274173319685723,
+          "probability_negative_total_return": 0.2393617021276596,
+          "annualized_return_median": 0.038470098961285504,
+          "annualized_return_p05": -0.11087989963798331,
+          "annualized_return_p95": 0.10229855387581438,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.03445289301909227,
+              "annualized_return_p05": -0.13255731550579275,
+              "annualized_return_p95": 0.15311225682331248,
+              "total_return_median": 0.1845505406569654,
+              "probability_negative_total_return": 0.35
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.02770055202313615,
+              "annualized_return_p05": -0.12104057027564005,
+              "annualized_return_p95": 0.12804339915327473,
+              "total_return_median": 0.14639147844931244,
+              "probability_negative_total_return": 0.3536666666666667
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.026403336148562606,
+              "annualized_return_p05": -0.10833064688059102,
+              "annualized_return_p95": 0.1143698120558537,
+              "total_return_median": 0.13917456418470098,
+              "probability_negative_total_return": 0.3383333333333333
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 0.42843651441453146,
+          "total_return_p05": -0.2809802580568478,
+          "total_return_p95": 1.123565953014532,
+          "probability_negative_total_return": 0.2421875,
+          "annualized_return_median": 0.036301417150779836,
+          "annualized_return_p05": -0.03244916700323418,
+          "annualized_return_p95": 0.0782179101634389,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.027569214323922897,
+              "annualized_return_p05": -0.08048846933332457,
+              "annualized_return_p95": 0.11692889341301722,
+              "total_return_median": 0.31253487566217,
+              "probability_negative_total_return": 0.32166666666666666
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.020826262065396173,
+              "annualized_return_p05": -0.07490650831666389,
+              "annualized_return_p95": 0.0974552844355048,
+              "total_return_median": 0.2289051298948771,
+              "probability_negative_total_return": 0.35033333333333333
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.022185185649375216,
+              "annualized_return_p05": -0.07064687531403988,
+              "annualized_return_p95": 0.08931325094829097,
+              "total_return_median": 0.24536278460313732,
+              "probability_negative_total_return": 0.3413333333333333
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "eem_emerging_markets_etf_total_return_cny_pct",
+      "name": "Emerging Markets ETF EEM, CNY",
+      "type": "etf_total_return_proxy",
+      "status": "PASS_ASSET_SAMPLE",
+      "caveat": "Emerging-markets ETF proxy; includes China and Taiwan exposures.",
+      "observations": 247,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-07",
+      "segments_found": 1,
+      "full_sample_total_real_return": 0.7849555841934428,
+      "full_sample_annualized_real_return": 0.028548591102208087,
+      "full_sample_max_drawdown": -0.6529543819950321,
+      "full_sample_annualized_volatility": 0.2069786453123931,
+      "effective_nonoverlapping_120m_windows_floor": 2,
+      "horizons": {
+        "36": {
+          "status": "PASS",
+          "windows": 212,
+          "overlapping_windows": true,
+          "total_return_median": -0.0013688252471580897,
+          "total_return_p05": -0.23641660215086574,
+          "total_return_p95": 0.5448107677833938,
+          "probability_negative_total_return": 0.5047169811320755,
+          "annualized_return_median": -0.0004564847951861184,
+          "annualized_return_p05": -0.0859889869793191,
+          "annualized_return_p95": 0.15599415076724593,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.03540992911637897,
+              "annualized_return_p05": -0.1845544149177243,
+              "annualized_return_p95": 0.23620699354370361,
+              "total_return_median": 0.11003578274364012,
+              "probability_negative_total_return": 0.3883333333333333
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.012120391953845178,
+              "annualized_return_p05": -0.16399519440617474,
+              "annualized_return_p95": 0.20224678131947102,
+              "total_return_median": 0.03680367076787994,
+              "probability_negative_total_return": 0.4493333333333333
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": -0.0004934545527233158,
+              "annualized_return_p05": -0.09274890483815179,
+              "annualized_return_p95": 0.1592346897739072,
+              "total_return_median": -0.0014796332861380934,
+              "probability_negative_total_return": 0.5093333333333333
+            }
+          }
+        },
+        "60": {
+          "status": "PASS",
+          "windows": 188,
+          "overlapping_windows": true,
+          "total_return_median": 0.0752065031738478,
+          "total_return_p05": -0.313402744717843,
+          "total_return_p95": 0.48237295386353496,
+          "probability_negative_total_return": 0.3776595744680851,
+          "annualized_return_median": 0.01460821919816846,
+          "annualized_return_p05": -0.07244468705943595,
+          "annualized_return_p95": 0.08188300152418941,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.03463073672699102,
+              "annualized_return_p05": -0.1360290910848627,
+              "annualized_return_p95": 0.19051448177027708,
+              "total_return_median": 0.18556913970325284,
+              "probability_negative_total_return": 0.362
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.013627374550938764,
+              "annualized_return_p05": -0.12119965503165588,
+              "annualized_return_p95": 0.15213249688454522,
+              "total_return_median": 0.07001940756578562,
+              "probability_negative_total_return": 0.43233333333333335
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.0028931733931540915,
+              "annualized_return_p05": -0.09061581346371267,
+              "annualized_return_p95": 0.12292413193670845,
+              "total_return_median": 0.014549869432797569,
+              "probability_negative_total_return": 0.4826666666666667
+            }
+          }
+        },
+        "120": {
+          "status": "PASS",
+          "windows": 128,
+          "overlapping_windows": true,
+          "total_return_median": 0.08855390057622858,
+          "total_return_p05": -0.23898906918424673,
+          "total_return_p95": 0.9659357669838152,
+          "probability_negative_total_return": 0.3125,
+          "annualized_return_median": 0.008521005658037262,
+          "annualized_return_p05": -0.026942875474493883,
+          "annualized_return_p95": 0.06992747529131689,
+          "block_bootstrap": {
+            "12": {
+              "paths": 3000,
+              "block_months": 12,
+              "annualized_return_median": 0.027007613374963158,
+              "annualized_return_p05": -0.09247614851199512,
+              "annualized_return_p95": 0.13917241620855264,
+              "total_return_median": 0.30537903225479945,
+              "probability_negative_total_return": 0.3506666666666667
+            },
+            "24": {
+              "paths": 3000,
+              "block_months": 24,
+              "annualized_return_median": 0.012691291998273457,
+              "annualized_return_p05": -0.07452485873568067,
+              "annualized_return_p95": 0.11030087042203505,
+              "total_return_median": 0.1344118961661832,
+              "probability_negative_total_return": 0.406
+            },
+            "36": {
+              "paths": 3000,
+              "block_months": 36,
+              "annualized_return_median": 0.006896599426862049,
+              "annualized_return_p05": -0.06212034889922832,
+              "annualized_return_p95": 0.08156107332037994,
+              "total_return_median": 0.07114617488666108,
+              "probability_negative_total_return": 0.431
+            }
+          }
+        }
+      }
+    }
+  ],
+  "portfolio_level": {
+    "status": "NOT_CALCULATED",
+    "reason": "Official HSI TRI history is not present, regional equity and bond sub-weights are not finalized, and proxy assets must not be silently substituted into an official-index portfolio."
+  },
+  "methodology": [
+    "Real CNY monthly return=(1+nominal CNY return)/(1+China CPI month-on-month inflation)-1.",
+    "Only months with both a valid nominal return and CPI observation are included; no interpolation, forward-fill or missing-as-zero.",
+    "For each asset, the longest contiguous common sample is used; the sample dates and segment count are reported.",
+    "36/60/120-month rolling windows overlap; their negative-return probabilities are descriptive and are not independent Bernoulli trials.",
+    "Block bootstrap resamples contiguous monthly blocks of 12, 24 and 36 months with replacement; 3,000 paths per horizon/block-length case and fixed deterministic seeds.",
+    "Gold is a spot-price return, not a dividend/coupon total return. ETF proxies include fund fee/tracking effects. Official index fields remain distinct from ETF proxies.",
+    "No full portfolio result is calculated."
+  ]
+}
