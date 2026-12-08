@@ -1,7 +1,7 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-08T08:03:42+00:00",
+  "generated_at": "2026-12-08T08:23:45+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
     "assets_metrics": 18,
@@ -249,7 +249,7 @@
     "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-08T08:01:35+00:00",
+    "generated_at": "2026-12-08T08:21:43+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
@@ -405,7 +405,7 @@
       "metrics": {
         "PE_TTM": {
           "status": "ERROR",
-          "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+          "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
         },
         "PB": {
           "status": "ERROR",
@@ -414,7 +414,7 @@
       }
     },
     "errors": {
-      "HSI_PE_TTM": "Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "HSI_PE_TTM": "Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "HSI_PB": "Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
     },
     "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
