@@ -26,7 +26,7 @@ permissions:
   contents: write
 concurrency:
   group: index-valuation-history
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
