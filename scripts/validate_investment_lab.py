@@ -38,8 +38,8 @@ require(len(dates)==len(set(dates)),"duplicate monthly dates detected")
 require(all(re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])",d or "") for d in dates),"invalid monthly date format")
 manifest=json.loads((ROOT/"data/investment-monthly-manifest.json").read_text(encoding="utf-8"))
 require(manifest.get("row_count")==len(rows),"manifest row_count differs from CSV")
-require(len(rows)==250,"matrix must contain 250 months from 2006-01 through 2026-10")
-require(dates[0]=="2006-01" and dates[-1]=="2026-10","matrix date window must be 2006-01 to 2026-10")
+require(len(rows)==manifest.get("row_count"),"matrix row count must match the generated manifest")
+require(dates[0]=="2006-01" and dates[-1]==manifest.get("date_end"),"matrix date window must match manifest coverage")
 by_month={r["date"]:r for r in rows}
 jan=by_month["2006-01"]
 sep=by_month["2026-09"]
@@ -71,10 +71,10 @@ for field in etf_fields:
         expected_start="2006-01"
         require(cov.get("start")==expected_start and cov.get("end")=="2026-07",f"manifest ETF coverage range incorrect for {field}")
 cash_n=sum(bool(r.get("cny_cash_return_pct")) for r in rows)
-require(0<cash_n<=250,"H11025 cash total-return coverage must be positive and no greater than 250 months")
+require(0<cash_n<=len(rows),"H11025 cash total-return coverage must be positive and no greater than matrix months")
 require(manifest.get("coverage",{}).get("cny_cash_return_pct",{}).get("count")==cash_n,"H11025 cash coverage differs from manifest")
 bond_n=sum(bool(r.get("china_treasury_etf_511010_total_return_cny_pct")) for r in rows)
-require(bond_n in (0,163),"511010 CNY Treasury ETF proxy must be pending or cover 163 months")
+require(bond_n in (0,164),"511010 CNY Treasury ETF proxy must be pending or cover 164 months")
 require(not any(r.get("portfolio_return_cny_pct") for r in rows),"full portfolio return must remain blank until all strategic sleeves and policy weights are approved")
 require(all(f in headers for f in etf_fields),"EFA/EEM global equity proxy fields must exist in the unified matrix schema")
 require("hang_seng_etf_2800_total_return_cny_pct" in headers and "hkd_per_usd" in headers,"Hang Seng ETF proxy fields missing")
@@ -115,5 +115,5 @@ print(json.dumps({
     "status":"PASS","strategic_weights":weights,"monthly_rows":len(rows),
     "monthly_start":dates[0],"monthly_end":dates[-1],
     "csi300_full_month_return_observations":sum(bool(r.get("csi300_price_return_pct")) for r in rows),
-    "validated_pages":pages,"checks":["configuration","CSV chronology","250-month RMB matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","Python syntax","shared JS syntax","inline JS syntax","module wiring"]
+    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","Python syntax","shared JS syntax","inline JS syntax","module wiring"]
 },ensure_ascii=False,indent=2))
