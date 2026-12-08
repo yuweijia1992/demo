@@ -1,0 +1,28 @@
+name: Dividend low-vol data QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/research/dividend-low-vol/raw/**'
+      - 'scripts/dividend_low_vol/**'
+      - '.github/workflows/dividend-low-vol-qa.yml'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run fail-closed QA
+        run: python scripts/dividend_low_vol/research_pipeline.py
+      - name: Commit QA outputs
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/research/dividend-low-vol/audit
+          git diff --cached --quiet || git commit -m "Update dividend low-vol data QA report"
+          git push
