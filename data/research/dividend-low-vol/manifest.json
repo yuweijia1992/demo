@@ -1,8 +1,8 @@
 {
   "project": "红利低波ETF 2006—2026历史回测与估值研究",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "as_of": "2026-12-08",
-  "status": "public-source-acquisition-automation-added",
+  "status": "partial-source-acquisition-running",
   "principles": [
     "全收益指数优先；价格指数不得冒充全收益指数",
     "指数正式发布日期之前的历史数据标记为回溯数据",
@@ -78,7 +78,7 @@
     {
       "item": "五类指数完整历史全收益原始序列",
       "status": "未完成",
-      "note": "已新增Shiller衍生标普500月频总回报自动采集脚本；该序列为第三方月频，不等同官方SPTR。其余四类中证全收益序列仍待采集。"
+      "note": "Shiller衍生标普500月频总回报已实际采集并通过单资产月度结构QA（1871-02至2026-10，2006-01至2026-10样本250个月，无重复/缺月）；不是官方SPTR。其余四类中证全收益序列仍待采集。"
     },
     {
       "item": "2006—2026 USD/CNY 历史序列",
@@ -92,11 +92,11 @@
     },
     {
       "item": "缺失、重复、异常审计",
-      "status": "审计脚本已入库，待原始数据到位后执行"
+      "status": "单资产月度QA已通过；全项目QA待其余数据到位"
     },
     {
       "item": "SHA256与来源清单",
-      "status": "SHA256自动计算脚本已入库，待原始文件"
+      "status": "Shiller原始源SHA256已落库；其余源待采集"
     },
     {
       "item": "绩效及滚动收益回测",
@@ -114,6 +114,7 @@
     "2026-12-08：新增 scripts/dividend_low_vol/research_pipeline.py、原始数据接收规范及GitHub Actions QA工作流。当前仓库尚无五类指数原始CSV与USD/CNY CSV，因此尚未产生PASS审计或正式回测。",
     "QA脚本采用fail-closed：缺少任一指数或汇率文件即FAIL；指数文件只接受全收益水平字段，不允许用价格指数替代。",
     "新增 scripts/dividend_low_vol/acquire_shiller_monthly.py：从Firenum公开CSV下载Shiller衍生月度名义总回报，生成月频累计指数水平及来源SHA256清单；明确不是官方SPTR，月均价构造比收盘到收盘序列平滑。",
-    "新增 .github/workflows/dividend-low-vol-shiller-acquire.yml：手动或每月运行采集；本次尚未实际运行该Actions，故原始CSV尚未确认落库。"
+    "新增 .github/workflows/dividend-low-vol-shiller-acquire.yml：手动或每月运行采集；本次尚未实际运行该Actions，故原始CSV尚未确认落库。",
+    "2026-12-08：首次实际运行Shiller采集工作流成功，原始CSV与标准化月频总回报序列已写入raw目录；单资产QA报告见reports/shiller_monthly_qa_2026-12-08.json。2006-01至2026-10样本250个月，无重复月份、无缺失月份。"
   ]
 }
