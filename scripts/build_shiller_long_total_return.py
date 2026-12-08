@@ -69,6 +69,7 @@ def main() -> None:
     real_index = 100.0
     previous_price = previous_cpi = None
     valid_returns = 0
+    index_chain_valid = True
     for i, row in enumerate(source_rows):
         month = dates[i]
         price = number(row, "SP500")
@@ -80,20 +81,27 @@ def main() -> None:
             raise RuntimeError(f"Invalid price/CPI at {month}")
         nominal_ret = real_ret = None
         if i > 0:
-            if previous_price is None or previous_cpi is None or dividend is None:
-                raise RuntimeError(f"Missing prior price/CPI or dividend at {month}")
-            # Shiller Dividend is an annualized monthly series; D/12 approximates
-            # the month's cash dividend. Reinvestment is represented by compounding.
-            nominal_gross = (price + dividend / 12.0) / previous_price
-            inflation_gross = cpi / previous_cpi
-            if nominal_gross <= 0 or inflation_gross <= 0:
-                raise RuntimeError(f"Non-positive gross return/inflation at {month}")
-            real_gross = nominal_gross / inflation_gross
-            nominal_ret = (nominal_gross - 1.0) * 100.0
-            real_ret = (real_gross - 1.0) * 100.0
-            nominal_index *= nominal_gross
-            real_index *= real_gross
-            valid_returns += 1
+            if previous_price is None or previous_cpi is None:
+                raise RuntimeError(f"Missing prior price/CPI at {month}")
+            # Shiller Dividend is annualized. If it is not published for a
+            # terminal/incomplete month, preserve the missing return; never
+            # forward-fill dividends or silently treat them as zero.
+            if dividend is not None:
+                nominal_gross = (price + dividend / 12.0) / previous_price
+                inflation_gross = cpi / previous_cpi
+                if nominal_gross <= 0 or inflation_gross <= 0:
+                    raise RuntimeError(f"Non-positive gross return/inflation at {month}")
+                real_gross = nominal_gross / inflation_gross
+                nominal_ret = (nominal_gross - 1.0) * 100.0
+                real_ret = (real_gross - 1.0) * 100.0
+                # Once a month is missing, a continuous cumulative index cannot
+                # be claimed beyond that point. Monthly returns remain usable.
+                if index_chain_valid:
+                    nominal_index *= nominal_gross
+                    real_index *= real_gross
+                valid_returns += 1
+            else:
+                index_chain_valid = False
         output_rows.append({
             "month": month,
             "sp500_price_monthly_avg": f"{price:.8f}",
@@ -123,6 +131,8 @@ def main() -> None:
         "output_sha256": sha256(OUTPUT),
         "rows": len(output_rows),
         "valid_monthly_returns": valid_returns,
+        "months_missing_dividend": sum(1 for r in source_rows if number(r, "Dividend") is None),
+        "cumulative_index_valid_through": next((r["month"] for r in reversed(output_rows) if r["nominal_total_return_index_base100"] != ""), dates[0]),
         "coverage_start": dates[0],
         "coverage_end": dates[-1],
         "duplicate_months": 0,
@@ -136,6 +146,7 @@ def main() -> None:
         "limitations": [
             "Uses monthly average prices and an annualized dividend series; D/12 is an approximation to monthly cash dividends.",
             "No tax, transaction cost, withholding or fund fee adjustment.",
+            "Months without an observed dividend retain blank returns; no dividend forward-fill or zero imputation is performed. Cumulative indices stop after the first such gap.",
             "Shiller source is a historical index-level compilation, not a constituent-level point-in-time database.",
             "Dividend/earnings public-release timestamps are unavailable; this file is for realized return measurement, not by itself a PIT predictor panel.",
             "Pre-1957 observations represent predecessor US market history, not the modern S&P 500.",
