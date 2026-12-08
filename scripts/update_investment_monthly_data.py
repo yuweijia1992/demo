@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the auditable RMB monthly matrix for Investment Lab V2.5.\n\n2026-12-08: add explicit identity encoding for FRED and robust FRED fallback audit.
+"""Refresh the auditable RMB monthly matrix for Investment Lab V2.5.\n\n2026-12-08: add explicit identity encoding for FRED and robust FRED fallback audit.\n2026-12-08: rerun after enabling rebase-safe commit in monthly workflow.
 
 Canonical return series:
 - CSI 300 price and total-return index levels from a public copy that documents
