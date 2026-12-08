@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:42:26+00:00",
+  "generated_at": "2026-12-08T08:50:44+00:00",
   "source": "US SEC DERA Financial Statement Data Sets (quarterly ZIP; as-filed primary-statement numeric facts)",
   "source_landing_page": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
   "status": "PARTIAL",
@@ -12,7 +12,7 @@
       "official_url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip",
       "source_type": "SEC_OFFICIAL",
       "status": "FAIL",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: SEC direct download failed; Wayback lookup failed: No successful application/zip capture found in Wayback CDX"
     },
     {
       "period": "2026Q3",
@@ -20,6 +20,7 @@
       "official_url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
       "source_type": "DOLTHUB_MIRROR",
       "primary_download_error": "HTTPError: HTTP Error 403: Forbidden",
+      "mirror_download_error": "",
       "archive_sha256": "7cde13894dd021c2980c1768964aec5723249fb9c8094bf0a1cc0f5a76cce779",
       "archive_bytes": 71837225,
       "sub_rows_total": 6516,
@@ -66,7 +67,7 @@
     {
       "period": "2009Q2",
       "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q2.zip",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: SEC direct download failed; Wayback lookup failed: No successful application/zip capture found in Wayback CDX"
     }
   ]
 }
