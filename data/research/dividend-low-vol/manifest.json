@@ -1,0 +1,115 @@
+{
+  "project": "红利低波ETF 2006—2026历史回测与估值研究",
+  "version": "0.1.0",
+  "as_of": "2026-12-08",
+  "status": "data-acquisition",
+  "principles": [
+    "全收益指数优先；价格指数不得冒充全收益指数",
+    "指数正式发布日期之前的历史数据标记为回溯数据",
+    "官方源与第三方源分层保存，不混合覆盖",
+    "所有原始文件保存抓取时间、来源URL、覆盖期、行数、缺失与重复审计、SHA256",
+    "标普500按美元总回报指数乘以USD/CNY换算成人民币总回报"
+  ],
+  "assets": [
+    {
+      "name": "中证红利",
+      "price_code": "000922",
+      "total_return_code": "H00922",
+      "base_date": "2004-12-31",
+      "launch_date": "2008-05-26",
+      "currency": "CNY",
+      "primary_source": "https://www.csindex.com.cn/",
+      "secondary_source": "https://www.lixinger.com/"
+    },
+    {
+      "name": "中证红利低波",
+      "price_code": "H30269",
+      "total_return_code": "H20269",
+      "base_date": "2005-12-30",
+      "launch_date": "2013-12-19",
+      "currency": "CNY",
+      "primary_source": "https://www.csindex.com.cn/",
+      "secondary_source": "https://www.lixinger.com/"
+    },
+    {
+      "name": "中证红利低波100",
+      "price_code": "930955",
+      "total_return_code": "H20955",
+      "base_date": "2005-12-30",
+      "launch_date": "2017-05-26",
+      "currency": "CNY",
+      "primary_source": "https://www.csindex.com.cn/",
+      "secondary_source": "https://www.lixinger.com/"
+    },
+    {
+      "name": "沪深300",
+      "price_code": "000300",
+      "total_return_code": "H00300",
+      "base_date": "2004-12-31",
+      "launch_date": "2005-04-08",
+      "currency": "CNY",
+      "primary_source": "https://www.csindex.com.cn/",
+      "secondary_source": "https://www.lixinger.com/"
+    },
+    {
+      "name": "标普500",
+      "price_code": "SPX",
+      "total_return_code": "SPTR",
+      "base_date": "1957-03-04",
+      "launch_date": "1957-03-04",
+      "currency": "USD; convert to CNY",
+      "primary_source": "https://www.spglobal.com/spdji/",
+      "secondary_source": "https://fred.stlouisfed.org/"
+    }
+  ],
+  "fx": {
+    "name": "USD/CNY central parity",
+    "start_date": "2006-01-04",
+    "primary_source": "https://www.chinamoney.com.cn/chinese/bkccpr/?tab=2",
+    "official_archive": "https://www.safe.gov.cn/safe/2020/1218/17833.html",
+    "note": "Use daily central parity as the primary transparent conversion series; separately test market close FX if an investable US ETF return is modeled."
+  },
+  "status_items": [
+    {
+      "item": "指数代码、全收益代码、基日、发布日期",
+      "status": "初步核验完成",
+      "note": "H00922/H20269/H20955/H00300/SPTR 已建立映射；仍需官方页面逐一归档复核。"
+    },
+    {
+      "item": "五类指数完整历史全收益原始序列",
+      "status": "未完成",
+      "note": "不可用价格指数代替；标普500 SPTR 20年日频需要确认可公开取得性。"
+    },
+    {
+      "item": "2006—2026 USD/CNY 历史序列",
+      "status": "来源已确认，文件未采集",
+      "note": "中国货币网历史查询自2006-01-04起。"
+    },
+    {
+      "item": "历史估值与股息率",
+      "status": "部分来源已发现",
+      "note": "需逐指数统一口径；官方股息率历史长度可能有限，第三方数据须单独标记。"
+    },
+    {
+      "item": "缺失、重复、异常审计",
+      "status": "待执行"
+    },
+    {
+      "item": "SHA256与来源清单",
+      "status": "待执行"
+    },
+    {
+      "item": "绩效及滚动收益回测",
+      "status": "待执行"
+    },
+    {
+      "item": "组合回测与压力测试",
+      "status": "待执行"
+    }
+  ],
+  "notes": [
+    "930955的H20955映射目前来自公开研究监控资料，需以中证官方数据接口复核后才可用于正式回测。",
+    "标普500官方网页免费导出历史区间有限；SPTR的完整历史数据可能涉及授权或付费数据服务。若无法取得，必须披露替代方案，不得以价格指数冒充总回报。",
+    "中证红利低波、红利低波100在正式发布日期之前的历史序列属于回溯历史，不属于当时可实时投资的业绩。"
+  ]
+}
