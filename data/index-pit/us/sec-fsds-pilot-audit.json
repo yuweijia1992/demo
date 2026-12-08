@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-08T07:22:15+00:00",
+  "source": "US SEC DERA Financial Statement Data Sets (quarterly ZIP; as-filed primary-statement numeric facts)",
+  "source_landing_page": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+  "status": "BLOCKED_OR_FAILED",
+  "issuer_universe": "CIKs present in Quant500 8-K event ledger; not a historical index membership universe",
+  "issuer_ciks_in_universe": 808,
+  "archive_audits": [
+    {
+      "period": "2009Q1",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip",
+      "status": "FAIL",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "period": "2026Q3",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
+      "status": "FAIL",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ],
+  "archives_passed": 0,
+  "archives_expected": 2,
+  "rows": 0,
+  "unique_fact_keys": 0,
+  "duplicate_fact_keys": 0,
+  "metrics": {},
+  "output_file": "data/index-pit/us/sec-fsds-pilot.csv.gz",
+  "output_sha256": "31f703e1aefc76cfe4a701ee31f44270a2cc81c9cfa3929a05218f10cdcf5523",
+  "limitations": [
+    "Pilot uses only 2009Q1 and 2026Q3 archives; it is not a complete quarterly history.",
+    "Only selected standard US-GAAP tags are extracted; custom tags, all contexts and full dimensional detail are not modeled.",
+    "The archive's filed date is date-only. It is not an exact public-release timestamp.",
+    "The archive is as-filed, but this pilot does not yet resolve later amendments, comparative periods, or first-publication availability at the fact level.",
+    "The issuer universe is the 8-K event-ledger CIK set, not historical S&P 500 membership.",
+    "Raw ZIP files are hashed and discarded after extraction; they are not committed to Git history.",
+    "SEC cautions that extracted datasets can contain errors and are not a substitute for the underlying filing."
+  ],
+  "errors": [
+    {
+      "period": "2009Q1",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "period": "2026Q3",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ]
+}
