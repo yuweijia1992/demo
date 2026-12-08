@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-08T08:34:01Z",
+  "generated_at": "2026-12-08T08:35:26Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1184,7 +1184,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "DGS10": {
           "months": 253,
@@ -1192,7 +1192,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "DFII10": {
           "months": 253,
@@ -1200,7 +1200,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "DTWEXBGS": {
           "months": 252,
@@ -1208,7 +1208,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "VIXCLS": {
           "months": 253,
@@ -1216,7 +1216,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "CPIAUCSL": {
           "months": 250,
@@ -1224,7 +1224,7 @@
           "end": "2026-10",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "FEDFUNDS": {
           "months": 252,
@@ -1232,7 +1232,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "DCOILBRENTEU": {
           "months": 253,
@@ -1240,7 +1240,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         },
         "CHNCPIALLMINMEI": {
           "months": 233,
@@ -1248,11 +1248,11 @@
           "end": "2025-04",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte"
         }
       },
       "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-08",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xeb in position 10: invalid continuation byte",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9c in position 10: invalid start byte",
       "successful_series": 9,
       "expected_series": 9
     },
@@ -1263,7 +1263,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-09",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "8f96a9025ce652cf8b8270c4f3afcf6841bd8ee20cb6781d8b7c5df4f691a295",
+      "raw_response_sha256": "b45c8538c531bb2d0f30dc1981c8f7056bc819bf5ffc25faeaac5407f65abb71",
       "sample_fields": [
         "countrycode",
         "d1",
