@@ -2,7 +2,7 @@
 
 This directory establishes the audited data model for a point-in-time (PIT) research database. It is intentionally separate from the monthly valuation matrix: an issuer-level event is not an index-membership observation, and a financial statement period is not the date on which its information became public.
 
-## Current data status (2026-12-07)
+## Current data status (2026-12-08)
 
 ### First automated event-data QA
 
@@ -11,6 +11,26 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 - 3,604 rows are flagged with uncertain announcement dates. Keep the uncertainty field; do not silently promote the publisher's provisional time_et into a verified public-release timestamp.
 - Raw source SHA256: 47efa13c42baffe89cb98802060cbea37d0b32127c032bd9b21995b2f6fa0955. Normalized data SHA256: 212c9d29d819f29dcca3743e364b228b075d99e4ae15292e492f84f5089a597a.
 - This is an issuer-level earnings event ledger only. It is not a constituent history, and it does not contain the full EPS/ROE facts or point-in-time analyst revisions.
+### Historical membership files imported (2026-12-08)
+
+Two U.S. membership research candidates have now been imported as source snapshots. They are not historical weights and are not official index-provider licensed data.
+
+**S&P 500**
+- File: `us/sp500-membership-intervals-fja.csv`
+- 1,262 ticker membership spells; first start date 1996-01-02; latest start date 2026-08-18.
+- QA: 1,262 unique ticker+start keys; zero duplicate keys; zero invalid intervals; 503 open-ended/current spells.
+- Source file is from fja05680/sp500 and carries an MIT license. Retain the license notice and cite the source compiler.
+- End-date semantics, historical corporate actions, share-class identity and membership transitions must be checked before building an as-of constituent panel. No index weights are supplied.
+
+**Nasdaq-100**
+- File: `us/nasdaq100-membership-snapshots-wikipedia.csv`
+- 112 complete membership snapshots from 2007-02-01 to 2026-05-18; dates are strictly increasing and no snapshot contains duplicate symbols.
+- Constituents per snapshot range from 100 to 108; multi-class securities are retained as supplied.
+- Reconstructed from Wikipedia's structured component-change tables. Attribution and CC BY-SA 4.0 share-alike obligations apply to adapted material; the aggregator repository has no explicit LICENSE file verified.
+- The source README flags missing ENDP and CMCSK removals in pre-2017 history and ticker-identity caveats. No weights are supplied.
+
+These files are admitted as **research candidates**, not official truth. They enable a first survivorship-aware membership reconstruction, but not cap-weighted index EPS/ROE or exact historical index aggregate P/E.
+
 ### SEC Company Facts access test
 
 - The first automated run requested the SEC Company Facts endpoint for all 808 CIKs in the event ledger.
@@ -27,7 +47,10 @@ This directory establishes the audited data model for a point-in-time (PIT) rese
 | SEC Company Facts / Submissions API | BLOCKED: all 808 CIK requests returned HTTP 403; zero facts imported | Endpoint and schema collector built, but current User-Agent/access environment was not accepted | No EPS/ROE facts are admitted until SEC access is fixed; no invented contact email is used |
 | Nasdaq-100 forward PE | VALIDATED / imported with explicit gaps | 1,239 weekly records converted to 287 monthly PE_NTM observations, 2001-04 to 2026-08 | PE-TTM, official Nasdaq valuation or 18 missing months |
 | Hang Seng official monthly valuation | VALIDATED / PARTIAL_GAPS | 70 reports; HSI 70, HSTECH 69, HSCEI 70 PE_REPORTED observations (2020-06 to 2026-10); dividend yield separate | Official report does not define PE-TTM; 7–8 missing months; PE-TTM/PB remain unavailable |
-| Historical index membership / weights | Official sources located; full history not imported | HSI historical-change view, Nasdaq official notices/fact sheets, S&P client files and CSI licensed daily weights | Complete, rights-cleared monthly constituent+weight panel |
+| S&P 500 historical membership | IMPORTED / QA PASS as research candidate | 1,262 membership intervals, 1996-01-02 to 2026-08-18; MIT-licensed source file retained | Official licensed weights, float factors and full corporate-action identity mapping |
+| Nasdaq-100 historical membership | IMPORTED / PARTIAL as research candidate | 112 complete change-date snapshots, 2007-02-01 to 2026-05-18; 100–108 securities per snapshot | Official Nasdaq history, historical weights, and fully validated pre-2017 change ledger |
+| Hang Seng historical membership | Official current and historical-change portal located; not imported | Official Index360 current constituents and historical-change/report entry points | Free bulk historical membership/weight export; some historical change access requires account |
+| Index constituent weights | Not imported | Official fact sheets and daily/month-end constituent reports are discovery sources | Complete, rights-cleared point-in-time weights for all three markets |
 | Analyst EPS revisions | Schema only | Future timestamped consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
 | Analyst EPS revisions | Schema only | Future as-of consensus snapshots and revisions | A free, rights-cleared universal historical estimates database |
 
