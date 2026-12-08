@@ -100,6 +100,21 @@ def download(url: str, dest: Path) -> tuple[str, int]:
         raise RuntimeError(f"Unexpectedly small SEC archive ({size} bytes): {url}")
     return h.hexdigest(), size
 
+
+def wayback_capture_url(original_url: str) -> tuple[str | None, str]:
+    """Find the first successful archived ZIP capture for a SEC quarterly file."""
+    cdx = "https://web.archive.org/cdx/search/cdx?url=" + quote(original_url, safe="") + "&output=json&filter=statuscode:200&filter=mimetype:application/zip&collapse=digest"
+    try:
+        payload = urlopen(Request(cdx, headers={"User-Agent": USER_AGENT}), timeout=45).read().decode("utf-8")
+        records = json.loads(payload)
+        captures = [row for row in records[1:] if len(row) >= 3 and str(row[1]).isdigit()]
+        if not captures:
+            return None, "No successful application/zip capture found in Wayback CDX"
+        timestamp = captures[0][1]
+        return f"https://web.archive.org/web/{timestamp}id_/{original_url}", ""
+    except Exception as exc:
+        return None, f"{type(exc).__name__}: {exc}"
+
 def read_table(zf: zipfile.ZipFile, suffix: str) -> list[dict[str, str]]:
     stem = suffix.lower().removesuffix(".txt").removesuffix(".csv")
     name = next((n for n in zf.namelist() if Path(n).name.lower() in (stem + ".txt", stem + ".csv")), None)
@@ -122,17 +137,28 @@ def main() -> None:
             source_url = item["url"]
             source_type = "SEC_OFFICIAL"
             primary_download_error = ""
+            mirror_download_error = ""
             try:
                 try:
                     digest, size = download(item["url"], archive_path)
                 except Exception as primary_error:
                     primary_download_error = f"{type(primary_error).__name__}: {primary_error}"
                     mirror_url = item.get("mirror_url")
-                    if not mirror_url:
-                        raise
-                    source_url = mirror_url
-                    source_type = "DOLTHUB_MIRROR"
-                    digest, size = download(mirror_url, archive_path)
+                    if mirror_url:
+                        source_url = mirror_url
+                        source_type = "DOLTHUB_MIRROR"
+                        digest, size = download(mirror_url, archive_path)
+                    else:
+                        mirror_url, mirror_lookup_error = wayback_capture_url(item["url"])
+                        if not mirror_url:
+                            raise RuntimeError(f"SEC direct download failed; Wayback lookup failed: {mirror_lookup_error}")
+                        source_url = mirror_url
+                        source_type = "WAYBACK_MIRROR"
+                        try:
+                            digest, size = download(mirror_url, archive_path)
+                        except Exception as mirror_error:
+                            mirror_download_error = f"{type(mirror_error).__name__}: {mirror_error}"
+                            raise
                 with zipfile.ZipFile(archive_path) as zf:
                     sub = read_table(zf, "sub.txt")
                     selected = {}
@@ -186,6 +212,7 @@ def main() -> None:
                     "period": item["period"], "url": source_url,
                     "official_url": item["url"], "source_type": source_type,
                     "primary_download_error": primary_download_error,
+                    "mirror_download_error": mirror_download_error,
                     "archive_sha256": digest, "archive_bytes": size,
                     "sub_rows_total": len(sub), "matched_filings": len(selected),
                     "selected_standard_tag_rows": extracted,
