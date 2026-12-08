@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the auditable RMB monthly matrix for Investment Lab V2.5.
+"""Refresh the auditable RMB monthly matrix for Investment Lab V2.5.\n\n2026-12-08: add explicit identity encoding for FRED and robust FRED fallback audit.
 
 Canonical return series:
 - CSI 300 price and total-return index levels from a public copy that documents
@@ -75,7 +75,7 @@ ETF_RETURN_FIELDS={
 TODAY=date.today()
 
 def fetch(url:str,timeout:int=50)->str:
-    req=Request(url,headers={"User-Agent":USER_AGENT})
+    req=Request(url,headers={"User-Agent":USER_AGENT,"Accept-Encoding":"identity"})
     with urlopen(req,timeout=timeout) as res:
         return res.read().decode("utf-8-sig")
 
