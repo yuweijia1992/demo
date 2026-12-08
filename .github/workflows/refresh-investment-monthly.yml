@@ -4,7 +4,8 @@ on:
   push:
     paths:
       - 'scripts/update_investment_monthly_data.py'
-      - 'scripts/build_real_return_tests.py'\n      - 'scripts/build_portfolio_backtest.py'
+      - 'scripts/build_real_return_tests.py'
+      - 'scripts/build_portfolio_backtest.py'
       - '.github/workflows/refresh-investment-monthly.yml'
   workflow_dispatch:
   schedule:
@@ -32,7 +33,9 @@ jobs:
         run: python scripts/update_investment_monthly_data.py
       - name: Build asset-level real RMB return tests
         run: python scripts/build_real_return_tests.py
-      - name: Build approved 52/28/10/10 portfolio backtest\n        run: python scripts/build_portfolio_backtest.py\n      - name: Commit refreshed data
+      - name: Build approved 52/28/10/10 portfolio backtest
+        run: python scripts/build_portfolio_backtest.py
+      - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
