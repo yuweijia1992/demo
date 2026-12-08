@@ -412,7 +412,14 @@ def load_un_mbs_cpi(rows):
         if value is not None and value > 0:
             monthly[month] = value
     if not monthly:
-        raise RuntimeError(f"UN MBS parser found no monthly rows; sample fields={sample_fields}")
+        structure=[]
+        for node in inner.iter():
+            children=list(node)
+            if children:
+                structure.append({"tag":node.tag.split("}")[-1],"children":[c.tag.split("}")[-1] for c in children[:12]],"text":(node.text or "").strip()[:160]})
+            if len(structure)>=12:break
+        preview=raw.decode("utf-8","replace")[:3000]
+        raise RuntimeError(f"UN MBS parser found no monthly rows; sample_fields={sample_fields}; structure={structure}; raw_preview={preview}")
     for month, value in monthly.items():
         if month in rows:
             rows[month]["china_cpi_un_mbs_index_raw"] = f"{value:.8f}"
