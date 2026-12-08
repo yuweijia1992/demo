@@ -48,6 +48,10 @@ section{margin-top:24px}.head{display:flex;align-items:end;justify-content:space
 <tr><td class="source">Nasdaq-100官方调整公告</td><td>公开年度重组/季度再平衡公告</td><td>可核验纳指100成分变更公告和生效日期，但公开公告本身不是完整月度成员及权重历史。</td><td><span class="status warn">事件核验源</span><br><a href="https://ir.nasdaq.com/news-releases">Nasdaq公告</a></td></tr>
 <tr><td class="source">S&amp;P Dow Jones Index</td><td>客户授权文件；日频 .SDE 与调整前 pro-forma</td><td>官方方法文件说明客户文件含成分、权重、指数股数，适合作为S&amp;P历史权重的权威来源，但需要许可。</td><td><span class="status warn">授权数据</span><br><a href="https://www.spglobal.com/spdji/en/">官方数据入口</a></td></tr>
 <tr><td class="source">CSI Fundamental Data / CIIS</td><td>授权SFTP；每日收盘权重、次日开盘权重</td><td>官方代理产品说明包含成分权重、公司行动与指数除数，是A股指数PIT权重最匹配的数据产品之一。</td><td><span class="status warn">需数据许可</span><br><a href="https://www.ciis.com.hk/hongkong/en/idata/csifundamentaldata/index.shtml">产品说明</a></td></tr>
+<tr><td class="source">S&amp;P 500 历史成分区间（研究候选）</td><td>MIT；ticker membership intervals</td><td>已导入1,262条成员区间，覆盖1996-01-02至2026-08-18；唯一键和区间基础QA通过。无历史权重。</td><td><span class="status warn">研究候选 / 待交叉核验</span><br><a href="../data/index-pit/us/sp500-membership-intervals-fja.csv">CSV</a> · <a href="https://github.com/fja05680/sp500">来源与许可证</a></td></tr>
+<tr><td class="source">Nasdaq-100 历史成分快照（研究候选）</td><td>Wikipedia衍生；CC BY-SA 4.0归属义务</td><td>已导入112个变更日快照，覆盖2007-02-01至2026-05-18；100–108只证券，早期历史有已知遗漏，无历史权重。</td><td><span class="status warn">部分通过 / 待核验</span><br><a href="../data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv">CSV</a> · <a href="https://github.com/thuningxu/sp500nq100">重建说明</a></td></tr>
+<tr><td class="source">SEC Financial Statement Data Sets</td><td>公开季度ZIP；2009-01至2026-09</td><td>发现SUB/TAG/NUM/PRE as-filed批量数据集，可按accession保留申报版本，避免808次逐公司请求；尚未下载解析。</td><td><span class="status warn">优先替代方案 / 待运行</span><br><a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets">SEC下载页</a></td></tr>
+
 </tbody></table></div>
 <div class="callout">关键边界：公告事件表包含发行人事件，但不能直接当作该发行人在公告当天属于标普500。必须再与独立核验的历史成分及有效日期连接；否则任何指数层面的盈利重建都可能产生幸存者偏差。</div>
 </section>
