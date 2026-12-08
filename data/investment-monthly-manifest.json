@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-08T08:37:15Z",
+  "generated_at": "2026-12-08T08:40:41Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -807,6 +807,39 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_cpi_oecd_index_2015_100"
+      ],
+      "name": "China monthly CPI (OECD via FRED)",
+      "source": "OECD Main Economic Indicators via FRED",
+      "url": "https://fred.stlouisfed.org/series/CHNCPIALLMINMEI",
+      "data_url": "https://fred.stlouisfed.org/data/CHNCPIALLMINMEI",
+      "method": "Monthly not-seasonally-adjusted CPI index, 2015=100; used through the latest published observation and cross-checked against UN MBS.",
+      "caveat": "OECD source series currently ends 2025-04; the later extension is sourced separately from UN MBS and is scaled only after overlap QA."
+    },
+    {
+      "series": [
+        "china_cpi_un_mbs_index_raw"
+      ],
+      "name": "China monthly all-items CPI index",
+      "source": "UN Statistics Division Monthly Bulletin of Statistics",
+      "url": "https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026",
+      "data_url": "https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx",
+      "method": "MBS web service series 5001, country M49 156; monthly observations; used only after scale validation against OECD/FRED overlap.",
+      "caveat": "UN MBS compiles official national-source statistics and notes revisions/breaks; raw XML and SHA256 are preserved under data/index-pit/cn."
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -1296,7 +1329,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-09",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "05740fd1931946c5e083853fa3fdee86ad799ddedda6dbd1b03832a04fc8a2e3",
+      "raw_response_sha256": "5f8543319679669c9cbb18df181552c904ee25c55f48e115df4f743c01c5ab53",
       "sample_fields": [
         "countrycode",
         "d1",
