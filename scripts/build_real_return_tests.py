@@ -131,6 +131,45 @@ def block_bootstrap(returns, horizon, block_length, seed):
         "probability_negative_total_return": sum(x < 0 for x in total_results) / len(total_results)
     }
 
+
+def block_bootstrap_segments(segments, horizon, block_length, seed):
+    """Bootstrap within one contiguous source segment per path; never bridge data gaps."""
+    eligible = [seg for seg in segments if len(seg) >= horizon and len(seg) >= block_length]
+    if not eligible:
+        return None
+    weights = [len(seg)-block_length+1 for seg in eligible]
+    total_weight = sum(weights)
+    rng = random.Random(seed)
+    annualized_results, total_results = [], []
+    for _ in range(BOOTSTRAP_PATHS):
+        pick = rng.randrange(total_weight)
+        chosen = eligible[-1]
+        for seg, weight in zip(eligible, weights):
+            if pick < weight:
+                chosen = seg
+                break
+            pick -= weight
+        path = []
+        starts = len(chosen)-block_length+1
+        while len(path) < horizon:
+            start = rng.randrange(starts)
+            take = min(block_length, horizon-len(path))
+            path.extend(chosen[start:start+take])
+        gross = compound(path)
+        total = gross-1.0
+        ann = gross**(12.0/horizon)-1.0 if gross>0 else -1.0
+        total_results.append(total)
+        annualized_results.append(ann)
+    return {
+        "paths":BOOTSTRAP_PATHS,"block_months":block_length,
+        "segments_eligible":len(eligible),
+        "annualized_return_median":statistics.median(annualized_results),
+        "annualized_return_p05":percentile(annualized_results,0.05),
+        "annualized_return_p95":percentile(annualized_results,0.95),
+        "total_return_median":statistics.median(total_results),
+        "probability_negative_total_return":sum(x<0 for x in total_results)/len(total_results)
+    }
+
 def sha256(path):
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -177,30 +216,44 @@ def main():
                 "caveat": caveat, "observations": 0
             })
             continue
-        segment = max(segments, key=len)
-        real_returns = [x["real_return_pct"] / 100.0 for x in segment]
-        for item in segment:
-            monthly_output.append({
-                "month": item["month"], "asset_field": field, "asset_name": name,
-                "series_type": kind, "nominal_return_cny_pct": f'{item["nominal_return_pct"]:.8f}',
-                "china_cpi_mom_pct": f'{item["cpi_mom_pct"]:.8f}',
-                "real_return_cny_pct": f'{item["real_return_pct"]:.8f}'
+        segment_returns = [[x["real_return_pct"] / 100.0 for x in seg] for seg in segments]
+        for seg in segments:
+            for item in seg:
+                monthly_output.append({
+                    "month": item["month"], "asset_field": field, "asset_name": name,
+                    "series_type": kind, "nominal_return_cny_pct": f'{item["nominal_return_pct"]:.8f}',
+                    "china_cpi_mom_pct": f'{item["cpi_mom_pct"]:.8f}',
+                    "real_return_cny_pct": f'{item["real_return_pct"]:.8f}'
+                })
+        segment_details = []
+        for seg, rets in zip(segments, segment_returns):
+            segment_details.append({
+                "coverage_start": seg[0]["month"], "coverage_end": seg[-1]["month"],
+                "observations": len(seg),
+                "total_real_return": compound(rets)-1.0,
+                "annualized_real_return": annualized(rets),
+                "max_drawdown": max_drawdown(rets),
+                "annualized_volatility": statistics.stdev(rets)*math.sqrt(12) if len(rets)>1 else None
             })
-        wealth = compound(real_returns)
+        all_returns = [r for seg in segment_returns for r in seg]
+        worst_segment_dd = min(x["max_drawdown"] for x in segment_details)
         asset = {
             "field": field, "name": name, "type": kind, "status": "PASS_ASSET_SAMPLE",
-            "caveat": caveat, "observations": len(segment),
-            "coverage_start": segment[0]["month"], "coverage_end": segment[-1]["month"],
-            "segments_found": len(segments),
-            "full_sample_total_real_return": wealth - 1.0,
-            "full_sample_annualized_real_return": annualized(real_returns),
-            "full_sample_max_drawdown": max_drawdown(real_returns),
-            "full_sample_annualized_volatility": statistics.stdev(real_returns) * math.sqrt(12) if len(real_returns) > 1 else None,
-            "effective_nonoverlapping_120m_windows_floor": len(real_returns) // 120,
+            "caveat": caveat, "observations": len(raw),
+            "coverage_start": segments[0][0]["month"], "coverage_end": segments[-1][-1]["month"],
+            "segments_found": len(segments), "segment_details": segment_details,
+            "full_sample_total_real_return": compound(all_returns)-1.0 if len(segments)==1 else None,
+            "full_sample_annualized_real_return": annualized(all_returns) if len(segments)==1 else None,
+            "full_sample_max_drawdown": worst_segment_dd,
+            "worst_segment_max_drawdown": worst_segment_dd,
+            "full_sample_annualized_volatility": statistics.stdev(all_returns)*math.sqrt(12) if len(all_returns)>1 else None,
+            "effective_nonoverlapping_120m_windows_floor": sum(len(seg)//120 for seg in segment_returns),
             "horizons": {}
         }
         for horizon in HORIZONS:
-            rolling = rolling_horizon(real_returns, horizon)
+            rolling = []
+            for rets in segment_returns:
+                rolling.extend(rolling_horizon(rets, horizon))
             if not rolling:
                 asset["horizons"][str(horizon)] = {"status": "INSUFFICIENT_SAMPLE", "windows": 0}
                 continue
@@ -209,11 +262,12 @@ def main():
             boot = {}
             for block_length in BLOCK_LENGTHS:
                 seed = 20261208 + horizon * 100 + block_length + sum(ord(c) for c in field)
-                boot[str(block_length)] = block_bootstrap(real_returns, horizon, block_length, seed)
+                boot[str(block_length)] = block_bootstrap_segments(segment_returns, horizon, block_length, seed)
             asset["horizons"][str(horizon)] = {
                 "status": "PASS",
                 "windows": len(rolling),
                 "overlapping_windows": True,
+                "segments_contributing": sum(1 for rets in segment_returns if len(rets)>=horizon),
                 "total_return_median": statistics.median(totals),
                 "total_return_p05": percentile(totals, 0.05),
                 "total_return_p95": percentile(totals, 0.95),
