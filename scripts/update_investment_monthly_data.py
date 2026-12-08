@@ -384,33 +384,30 @@ def load_un_mbs_cpi(rows):
         raise RuntimeError(f"UN MBS returned no inner XML: {inner_text[:250]}")
     month_names = {"JAN":1,"FEB":2,"MAR":3,"APR":4,"MAY":5,"JUN":6,"JUL":7,"AUG":8,"SEP":9,"OCT":10,"NOV":11,"DEC":12}
     monthly, sample_fields = {}, []
+    date_codes = {"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"A":10,"B":11,"C":12}
+    footnote_breaks = []
     for node in inner.iter():
-        children = [c for c in list(node) if c.text and c.text.strip()]
-        if len(children) < 2:
+        if node.tag.split("}")[-1].lower() != "mbsdataseries":
             continue
-        fields = {c.tag.split("}")[-1].strip().lower(): c.text.strip() for c in children}
+        children = [c for c in list(node)]
+        fields = {c.tag.split("}")[-1].strip().lower(): (c.text or "").strip() for c in children}
         if not sample_fields:
             sample_fields = sorted(fields)
-        country = fields.get("country") or fields.get("countryname") or fields.get("areaname") or ""
-        if country and country.lower() not in ("china", "156", "china, mainland"):
+        if fields.get("countrycode") and fields.get("countrycode") != "156":
             continue
-        period = next((fields[k] for k in ("period","time","date","timeperiod","yearmonth") if k in fields), "")
-        match = re.fullmatch(r"(\d{4})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)", period.upper())
-        if match:
-            month = f"{match.group(1)}-{month_names[match.group(2)]:02d}"
-        else:
-            match = re.fullmatch(r"(\d{4})[-/](\d{1,2})", period)
-            if match:
-                month = f"{match.group(1)}-{int(match.group(2)):02d}"
-            else:
-                match = re.fullmatch(r"(\d{4})(\d{2})", period)
-                if not match:
-                    continue
-                month = f"{match.group(1)}-{int(match.group(2)):02d}"
-        raw_value = next((fields[k] for k in ("value","obs_value","observationvalue","datavalue","indexvalue","cpi") if k in fields), "")
-        value = num(raw_value)
+        year = fields.get("periodyr", "")
+        date_code = fields.get("datecode", "").upper()
+        if not year.isdigit() or not date_code.startswith("M"):
+            continue
+        month_num = date_codes.get(date_code[1:])
+        if month_num is None:
+            continue
+        month = f"{int(year):04d}-{month_num:02d}"
+        value = num(fields.get("data"))
         if value is not None and value > 0:
             monthly[month] = value
+        if "708" in (fields.get("footnoteref") or ""):
+            footnote_breaks.append(month)
     if not monthly:
         structure=[]
         for node in inner.iter():
@@ -428,7 +425,7 @@ def load_un_mbs_cpi(rows):
         "coverage_start":min(monthly), "coverage_end":max(monthly),
         "raw_response_file":"data/index-pit/cn/china-cpi-un-mbs-response.xml",
         "raw_response_sha256":hashlib.sha256(raw).hexdigest(),
-        "sample_fields":sample_fields,
+        "sample_fields":sample_fields, "series_break_footnote_months":footnote_breaks,
         "source":"UN Statistics Division Monthly Bulletin of Statistics; China all-items CPI monthly index"
     }
 
