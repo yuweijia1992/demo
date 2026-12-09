@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T09:53:08.345172+00:00",
+  "generated_at": "2026-12-09T09:55:25.929459+00:00",
   "algorithm": "SHA-256",
   "files": [
     {
@@ -248,9 +248,14 @@
       "sha256": "7237291df3e9db9ec1dfdc7d82586aca3f42ae531e0ea3fe35661bb2d588c74a"
     },
     {
+      "path": "data/research/dividend-low-vol/raw/sge_au9999_daily.csv",
+      "bytes": 135932,
+      "sha256": "759e35587c60c353a47742daac94c3dfe4815c982562f9132ea528d85c85351b"
+    },
+    {
       "path": "data/research/dividend-low-vol/raw/sge_au9999_source_response.json",
-      "bytes": 55670,
-      "sha256": "0c2df9bf18030d0738b06a9db248998298a2a290ca92881c4382794cecc76c9a"
+      "bytes": 99027,
+      "sha256": "94eafe31a5a9aec6caec62a4b037419d10364c5fcd4a5ffe3eeb1ca91422a1b5"
     },
     {
       "path": "data/research/dividend-low-vol/raw/worldbank_gold_monthly_usd_per_troy_oz.csv",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T09:51:33.729578+00:00",
+  "generated_at": "2026-12-09T09:53:32.980729+00:00",
   "sources": {
     "chinabond_cba00201_composite_wealth": {
       "key": "chinabond_cba00201_composite_wealth",
@@ -140,22 +140,81 @@
       ]
     },
     "sge_au9999_daily": {
-      "status": "NO_PARSEABLE_ROWS",
+      "status": "ACQUIRED_NEEDS_QA",
       "source_url": "https://www.sge.com.cn/graph/Dailyhq",
       "raw_response": {
         "file": "sge_au9999_source_response.json",
-        "bytes": 55670,
-        "sha256": "0c2df9bf18030d0738b06a9db248998298a2a290ca92881c4382794cecc76c9a"
+        "bytes": 99027,
+        "sha256": "94eafe31a5a9aec6caec62a4b037419d10364c5fcd4a5ffe3eeb1ca91422a1b5"
       },
-      "rows_raw": 0,
-      "rows_after_dedup": 0,
+      "response_keys": [
+        "time"
+      ],
+      "rows_raw": 2420,
+      "rows_after_dedup": 2420,
       "duplicate_dates": 0,
-      "first_date": null,
-      "last_date": null,
-      "normalized_file": null,
-      "rows": 1,
-      "sample_first": [],
-      "sample_last": []
+      "first_date": "2016-12-19",
+      "last_date": "2026-12-09",
+      "normalized_file": "sge_au9999_daily.csv",
+      "rows_returned": 2420,
+      "sample_first": [
+        [
+          "2016-12-19",
+          [
+            262.45,
+            262.76,
+            262.02,
+            263.5
+          ]
+        ],
+        [
+          "2016-12-20",
+          [
+            262.88,
+            262.06,
+            261.42,
+            263.7
+          ]
+        ],
+        [
+          "2016-12-21",
+          [
+            262.4,
+            260.97,
+            258.6,
+            262.65
+          ]
+        ]
+      ],
+      "sample_last": [
+        [
+          "2026-12-07",
+          [
+            786.5,
+            807.83,
+            779.0,
+            814.0
+          ]
+        ],
+        [
+          "2026-12-08",
+          [
+            807.0,
+            812.66,
+            803.0,
+            814.0
+          ]
+        ],
+        [
+          "2026-12-09",
+          [
+            812.1,
+            807.4,
+            802.6,
+            815.97
+          ]
+        ]
+      ]
     },
     "worldbank_gold_monthly": {
       "status": "ACQUIRED_NEEDS_QA",
