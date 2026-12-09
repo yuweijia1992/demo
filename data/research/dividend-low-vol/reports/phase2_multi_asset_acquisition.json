@@ -1,0 +1,3824 @@
+{
+  "generated_at": "2026-12-09T09:44:38.646837+00:00",
+  "sources": {
+    "chinabond_cba00201_composite_wealth": {
+      "key": "chinabond_cba00201_composite_wealth",
+      "label": "中债-综合财富（总值）指数",
+      "expected_code": "CBA00201",
+      "url": "https://yield.chinabond.com.cn/cbweb-mn/indices/singleIndexQuery",
+      "params": {
+        "indexid": "2c90818811afed8d0111c0c672b31578",
+        "qxlxt": "00",
+        "zslxt": "CFZS",
+        "lx": "1",
+        "locale": ""
+      },
+      "value_keys": [
+        "CFZS_00"
+      ],
+      "kind": "broad_rmb_bond_market",
+      "status": "ACQUIRED_NEEDS_IDENTITY_REVIEW",
+      "raw_response": {
+        "file": "chinabond_cba00201_composite_wealth_source_response.json",
+        "bytes": 155254,
+        "sha256": "f6d47ec91cb984b44f38d7af07787a1573b0ad9ad7e706f73ec81db377c57c03"
+      },
+      "response_keys": [
+        "CFZS_00",
+        "name",
+        "dqcName",
+        "dqcList"
+      ],
+      "dqcName": {
+        "00": "总值"
+      },
+      "selected_data_key": "CFZS_00",
+      "rows_raw": 6235,
+      "rows_after_dedup": 6235,
+      "duplicate_dates": 0,
+      "first_date": "2002-01-04",
+      "last_date": "2026-12-08",
+      "normalized_file": "chinabond_cba00201_composite_wealth.csv",
+      "identity_note": "The selected official ChinaBond composite wealth total-value endpoint; index-code linkage should be rechecked against official catalogue before final certification.",
+      "sample_first": [
+        [
+          "2002-01-04",
+          99.9731
+        ],
+        [
+          "2002-01-07",
+          100.0149
+        ],
+        [
+          "2002-01-08",
+          99.8273
+        ]
+      ],
+      "sample_last": [
+        [
+          "2026-12-04",
+          264.8681
+        ],
+        [
+          "2026-12-07",
+          265.1502
+        ],
+        [
+          "2026-12-08",
+          265.2556
+        ]
+      ]
+    },
+    "chinabond_treasury_7_10y_wealth_candidate": {
+      "key": "chinabond_treasury_7_10y_wealth_candidate",
+      "label": "中债国债7-10年期限财富指数候选",
+      "expected_code": "CBA06501",
+      "url": "https://yield.chinabond.com.cn/cbweb-mn/indices/singleIndexQueryResult",
+      "params": {
+        "indexid": "8a8b2c8f5a492a01015a4ac986480043",
+        "qxlxt": "00",
+        "ltcslx": "",
+        "zslxt": "CFZS",
+        "zslxt1": "CFZS",
+        "lx": "1",
+        "locale": "zh_CN"
+      },
+      "value_keys": [
+        "CFZS_00"
+      ],
+      "kind": "long_duration_treasury_candidate",
+      "status": "ACQUIRED_NEEDS_IDENTITY_REVIEW",
+      "raw_response": {
+        "file": "chinabond_treasury_7_10y_wealth_candidate_source_response.json",
+        "bytes": 123613,
+        "sha256": "8810ec925163791ea2ea3f3a686cf9545b46ad378d3fcff7140e07ab56b14d9d"
+      },
+      "response_keys": [
+        "CFZS_00",
+        "name",
+        "dqcName",
+        "dqcList"
+      ],
+      "dqcName": {
+        "00": "总值"
+      },
+      "selected_data_key": "CFZS_00",
+      "rows_raw": 4981,
+      "rows_after_dedup": 4981,
+      "duplicate_dates": 0,
+      "first_date": "2007-01-04",
+      "last_date": "2026-12-08",
+      "normalized_file": "chinabond_treasury_7_10y_wealth_candidate.csv",
+      "identity_note": "API mapping from published connector; check official name/code against index catalogue.",
+      "sample_first": [
+        [
+          "2007-01-04",
+          100.1565
+        ],
+        [
+          "2007-01-05",
+          100.2741
+        ],
+        [
+          "2007-01-08",
+          100.2199
+        ]
+      ],
+      "sample_last": [
+        [
+          "2026-12-04",
+          217.0412
+        ],
+        [
+          "2026-12-07",
+          217.233
+        ],
+        [
+          "2026-12-08",
+          217.2899
+        ]
+      ]
+    },
+    "sge_au9999_daily": {
+      "status": "NO_PARSEABLE_ROWS",
+      "source_url": "https://www.sge.com.cn/graph/Dailyhq",
+      "raw_response": {
+        "file": "sge_au9999_source_response.json",
+        "bytes": 55670,
+        "sha256": "0c2df9bf18030d0738b06a9db248998298a2a290ca92881c4382794cecc76c9a"
+      },
+      "rows_raw": 0,
+      "rows_after_dedup": 0,
+      "duplicate_dates": 0,
+      "first_date": null,
+      "last_date": null,
+      "normalized_file": null,
+      "rows": 1,
+      "sample_first": [],
+      "sample_last": []
+    },
+    "worldbank_gold_monthly": {
+      "status": "ACQUIRED_NEEDS_QA",
+      "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "raw_response": {
+        "file": "worldbank_pinksheet_monthly_2026.xlsx",
+        "bytes": 588632,
+        "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
+      },
+      "sheet": "Monthly Prices",
+      "header_row_zero_based": 4,
+      "gold_column_index": 69,
+      "gold_header": "Gold",
+      "rows": 803,
+      "first_date": "1960-01-31",
+      "last_date": "2026-11-30",
+      "duplicate_dates": 0,
+      "normalized_file": "worldbank_gold_monthly_usd_per_troy_oz.csv",
+      "sheets": {
+        "Mismatch Details": {
+          "shape": [
+            156,
+            7
+          ],
+          "preview": [
+            [
+              "MISMATCH DETAILS",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Exact cell-by-cell comparison; ..., …, and empty cells are treated as blanks",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Period",
+              "Commodity",
+              "Current Cell",
+              "Current Display",
+              "Uploaded Cell",
+              "Uploaded Display",
+              "Difference Type"
+            ],
+            [
+              "2020M09",
+              "Barley",
+              "AD736",
+              "(blank)",
+              "AD735",
+              "80.4",
+              "Blank vs number"
+            ],
+            [
+              "2020M09",
+              "Sorghum",
+              "AF736",
+              "(blank)",
+              "AF735",
+              "189.6",
+              "Blank vs number"
+            ],
+            [
+              "2020M10",
+              "Barley",
+              "AD737",
+              "(blank)",
+              "AD736",
+              "80.5",
+              "Blank vs number"
+            ],
+            [
+              "2020M10",
+              "Sorghum",
+              "AF737",
+              "(blank)",
+              "AF736",
+              "189.6",
+              "Blank vs number"
+            ],
+            [
+              "2020M11",
+              "Barley",
+              "AD738",
+              "(blank)",
+              "AD737",
+              "82.9",
+              "Blank vs number"
+            ],
+            [
+              "2020M11",
+              "Sorghum",
+              "AF738",
+              "(blank)",
+              "AF737",
+              "190.2",
+              "Blank vs number"
+            ],
+            [
+              "2020M12",
+              "Barley",
+              "AD739",
+              "(blank)",
+              "AD738",
+              "85.6",
+              "Blank vs number"
+            ],
+            [
+              "2020M12",
+              "Sorghum",
+              "AF739",
+              "(blank)",
+              "AF738",
+              "191.2",
+              "Blank vs number"
+            ]
+          ]
+        },
+        "Monthly Prices": {
+          "shape": [
+            809,
+            72
+          ],
+          "preview": [
+            [
+              "World Bank Commodity Price Data (The Pink Sheet)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "monthly prices in nominal US dollars, 1960 to present",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "(monthly series are available only in nominal US dollars)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Updated on December 02, 2026",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Crude oil, average",
+              "Crude oil, Brent",
+              "Crude oil, Dubai",
+              "Crude oil, WTI",
+              "Coal, Australian",
+              "Coal, South African **",
+              "Natural gas, US",
+              "Natural gas, Europe",
+              "Liquefied natural gas, Japan",
+              "Natural gas index",
+              "Cocoa",
+              "Coffee, Arabica",
+              "Coffee, Robusta",
+              "Tea, avg 3 auctions",
+              "Tea, Colombo",
+              "Tea, Kolkata",
+              "Tea, Mombasa",
+              "Coconut oil",
+              "Groundnuts",
+              "Fish meal",
+              "Groundnut oil **",
+              "Palm oil",
+              "Palm kernel oil",
+              "Soybeans",
+              "Soybean oil",
+              "Soybean meal",
+              "Rapeseed oil",
+              "Sunflower oil",
+              "Barley",
+              "Maize",
+              "Sorghum",
+              "Rice, Thai 5% ",
+              "Rice, Thai 25% ",
+              "Rice, Thai A.1",
+              "Rice, Viet Namese 5%",
+              "Wheat, US SRW",
+              "Wheat, US HRW",
+              "Banana, Europe",
+              "Banana, US",
+              "Orange",
+              "Beef **",
+              "Chicken **",
+              "Lamb **",
+              "Shrimps, Mexican",
+              "Sugar, EU",
+              "Sugar, US",
+              "Sugar, world",
+              "Tobacco, US import u.v.",
+              "Logs, Cameroon",
+              "Logs, Malaysian",
+              "Sawnwood, Cameroon",
+              "Sawnwood, Malaysian",
+              "Plywood",
+              "Cotton, A Index",
+              "Rubber, TSR20 **",
+              "Rubber, RSS3",
+              "Phosphate rock",
+              "DAP",
+              "TSP",
+              "Urea ",
+              "Potassium chloride **",
+              "Aluminum",
+              "Iron ore, cfr spot",
+              "Copper",
+              "Lead",
+              "Tin",
+              "Nickel",
+              "Zinc",
+              "Gold",
+              "Platinum",
+              "Silver"
+            ],
+            [
+              "",
+              "($/bbl)",
+              "($/bbl)",
+              "($/bbl)",
+              "($/bbl)",
+              "($/mt)",
+              "($/mt)",
+              "($/mmbtu)",
+              "($/mmbtu)",
+              "($/mmbtu)",
+              "(2010=100)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/mt)",
+              "($/cubic meter)",
+              "($/cubic meter)",
+              "($/cubic meter)",
+              "($/cubic meter)",
+              "(cents/sheet)",
+              "($/kg)",
+              "($/kg)",
+              "($/kg)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/dmtu)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/mt)",
+              "($/troy oz)",
+              "($/troy oz)",
+              "($/troy oz)"
+            ],
+            [
+              "1960M01",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.63",
+              "0.94",
+              "0.7",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "390",
+              "…",
+              "…",
+              "334",
+              "233",
+              "…",
+              "94",
+              "204",
+              "92",
+              "…",
+              "…",
+              "20.4",
+              "45",
+              "39",
+              "104.5",
+              "…",
+              "…",
+              "…",
+              "…",
+              "59.9",
+              "…",
+              "0.14",
+              "0.12",
+              "0.71",
+              "0.3",
+              "…",
+              "1.43",
+              "0.12",
+              "0.12",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.65",
+              "…",
+              "0.82",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "715",
+              "206",
+              "2180",
+              "1631",
+              "261",
+              "35",
+              "84",
+              "0.9"
+            ],
+            [
+              "1960M02",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.61",
+              "0.95",
+              "0.69",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "379",
+              "…",
+              "…",
+              "341",
+              "229",
+              "…",
+              "91",
+              "201",
+              "87",
+              "…",
+              "…",
+              "20.4",
+              "44",
+              "39",
+              "103.5",
+              "…",
+              "…",
+              "…",
+              "…",
+              "61",
+              "…",
+              "0.14",
+              "0.11",
+              "0.71",
+              "0.3",
+              "…",
+              "1.5",
+              "0.12",
+              "0.12",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.65",
+              "…",
+              "0.83",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "728",
+              "204",
+              "2180",
+              "1631",
+              "245",
+              "35",
+              "84",
+              "0.9"
+            ],
+            [
+              "1960M03",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.58",
+              "0.93",
+              "0.69",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "361",
+              "…",
+              "…",
+              "338",
+              "225",
+              "…",
+              "92",
+              "201",
+              "84",
+              "…",
+              "…",
+              "20.7",
+              "45",
+              "35",
+              "103.8",
+              "…",
+              "…",
+              "…",
+              "…",
+              "61.7",
+              "…",
+              "0.14",
+              "0.13",
+              "0.77",
+              "0.3",
+              "…",
+              "1.5",
+              "0.12",
+              "0.12",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.65",
+              "…",
+              "0.86",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "685",
+              "210",
+              "2174",
+              "1631",
+              "249",
+              "35",
+              "84",
+              "0.9"
+            ],
+            [
+              "1960M04",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.6",
+              "0.93",
+              "0.68",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "338",
+              "…",
+              "…",
+              "333",
+              "225",
+              "…",
+              "93",
+              "207",
+              "87",
+              "…",
+              "…",
+              "20.6",
+              "45",
+              "35",
+              "101",
+              "…",
+              "…",
+              "…",
+              "…",
+              "61",
+              "…",
+              "0.14",
+              "0.14",
+              "0.84",
+              "0.3",
+              "…",
+              "1.68",
+              "0.12",
+              "0.12",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.64",
+              "…",
+              "0.86",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "723",
+              "214",
+              "2178",
+              "1631",
+              "255",
+              "35",
+              "84",
+              "0.9"
+            ],
+            [
+              "1960M05",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.6",
+              "0.92",
+              "0.69",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "321",
+              "…",
+              "…",
+              "335",
+              "225",
+              "…",
+              "93",
+              "209",
+              "82",
+              "…",
+              "…",
+              "20.6",
+              "48",
+              "35",
+              "102.2",
+              "…",
+              "…",
+              "…",
+              "…",
+              "57.7",
+              "…",
+              "0.15",
+              "0.14",
+              "0.76",
+              "0.3",
+              "…",
+              "1.76",
+              "0.12",
+              "0.12",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.65",
+              "…",
+              "0.93",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "685",
+              "213",
+              "2163",
+              "1631",
+              "254",
+              "35",
+              "84",
+              "0.9"
+            ],
+            [
+              "1960M06",
+              "1.6",
+              "1.6",
+              "1.6",
+              "…",
+              "…",
+              "…",
+              "0.14",
+              "0.4",
+              "…",
+              "…",
+              "0.59",
+              "0.91",
+              "0.7",
+              "1.03",
+              "0.93",
+              "1.12",
+              "1.04",
+              "287",
+              "…",
+              "…",
+              "334",
+              "219",
+              "…",
+              "91",
+              "218",
+              "80",
+              "…",
+              "…",
+              "20.1",
+              "47",
+              "36",
+              "103.1",
+              "…",
+              "…",
+              "…",
+              "…",
+              "55.5",
+              "…",
+              "0.15",
+              "0.14",
+              "0.71",
+              "0.3",
+              "…",
+              "1.76",
+              "0.12",
+              "0.13",
+              "0.07",
+              "1737",
+              "…",
+              "31.9",
+              "…",
+              "149.2",
+              "…",
+              "0.66",
+              "…",
+              "0.89",
+              "13",
+              "...",
+              "53",
+              "42.3",
+              "28.5",
+              "511",
+              "11.4",
+              "692",
+              "202",
+              "2185",
+              "1631",
+              "250",
+              "35",
+              "84",
+              "0.9"
+            ]
+          ]
+        },
+        "Monthly Indices": {
+          "shape": [
+            812,
+            17
+          ],
+          "preview": [
+            [
+              "World Bank Commodity Price Data (The Pink Sheet)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "monthly indices based on nominal US dollars, 2010=100, 1960 to present",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "(monthly series are available only in nominal US dollar terms)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Updated on December 02, 2026",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Total Index",
+              "Energy",
+              "Non-energy **",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Precious Metals"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "Agriculture **",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Fertilizers **",
+              "Metals  & Minerals",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Beverages",
+              "Food **",
+              "",
+              "",
+              "",
+              "Raw Materials",
+              "",
+              "",
+              "",
+              "",
+              "Base Metals (ex. iron ore)",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              " ",
+              " ",
+              "",
+              " ",
+              "Oils & Meals",
+              "Grains",
+              "Other Food **",
+              " ",
+              "Timber",
+              "Other Raw Mat.",
+              " ",
+              "",
+              "",
+              " "
+            ],
+            [
+              "1960M01",
+              "7.6",
+              "2.1",
+              "18.8",
+              "22",
+              "25.4",
+              "21.2",
+              "23.2",
+              "23.6",
+              "16.4",
+              "22.3",
+              "16.2",
+              "29",
+              "12.9",
+              "12.9",
+              "14.1",
+              "3.3"
+            ],
+            [
+              "1960M02",
+              "7.6",
+              "2.1",
+              "18.7",
+              "21.8",
+              "25.1",
+              "20.9",
+              "22.5",
+              "23.4",
+              "16.5",
+              "22.4",
+              "16.2",
+              "29",
+              "12.9",
+              "12.9",
+              "14.1",
+              "3.3"
+            ],
+            [
+              "1960M03",
+              "7.6",
+              "2.1",
+              "18.7",
+              "21.9",
+              "24.6",
+              "21.1",
+              "22.2",
+              "23.8",
+              "17.1",
+              "22.5",
+              "16.2",
+              "29.4",
+              "12.9",
+              "12.7",
+              "13.9",
+              "3.3"
+            ]
+          ]
+        },
+        "Description": {
+          "shape": [
+            136,
+            20
+          ],
+          "preview": [
+            [
+              "World Bank Commodity Price Data (The Pink Sheet)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Series Description",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Sources"
+            ],
+            [
+              "Energy",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "   *",
+              "Coal (Australia), from February 2022, port thermal, f.o.b. Newcastle, 6000 kcal/kg futures price. From 2015 to January 2022, port thermal, f.o.b. Newcastle, 6000 kcal/kg spot price. 2002-2014, thermal GAR, f.o.b. piers, Newcastle/Port Kembla , 6,300 kcal/kg (11,340 btu/lb), less than 0.8%, sulfur 13% ash; previously 6,667 kcal/kg (12,000 btu/lb), less than 1.0% sulfur, 14%  ash",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P. Finance L.P.; Coal Week International; Coal Week; IHS McCloskey Coal Report; International Coal Report World Bank."
+            ],
+            [
+              "",
+              "Coal (Colombia), thermal GAR, f.o.b. Bolivar,  6,450 kcal/kg, (11,200 btu/lb), less than 1.0%, sulfur 16% ash from August 2005 onwards; during years 2002-July 2005 11,600 btu/lb, less than .8% sulfur, 9% ash , 180 days forward delivery",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Coal Week; Coal Week International; International Coal Report; World Bank."
+            ],
+            [
+              "",
+              "Coal (South Africa), from January 2015, f.o.b. Richards Bay, NAR, 6,000 kcal/kg, sulfur less than 1%, forward month 1;  from February 13, 2017 to December 2017, thermal NAR netback assessment f.o.b. Richards Bay 6,000 kcal/kg; during 2006-February 10, 2017 thermal NAR; during 2002-2005 6,200 kcal/kg (11,200 btu/lb), less than 1.0%, sulfur 16% ash; years 1990-2001 6390 kcal/kg (11,500 btu/lb)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P.; Coal Week; Coal Week International; International Coal Report; World Bank."
+            ],
+            [
+              "   *",
+              "Crude oil, average spot price of Brent, Dubai and West Texas  Intermediate, equally weighed",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "World Bank."
+            ],
+            [
+              "",
+              "Crude oil, UK Brent 38` API.",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank."
+            ],
+            [
+              "",
+              "Crude oil, Dubai Fateh 32` API for years 1985-present; 1960-84 refer to Saudi Arabian Light, 34` API.",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank."
+            ],
+            [
+              "",
+              "Crude oil, US, West Texas Intermediate (WTI) 40` API.",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P.; Energy Intelligence Group (EIG); Organization of Petroleum Exporting Countries (OPEC); World Bank."
+            ],
+            [
+              "   *",
+              "Natural gas index (Laspeyres), average of Europe, US and Japan (LNG), weights based on 5-year average consumption volumes, updated every 5 years, except the 11-year period 1960-70.",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "World Bank."
+            ],
+            [
+              "   *",
+              "Natural Gas (Europe), from April 2015, Netherlands Title Transfer Facility (TTF); April 2010 to March 2015, average import border price and a spot price component, including UK; during June 2000 - March 2010 prices excludes UK.  ",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bloomberg Finance L.P. Finance L.P.; World Gas Intelligence; World Bank."
+            ]
+          ]
+        },
+        "Index Weights": {
+          "shape": [
+            90,
+            19
+          ],
+          "preview": [
+            [
+              "Weights Used in the World Bank Commodity Price Index (in Percent) 1/",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "based on 2002-04 developing countries' export values 2/ and 3/",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "Commodity Group",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Share of\nenergy and    non-energy indices",
+              "",
+              "",
+              "Share of\nsub-group indices",
+              "",
+              "",
+              "Share of\nfood index",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "Total Index",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "World Bank Commodity Price Indexes: Groups and weights"
+            ],
+            [
+              "",
+              "",
+              "",
+              "Energy",
+              "",
+              "",
+              "",
+              "",
+              "67",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "Non-Energy",
+              "",
+              "",
+              "",
+              "",
+              "33",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Energy",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "100",
+              "",
+              "",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "Coal",
+              "",
+              "",
+              "",
+              "4.657418566293743",
+              "",
+              "",
+              "4.657418566293743",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "Crude Oil",
+              "",
+              "",
+              "",
+              "84.57082988045218",
+              "",
+              "",
+              "84.57082988045218",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "Natural Gas",
+              "",
+              "",
+              "",
+              "10.771751553254079",
+              "",
+              "",
+              "10.771751553254079",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Non-energy",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "100.04584448798855",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    "nbs_cpi_monthly": {
+      "publisher": "国家统计局国家数据发布库",
+      "dbcode": "hgyd",
+      "indicator": "居民消费价格指数（上月=100）",
+      "indicator_id": "b4fad2cf9e0e4af7815b7e9e2e95c5c7:f3904a1f5a384d54a3944ec6e2df3d1c",
+      "status": "NO_PARSEABLE_RECORDS",
+      "rows": 0,
+      "first_month": null,
+      "last_month": null,
+      "duplicate_months": 0,
+      "missing_months": 251,
+      "monthly_file": "nbs_cpi_monthly_mom_2006_current.csv",
+      "chained_index_file": null,
+      "month_diagnostics": [
+        {
+          "month": "200601",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200602",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200603",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200604",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200605",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200606",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200607",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200608",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200609",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200610",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200611",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200612",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200701",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200702",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200703",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200704",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200705",
+          "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='data.stats.gov.cn', port=443): Max retries exceeded with url: /easyquery.htm (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))\"))"
+        },
+        {
+          "month": "200706",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200707",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200708",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200709",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200710",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200711",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200712",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200801",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200802",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200803",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200804",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200805",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200806",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200807",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200808",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200809",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200810",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200811",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200812",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200901",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200902",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200903",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200904",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200905",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200906",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200907",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200908",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200909",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200910",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200911",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "200912",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201001",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201002",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201003",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201004",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201005",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201006",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201007",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201008",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201009",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201010",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201011",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201012",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201101",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201102",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201103",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201104",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201105",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201106",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201107",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201108",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201109",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201110",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201111",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201112",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201201",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201202",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201203",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201204",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201205",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201206",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201207",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201208",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201209",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201210",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201211",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201212",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201301",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201302",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201303",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201304",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201305",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201306",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201307",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201308",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201309",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201310",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201311",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201312",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201401",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201402",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201403",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201404",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201405",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201406",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201407",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201408",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201409",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201410",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201411",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201412",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201501",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201502",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201503",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201504",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201505",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201506",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201507",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201508",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201509",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201510",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201511",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201512",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201601",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201602",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201603",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201604",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201605",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201606",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201607",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201608",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201609",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201610",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201611",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201612",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201701",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201702",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201703",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201704",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201705",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201706",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201707",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201708",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201709",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201710",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201711",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201712",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201801",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201802",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201803",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201804",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201805",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201806",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201807",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201808",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201809",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201810",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201811",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201812",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201901",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201902",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201903",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201904",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201905",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201906",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201907",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201908",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201909",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201910",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201911",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "201912",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202001",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202002",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202003",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202004",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202005",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202006",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202007",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202008",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202009",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202010",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202011",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202012",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202101",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202102",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202103",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202104",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202105",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202106",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202107",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202108",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202109",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202110",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202111",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202112",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202201",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202202",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202203",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202204",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202205",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202206",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202207",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202208",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202209",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202210",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202211",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202212",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202301",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202302",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202303",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202304",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202305",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202306",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202307",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202308",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202309",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202310",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202311",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202312",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202401",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202402",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202403",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202404",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202405",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202406",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202407",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202408",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202409",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202410",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202411",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202412",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202501",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202502",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202503",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202504",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202505",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202506",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202507",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202508",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202509",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202510",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202511",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202512",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202601",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202602",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202603",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202604",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202605",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202606",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202607",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202608",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202609",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202610",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        },
+        {
+          "month": "202611",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+        }
+      ]
+    },
+    "boc_demand_deposit_cash": {
+      "publisher": "中国银行",
+      "proxy_definition": "人民币活期存款挂牌年利率（百分比）",
+      "status": "ACQUIRED_NEEDS_QA",
+      "listing_raw": [
+        {
+          "file": "boc_rmb_deposit_rates_listing_1.html",
+          "bytes": 31460,
+          "sha256": "65d2805a79169f534cc9e52431458725d2b9b387ea37017654c9cdf081140c60"
+        },
+        {
+          "file": "boc_rmb_deposit_rates_listing_2.html",
+          "bytes": 31396,
+          "sha256": "e1c4f00e11414da6474c8119b9acdad68f6694dd8c87b6edf15200d113fb4580"
+        }
+      ],
+      "listing_pages": [
+        "https://www.boc.cn/fimarkets/lilv/fd31/index.html",
+        "https://www.boc.cn/fimarkets/lilv/fd31/index_1.html"
+      ],
+      "updates_found": 40,
+      "steps_parsed": 38,
+      "first_effective_rate": {
+        "effective_date": "1996-05-01",
+        "demand_deposit_rate_percent": 2.97,
+        "source_url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2364.html",
+        "raw_file": "boc_deposit_rate_1996-05-01.html",
+        "raw_sha256": "b3e45a7cd87e49d31e577b5ac896f3649c9e46f243135c0655102245fcdf0ab4",
+        "row": [
+          "（一）活期",
+          "2.97"
+        ]
+      },
+      "last_effective_rate": {
+        "effective_date": "2025-05-20",
+        "demand_deposit_rate_percent": 0.05,
+        "source_url": "https://www.boc.cn/fimarkets/lilv/fd31/202505/t20250520_25356440.html",
+        "raw_file": "boc_deposit_rate_2025-05-20.html",
+        "raw_sha256": "50bf5e395a569da757823ea67d77499357e85eb2361338ec4f37e64e8569c884",
+        "row": [
+          "（一）活期",
+          "0.05"
+        ]
+      },
+      "detail_audit": [
+        {
+          "effective_date": "1996-05-01",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2364.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "2.97"
+              ],
+              "rate_percent": 2.97
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1996-05-01.html",
+            "bytes": 27968,
+            "sha256": "b3e45a7cd87e49d31e577b5ac896f3649c9e46f243135c0655102245fcdf0ab4"
+          }
+        },
+        {
+          "effective_date": "1996-08-23",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2363.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "1.98"
+              ],
+              "rate_percent": 1.98
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1996-08-23.html",
+            "bytes": 27975,
+            "sha256": "710720bf85d93d0f3ab6ec13f351fcfe415ea0e5567d7029c7cb2282c9145988"
+          }
+        },
+        {
+          "effective_date": "1997-10-23",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2362.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "1.71"
+              ],
+              "rate_percent": 1.71
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1997-10-23.html",
+            "bytes": 27969,
+            "sha256": "b0882a4945dac62be902dd73b7fa9a63d11e5303d0349421a538297b96569c3e"
+          }
+        },
+        {
+          "effective_date": "1998-03-25",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2361.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "1.71"
+              ],
+              "rate_percent": 1.71
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1998-03-25.html",
+            "bytes": 27969,
+            "sha256": "3e52b76d13b3149bf19432a67972d1b237d6285e56f5150bfe1636e8993e4e47"
+          }
+        },
+        {
+          "effective_date": "1998-07-01",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2360.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "1.44"
+              ],
+              "rate_percent": 1.44
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1998-07-01.html",
+            "bytes": 28047,
+            "sha256": "914aae34b151ada1988395e3b87c95df3126899bfe8d492f20fbedececfd14d7"
+          }
+        },
+        {
+          "effective_date": "1998-12-07",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2359.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "1.44"
+              ],
+              "rate_percent": 1.44
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1998-12-07.html",
+            "bytes": 28219,
+            "sha256": "dbfa50e239f6e80b58d111628676dc177f5610a951eebfe55f004057e41a4c9b"
+          }
+        },
+        {
+          "effective_date": "1999-06-10",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2358.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.99"
+              ],
+              "rate_percent": 0.99
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_1999-06-10.html",
+            "bytes": 28524,
+            "sha256": "1a38e2175ef103ba042afb0134f8e0cce30384b9c813cba3896d481172c7611b"
+          }
+        },
+        {
+          "effective_date": "2002-02-21",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2357.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2002-02-21.html",
+            "bytes": 28524,
+            "sha256": "2af4f25f0d0625768ee6d59886bdb61d3e66a9ed99a34c65373350e2fc234b1e"
+          }
+        },
+        {
+          "effective_date": "2004-10-29",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2356.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2004-10-29.html",
+            "bytes": 28423,
+            "sha256": "7e3f2cfda82b6df47224ece941c802fc576c5aa2dfe1ecc5cd805cedde474bcc"
+          }
+        },
+        {
+          "effective_date": "2006-08-19",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2355.html",
+          "status": "NO_DEMAND_ROW",
+          "hits": [],
+          "raw": {
+            "file": "boc_deposit_rate_2006-08-19.html",
+            "bytes": 28119,
+            "sha256": "93f521bb982be7a3f1bea7abe83cb14be83542a4b2a8f6536d38c17249169da5"
+          }
+        },
+        {
+          "effective_date": "2007-03-18",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2354.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2007-03-18.html",
+            "bytes": 28220,
+            "sha256": "5ef5b6926d1f87c89cccf829bf1931d972352e987c1e7cbab7e24ed1fef25d68"
+          }
+        },
+        {
+          "effective_date": "2007-05-19",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2353.html",
+          "status": "NO_DEMAND_ROW",
+          "hits": [],
+          "raw": {
+            "file": "boc_deposit_rate_2007-05-19.html",
+            "bytes": 28107,
+            "sha256": "3d15ab38b381b61cb4de9ce30b48b4507a9e6044f8804c0999504c22dabb8cd5"
+          }
+        },
+        {
+          "effective_date": "2007-07-21",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2352.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.81"
+              ],
+              "rate_percent": 0.81
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2007-07-21.html",
+            "bytes": 28220,
+            "sha256": "1fbc0486620a3f074eacd36310873a7261dd689eee376dcf761d2b56c4b470a8"
+          }
+        },
+        {
+          "effective_date": "2007-08-22",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2351.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.81"
+              ],
+              "rate_percent": 0.81
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2007-08-22.html",
+            "bytes": 28220,
+            "sha256": "07bdfae79e2f04a5dd62f6504c4900f1beb6d05d6654ad86379c192b6c06f2c6"
+          }
+        },
+        {
+          "effective_date": "2007-09-15",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2350.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.81"
+              ],
+              "rate_percent": 0.81
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2007-09-15.html",
+            "bytes": 28220,
+            "sha256": "313da6b9af72377d21fd9d01457f3d13b9d22537312d95b887228829821e2664"
+          }
+        },
+        {
+          "effective_date": "2007-12-21",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200809/t20080918_2349.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2007-12-21.html",
+            "bytes": 28220,
+            "sha256": "9c6377d4a57f1484a73f1d11e5b8036e617ed59ae3429746f0a747ce57be5461"
+          }
+        },
+        {
+          "effective_date": "2008-10-09",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200810/t20081009_7202.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2008-10-09.html",
+            "bytes": 28159,
+            "sha256": "d952c496f26314026dd655cc6dd7ecdd2c9f3fd531fd3ec712e1308a035db25b"
+          }
+        },
+        {
+          "effective_date": "2008-10-30",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200810/t20081030_9101.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.72",
+                "nan"
+              ],
+              "rate_percent": 0.72
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2008-10-30.html",
+            "bytes": 29148,
+            "sha256": "428f76376d05766caa641e5a70414546a126aaabe1c193885ac3164b186ed2bf"
+          }
+        },
+        {
+          "effective_date": "2008-11-27",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200811/t20081127_14371.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.36",
+                "nan"
+              ],
+              "rate_percent": 0.36
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2008-11-27.html",
+            "bytes": 28734,
+            "sha256": "9a160cf5044166e7496823dc20c30d761b510a803f3c5b2f7145f9c4215561d6"
+          }
+        },
+        {
+          "effective_date": "2008-12-23",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/200812/t20081222_508225.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.36",
+                "nan"
+              ],
+              "rate_percent": 0.36
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2008-12-23.html",
+            "bytes": 28544,
+            "sha256": "c12191fb0b50683a76c19299a72901abd866b555622c9f9c3101381661fec910"
+          }
+        },
+        {
+          "effective_date": "2010-10-20",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201010/t20101020_1170160.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.36",
+                "nan"
+              ],
+              "rate_percent": 0.36
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2010-10-20.html",
+            "bytes": 28287,
+            "sha256": "57289ce146c7525d06444fa1f1b88d60900d670282fb8a5ce8c117e43bf80130"
+          }
+        },
+        {
+          "effective_date": "2010-12-26",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201012/t20101225_1247523.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.36",
+                "nan"
+              ],
+              "rate_percent": 0.36
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2010-12-26.html",
+            "bytes": 28287,
+            "sha256": "9874416b0b65c08600e1d67a0ef5a84d44b80b765c4542f0eaa85d5a4c446ece"
+          }
+        },
+        {
+          "effective_date": "2011-02-09",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201102/t20110208_1291781.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.40",
+                "nan"
+              ],
+              "rate_percent": 0.4
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2011-02-09.html",
+            "bytes": 28241,
+            "sha256": "b02a3cfb8f1aaa553ea361dc4c6e49e30ef60ec479ec6c17b5c71024db91e4ed"
+          }
+        },
+        {
+          "effective_date": "2011-04-06",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201104/t20110405_1347155.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.50"
+              ],
+              "rate_percent": 0.5
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2011-04-06.html",
+            "bytes": 28586,
+            "sha256": "4d21aec9a8d410bbcd9ca06274f95761da3a2fbee9f75f26b4335e398870d704"
+          }
+        },
+        {
+          "effective_date": "2011-07-07",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201107/t20110706_1444098.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.50"
+              ],
+              "rate_percent": 0.5
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2011-07-07.html",
+            "bytes": 28327,
+            "sha256": "77ca38a462802a5467c71c3602f72072a98be1a56b91b5af81d74a851d181d70"
+          }
+        },
+        {
+          "effective_date": "2012-06-08",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201206/t20120608_1846662.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.44"
+              ],
+              "rate_percent": 0.44
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2012-06-08.html",
+            "bytes": 28319,
+            "sha256": "e66bf0491db29e643f24dd3b8d9466b4a2cb427544ec211a1ff20a0a7ee24828"
+          }
+        },
+        {
+          "effective_date": "2012-07-06",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201207/t20120705_1887040.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2012-07-06.html",
+            "bytes": 28342,
+            "sha256": "4e37fe7b01d17b3a275e6bbf75a692ecadadcec0cd91af9e764d04d5035ab6c8"
+          }
+        },
+        {
+          "effective_date": "2014-11-22",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201411/t20141121_4184474.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2014-11-22.html",
+            "bytes": 28220,
+            "sha256": "8ee05b29b624c74dda869a8328f2a3d1be0b6997c3501d82ae04debff803a656"
+          }
+        },
+        {
+          "effective_date": "2015-03-01",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201502/t20150228_4678960.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2015-03-01.html",
+            "bytes": 28220,
+            "sha256": "d1534b4f101e967c37827e2e54afb8f97d949e7b495290185cfe45ef4f50f93a"
+          }
+        },
+        {
+          "effective_date": "2015-05-11",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201505/t20150510_5002198.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2015-05-11.html",
+            "bytes": 28160,
+            "sha256": "c069468b66fcfc14adf06d3da941d94441f440940c3e5e990bed8cff78b5f59f"
+          }
+        },
+        {
+          "effective_date": "2015-06-28",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201506/t20150627_5216867.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2015-06-28.html",
+            "bytes": 28169,
+            "sha256": "feff38a2dbc503f94e896dc9e7223dd8f2a9f0903a05fe67144813a1c01eab7f"
+          }
+        },
+        {
+          "effective_date": "2015-08-26",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201508/t20150825_5512289.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.35"
+              ],
+              "rate_percent": 0.35
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2015-08-26.html",
+            "bytes": 28182,
+            "sha256": "f19d5dd63e89ea7c7273a55c17bffe0f04550ef63c3742cc3c1181e30bd0ab2d"
+          }
+        },
+        {
+          "effective_date": "2015-10-24",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/201510/t20151023_5824963.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.30"
+              ],
+              "rate_percent": 0.3
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2015-10-24.html",
+            "bytes": 28182,
+            "sha256": "d6ec0a983e3d10912f43ed823d9f318561cfb37de2e5e282d6ac30bfc4e00462"
+          }
+        },
+        {
+          "effective_date": "2022-09-15",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202209/t20220915_21788988.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.25"
+              ],
+              "rate_percent": 0.25
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2022-09-15.html",
+            "bytes": 28403,
+            "sha256": "4f7d3d94998f5b4304ec5a80ca3b0de5030765119a47702f77739ea87449e3de"
+          }
+        },
+        {
+          "effective_date": "2023-06-08",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202306/t20230608_23194241.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.20"
+              ],
+              "rate_percent": 0.2
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2023-06-08.html",
+            "bytes": 28341,
+            "sha256": "c3add5576a0bcddcb8c8612fb2606fd2615b8472b0b24f522a42542dec71a190"
+          }
+        },
+        {
+          "effective_date": "2023-09-01",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202309/t20230901_23679836.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.20"
+              ],
+              "rate_percent": 0.2
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2023-09-01.html",
+            "bytes": 28341,
+            "sha256": "1cef5877ab298cfde2ec79fed8f21fa1c893f59269467436bea0e0a2a563951d"
+          }
+        },
+        {
+          "effective_date": "2023-12-22",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202312/t20231222_24285701.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.20"
+              ],
+              "rate_percent": 0.2
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2023-12-22.html",
+            "bytes": 28341,
+            "sha256": "7f318e813a7fda3b368d38c4f1048ba4287987e7578e1829c178263160c3c448"
+          }
+        },
+        {
+          "effective_date": "2024-07-25",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202407/t20240725_25118074.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.15"
+              ],
+              "rate_percent": 0.15
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2024-07-25.html",
+            "bytes": 28356,
+            "sha256": "98348319878a4aa4b9c52454082cb1bcb6fc21b492dbd4034cb5feaa15af3f8d"
+          }
+        },
+        {
+          "effective_date": "2024-10-18",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202410/t20241018_25175416.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期存款",
+                "0.10"
+              ],
+              "rate_percent": 0.1
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2024-10-18.html",
+            "bytes": 28341,
+            "sha256": "46d8bf6aa8321456d77794cf1fbcd7f952040e2f9261fae3335c5eaf81fd4256"
+          }
+        },
+        {
+          "effective_date": "2025-05-20",
+          "url": "https://www.boc.cn/fimarkets/lilv/fd31/202505/t20250520_25356440.html",
+          "status": "PARSED",
+          "hits": [
+            {
+              "table": 0,
+              "row": [
+                "（一）活期",
+                "0.05"
+              ],
+              "rate_percent": 0.05
+            }
+          ],
+          "raw": {
+            "file": "boc_deposit_rate_2025-05-20.html",
+            "bytes": 28488,
+            "sha256": "50bf5e395a569da757823ea67d77499357e85eb2361338ec4f37e64e8569c884"
+          }
+        }
+      ],
+      "rate_steps_file": "boc_demand_deposit_rate_steps.csv",
+      "cash_index_file": "boc_demand_deposit_cash_index_daily.csv"
+    }
+  },
+  "limitations": [
+    "World Bank gold is a monthly global commodity benchmark proxy in USD/troy ounce, not domestic SGE Au99.99.",
+    "Bank of China demand-deposit posted rate is a transparent nominal cash proxy, not a money-market fund yield or an individual customer's realized rate.",
+    "CBA06501 long-duration treasury index code mapping must be confirmed against the official index metadata; raw data will not be named as a confirmed CBA06501 series unless response identity supports it.",
+    "Official SPTR history beyond the S&P DJI public five-year daily export window requires subscription/licensed access; this script does not scrape or substitute SPX price-return data."
+  ]
+}
