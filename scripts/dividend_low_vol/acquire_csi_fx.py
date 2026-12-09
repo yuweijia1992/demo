@@ -112,7 +112,18 @@ for key, meta in INDEXES.items():
             try:
                 meta_bytes = get_bytes(meta_url, HEADERS)
                 (RAW / f"{key}_{label}_response.json").write_bytes(meta_bytes)
+                meta_obj = json.loads(meta_bytes.decode("utf-8-sig"))
+                meta_data = meta_obj.get("data") if isinstance(meta_obj, dict) else None
                 metadata_audit[label] = {"url": meta_url, "sha256": sha(meta_bytes), "bytes": len(meta_bytes)}
+                if label == "basic_info" and isinstance(meta_data, dict):
+                    metadata_audit[label]["index_metadata"] = {
+                        "indexCode": meta_data.get("indexCode"),
+                        "indexFullNameCn": meta_data.get("indexFullNameCn"),
+                        "indexShortNameCn": meta_data.get("indexShortNameCn"),
+                        "indexFullNameEn": meta_data.get("indexFullNameEn"),
+                        "publishDate": meta_data.get("publishDate"),
+                        "basicDate": meta_data.get("basicDate"),
+                    }
             except Exception as exc:
                 metadata_audit[label] = {"url": meta_url, "error": repr(exc)}
         raw_count = len(parsed)
@@ -133,7 +144,13 @@ for key, meta in INDEXES.items():
                 w = csv.writer(f); w.writerow(["date", "level"]); w.writerows((d, f"{v:.10f}") for d, v in market_records)
         code_ok = bool(raw_codes) and raw_codes == [meta["code"]]
         base_name_ok, total_return_name_ok = index_name_ok(key, names)
-        identity_ok = code_ok and base_name_ok and total_return_name_ok
+        official_meta = metadata_audit.get("basic_info", {}).get("index_metadata", {})
+        official_code_ok = official_meta.get("indexCode") == meta["code"]
+        official_launch_ok = official_meta.get("publishDate") == meta["expected_launch"]
+        official_name = str(official_meta.get("indexFullNameCn") or "")
+        official_name_ok = ("全收益" in official_name) and base_name_ok
+        identity_ok = (code_ok and base_name_ok and total_return_name_ok and
+                       official_code_ok and official_launch_ok and official_name_ok)
         prelaunch = sum(1 for d, _ in market_records if d < meta["expected_launch"])
         returns = pd.Series([v for _, v in market_records]).pct_change().dropna() if market_records else pd.Series(dtype=float)
         outliers = [{"date": market_records[i][0], "daily_return": float(returns.iloc[i-1])}
@@ -147,6 +164,10 @@ for key, meta in INDEXES.items():
             "unique_returned_codes": raw_codes, "unique_names": names,
             "code_match": code_ok, "asset_name_match": base_name_ok,
             "total_return_label_match": total_return_name_ok,
+            "official_metadata_code_match": official_code_ok,
+            "official_metadata_name_match": official_name_ok,
+            "official_metadata_publish_date_match": official_launch_ok,
+            "official_metadata": official_meta,
             "publication_date": meta["expected_launch"], "pre_publication_backfilled_rows": prelaunch,
             "raw_first_date": records[0][0] if records else None,
             "raw_last_date": records[-1][0] if records else None,
@@ -244,86 +265,101 @@ try:
 except Exception as e:
     fx_audit.update({"status": "DOWNLOAD_OR_PARSE_ERROR", "error": repr(e)})
 
-# CFETS / ChinaMoney official daily USD/CNY central-parity history.
-# The SAFE archive is retained as an independent historical cross-check. This
-# one-year Excel export is the primary daily source for 2006-01-04 through today.
-CFETS_URL = "https://www.chinamoney.com.cn/dqs/rest/cm-u-bk-ccpr/CcprHisExcelNew"
+# ChinaMoney / CFETS official USD/CNY central-parity daily history.
+# Public JSON API: POST with date/currency/page parameters in the URL.
+# The endpoint limits historical spans to <=360 days; use 180-day windows.
+CFETS_URL = "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew"
 cfets_audit = {"publisher": "中国外汇交易中心（中国货币网）",
                "source_url": CFETS_URL, "frequency_expected": "daily_business_day"}
 try:
     fx_rows = []
     fx_raw_files = []
     fx_errors = []
-    this_year = datetime.now().year
-    for year in range(2006, this_year + 1):
-        chunk_start = "2006-01-04" if year == 2006 else f"{year}-01-01"
-        chunk_end = datetime.now().strftime("%Y-%m-%d") if year == this_year else f"{year}-12-31"
-        query = urlencode({"startDate": chunk_start, "endDate": chunk_end, "currency": "USD/CNY"})
+    start_dt = pd.Timestamp("2006-01-04")
+    end_dt = pd.Timestamp.now().normalize()
+    cursor = start_dt
+    window_no = 0
+    while cursor <= end_dt:
+        window_end = min(cursor + pd.Timedelta(days=179), end_dt)
+        query = urlencode({
+            "startDate": cursor.strftime("%Y-%m-%d"),
+            "endDate": window_end.strftime("%Y-%m-%d"),
+            "currency": "USD/CNY", "pageNum": 1, "pageSize": 300
+        })
         fx_url = CFETS_URL + "?" + query
+        window_no += 1
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Referer": "http://www.chinamoney.com.cn/chinese/bkccpr/",
+            "Origin": "http://www.chinamoney.com.cn",
+            "Host": "www.chinamoney.com.cn",
+            "X-Requested-With": "XMLHttpRequest",
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/plain, */*",
+        }
         try:
-            data = post_bytes(fx_url, {
-                "User-Agent": UA,
-                "Content-Type": "application/x-www-form-urlencoded",
-                "Referer": "https://www.chinamoney.com.cn/chinese/bkccpr/",
-                "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/octet-stream,*/*",
-                "Origin": "https://www.chinamoney.com.cn",
+            payload = post_bytes(fx_url, headers)
+            raw_name = f"chinamoney_usdcny_window_{window_no:03d}.json"
+            (RAW / raw_name).write_bytes(payload)
+            body = json.loads(payload.decode("utf-8-sig"))
+            recs = body.get("records", []) if isinstance(body, dict) else []
+            if not isinstance(recs, list):
+                recs = []
+            parsed_rows = 0
+            for rec in recs:
+                if not isinstance(rec, dict):
+                    continue
+                dt = pd.to_datetime(rec.get("date"), errors="coerce")
+                vals = rec.get("values") or []
+                if pd.isna(dt) or not vals:
+                    continue
+                try:
+                    raw_val = float(str(vals[0]).replace(",", ""))
+                except (TypeError, ValueError):
+                    continue
+                if raw_val <= 0:
+                    continue
+                fx_rows.append((dt.date().isoformat(), raw_val / 100.0 if raw_val > 20 else raw_val))
+                parsed_rows += 1
+            fx_raw_files.append({
+                "window": window_no, "start": cursor.strftime("%Y-%m-%d"),
+                "end": window_end.strftime("%Y-%m-%d"), "file": raw_name,
+                "bytes": len(payload), "sha256": sha(payload),
+                "records_returned": len(recs), "rows_parsed": parsed_rows,
+                "response_code": body.get("code") if isinstance(body, dict) else None,
+                "response_message": body.get("message") if isinstance(body, dict) else None,
+                "data_head": (body.get("data") or {}).get("head") if isinstance(body, dict) else None,
             })
-            raw_name = f"chinamoney_usdcny_{year}.xlsx"
-            raw_path = RAW / raw_name
-            raw_path.write_bytes(data)
-            fx_raw_files.append({"year": year, "file": raw_name, "bytes": len(data), "sha256": sha(data), "url": fx_url})
-            excel = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None)
-            for sheet_name, df in excel.items():
-                # Save a compact structural preview for every year/chunk.
-                if year == 2006:
-                    diagnostics_path = REPORTS / "chinamoney_fx_workbook_structure.json"
-                    prior_diag = {}
-                    if diagnostics_path.exists():
-                        try: prior_diag = json.loads(diagnostics_path.read_text(encoding="utf-8"))
-                        except Exception: prior_diag = {}
-                    prior_diag[str(year) + "_" + sheet_name] = {
-                        "shape": list(df.shape),
-                        "preview": df.head(12).fillna("").astype(str).values.tolist()
-                    }
-                    diagnostics_path.write_text(json.dumps(prior_diag, ensure_ascii=False, indent=2), encoding="utf-8")
-                for hr in range(min(25, len(df))):
-                    headers = [str(x).strip() for x in df.iloc[hr].tolist()]
-                    prior = [str(x).strip() for x in df.iloc[hr-1].tolist()] if hr > 0 else [""] * len(headers)
-                    combined = [(prior[i] + " " + headers[i]).strip().lower() for i in range(len(headers))]
-                    dcol = next((i for i, h in enumerate(combined) if any(t in h for t in ["日期", "date", "时间"])), None)
-                    ucol = next((i for i, h in enumerate(combined) if "usd/cny" in h or "美元" in h), None)
-                    if dcol is None or ucol is None or dcol == ucol:
-                        continue
-                    for _, row in df.iloc[hr+1:].iterrows():
-                        dt = pd.to_datetime(row.iloc[dcol], errors="coerce")
-                        val = pd.to_numeric(row.iloc[ucol], errors="coerce")
-                        if pd.notna(dt) and pd.notna(val) and float(val) > 0:
-                            raw_value = float(val)
-                            normalized = raw_value / 100.0 if raw_value > 20 else raw_value
-                            fx_rows.append((dt.date().isoformat(), normalized))
-                    break
         except Exception as exc:
-            fx_errors.append({"year": year, "url": fx_url, "error": repr(exc)})
-    raw_n = len(fx_rows)
-    dedup = sorted({d: v for d, v in fx_rows}.items())
-    dup_n = raw_n - len(dedup)
-    if dedup:
-        out = RAW / "usd_cny_midpoint_cfets_2006_2026.csv"
-        with out.open("w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in dedup)
-        day_gaps = [(pd.Timestamp(dedup[i][0]) - pd.Timestamp(dedup[i-1][0])).days for i in range(1, len(dedup))]
+            fx_errors.append({"window": window_no, "start": cursor.strftime("%Y-%m-%d"),
+                              "end": window_end.strftime("%Y-%m-%d"), "url": fx_url, "error": repr(exc)})
+        cursor = window_end + pd.Timedelta(days=1)
+
+    fx_raw_n = len(fx_rows)
+    fx_dedup = sorted({d: v for d, v in fx_rows}.items())
+    fx_duplicates = fx_raw_n - len(fx_dedup)
+    if fx_dedup:
+        fx_path = RAW / "usd_cny_midpoint_cfets_2006_2026.csv"
+        with fx_path.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in fx_dedup)
+        gaps = [(pd.Timestamp(fx_dedup[i][0]) - pd.Timestamp(fx_dedup[i-1][0])).days for i in range(1, len(fx_dedup))]
         cfets_audit.update({
             "status": "ACQUIRED_NEEDS_QA" if not fx_errors else "PARTIAL_ACQUISITION_NEEDS_QA",
-            "rows_raw": raw_n, "rows_after_dedup": len(dedup), "duplicate_dates_found": dup_n,
-            "first_date": dedup[0][0], "last_date": dedup[-1][0],
-            "max_calendar_day_gap": max(day_gaps) if day_gaps else 0,
-            "observed_median_calendar_gap": statistics.median(day_gaps) if day_gaps else None,
-            "normalized_file": out.name, "raw_chunk_files": fx_raw_files,
-            "chunk_errors": fx_errors,
-            "coverage_complete_for_target": dedup[0][0] <= "2006-01-04" and dedup[-1][0] >= datetime.now().strftime("%Y-%m-%d") and not fx_errors
+            "rows_raw": fx_raw_n, "rows_after_dedup": len(fx_dedup),
+            "duplicate_dates_found": fx_duplicates,
+            "first_date": fx_dedup[0][0], "last_date": fx_dedup[-1][0],
+            "max_calendar_day_gap": max(gaps) if gaps else 0,
+            "median_calendar_day_gap": statistics.median(gaps) if gaps else None,
+            "normalized_file": fx_path.name, "raw_window_files": fx_raw_files,
+            "window_errors": fx_errors,
+            "coverage_complete_for_target": (
+                fx_dedup[0][0] <= "2006-01-04" and
+                fx_dedup[-1][0] >= end_dt.strftime("%Y-%m-%d") and not fx_errors
+            )
         })
     else:
-        cfets_audit.update({"status": "NO_PARSEABLE_ROWS", "raw_chunk_files": fx_raw_files, "chunk_errors": fx_errors})
+        cfets_audit.update({"status": "NO_PARSEABLE_ROWS",
+                            "raw_window_files": fx_raw_files, "window_errors": fx_errors})
 except Exception as exc:
     cfets_audit.update({"status": "ERROR", "error": repr(exc)})
 
