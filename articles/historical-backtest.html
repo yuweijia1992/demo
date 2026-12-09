@@ -33,6 +33,7 @@
 <section class="section"><div class="panel"><h2>压力阶段</h2><div id="stress"></div></div></section>
 <section class="section"><div class="panel"><h2>V2.5 全球资产月度数据与统一回测</h2><p class="muted">正式月度/日度数据库不再用手工填数。这里提供标准CSV入口：浏览器本地读取，不上传服务器。建议字段：date,sp500,csi300,us10y,real10y,dxy,vix,gold,brent,usdcny,china10y,fedfunds。价格/指数请先转换成月度总回报或月末水平；状态变量保留月末值。</p><input id="csvInput" type="file" accept=".csv,text/csv"><div id="csvStatus" class="muted" style="margin-top:12px">尚未导入CSV。</div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>窗口</th><th>S&P×CSI</th><th>S&P×Gold</th><th>S&P×TLT</th><th>CSI×Gold</th></tr></thead><tbody id="rolling10"></tbody></table></div></div></section>
 <section class="section"><div class="panel"><h2>Campbell ICAPM正式估计框架</h2><p class="muted">V2.0采用可检验的预测回归：<br><b>r<sub>t+1</sub> − r<sub>f,t+1</sub> = α + β′z<sub>t</sub> + ε<sub>t+1</sub></b>；其中 z 为估值、利率、美元、波动、通胀/能源等机会集变量。跨期对冲需求再由状态变量变化 Δz 进入资产暴露分析。页面只在导入真实月度数据后计算 β、t 值、R² 和样本外预测，避免把年度代理冒充正式ICAPM结果。</p><div id="regressionStatus" class="grid"></div></div></section><section class="section"><div class="panel"><h2>数据完整性与来源</h2><p><span class="tag">2006—2025年度：已接入</span><span class="tag">2026 YTD：已接入</span><span class="tag">2023—2026部分月度：已接入</span><span class="tag">完整2006—2026日度：下一数据层</span></p><p class="muted">这一区分很重要：当前页面已经能真实计算长期年度回测，但还没有把所有资产2006—2026的逐日原始行情塞进静态站点，因此不会把“年度回测”包装成“完整日度回测”。</p><div id="sources"></div></div></section></main>
+<section class="section"><div class="panel"><h2>年度再平衡、交易成本、危机与50年财务自由模拟</h2><p class="muted">本模块使用完整共同月度样本，股票内部比例按已确认配置缩放；年度末再平衡，月内权重漂移。成本为单边换手10bp/25bp敏感性。财务自由模拟以400万元起始资产、每年8/9/10万元实际支出、50年期限、12/24/36个月区块Bootstrap；通胀压力情景将前五年CPI下限设为5%。概率是模型模拟结果，不是客观未来概率。</p><div id="stressFireStatus" class="muted">正在读取压力测试结果…</div><h3>风险与回撤</h3><div class="table-wrap"><table><thead><tr><th>股票/债券</th><th>共同样本</th><th>无成本最大回撤</th><th>10bp成本回撤</th><th>25bp成本回撤</th><th>危机：全球风险规避</th><th>滞胀冲击</th></tr></thead><tbody id="stressFireRiskRows"></tbody></table></div><h3>50年资金耗尽率</h3><p class="muted">默认展示24个月区块Bootstrap、10bp交易成本；基础情景与前五年5%通胀冲击分列。</p><div class="table-wrap"><table><thead><tr><th>股票比例</th><th>年支出</th><th>基础情景耗尽率</th><th>5%通胀冲击耗尽率</th><th>基础期末资产P05</th><th>通胀期末资产P05</th></tr></thead><tbody id="stressFireFireRows"></tbody></table></div></div></section>
 <footer class="footer container"><span>© 2026 · Investment Lab V2.5</span><span><a href="investment-lab.html">← 返回实验室</a></span></footer>
 <script src="../script.js"></script><script src="../assets/investment-config.js"></script><script src="../assets/investment-historical-data.js"></script><script>
 const D=YM_HISTORICAL, A=D.assets, Y=D.years;
@@ -147,6 +148,30 @@ document.getElementById("csvInput").addEventListener("change",async e=>{const f=
   if(riskEl)riskEl.innerHTML=["52_equity","45_equity","42_equity"].map(k=>{const z=risk[k]||{},a=z.allocation||{},r=z.results||{},h36=r.horizons?.["36"]||{},h60=r.horizons?.["60"]||{};return "<tr><td>"+(a.equities*100).toFixed(0)+"% / "+(a.bonds*100).toFixed(0)+"%</td><td>"+(r.observations||0)+"个月 / "+(r.segments||0)+"段</td><td>"+p(r.worst_segment_max_drawdown)+"</td><td>"+p(h36.annualized_return_median)+"</td><td>"+p(h36.probability_negative)+"</td><td>"+p(h60.annualized_return_median)+"</td><td>"+p(h60.probability_negative)+"</td></tr>";}).join("");
 
  }catch(e){status.textContent="组合回测报告尚不可用："+e.message;body.innerHTML='<tr><td colspan="6">等待构建完成。</td></tr>';}
+})();
+</script>
+<script>
+(async function(){
+ const status=document.getElementById("stressFireStatus"),risk=document.getElementById("stressFireRiskRows"),fire=document.getElementById("stressFireFireRows");
+ const p=v=>v==null?"—":(v*100).toFixed(1)+"%";
+ try{
+  const r=await fetch("../data/investment-portfolio-stress-fire.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("结果文件尚未生成（HTTP "+r.status+"）");
+  const d=await r.json(),sc=d.risk_scenarios||{},ff=d.fire_simulation||{};
+  status.textContent="状态："+d.status+"；共同样本："+d.sample.start+" 至 "+d.sample.end+"；"+d.sample.rows+"个月，"+d.sample.segments+"个连续区段。数据SHA256："+d.matrix_sha256;
+  risk.innerHTML=["35_equity","40_equity","42_equity","45_equity","52_equity"].map(k=>{
+   const x=sc[k]||{},a=x.allocation||{},z=x.annual_rebalance_pre_fee||{},c=x.annual_rebalance_10bp||{},d25=x.annual_rebalance_25bp||{},sh=x.instantaneous_crisis_shocks||{};
+   return "<tr><td>"+p(a.equities)+" / "+p(a.china_bonds)+"</td><td>"+(z.observations||0)+"个月 / "+(z.segments||0)+"段</td><td>"+p(z.worst_segment_max_drawdown)+"</td><td>"+p(c.worst_segment_max_drawdown)+"</td><td>"+p(d25.worst_segment_max_drawdown)+"</td><td>"+p(sh.global_risk_off)+"</td><td>"+p(sh.stagflation)+"</td></tr>";
+  }).join("");
+  const rows=[];
+  for(const eq of ["35_equity","40_equity","42_equity","45_equity","52_equity"]){
+   for(const spend of ["80000","90000","100000"]){
+    const v=ff[eq]?.[spend]?.["24"]||{},b=v.base||{},i=v.inflation_5pct_first_5y||{};
+    rows.push("<tr><td>"+eq.replace("_equity","%")+"</td><td>"+Number(spend).toLocaleString("zh-CN")+"</td><td>"+p(b.depletion_share)+"</td><td>"+p(i.depletion_share)+"</td><td>"+(b.ending_capital_p05_rmb==null?"—":Math.round(b.ending_capital_p05_rmb).toLocaleString("zh-CN"))+"</td><td>"+(i.ending_capital_p05_rmb==null?"—":Math.round(i.ending_capital_p05_rmb).toLocaleString("zh-CN"))+"</td></tr>");
+   }
+  }
+  fire.innerHTML=rows.join("");
+ }catch(e){status.textContent="压力测试尚未完成："+e.message;risk.innerHTML='<tr><td colspan="7">等待GitHub Actions运行。</td></tr>';fire.innerHTML='<tr><td colspan="6">等待模拟结果。</td></tr>';}
 })();
 </script>
 </body></html>
