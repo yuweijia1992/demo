@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T06:19:52Z",
+  "generated_at": "2026-12-09T06:20:22Z",
   "status": "PASS_PROXY_BASELINE",
   "matrix_file": "data/investment-monthly.csv",
-  "matrix_sha256": "75034ce115101677489ee89a419a76e3a59226038f4fd759019bd17435f92457",
-  "manifest_sha256": "0aee4626820fb136f7877e24c887e0dbed98fa27ad408a80a545c018a7b9fecf",
+  "matrix_sha256": "73ed65d136ff66fb4c4769d1435d274701011f0c0d804db661656a40545d8082",
+  "manifest_sha256": "b3b3f5d564a16b41ff8650eda9ef8ff02aba8b198356b8cfe1196254c8c4e320",
   "weights_sum": 1.0,
   "allocation": {
     "equities": 0.52,
@@ -11,17 +11,13 @@
     "gold": 0.1,
     "cash": 0.1,
     "equity_regions": {
-      "A_shares": 0.208,
-      "US": 0.208,
-      "other_markets": 0.208
-    },
-    "other_markets_split": {
-      "EFA": 0.104,
-      "EEM": 0.104
+      "A_share_broad": 0.2,
+      "A_share_dividend": 0.14,
+      "Hong_Kong": 0.08,
+      "US": 0.1
     },
     "bond_split": {
-      "ChinaBond_aggregate_wealth": 0.196,
-      "US_IEF_7_10y_proxy": 0.084
+      "ChinaBond_aggregate_wealth": 0.28
     }
   },
   "legs": [
@@ -88,42 +84,42 @@
     "observations": 216,
     "segments": 2,
     "full_sample_annualized_real_return": null,
-    "worst_segment_max_drawdown": -0.3335691291141404,
+    "worst_segment_max_drawdown": -0.333569122459062,
     "horizons": {
       "36": {
         "status": "PASS",
         "windows": 146,
-        "annualized_return_median": 0.03759442064213325,
-        "annualized_return_p05": -0.03660143657313297,
-        "annualized_return_p95": 0.10661399921643072,
+        "annualized_return_median": 0.037594424097905255,
+        "annualized_return_p05": -0.03660144253109121,
+        "annualized_return_p95": 0.1066139971036541,
         "probability_negative": 0.21232876712328766,
-        "max_drawdown_worst_segment": -0.3335691291141404,
+        "max_drawdown_worst_segment": -0.333569122459062,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.05511111516872247,
-            "annualized_median": 0.048373960111988246,
-            "annualized_p95": 0.1405967036880472,
+            "annualized_p05": -0.05511111342693708,
+            "annualized_median": 0.048373971096723256,
+            "annualized_p95": 0.14059671004008295,
             "probability_negative": 0.219
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.04278971492912946,
-            "annualized_median": 0.047070432072829016,
-            "annualized_p95": 0.12973895097758428,
+            "annualized_p05": -0.042789720803804096,
+            "annualized_median": 0.04707042847616638,
+            "annualized_p95": 0.12973895632599694,
             "probability_negative": 0.20366666666666666
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.03696455570463164,
-            "annualized_median": 0.0369131529481459,
-            "annualized_p95": 0.10728500735579294,
+            "annualized_p05": -0.03696456650251945,
+            "annualized_median": 0.03691314715629623,
+            "annualized_p95": 0.10728500600760871,
             "probability_negative": 0.20566666666666666
           }
         }
@@ -131,37 +127,37 @@
       "60": {
         "status": "PASS",
         "windows": 98,
-        "annualized_return_median": 0.035941018396207114,
-        "annualized_return_p05": -0.010864161240433599,
-        "annualized_return_p95": 0.0649497268772598,
+        "annualized_return_median": 0.035941018354172516,
+        "annualized_return_p05": -0.010864153190513853,
+        "annualized_return_p95": 0.06494972495605265,
         "probability_negative": 0.14285714285714285,
-        "max_drawdown_worst_segment": -0.3335691291141404,
+        "max_drawdown_worst_segment": -0.333569122459062,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.04159337931167347,
-            "annualized_median": 0.04797519991760335,
-            "annualized_p95": 0.11822757787682263,
+            "annualized_p05": -0.04159339252858214,
+            "annualized_median": 0.047975198255394425,
+            "annualized_p95": 0.1182275720578881,
             "probability_negative": 0.16966666666666666
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.02916032212198072,
-            "annualized_median": 0.04478079734843765,
-            "annualized_p95": 0.11030894651802806,
+            "annualized_p05": -0.02916029457985092,
+            "annualized_median": 0.044780799990723485,
+            "annualized_p95": 0.1103089338992485,
             "probability_negative": 0.14233333333333334
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.028726475437593532,
-            "annualized_median": 0.037656062692990155,
-            "annualized_p95": 0.08905688043838035,
+            "annualized_p05": -0.028726486471277464,
+            "annualized_median": 0.03765606411625533,
+            "annualized_p95": 0.08905687202999495,
             "probability_negative": 0.155
           }
         }
@@ -183,5 +179,5 @@
     "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
   ],
   "portfolio_monthly_file": "data/investment-portfolio-monthly.csv",
-  "portfolio_monthly_sha256": "df424c72e02e79c8d1469b40ef1f42b3dcb25d4e9c4bfb17eed4f6f628a9fe3b"
+  "portfolio_monthly_sha256": "f2c33b47820e9d8340d63e044f5e7988b27eafc585ce0f9ccb91169fd129c649"
 }
