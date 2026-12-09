@@ -136,7 +136,7 @@ def bootstrap_fire(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261
   "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
   "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
   "median_minimum_real_balance_rmb":statistics.median(min_balances)}
-def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209,inflation_floor_annual=None):
+def fire_paths(segments,w,cost_bps,initial,spend,block,paths=1000,seed=20261209,inflation_floor_annual=None):
  eligible=[s for s in segments if len(s)>=block]
  if not eligible:return None
  rng=random.Random(seed+int(sum(w.values())*1000)+block+int(spend))
@@ -194,7 +194,7 @@ def main():
    "stagflation":{"a_broad":-.25,"a_dividend":-.18,"hk":-.25,"us":-.25,"bond":-.12,"gold":.15,"cash":.015}}
   scenarios[key]["instantaneous_crisis_shocks"]={name:sum(w[k]*v for k,v in shock.items()) for name,shock in shocks.items()}
   scenarios[key]["inflation_shock_5pct_5y"]={"real_return_adjustment_formula":"(1+nominal portfolio return)/(1+5%)-1","years":5,
-   "note":"Apply 5% annual inflation for five years; the model will test this as a distinct spending/real-return path in FIRE stage."}
+   "note":"Applied in the 50-year FIRE simulation as a 5% annual CPI floor for the first 60 months."}
  fire={}
  # User's FIRE base: RMB 4m initial capital; 80k/90k/100k initial annual spending.
  for eq in (.35,.40,.42,.45,.52):
@@ -210,8 +210,8 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 4,000 paths per cell",
-   "limitations":"Historical sample is under 20 years and contains gaps. Bootstrap probabilities are model-dependent, not objective future probabilities. Inflation scenario sensitivity is not yet integrated into depletion path until a real inflation path is explicitly simulated."},
+   "fire":"50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 1,000 paths per cell",
+   "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities; 1,000 paths per cell."},
   "risk_scenarios":scenarios,"fire_simulation":fire}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire)},ensure_ascii=False))
