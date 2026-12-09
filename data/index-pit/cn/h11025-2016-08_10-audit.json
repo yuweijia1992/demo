@@ -1,0 +1,65 @@
+{
+  "index_code": "H11025",
+  "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20160801&endDate=20161031",
+  "retrieved_at": "2026-12-09T08:46:21Z",
+  "raw_file": "data/index-pit/cn/h11025-2016-08_10-daily.csv",
+  "raw_sha256": "036b4ecf6bdf3bf5c34d8e37ae4c5d3f8250d9b19d84f5fe00b4014174b5686d",
+  "raw_rows_including_duplicates": 22,
+  "unique_trade_dates": 22,
+  "coverage_start": "20160801",
+  "coverage_end": "20160830",
+  "duplicate_dates": {},
+  "daily_return_observations": 21,
+  "max_daily_return_pct": 0.020183380427885034,
+  "min_daily_return_pct": 0.006479668240988445,
+  "largest_absolute_daily_moves": [
+    {
+      "date": "20160808",
+      "return_pct": 0.020183380427885034
+    },
+    {
+      "date": "20160815",
+      "return_pct": 0.019453430648508352
+    },
+    {
+      "date": "20160822",
+      "return_pct": 0.019444184388484054
+    },
+    {
+      "date": "20160829",
+      "return_pct": 0.01943494691380998
+    },
+    {
+      "date": "20160817",
+      "return_pct": 0.007923416577226838
+    },
+    {
+      "date": "20160802",
+      "return_pct": 0.00721032518566922
+    },
+    {
+      "date": "20160805",
+      "return_pct": 0.007208869793395856
+    },
+    {
+      "date": "20160810",
+      "return_pct": 0.0072064281338990455
+    },
+    {
+      "date": "20160819",
+      "return_pct": 0.007202068434053466
+    },
+    {
+      "date": "20160823",
+      "return_pct": 0.007200149763120223
+    }
+  ],
+  "month_end_levels": {
+    "201608": 1389.62
+  },
+  "derived_monthly_returns_pct": {},
+  "derived_2016_09_return_pct": null,
+  "publication_date_field_available": false,
+  "publication_date_note": "Only populated when returned by official endpoint; blank is not inferred.",
+  "interpretation": "Raw duplicate rows retained. Derived levels use last returned row per date. No interpolation, zero-fill, winsorization or ETF splicing."
+}\n
