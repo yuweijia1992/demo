@@ -172,6 +172,79 @@ def fire_paths(segments,w,cost_bps,initial,spend,block,paths=1000,seed=20261209,
   "depletion_share":ruin/paths,"median_ending_real_capital_rmb":statistics.median(ends),
   "ending_capital_p05_rmb":pct(ends,.05),"ending_capital_p95_rmb":pct(ends,.95),
   "median_depletion_year":statistics.median(years) if years else None}
+
+def worst_60m_window(rows,w):
+    """Select the contiguous 60-month real-return window with the lowest compounded portfolio result."""
+    candidates=[]
+    for seg in contiguous(rows):
+        if len(seg)<60: continue
+        rr=portfolio_path(seg,w,True,10)
+        for i in range(len(rr)-59):
+            g=math.prod(1+x for x in rr[i:i+60])
+            candidates.append((g,seg[i:i+60]))
+    if not candidates: raise RuntimeError("No contiguous 60-month window for sequence-risk stress.")
+    g,win=min(candidates,key=lambda z:z[0])
+    return win,{"months":60,"start":win[0]["date"],"end":win[-1]["date"],
+                "real_growth_factor":g,"real_return_pct":(g-1)*100}
+
+def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
+                   stress="none",dynamic=False):
+    """50y FIRE simulation with explicit pre/post-retirement worst-60m sequence overlays."""
+    eligible=[s for s in segments if len(s)>=block]
+    if not eligible:return None
+    worst,stress_meta=worst_60m_window([r for s in segments for r in s],w)
+    pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
+    rng=random.Random(seed)
+    ruined=0; endings=[]; ruin_years=[]; spend_cuts=0; spend_raises=0
+    for _ in range(paths):
+        nav=initial*pre_factor
+        seq=[]
+        if stress in ("post_retirement","pre_and_post"):
+            seq.extend(worst)
+        while len(seq)<600:
+            s=rng.choice(eligible); i=rng.randrange(len(s)-block+1)
+            seq.extend(s[i:i+block])
+        seq=seq[:600]
+        wcur=dict(w); current_spend=float(spend); dead=None
+        for t,r in enumerate(seq,1):
+            rs={k:f(r[k]) for k in w}; cpi=f(r["cpi"])
+            if any(v is None for v in rs.values()) or cpi is None: continue
+            if t>1 and (t-1)%12==0:
+                turn=sum(abs(w[k]-wcur[k]) for k in w)/2
+                nav*=max(0,1-turn*10/10000); wcur=dict(w)
+            pr=sum(wcur[k]*rs[k] for k in w)
+            nav*=max(0,(1+pr)/(1+cpi))
+            if 1+pr>0: wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
+            if t%12==0:
+                prewithdraw=nav
+                nav-=current_spend
+                if dynamic and nav>0 and prewithdraw>0:
+                    wr=current_spend/prewithdraw
+                    if wr>0.035:
+                        nxt=max(spend*.75,current_spend*.90)
+                        if nxt<current_spend: spend_cuts+=1
+                        current_spend=nxt
+                    elif wr<0.025:
+                        nxt=min(spend*1.10,current_spend*1.05)
+                        if nxt>current_spend: spend_raises+=1
+                        current_spend=nxt
+            if nav<=0:
+                dead=math.ceil(t/12); nav=0; break
+        if dead: ruined+=1; ruin_years.append(dead)
+        endings.append(nav)
+    return {"paths":paths,"seed":seed,"block_months":block,"stress_sequence":stress,
+      "dynamic_spending":dynamic,"initial_capital_rmb":initial,"initial_annual_spending_rmb":spend,
+      "depletion_share":ruined/paths,"median_ending_real_capital_rmb":statistics.median(endings),
+      "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
+      "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
+      "guardrail_rule":({"reduce_10pct_if_withdrawal_rate_above_3_5pct":"floor 75% of base real spending",
+                         "raise_5pct_if_withdrawal_rate_below_2_5pct":"cap 110% of base real spending",
+                         "measurement":"current annual real spending divided by portfolio value immediately before year-end withdrawal"}
+                        if dynamic else None),
+      "guardrail_adjustment_counts":{"cuts":spend_cuts,"raises":spend_raises},
+      "pre_retirement_stress_factor":pre_factor,
+      "worst_60m_window":stress_meta}
+
 def main():
  with MATRIX.open(encoding="utf-8-sig",newline="") as fh: raw=list(csv.DictReader(fh))
  rows=[]
@@ -203,6 +276,25 @@ def main():
   for spend in (80000,90000,100000):
    fire[key][str(spend)]={str(b):{"base":fire_paths(segs,w,10,4000000,spend,b),
     "inflation_5pct_first_5y":fire_paths(segs,w,10,4000000,spend,b,inflation_floor_annual=.05)} for b in (12,24,36)}
+ # Higher-precision stability: two risk-focused equity weights, 100k real annual spend,
+ # 10k paths per cell, three fixed seeds and three contiguous block lengths.
+ stability={}
+ for eq in (.35,.40):
+  w=make_weights(eq); key=f"{int(eq*100)}_equity"
+  stability[key]={}
+  for b in (12,24,36):
+   stability[key][str(b)]={}
+   for sd in (20261209,20261210,20261211):
+    stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,10000,sd,"none",False)
+ # Sequence-risk and dynamic-withdrawal stress tests on the 35% equity research baseline.
+ sequence={}
+ w35=make_weights(.35)
+ for b in (12,24,36):
+  sequence[str(b)]={}
+  for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
+   for dynamic in (False,True):
+    label=stress+("_dynamic" if dynamic else "_fixed")
+    sequence[str(b)][label]=fire_guardrail(segs,w35,4000000,100000,b,10000,20261209,stress,dynamic)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -211,9 +303,9 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 1,000 paths per cell",
-   "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities; 1,000 paths per cell."},
-  "risk_scenarios":scenarios,"fire_simulation":fire}
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability extension: 35% and 40% equity, 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence tests: 35% equity, 100k spend, 10,000 paths per cell; worst observed contiguous 60-month real-return window is overlaid pre-retirement, post-retirement, or both. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
+   "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
+  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_10000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire)},ensure_ascii=False))
+ print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells":sum(len(v)*3 for v in stability.values()),"sequence_cells":sum(len(v) for v in sequence.values())},ensure_ascii=False))
 if __name__=="__main__":main()
