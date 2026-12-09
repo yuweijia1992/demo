@@ -260,100 +260,150 @@ except Exception as e:
     wb={"status":"ERROR","source_url":wb_url,"error":repr(e)}
 report["sources"]["worldbank_gold_monthly"]=wb
 
-# 4) NBS monthly CPI (new National Data release library)
-# The public cn-stats client accepts comma-separated monthly dates in one
-# request. Pull one calendar year per request, preserving the exact returned
-# rows by year to avoid hundreds of single-month HTTP calls.
-cpi={"publisher":"国家统计局国家数据发布库","dbcode":"hgyd",
-     "indicator":"居民消费价格指数（上月=100）",
-     "indicator_id":"b4fad2cf9e0e4af7815b7e9e2e95c5c7:f3904a1f5a384d54a3944ec6e2df3d1c",
-     "status":"NOT_RUN"}
+# 4) Monthly CPI series, with explicit publisher layers.
+# Historical level: OECD Main Economic Indicators as disseminated by FRED,
+# monthly CPI index, 2015=100, through the latest published OECD observation.
+# Current extension: Eastmoney macro API's NBS-derived monthly national CPI
+# month-on-month series from 2025-05 onward. Preserve JSON and compare overlap
+# against OECD/FRED history; do not pretend these are the same publisher.
+cpi={
+    "publisher_history":"OECD Main Economic Indicators via FRED",
+    "history_series_id":"CHNCPIALLMINMEI",
+    "history_units":"Index 2015=100",
+    "current_extension_publisher":"Eastmoney data center (NBS CPI derived series)",
+    "current_extension_metric":"NATIONAL_SEQUENTIAL, national CPI month-on-month percent",
+    "status":"NOT_RUN"
+}
 try:
-    from cnstats.stats import stats as nbs_stats
-    start_year=int(START_MONTH[:4])
-    end_year=int(LAST_MONTH[:4])
-    cpi_records=[]
-    month_diag=[]
-    raw_dir=RAW/"nbs_cpi_source_responses"
-    raw_dir.mkdir(exist_ok=True)
-    for year in range(start_year,end_year+1):
-        months=[f"{year}{m:02d}" for m in range(1,13)
-                if f"{year}-{m:02d}"<=LAST_MONTH and f"{year}-{m:02d}">=START_MONTH]
-        if not months: continue
-        date_arg=",".join(months)
+    fred_url="https://fred.stlouisfed.org/graph/fredgraph.csv?id=CHNCPIALLMINMEI"
+    fred_bytes,fred_headers=request_bytes(fred_url,headers={"Accept":"text/csv,*/*"})
+    fred_raw=save_raw("fred_oecd_china_cpi_monthly_index_2015_100.csv",fred_bytes)
+    fred=pd.read_csv(io.BytesIO(fred_bytes))
+    date_col=next((x for x in fred.columns if str(x).lower() in ("observation_date","date")),fred.columns[0])
+    value_col=next((x for x in fred.columns if x!=date_col),None)
+    fred["month"]=pd.to_datetime(fred[date_col],errors="coerce").dt.to_period("M").astype(str)
+    fred["cpi_index_2015_100"]=pd.to_numeric(fred[value_col],errors="coerce")
+    fred=fred.dropna(subset=["month","cpi_index_2015_100"])
+    fred=fred[(fred["month"]>=START_MONTH)&(fred["month"]<="2025-04")].sort_values("month")
+    fred=fred.drop_duplicates("month",keep="last")
+    fred_months=fred[["month","cpi_index_2015_100"]].copy()
+    fred_months.to_csv(RAW/"fred_oecd_china_cpi_monthly_index_2015_100.csv",index=False)
+
+    east_url="https://datacenter-web.eastmoney.com/api/data/v1/get"
+    east_params={
+        "columns":"REPORT_DATE,TIME,NATIONAL_SAME,NATIONAL_BASE,NATIONAL_SEQUENTIAL,NATIONAL_ACCUMULATE,CITY_SAME,CITY_BASE,CITY_SEQUENTIAL,CITY_ACCUMULATE,RURAL_SAME,RURAL_BASE,RURAL_SEQUENTIAL,RURAL_ACCUMULATE",
+        "pageNumber":"1","pageSize":"2000","sortColumns":"REPORT_DATE","sortTypes":"-1",
+        "source":"WEB","client":"WEB","reportName":"RPT_ECONOMY_CPI",
+        "p":"1","pageNo":"1","pageNum":"1"
+    }
+    east_bytes,east_headers=request_bytes(east_url+"?"+urlencode(east_params),headers={
+        "Referer":"https://data.eastmoney.com/cjsj/cpi.html",
+        "Accept":"application/json, text/plain, */*",
+        "Origin":"https://data.eastmoney.com"
+    })
+    east_raw=save_raw("eastmoney_nbs_cpi_source_response.json",east_bytes)
+    east_body=json.loads(east_bytes.decode("utf-8-sig"))
+    data_rows=(east_body.get("result") or {}).get("data") or []
+    ext_rows=[]
+    for item in data_rows:
+        if not isinstance(item,dict): continue
+        raw_time=str(item.get("TIME") or item.get("REPORT_DATE") or "")
+        dt=pd.to_datetime(raw_time,errors="coerce")
+        if pd.isna(dt):
+            mt=re.search(r"(20\d{2})年\s*(\d{1,2})月",raw_time)
+            if mt: dt=pd.Timestamp(int(mt.group(1)),int(mt.group(2)),1)
+        if pd.isna(dt): continue
+        month=dt.to_period("M").strftime("%Y-%m")
         try:
-            result=nbs_stats(cpi["indicator_id"],date_arg,dbcode="hgyd")
-            if isinstance(result,pd.DataFrame):
-                rows=result.fillna("").values.tolist()
-                obj=result.fillna("").to_dict(orient="records")
-            else:
-                obj=result
-                rows=to_rows(result)
-            (raw_dir/f"{year}.json").write_text(
-                json.dumps(obj,ensure_ascii=False,default=str),encoding="utf-8")
-            parsed_for_year={}
-            ambiguous=[]
-            for row in rows:
-                if len(row)<4: continue
-                row_name=str(row[0]).strip()
-                row_month=str(row[-2]).strip()
-                if row_month not in months: continue
-                try: value=float(str(row[-1]).replace(",",""))
-                except Exception: continue
-                if not 50<=value<=150: continue
-                parsed_for_year.setdefault(row_month,[]).append({
-                    "name":row_name,"value":value,"row":[str(x) for x in row]
-                })
-            for ym in months:
-                items=parsed_for_year.get(ym,[])
-                if len(items)==1:
-                    cpi_records.append((ym,items[0]["value"]))
-                    month_diag.append({"month":ym,"status":"PASS_SINGLE_VALUE",
-                                       "name":items[0]["name"],"value":items[0]["value"]})
-                elif len(items)>1:
-                    # Only accept one unambiguous national aggregate. Never pick
-                    # the first row when category/region records conflict.
-                    national=[x for x in items if "全国" in x["name"]]
-                    if len(national)==1:
-                        cpi_records.append((ym,national[0]["value"]))
-                        month_diag.append({"month":ym,"status":"PASS_NATIONAL",
-                                           "name":national[0]["name"],"value":national[0]["value"],
-                                           "candidate_count":len(items)})
-                    else:
-                        ambiguous.append({"month":ym,"candidates":items})
-                        month_diag.append({"month":ym,"status":"AMBIGUOUS_CANDIDATES",
-                                           "candidate_count":len(items)})
-                else:
-                    month_diag.append({"month":ym,"status":"MISSING"})
-        except Exception as exc:
-            for ym in months:
-                month_diag.append({"month":ym,"status":"ERROR","error":repr(exc)})
-    cpi_records.sort()
-    dup=len(cpi_records)-len({m for m,v in cpi_records})
-    cpi_path=RAW/"nbs_cpi_monthly_mom_2006_current.csv"
-    write_csv(cpi_path,["month","cpi_mom_index_previous_month_100"],
-              [(m,f"{v:.4f}") for m,v in cpi_records])
-    if cpi_records:
-        chain=100.0
-        chained=[]
-        for m,v in cpi_records:
-            chain*=v/100.0
-            chained.append((m,v,chain))
-        cpi_level=MONTHLY/"nbs_cpi_chained_level_2005_12_100.csv"
-        write_csv(cpi_level,["month","cpi_mom_index_previous_month_100","cpi_level_2005_12_100"],
-                  [(m,f"{v:.4f}",f"{lv:.8f}") for m,v,lv in chained])
-    requested=[f"{y}-{m:02d}" for y in range(start_year,end_year+1) for m in range(1,13)
-               if f"{y}-{m:02d}">=START_MONTH and f"{y}-{m:02d}"<=LAST_MONTH]
-    got={m for m,v in cpi_records}
-    cpi.update({"status":"ACQUIRED_NEEDS_QA" if cpi_records else "NO_PARSEABLE_RECORDS",
-                "rows":len(cpi_records),"first_month":cpi_records[0][0] if cpi_records else None,
-                "last_month":cpi_records[-1][0] if cpi_records else None,
-                "duplicate_months":dup,"missing_months":len(set(requested)-got),
-                "ambiguous_months":[x["month"] for x in month_diag if x["status"]=="AMBIGUOUS_CANDIDATES"],
-                "monthly_file":cpi_path.name,
-                "chained_index_file":"nbs_cpi_chained_level_2005_12_100.csv" if cpi_records else None,
-                "request_mode":"One request per calendar year; comma-separated YYYYMM values.",
-                "month_diagnostics":month_diag})
+            mom=float(item.get("NATIONAL_SEQUENTIAL"))
+        except (TypeError,ValueError):
+            continue
+        if not (pd.isfinite(mom) and -10<=mom<=10): continue
+        ext_rows.append({
+            "month":month,"cpi_mom_percent":mom,
+            "cpi_yoy_percent":pd.to_numeric(item.get("NATIONAL_SAME"),errors="coerce"),
+            "cpi_mom_index_previous_month_100":100.0+mom,
+            "cpi_yoy_index_same_month_last_year_100":100.0+pd.to_numeric(item.get("NATIONAL_SAME"),errors="coerce"),
+            "report_date":str(item.get("REPORT_DATE") or ""),
+            "source":"Eastmoney NBS-derived monthly CPI API"
+        })
+    ext=pd.DataFrame(ext_rows)
+    if len(ext):
+        ext=ext.sort_values("month").drop_duplicates("month",keep="last")
+        ext.to_csv(RAW/"eastmoney_nbs_cpi_monthly_mom.csv",index=False)
+    else:
+        ext=pd.DataFrame(columns=["month","cpi_mom_percent","cpi_yoy_percent","cpi_mom_index_previous_month_100","cpi_yoy_index_same_month_last_year_100","report_date","source"])
+
+    # Verify overlap between FRED/OECD index-derived monthly inflation and Eastmoney
+    # NBS-derived month-on-month rates. Record deviation; use OECD only before May-2025,
+    # and chain Eastmoney from the last OECD CPI level at April-2025 onward.
+    fred_with_mom=fred_months.copy()
+    fred_with_mom["fred_mom_percent"]=fred_with_mom["cpi_index_2015_100"].pct_change()*100.0
+    overlap=fred_with_mom.merge(ext[["month","cpi_mom_percent"]],on="month",how="inner")
+    overlap=overlap.dropna(subset=["fred_mom_percent","cpi_mom_percent"])
+    if len(overlap):
+        overlap["abs_diff_percentage_points"]=(overlap["fred_mom_percent"]-overlap["cpi_mom_percent"]).abs()
+        overlap_summary={
+            "months":int(len(overlap)),
+            "first_month":overlap.month.min(),"last_month":overlap.month.max(),
+            "mean_abs_difference_pp":float(overlap.abs_diff_percentage_points.mean()),
+            "median_abs_difference_pp":float(overlap.abs_diff_percentage_points.median()),
+            "p95_abs_difference_pp":float(overlap.abs_diff_percentage_points.quantile(.95))
+        }
+        overlap.to_csv(REPORTS/"cpi_oecd_eastmoney_overlap_check.csv",index=False)
+    else:
+        overlap_summary={"months":0}
+
+    # Construct continuous monthly CPI level:
+    # OECD index provides 2006-04/2025. Eastmoney sequential changes extend from May 2025.
+    combined=[]
+    for _,row in fred_months.iterrows():
+        combined.append({
+            "month":row["month"],"cpi_level":float(row["cpi_index_2015_100"]),
+            "source":"OECD Main Economic Indicators via FRED",
+            "monthly_inflation_percent":None
+        })
+    base_rows=fred_months[fred_months.month<="2025-04"]
+    if len(base_rows):
+        base_level=float(base_rows.iloc[-1].cpi_index_2015_100)
+        extension=ext[ext.month>"2025-04"].sort_values("month")
+        for _,row in extension.iterrows():
+            base_level*=1.0+float(row.cpi_mom_percent)/100.0
+            combined.append({
+                "month":row.month,"cpi_level":base_level,
+                "source":"Eastmoney NBS-derived month-on-month chained from OECD/FRED Apr-2025",
+                "monthly_inflation_percent":float(row.cpi_mom_percent)
+            })
+    cpi_months=pd.DataFrame(combined).sort_values("month").drop_duplicates("month",keep="last")
+    cpi_months=cpi_months[(cpi_months.month>=START_MONTH)&(cpi_months.month<=LAST_MONTH)]
+    cpi_months.to_csv(MONTHLY/"cpi_monthly_level_composite_2006_current.csv",index=False)
+    cpi_mom=cpi_months.copy()
+    cpi_mom["cpi_mom_index_previous_month_100"]=cpi_mom.cpi_level.pct_change().add(1).mul(100)
+    cpi_mom.to_csv(RAW/"cpi_monthly_mom_composite_2006_current.csv",index=False)
+    requested=pd.period_range(START_MONTH,LAST_MONTH,freq="M").astype(str)
+    got=set(cpi_months.month)
+    missing_months=sorted(set(requested)-got)
+    cpi.update({
+        "status":"ACQUIRED_NEEDS_QA" if len(cpi_months)>0 else "NO_PARSEABLE_RECORDS",
+        "fred_raw":fred_raw,"fred_rows":len(fred_months),
+        "fred_first_month":fred_months.month.min() if len(fred_months) else None,
+        "fred_last_month":fred_months.month.max() if len(fred_months) else None,
+        "fred_duplicates":int(fred.month.duplicated().sum()),
+        "eastmoney_raw":east_raw,"eastmoney_rows":len(ext),
+        "eastmoney_first_month":ext.month.min() if len(ext) else None,
+        "eastmoney_last_month":ext.month.max() if len(ext) else None,
+        "eastmoney_duplicate_months":int(ext.month.duplicated().sum()) if len(ext) else 0,
+        "eastmoney_mom_outliers_abs_gt_2pct":int((pd.to_numeric(ext.cpi_mom_percent,errors="coerce").abs()>2).sum()) if len(ext) else 0,
+        "overlap_check":overlap_summary,
+        "composite_rows":len(cpi_months),
+        "composite_first_month":cpi_months.month.min() if len(cpi_months) else None,
+        "composite_last_month":cpi_months.month.max() if len(cpi_months) else None,
+        "composite_missing_months":missing_months,
+        "composite_file":"cpi_monthly_level_composite_2006_current.csv",
+        "monthly_inflation_file":"cpi_monthly_mom_composite_2006_current.csv",
+        "method":"OECD/FRED CPI index through 2025-04; Eastmoney NBS-derived national month-on-month CPI changes chained from the April-2025 index level from 2025-05 onward.",
+        "source_note":"This is an explicitly layered composite, not a single-source official NBS CPI level history. The OECD series is monthly and not seasonally adjusted; Eastmoney data is an NBS-derived aggregator feed."
+    })
 except Exception as e:
     cpi.update({"status":"ERROR","error":repr(e)})
 report["sources"]["nbs_cpi_monthly"]=cpi
