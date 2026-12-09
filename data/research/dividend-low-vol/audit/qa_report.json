@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-09T09:18:05.534342+00:00",
+  "generated_utc": "2026-12-09T09:44:06.557740+00:00",
   "status": "PASS_WITH_LIMITATIONS",
   "core_four_CSI_daily_QA": "PASS",
   "indexes": {
@@ -94,7 +94,8 @@
     "rebased_file": "five_equity_common_monthly_panel_base1000.csv",
     "returns_file": "five_equity_common_monthly_returns.csv",
     "summary_file": "five_equity_monthly_proxy_summary.csv",
-    "rolling_file": "five_equity_monthly_proxy_rolling_returns.csv"
+    "rolling_file": "five_equity_monthly_proxy_rolling_returns.csv",
+    "rolling_distribution_file": "five_equity_monthly_proxy_rolling_distribution.csv"
   },
   "sp500_proxy": {
     "status": "AVAILABLE_PROXY_ONLY",
@@ -113,5 +114,5 @@
     "Dividend-index observations before official publication dates are backfilled historical index values, not real-time investable observations."
   ],
   "authoritative_qa_file": "data/research/dividend-low-vol/reports/daily_and_monthly_qa.json",
-  "authoritative_qa_sha256": "5f1cc414e6c8802ac1bc38d27bd891b50d35908ca075265f15355846ee138f30"
+  "authoritative_qa_sha256": "e5fc4f12aa9980cd78af97f5d09eaf97133f1da85322d399499610b41da2fff5"
 }
