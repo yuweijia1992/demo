@@ -1,120 +1,254 @@
 {
   "project": "红利低波ETF 2006—2026历史回测与估值研究",
-  "version": "0.3.1",
-  "as_of": "2026-12-08",
-  "status": "partial-source-acquisition-running",
+  "version": "0.4.0",
+  "as_of": "2026-12-09",
+  "overall_status": "PASS_WITH_LIMITATIONS",
+  "current_stage": "四条中证日频全收益及USD/CNY日频已通过核心数据审计；五资产股票共同月频人民币代理比较已生成",
   "principles": [
     "全收益指数优先；价格指数不得冒充全收益指数",
-    "指数正式发布日期之前的历史数据标记为回溯数据",
+    "官方发布日前的指数历史作为回溯数据单独标记，不当作当时已公开的可投资业绩",
     "官方源与第三方源分层保存，不混合覆盖",
-    "所有原始文件保存抓取时间、来源URL、覆盖期、行数、缺失与重复审计、SHA256",
-    "标普500按美元总回报指数乘以USD/CNY换算成人民币总回报"
+    "保存原始响应、来源URL、覆盖期、行数、缺失/重复审计与SHA256",
+    "月频中国指数及汇率采用自然月最后一个有效交易日/发布日观察；当前不完整月份不进入共同绩效样本",
+    "标普500目前使用Shiller衍生月频总回报代理，不声称是官方SPTR"
   ],
   "assets": [
     {
-      "name": "中证红利",
+      "name": "中证红利全收益指数",
       "price_code": "000922",
       "total_return_code": "H00922",
+      "official_name_cn": "中证红利全收益指数",
+      "official_name_en": "CSI Dividend Total Return Index",
       "base_date": "2004-12-31",
       "launch_date": "2008-05-26",
+      "source": "中证指数官网index-perf及index-basic-info",
       "currency": "CNY",
-      "primary_source": "https://www.csindex.com.cn/",
-      "secondary_source": "https://www.lixinger.com/"
+      "status": "PASS_IDENTITY_AND_STRUCTURE",
+      "observations": 5085,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 578,
+      "normalized_file": "raw/csi_dividend_total_return.csv",
+      "normalized_file_sha256": "5f10d5c3bf907b018d9576813a4c4f2f0df532c986ce4769f1ddd39aa338ce90"
     },
     {
-      "name": "中证红利低波",
+      "name": "中证红利低波动全收益指数",
       "price_code": "H30269",
       "total_return_code": "H20269",
+      "official_name_cn": "中证红利低波动全收益指数",
+      "official_name_en": "CSI Dividend Low Volatility Total Return Index",
       "base_date": "2005-12-30",
       "launch_date": "2013-12-19",
+      "source": "中证指数官网index-perf及index-basic-info",
       "currency": "CNY",
-      "primary_source": "https://www.csindex.com.cn/",
-      "secondary_source": "https://www.lixinger.com/"
+      "status": "PASS_IDENTITY_AND_STRUCTURE",
+      "observations": 5085,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 1931,
+      "normalized_file": "raw/csi_dividend_lowvol_total_return.csv",
+      "normalized_file_sha256": "e65d3eeb51f0b2fef1b52950b40c1fdd99c3c8b1cc028ca7fcd45a124b0d27e6"
     },
     {
-      "name": "中证红利低波100",
+      "name": "中证红利低波动100全收益指数",
       "price_code": "930955",
       "total_return_code": "H20955",
+      "official_name_cn": "中证红利低波动100全收益指数",
+      "official_name_en": "CSI Dividend Low Volatility 100 Total Return Index",
       "base_date": "2005-12-30",
       "launch_date": "2017-05-26",
+      "source": "中证指数官网index-perf及index-basic-info",
       "currency": "CNY",
-      "primary_source": "https://www.csindex.com.cn/",
-      "secondary_source": "https://www.lixinger.com/"
+      "status": "PASS_IDENTITY_AND_STRUCTURE",
+      "observations": 5085,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 2768,
+      "normalized_file": "raw/csi_dividend_lowvol100_total_return.csv",
+      "normalized_file_sha256": "f85044843d62163cc59097282ea1f2f96009c2ea6af1c7baeec59e6ebcbab209"
     },
     {
-      "name": "沪深300",
+      "name": "沪深300全收益指数",
       "price_code": "000300",
       "total_return_code": "H00300",
+      "official_name_cn": "沪深300全收益指数",
+      "official_name_en": "CSI 300 Total Return Index",
       "base_date": "2004-12-31",
       "launch_date": "2005-04-08",
+      "source": "中证指数官网index-perf及index-basic-info",
       "currency": "CNY",
-      "primary_source": "https://www.csindex.com.cn/",
-      "secondary_source": "https://www.lixinger.com/"
+      "status": "PASS_IDENTITY_AND_STRUCTURE",
+      "observations": 5085,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 0,
+      "normalized_file": "raw/csi300_total_return.csv",
+      "normalized_file_sha256": "dcadc68d07c756403dd8362bd1a59000fcb0f59c1d53b1e4dc27c20cefbdb90e"
     },
     {
-      "name": "标普500",
+      "name": "标普500总回报（月频代理）",
       "price_code": "SPX",
-      "total_return_code": "SPTR",
-      "base_date": "1957-03-04",
-      "launch_date": "1957-03-04",
+      "official_total_return_code": "SPTR",
+      "source": "Firenum公开Shiller衍生CSV（底层数据源Robert Shiller/Yale）",
       "currency": "USD; convert to CNY",
-      "primary_source": "https://www.spglobal.com/spdji/",
-      "secondary_source": "https://fred.stlouisfed.org/"
+      "status": "AVAILABLE_PROXY_ONLY",
+      "observations": 250,
+      "first_month": "2006-01",
+      "last_month": "2026-10",
+      "raw_file": "raw/shiller_monthly_source.csv",
+      "normalized_file": "raw/sp500_total_return.csv",
+      "normalized_file_sha256": "6072829016d71b4baaf48ae74a5a6c5338a659d1d777fe5ceeeefb27703b185f",
+      "limitation": "该序列不是授权官方SPTR，且以月均价构造；不用于官方日频回撤结论。"
     }
   ],
   "fx": {
-    "name": "USD/CNY central parity",
+    "name": "USD/CNY人民币汇率中间价",
+    "source_2006_2025": "国家外汇管理局SAFE官方历史工作簿（数据来源中国外汇交易中心）",
+    "source_2026": "国家外汇管理局SAFE官方当年查询页（数据来源中国外汇交易中心）",
+    "unit_conversion": "SAFE工作簿美元列为人民币元/100美元，除以100转为CNY per USD",
+    "combined_status": "PASS_WITH_CURRENT_YEAR_SOURCE",
     "start_date": "2006-01-04",
-    "primary_source": "https://www.chinamoney.com.cn/chinese/bkccpr/?tab=2",
-    "official_archive": "https://www.safe.gov.cn/safe/2020/1218/17833.html",
-    "note": "Use daily central parity as the primary transparent conversion series; separately test market close FX if an investable US ETF return is modeled."
+    "end_date": "2026-12-09",
+    "total_rows": 5086,
+    "historical_2006_2025_rows": 4860,
+    "current_year_2026_rows": 226,
+    "current_year_start": "2026-01-05",
+    "current_year_end": "2026-12-09",
+    "duplicate_dates": 0,
+    "weekend_rows": 0,
+    "max_calendar_day_gap": 11,
+    "historical_workbook_sha256": "fe54b082d65ae5acc5e244f4ffb1402f4593102d1fdacbd7e7a9d3fbc50d4872",
+    "historical_normalized_csv_sha256": "34980702497d0f034d1d4b45ab6623e57a554f560a02db07c586517b9073a71e",
+    "current_year_source_html_sha256": "628453c46a33e31a3227704c0ed24a35b5f32b17b9c2caac77aa0ecc6b0b185e",
+    "current_year_normalized_csv_sha256": "3b8cf202925a61fc78800562ff36c026bd888a5d284c39945036f6343422b01b",
+    "combined_daily_csv_sha256": "6086448052f00085be099e1f05e394eb794fdbff6931d62991680f8e40778521",
+    "normalized_daily_file": "raw/usd_cny_midpoint_daily_2006_current.csv",
+    "monthly_file": "monthly/usd_cny_month_end.csv"
   },
-  "status_items": [
+  "common_sample": {
+    "status": "PASS_FIVE_EQUITY_PROXY_PANEL",
+    "frequency": "monthly",
+    "method": "月末最后一个有效观察值；各资产起点重定基为1000",
+    "start_month": "2006-01",
+    "end_month": "2026-10",
+    "months": 250,
+    "partial_months_excluded": [
+      "2026-11",
+      "2026-12"
+    ],
+    "panel_file": "monthly/five_equity_common_monthly_panel_base1000.csv",
+    "returns_file": "monthly/five_equity_common_monthly_returns.csv",
+    "summary_file": "reports/five_equity_monthly_proxy_summary.csv",
+    "rolling_file": "reports/five_equity_monthly_proxy_rolling_returns.csv",
+    "rolling_windows_months": [
+      36,
+      60,
+      120
+    ],
+    "note": "四条中国全收益指数与Shiller标普500月频总回报代理人民币换算序列的共同样本；不是完整资产配置组合"
+  },
+  "preliminary_monthly_equity_summary": [
     {
-      "item": "指数代码、全收益代码、基日、发布日期",
-      "status": "初步核验完成",
-      "note": "H00922/H20269/H20955/H00300/SPTR 已建立映射；仍需官方页面逐一归档复核。"
+      "asset": "中证红利全收益",
+      "cagr": 0.128208322876336,
+      "annualized_volatility": 0.27487472757069875,
+      "max_monthly_drawdown": -0.6965719156882046,
+      "positive_month_ratio": 0.5863453815261044
     },
     {
-      "item": "五类指数完整历史全收益原始序列",
-      "status": "未完成",
-      "note": "Shiller衍生标普500月频总回报已实际采集并通过单资产月度结构QA（1871-02至2026-10，2006-01至2026-10样本250个月，无重复/缺月）；不是官方SPTR。其余四类中证全收益序列仍待采集。"
+      "asset": "中证红利低波全收益",
+      "cagr": 0.1609592384674492,
+      "annualized_volatility": 0.2600780091017887,
+      "max_monthly_drawdown": -0.6370431638306899,
+      "positive_month_ratio": 0.5983935742971888
     },
     {
-      "item": "2006—2026 USD/CNY 历史序列",
-      "status": "来源已确认，文件未采集",
-      "note": "中国货币网与SAFE来源已确认；原始文件尚未落库，需补齐2006—2026并统一频率。"
+      "asset": "中证红利低波100全收益",
+      "cagr": 0.15856022326722097,
+      "annualized_volatility": 0.2552185518175117,
+      "max_monthly_drawdown": -0.6071600040322649,
+      "positive_month_ratio": 0.5943775100401606
     },
     {
-      "item": "历史估值与股息率",
-      "status": "部分来源已发现",
-      "note": "需逐指数统一口径；官方股息率历史长度可能有限，第三方数据须单独标记。"
+      "asset": "沪深300全收益",
+      "cagr": 0.08969579017463469,
+      "annualized_volatility": 0.272320811937198,
+      "max_monthly_drawdown": -0.704725279809981,
+      "positive_month_ratio": 0.5823293172690763
     },
     {
-      "item": "缺失、重复、异常审计",
-      "status": "单资产月度QA已通过；全项目QA待其余数据到位"
-    },
-    {
-      "item": "SHA256与来源清单",
-      "status": "Shiller原始源SHA256已落库；其余源待采集"
-    },
-    {
-      "item": "绩效及滚动收益回测",
-      "status": "待原始数据；当前不输出绩效数字"
-    },
-    {
-      "item": "组合回测与压力测试",
-      "status": "待原始数据；当前不输出压力测试结论"
+      "asset": "标普500人民币Shiller月频代理",
+      "cagr": 0.10112247860202084,
+      "annualized_volatility": 0.12750784645678395,
+      "max_monthly_drawdown": -0.533598155266042,
+      "positive_month_ratio": 0.678714859437751
     }
   ],
-  "notes": [
-    "930955的H20955映射目前来自公开研究监控资料，需以中证官方数据接口复核后才可用于正式回测。",
-    "标普500官方网页免费导出历史区间有限；SPTR的完整历史数据可能涉及授权或付费数据服务。若无法取得，必须披露替代方案，不得以价格指数冒充总回报。",
-    "中证红利低波、红利低波100在正式发布日期之前的历史序列属于回溯历史，不属于当时可实时投资的业绩。",
-    "2026-12-08：新增 scripts/dividend_low_vol/research_pipeline.py、原始数据接收规范及GitHub Actions QA工作流。当前仓库尚无五类指数原始CSV与USD/CNY CSV，因此尚未产生PASS审计或正式回测。",
-    "QA脚本采用fail-closed：缺少任一指数或汇率文件即FAIL；指数文件只接受全收益水平字段，不允许用价格指数替代。",
-    "新增 scripts/dividend_low_vol/acquire_shiller_monthly.py：从Firenum公开CSV下载Shiller衍生月度名义总回报，生成月频累计指数水平及来源SHA256清单；明确不是官方SPTR，月均价构造比收盘到收盘序列平滑。",
-    "新增 .github/workflows/dividend-low-vol-shiller-acquire.yml：手动或每月运行采集；本次尚未实际运行该Actions，故原始CSV尚未确认落库。",
-    "2026-12-08：首次实际运行Shiller采集工作流成功，原始CSV与标准化月频总回报序列已写入raw目录；单资产QA报告见reports/shiller_monthly_qa_2026-12-08.json。2006-01至2026-10样本250个月，无重复月份、无缺失月份。"
-  ]
+  "status_items": [
+    {
+      "item": "四条中证全收益代码及名称",
+      "status": "PASS",
+      "note": "中证官方行情响应及基本信息逐项核验，H20955已确认。"
+    },
+    {
+      "item": "中证日频日期/重复/异常审计",
+      "status": "PASS",
+      "note": "每条5,085条，2006-01-04至2026-12-08；与H00300交易日历完全一致，重复0，周末0，日收益绝对值超过20%为0。"
+    },
+    {
+      "item": "SAFE 2006—2025历史汇率",
+      "status": "PASS",
+      "note": "4,860条工作日记录，日期唯一，首末日期2006-01-04至2025-12-31。"
+    },
+    {
+      "item": "SAFE 2026汇率续接",
+      "status": "PASS",
+      "note": "226条，2026-01-05至2026-12-09；与历史文件合并后共5,086条，重复0，周末0。"
+    },
+    {
+      "item": "五资产共同月频人民币面板",
+      "status": "PASS_WITH_LIMITATIONS",
+      "note": "250个月，2006-01至2026-10；标普500腿为Shiller代理，不是官方SPTR。"
+    },
+    {
+      "item": "3/5/10年滚动收益",
+      "status": "已生成",
+      "note": "每个滚动窗口为36/60/120个月，原始序列与统计分布分别保存。"
+    },
+    {
+      "item": "完整52/28/10/10组合回测",
+      "status": "未完成",
+      "note": "债券、黄金、现金与CPI历史序列尚未完成同等强度审计。"
+    },
+    {
+      "item": "ETF可投资回报和费用",
+      "status": "未完成",
+      "note": "指数回报不等于ETF净回报；费用、跟踪误差、税费及交易成本需后续加入。"
+    },
+    {
+      "item": "估值分位数/股息率",
+      "status": "未完成",
+      "note": "需要逐指数一致口径的历史PE、PB、股息率及发布日期归档。"
+    }
+  ],
+  "files": {
+    "acquisition_qa": "reports/first_csi_fx_acquisition_diagnostics.json",
+    "daily_monthly_qa": "reports/daily_and_monthly_qa.json",
+    "final_qa": "audit/qa_report.json",
+    "checksum_manifest": "reports/file_sha256_manifest.json"
+  },
+  "limitations": [
+    "标普500腿当前是Shiller衍生月频总回报代理，并非官方SPTR；月均价结构使波动和回撤更平滑。",
+    "红利指数正式发布日期前是回溯数据；回溯年份不能全部视为可实时投资样本。",
+    "月度最大回撤依据月末观察值，而不是日频峰谷最大回撤。",
+    "五资产股票比较不等于52/28/10/10完整组合；债券、黄金、现金、CPI、再平衡成本和支出顺序风险尚未纳入。"
+  ],
+  "reproducibility": {
+    "scripts": [
+      "scripts/dividend_low_vol/acquire_csi_fx.py",
+      "scripts/dividend_low_vol/normalize_monthly.py",
+      "scripts/dividend_low_vol/research_pipeline.py"
+    ],
+    "workflow": ".github/workflows/dividend-low-vol-csi-fx-acquire.yml"
+  }
 }
