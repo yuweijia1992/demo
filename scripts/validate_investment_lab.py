@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static validation for the Investment Lab V2.5 RMB monthly matrix with ETF proxies and GitHub Pages modules."""
 from __future__ import annotations
-import ast, csv, json, re, subprocess, tempfile
+import ast, csv, json, re, subprocess, tempfile, math
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -87,6 +87,42 @@ require(not any(r.get("portfolio_return_cny_pct") for r in rows),"full portfolio
 require(all(f in headers for f in etf_fields),"EFA/EEM global equity proxy fields must exist in the unified matrix schema")
 require("hang_seng_etf_2800_total_return_cny_pct" in headers and "hkd_per_usd" in headers,"Hang Seng ETF proxy fields missing")
 require("china_bond_wealth_return_cny_pct" in headers,"ChinaBond wealth field missing")
+
+# FIRE simulation output integrity and fixed-seed reproducibility.
+stress_path=ROOT/"data/investment-portfolio-stress-fire.json"
+stress=json.loads(stress_path.read_text(encoding="utf-8"))
+stability=stress.get("fire_stability_10000",{})
+sequence=stress.get("sequence_risk_and_dynamic_spending",{})
+stability_cells=[x for by_block in stability.values() for by_seed in by_block.values() for x in by_seed.values()]
+sequence_cells=[x for by_block in sequence.values() for x in by_block.values()]
+fire_cells=stability_cells+sequence_cells
+require(len(stability_cells)==18,"10k stability simulation must contain 18 cells")
+require(len(sequence_cells)==24,"sequence-risk simulation must contain 24 cells")
+require(len(fire_cells)==42,"FIRE high-precision simulation must contain exactly 42 cells")
+for cell in fire_cells:
+    require(cell.get("paths")==10000,"every high-precision FIRE cell must contain exactly 10,000 paths")
+    for key in ("depletion_share","median_ending_real_capital_rmb","ending_capital_p05_rmb","ending_capital_p95_rmb"):
+        require(isinstance(cell.get(key),(int,float)) and math.isfinite(cell[key]),f"invalid FIRE result field: {key}")
+    require(0<=cell["depletion_share"]<=1,"FIRE depletion share outside [0,1]")
+    require(cell["ending_capital_p05_rmb"]<=cell["median_ending_real_capital_rmb"]<=cell["ending_capital_p95_rmb"],"FIRE ending-capital quantiles are out of order")
+require(set(stability)=={"35_equity","40_equity"},"stability equity cases missing")
+require(set(sequence)=={"12","24","36"},"sequence block lengths missing")
+
+# Run the same synthetic 50-year path generator twice with an identical seed.
+# This tests RNG/path determinism without spending time rerunning all 420,000 paths.
+import importlib.util, math
+spec=importlib.util.spec_from_file_location("portfolio_stress_fire",ROOT/"scripts/build_portfolio_stress_fire.py")
+firemod=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(firemod)
+test_weights=firemod.make_weights(.35)
+synthetic=[]
+for i in range(120):
+    year=2000+(i//12); month=i%12+1
+    synthetic.append({"date":f"{year:04d}-{month:02d}",**{k:0.004 for k in test_weights},"cpi":0.001})
+synthetic_segments=[synthetic]
+repeat_a=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,12,paths=100,seed=20261209,stress="post_retirement",dynamic=True)
+repeat_b=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,12,paths=100,seed=20261209,stress="post_retirement",dynamic=True)
+require(repeat_a==repeat_b,"fixed-seed FIRE simulation is not exactly reproducible on identical inputs")
 
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
