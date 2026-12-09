@@ -98,6 +98,34 @@ def sha(path):
         for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
     return h.hexdigest()
 
+def summarize_scenario(weights, rows):
+    portfolio=[]
+    for r in rows:
+        cpi=num(r.get("china_cpi_mom_pct"))
+        legs={k:num(r.get(k)) for k in weights}
+        if cpi is None or any(v is None for v in legs.values()):continue
+        nominal=sum(weights[k]*(legs[k]/100.0) for k in weights)
+        real=(1+nominal)/(1+cpi/100)-1
+        portfolio.append({"month":r["date"],"real":real})
+    segs=segments(portfolio)
+    horizons={}
+    for h in (36,60,120):
+        wins=[]
+        for s in segs:
+            rr=[x["real"] for x in s]
+            for end in range(h,len(rr)+1):
+                w=rr[end-h:end];wins.append({"total":compound(w)-1,"ann":ann(w)})
+        horizons[str(h)]={"windows":len(wins),
+            "annualized_return_median":statistics.median([x["ann"] for x in wins]) if wins else None,
+            "annualized_return_p05":pct([x["ann"] for x in wins],.05) if wins else None,
+            "probability_negative":sum(x["total"]<0 for x in wins)/len(wins) if wins else None}
+    return {"coverage_start":segs[0][0]["month"] if segs else None,
+        "coverage_end":segs[-1][-1]["month"] if segs else None,
+        "observations":sum(map(len,segs)),"segments":len(segs),
+        "worst_segment_max_drawdown":min((mdd([x["real"] for x in s]) for s in segs),default=None),
+        "full_sample_annualized_real_return":ann([x["real"] for x in portfolio]) if len(segs)==1 else None,
+        "horizons":horizons}
+
 def main():
     manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
     with MATRIX.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
@@ -202,6 +230,22 @@ def main():
           "annualized_return_p95":pct(av,.95),"probability_negative":sum(v<0 for v in vals)/len(vals),
           "max_drawdown_worst_segment":min(mdd([x["real"] for x in s]) for s in segs),
           "block_bootstrap":boots}
+    # Risk sensitivity: preserve the relative mix of the four equity sleeves,
+    # transfer the reduced equity weight entirely to ChinaBond; keep gold/cash at 10% each.
+    equity_keys=["csi300_total_return_pct","cn_dividend_etf_510880_total_return_cny_pct",
+                 "hang_seng_etf_2800_total_return_cny_pct","sp500_total_return_cny_pct"]
+    risk_sensitivity={}
+    for equity_total in (0.52,0.45,0.42):
+        scenario=dict(WEIGHTS)
+        scale=equity_total/0.52
+        for k in equity_keys:scenario[k]=WEIGHTS[k]*scale
+        scenario["china_bond_wealth_return_cny_pct"]=0.80-equity_total
+        label=f"{int(equity_total*100)}_equity"
+        risk_sensitivity[label]={"allocation":{"equities":equity_total,
+            "bonds":0.80-equity_total,"gold":0.10,"cash":0.10},
+            "leg_weights":scenario,"results":summarize_scenario(scenario,rows)}
+    result["risk_sensitivity"]=risk_sensitivity
+    result["risk_sensitivity_method"]="45% and 42% equity scenarios proportionally scale the four equity sleeves from the approved 52% mix; the difference is transferred to ChinaBond. Gold/cash remain 10% each. All scenarios use the identical common valid months; monthly rebalancing; pre-fee/pre-tax."
     CSV_OUT.parent.mkdir(parents=True,exist_ok=True)
     with CSV_OUT.open("w",encoding="utf-8",newline="") as f:
         wr=csv.DictWriter(f,fieldnames=["month","nominal_return_cny_pct","china_cpi_mom_pct","real_return_cny_pct"])
