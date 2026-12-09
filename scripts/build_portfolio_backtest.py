@@ -2,8 +2,8 @@
 """Build a transparent fixed-allocation portfolio backtest from the audited monthly matrix.
 
 The full investable baseline is a proxy portfolio because official HSI TRI history
-and an official US Treasury 7-10y total-return history are not present. No silent
-substitution or gap-filling is allowed.
+is not present. The confirmed bond allocation is entirely China bonds; US Treasury
+history is not a required portfolio leg. No silent substitution or gap-filling is allowed.
 """
 from __future__ import annotations
 import csv, json, math, hashlib, random, statistics
@@ -123,7 +123,7 @@ def main():
             for k in WEIGHTS
           },
           "official_data_portfolio":{"status":"BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
-            "required_fields":["hang_seng_total_return_cny_pct","us_treasury_7_10y_total_return_cny_pct"],
+            "required_fields":["hang_seng_total_return_cny_pct"],
             "reason":"Official HSI TRI and official US Treasury 7-10y total-return monthly histories are not available in the audited matrix."},
           "methodology_guardrails":[
             "Monthly source returns are expressed in percentage points; convert each leg to decimal exactly once before weighting.",
@@ -140,7 +140,7 @@ def main():
     # Convert percentage-point leg returns to decimal exactly once after applying
     # target weights (which are decimal portfolio fractions).
     # Official-data completeness gate: no HSI TRI and no official US Treasury 7-10y TRI.
-    official_fields=["hang_seng_total_return_cny_pct","us_treasury_7_10y_total_return_cny_pct"]
+    official_fields=["hang_seng_total_return_cny_pct"]
     official_coverage={k:sum(num(r.get(k)) is not None for r in rows) for k in official_fields}
     # Proxy baseline: monthly rebalanced to the user-approved target weights.
     out=[]; portfolio=[]
@@ -168,7 +168,7 @@ def main():
       "legs":[{"field":k,"name":NAMES[k],"weight":WEIGHTS[k],"status":"OBSERVED_IN_PROXY_BASELINE"} for k in WEIGHTS],
       "official_data_portfolio":{"status":"BLOCKED_INCOMPLETE_OFFICIAL_LEGS","required_fields":official_fields,
         "observations":official_coverage,
-        "reason":"Official HSI TRI and official US Treasury 7-10y total-return monthly histories are unavailable in the current audited matrix. The full official-data portfolio is not calculated; no proxy is relabeled as official."},
+        "reason":"Official HSI TRI monthly history is unavailable in the current audited matrix. The full official-index equity portfolio is not calculated; 2800.HK remains a separately labeled investable ETF proxy. US Treasury data is not a leg in the confirmed allocation."},
       "proxy_portfolio":{"status":"PASS" if segs else "INSUFFICIENT_COMMON_SAMPLE",
         "rebalancing":"Monthly reset to target weights; pre-tax/pre-fee; no transaction costs.",
         "coverage_start":segs[0][0]["month"] if segs else None,
