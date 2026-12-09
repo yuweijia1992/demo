@@ -1,61 +1,151 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红利低波ETF历史回测与估值研究</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红利低波ETF 2006—2026历史数据审计与回测</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#657282;--line:#e5eaf0;--blue:#315f91;--green:#16845b;--amber:#a66a14;--red:#b34444}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-header{background:linear-gradient(125deg,#142b43,#294f70);color:white;padding:42px max(22px,calc((100vw - 1120px)/2)) 34px}
-header p{color:#d8e5ef;max-width:820px;margin:10px 0 0}.wrap{max-width:1120px;margin:24px auto;padding:0 18px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.metric{font-size:22px;font-weight:750}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#eef3f7;color:#40566b;font-size:12px}
-h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#536273;font-weight:650;background:#f8fafb}
-.status{font-weight:650;color:var(--amber)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.callout{border-left:4px solid var(--amber);background:#fff8eb;padding:13px 16px;border-radius:8px}
-ul{padding-left:20px;margin:8px 0}.small{font-size:12px;color:var(--muted)}footer{padding:22px 0 45px;color:var(--muted);font-size:12px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}table{display:block;overflow-x:auto}}
-</style></head><body>
-<header><span class="pill">研究版本 0.2 · 单资产数据已运行</span><h1 style="font-size:clamp(26px,4vw,40px);margin:14px 0 0">红利低波 ETF<br>2006—2026 历史回测与估值研究</h1><p>目标：验证红利低波是否改善长期组合的风险调整后收益，而不是仅比较近期涨幅。统一人民币口径、使用全收益序列、保留历史回溯与真实发布后的区分。</p><p class="small">数据基准日：2026-12-08 · 当前状态：Shiller月频单资产已采集并通过结构QA；完整回测仍未完成</p></header>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#172432;--muted:#657486;--line:#e0e7ed;--blue:#2c5f8d;--good:#16744f;--warn:#99611c;--soft:#eef4f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(125deg,#142b43,#315b7d);color:#fff;padding:42px max(22px,calc((100vw - 1160px)/2) 34px)}
+header p{color:#dbe6ef;max-width:860px;margin:10px 0 0}
+.wrap{max-width:1160px;margin:24px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.metric{font-size:22px;font-weight:750}
+.muted,.small{color:var(--muted);font-size:13px}
+.small{font-size:12px}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#eaf2f7;color:#38536a;font-size:12px}
+.good{color:var(--good);font-weight:700}.warn{color:var(--warn);font-weight:700}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.2}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f6f9fb;color:#536475;font-weight:650}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.note{border-left:4px solid #d09b48;background:#fff8ec;padding:12px 15px;border-radius:8px;margin:10px 0}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fafcfd}
+ul{padding-left:20px;margin:8px 0}
+footer{padding:22px 0 45px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <span class="pill">研究版本 0.4.0 · 核心数据已通过审计</span>
+  <h1>红利低波 ETF<br>2006—2026 历史数据审计与回测研究</h1>
+  <p>核心问题：红利低波是否改善长期风险收益特征？本阶段已完成四条中证全收益指数、人民币汇率历史序列和五资产股票月频共同样本的实际采集与QA。所有结果保留回溯数据、数据源和口径限制。</p>
+  <p class="small">数据基准日：2026-12-09 · 当前状态：PASS_WITH_LIMITATIONS</p>
+</header>
+
 <main class="wrap">
-<div class="grid">
-<div class="card"><div class="muted">研究资产</div><div class="metric">5 类</div><div class="muted">三类红利 / 沪深300 / 标普500</div></div>
-<div class="card"><div class="muted">统一计价</div><div class="metric">CNY</div><div class="muted">美元资产加入汇率贡献</div></div>
-<div class="card"><div class="muted">目标样本</div><div class="metric">2006—2026</div><div class="muted">2026年为年初至今</div></div>
-<div class="card"><div class="muted">核心纪律</div><div class="metric">全收益</div><div class="muted">价格指数不得替代总回报</div></div>
-</div>
-<section class="card"><h2>一、指数与全收益代码映射</h2><table><thead><tr><th>资产</th><th>价格指数</th><th>全收益指数</th><th>基日</th><th>正式发布日期</th></tr></thead><tbody>
-<tr><td>中证红利</td><td>000922</td><td>H00922</td><td>2004-12-31</td><td>2008-05-26</td></tr>
-<tr><td>中证红利低波</td><td>H30269</td><td>H20269</td><td>2005-12-30</td><td>2013-12-19</td></tr>
-<tr><td>中证红利低波100</td><td>930955</td><td>H20955*</td><td>2005-12-30</td><td>2017-05-26</td></tr>
-<tr><td>沪深300</td><td>000300</td><td>H00300</td><td>2004-12-31</td><td>2005-04-08</td></tr>
-<tr><td>标普500</td><td>SPX</td><td>SPTR</td><td>1957-03-04</td><td>1957-03-04</td></tr>
-</tbody></table><p class="small">* H20955映射目前来自公开监控资料，仍需中证官方接口复核。指数发布日期用于区分真实发布后样本与发布前回溯样本。</p></section>
-<section class="card"><h2>二、数据验收状态</h2><table><thead><tr><th>验收项</th><th>当前状态</th><th>说明</th></tr></thead><tbody>
-<tr><td>指数代码、全收益代码、基日、发布日期</td><td class="status">初步核验完成</td><td>代码映射建立，个别全收益代码待官方复核</td></tr>
-<tr><td>五类指数完整全收益原始序列</td><td class="status">未完成</td><td>尚未取得并审计统一日频文件</td></tr>
-<tr><td>2006—2026 USD/CNY</td><td class="status">来源已确认，文件未采集</td><td>中国货币网查询范围自2006-01-04起</td></tr>
-<tr><td>历史PE、PB、股息率</td><td class="status">部分来源已发现</td><td>须统一口径、保留第三方标签</td></tr>
-<tr><td>缺失、重复、异常审计</td><td class="status">Shiller月频单资产PASS</td><td>2006-01至2026-10共250个月，无重复、无缺月；其余数据待审计</td></tr>
-<tr><td>SHA256与来源清单</td><td class="status">Shiller源SHA256已记录</td><td>7503ffdf…f28e；完整记录见QA报告</td></tr>
-<tr><td>绩效与滚动收益回测</td><td class="status">数据未齐，阻塞</td><td>不发布未经核验的绩效数字</td></tr>
-<tr><td>组合回测与压力测试</td><td class="status">数据未齐，阻塞</td><td>原始序列与债券、黄金、现金数据需统一后测试</td></tr>
-</tbody></table></section>
-<section class="card"><h2>新增：标普500月频总回报数据采集</h2><p>已加入公开Shiller衍生数据自动采集脚本，可下载月度名义总回报（含股息再投资），构建月频累计指数，并保存来源SHA256与覆盖范围。它是第三方月频备选，不是官方SPTR；月均价构造会使波动和回撤较收盘到收盘序列更平滑，因此只用于月频敏感性分析。</p><p>采集程序：<a href="https://github.com/yuweijia1992/demo/blob/main/scripts/dividend_low_vol/acquire_shiller_monthly.py" target="_blank" rel="noopener">acquire_shiller_monthly.py</a> · <a href="https://github.com/yuweijia1992/demo/blob/main/.github/workflows/dividend-low-vol-shiller-acquire.yml" target="_blank" rel="noopener">定期采集工作流</a></p><p><strong>本次已实际运行成功：</strong>数据覆盖1871-02至2026-10，1,869个月度观测。2006-01至2026-10样本250个月，重复月份0、缺失月份0。</p><p>单资产诊断（美元名义总回报、月频）：CAGR约11.12%，年化月度波动约12.70%，月度观测最大回撤约-49.04%；按源CPI粗略折算实际CAGR约8.34%。这些数字不是官方SPTR结果，也不是人民币收益。</p><p>原始CSV：<a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/raw/shiller_monthly_source.csv" target="_blank" rel="noopener">Shiller原始数据</a> · <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/raw/sp500_total_return.csv" target="_blank" rel="noopener">标准化月频总回报</a> · <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/shiller_monthly_qa_2026-12-08.json" target="_blank" rel="noopener">单资产QA报告</a></p><p class="small">限制：第三方Shiller衍生月频数据，不是官方SPTR；月均价构造使回撤较日频收盘序列平滑。尚未换算人民币，也未与其他四类指数或ETF费用比较。</p></section>\n<section class="card"><h2>当前新增：自动化数据质量审计</h2><p>已将审计程序、原始数据接收规范和GitHub Actions工作流写入仓库。程序会校验文件字段、日期重复、数值有效性、覆盖起点，并为每个原始CSV计算SHA256；缺少任一核心序列即判定FAIL，不会生成伪造的完整回测结论。</p><p>程序：<a href="https://github.com/yuweijia1992/demo/blob/main/scripts/dividend_low_vol/research_pipeline.py" target="_blank" rel="noopener">research_pipeline.py</a> · 规范：<a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/README.md" target="_blank" rel="noopener">原始数据接收规范</a></p><p class="small">注意：目前尚未采集到五类指数全收益原始CSV及汇率CSV，审计脚本入库不等于数据审计PASS。</p></section>\n<section class="card"><h2>三、数据源登记</h2><ul>
-<li><a href="https://www.csindex.com.cn/" target="_blank" rel="noopener">中证指数官网</a>：A股指数行情、全收益指数及编制方案优先来源。</li>
-<li><a href="https://www.chinamoney.com.cn/chinese/bkccpr/?tab=2" target="_blank" rel="noopener">中国货币网人民币汇率历史查询</a>：USD/CNY中间价；历史范围自2006-01-04。</li>
-<li><a href="https://www.safe.gov.cn/safe/2020/1218/17833.html" target="_blank" rel="noopener">国家外汇管理局历史汇率文件</a>：1994—2025年历史档案。</li>
-<li><a href="https://www.spglobal.com/spdji/" target="_blank" rel="noopener">S&P Dow Jones Indices</a>：标普500总回报指数定义与官方资料。</li>
-<li><a href="https://www.lixinger.com/" target="_blank" rel="noopener">理杏仁</a>：历史全收益月度数据交叉核验，不替代官方源。</li>
-</ul></section>
-<section class="card"><h2>四、回测口径锁定</h2><ul>
-<li>人民币总收益：本币全收益 × 汇率换算；标普500必须包含股息再投资。</li>
-<li>指数全收益与ETF可投资回报分开报告；ETF费用、跟踪误差、税费另行扣除。</li>
-<li>2006年至指数正式发布日期之前标记为回溯样本；正式发布后作为可观察样本。</li>
-<li>最大回撤使用日频净值；其他绩效指标同时输出日频与月频交叉核对。</li>
-<li>组合测试采用年度再平衡、不再平衡、成本后再平衡三种方案。</li>
-</ul><div class="callout"><strong>关键限制：</strong>标普500官方网页免费历史导出年限有限。若不能取得2006年以来SPTR原始日频数据，将单列替代数据敏感性分析，不会把SPX价格指数伪装成SPTR。</div></section>
-<section class="card"><h2>五、组合测试方案</h2><table><thead><tr><th>方案</th><th>红利低波占总资产</th><th>其他股票</th><th>债券</th><th>黄金</th><th>现金</th></tr></thead><tbody>
-<tr><td>A 原始组合</td><td>0%</td><td>52%</td><td>28%</td><td>10%</td><td>10%</td></tr>
-<tr><td>B 适度配置</td><td>10%</td><td>42%</td><td>28%</td><td>10%</td><td>10%</td></tr>
-<tr><td>C 中等配置</td><td>15%</td><td>37%</td><td>28%</td><td>10%</td><td>10%</td></tr>
-<tr><td>D 较高配置</td><td>20%</td><td>32%</td><td>28%</td><td>10%</td><td>10%</td></tr>
-</tbody></table><p class="small">金额对应400万元组合中的0 / 40 / 60 / 80万元。以上是测试情景，不是投资建议。</p></section>
-<footer>研究状态页，不构成买卖建议。未通过原始数据覆盖、重复、异常、来源与SHA256审计前，不发布完整绩效结论。<br>项目文件：data/research/dividend-low-vol/manifest.json</footer>
-</main></body></html>
+  <div class="grid">
+    <div class="card"><div class="muted">中证全收益序列</div><div class="metric">4 / 4 PASS</div><div class="muted">H00922 / H20269 / H20955 / H00300</div></div>
+    <div class="card"><div class="muted">USD/CNY日频</div><div class="metric">5,086 条</div><div class="muted">2006-01-04 至 2026-12-09</div></div>
+    <div class="card"><div class="muted">共同月频样本</div><div class="metric">250 个月</div><div class="muted">2006-01 至 2026-10</div></div>
+    <div class="card"><div class="muted">数据质量</div><div class="metric good">无阻断项</div><div class="muted">完整组合仍未完成</div></div>
+  </div>
+
+  <section class="card">
+    <h2>一、官方指数身份核验</h2>
+    <table>
+      <thead><tr><th>指数</th><th>价格代码</th><th>全收益代码</th><th>官方全称</th><th>基日</th><th>发布日期</th><th>发布前回溯行数</th></tr></thead>
+      <tbody>
+        <tr><td>中证红利</td><td>000922</td><td>H00922</td><td>中证红利全收益指数</td><td>2004-12-31</td><td>2008-05-26</td><td>578</td></tr>
+        <tr><td>中证红利低波</td><td>H30269</td><td>H20269</td><td>中证红利低波动全收益指数</td><td>2005-12-30</td><td>2013-12-19</td><td>1,931</td></tr>
+        <tr><td>中证红利低波100</td><td>930955</td><td><strong>H20955</strong></td><td>中证红利低波动100全收益指数</td><td>2005-12-30</td><td>2017-05-26</td><td>2,768</td></tr>
+        <tr><td>沪深300</td><td>000300</td><td>H00300</td><td>沪深300全收益指数</td><td>2004-12-31</td><td>2005-04-08</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="small">四个代码和全收益中文/英文名称均已从中证官方行情响应与官方基本信息接口核验。H20955已确认，不再作为待核验映射。</p>
+  </section>
+
+  <section class="card">
+    <h2>二、日频数据审计</h2>
+    <table>
+      <thead><tr><th>代码</th><th>记录数</th><th>覆盖起止</th><th>重复日期</th><th>相对H00300交易日缺口</th><th>非正点位</th><th>绝对日收益超过20%</th><th>最大绝对日收益</th></tr></thead>
+      <tbody>
+        <tr><td>H00922</td><td>5,085</td><td>2006-01-04—2026-12-08</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9.41%</td></tr>
+        <tr><td>H20269</td><td>5,085</td><td>2006-01-04—2026-12-08</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9.61%</td></tr>
+        <tr><td>H20955</td><td>5,085</td><td>2006-01-04—2026-12-08</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9.65%</td></tr>
+        <tr><td>H00300</td><td>5,085</td><td>2006-01-04—2026-12-08</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9.36%</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>回溯数据的解释：</strong>各红利指数在正式发布日期之前有历史回溯记录。它们可用于研究更长历史周期，但不能表述为该指数在当时已经正式发布并可按该指数实时投资的业绩。</div>
+  </section>
+
+  <section class="card">
+    <h2>三、人民币汇率历史序列</h2>
+    <table>
+      <thead><tr><th>来源</th><th>覆盖期</th><th>记录数</th><th>重复</th><th>周末记录</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>SAFE官方历史工作簿</td><td>2006-01-04—2025-12-31</td><td>4,860</td><td>0</td><td>0</td><td class="good">PASS</td></tr>
+        <tr><td>SAFE官方2026查询页</td><td>2026-01-05—2026-12-09</td><td>226</td><td>0</td><td>0</td><td class="good">PASS</td></tr>
+        <tr><td>合并USD/CNY日频</td><td>2006-01-04—2026-12-09</td><td>5,086</td><td>0</td><td>0</td><td class="good">PASS</td></tr>
+      </tbody>
+    </table>
+    <p class="small">SAFE历史工作簿美元列按人民币元/100美元计价，标准化时除以100。SAFE官方查询页面注明数据来源为中国外汇交易中心。合并序列最大日历间隔11天，来自节假日/非发布日，不是用插值补齐。</p>
+  </section>
+
+  <section class="card">
+    <h2>四、五资产共同月频人民币比较（初步统计）</h2>
+    <p class="small">样本：2006-01—2026-10，共250个月；各指数取月末最后一个有效观察，起点重定基为1000。CAGR和波动率按月度序列年化，最大回撤为月末观察口径。</p>
+    <table>
+      <thead><tr><th>资产</th><th>CAGR</th><th>年化月度波动率</th><th>最大月末回撤</th><th>正收益月份比例</th></tr></thead>
+      <tbody>
+        <tr><td>中证红利全收益</td><td>12.82%</td><td>27.49%</td><td>-69.66%</td><td>58.63%</td></tr>
+        <tr><td>中证红利低波全收益</td><td>16.10%</td><td>26.01%</td><td>-63.70%</td><td>59.84%</td></tr>
+        <tr><td>中证红利低波100全收益</td><td>15.86%</td><td>25.52%</td><td>-60.72%</td><td>59.44%</td></tr>
+        <tr><td>沪深300全收益</td><td>8.97%</td><td>27.23%</td><td>-70.47%</td><td>58.23%</td></tr>
+        <tr><td>标普500人民币Shiller月频代理</td><td>10.11%</td><td>12.75%</td><td>-53.36%</td><td>67.87%</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>不能直接把表中美股波动率视为真实美股较低风险。</strong>标普500腿是Shiller月频、基于月均价构造的第三方总回报代理；与中国指数日常收盘构成的月末序列并非完全同口径。当前CAGR和回撤仅为共同月频代理比较，不能替代官方SPTR日频回测。</div>
+    <p>初步观察：红利低波与红利低波100在这个回溯共同样本中的CAGR高于沪深300全收益，月末最大回撤相对较小；但两者历史回溯期较长，且月末最大回撤仍超过60%，不能由此推出其满足约20%的组合回撤约束。</p>
+  </section>
+
+  <section class="card">
+    <h2>五、滚动收益与原始数据下载</h2>
+    <p>已生成3年、5年、10年滚动累计收益时间序列及分布统计。滚动窗口高度重叠，窗口数量不能当作独立样本；报告保留每个窗口对应的结束月份。</p>
+    <div class="links">
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/monthly/five_equity_common_monthly_panel_base1000.csv">五资产月频重定基面板</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/monthly/five_equity_common_monthly_returns.csv">月度收益率</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/five_equity_monthly_proxy_summary.csv">收益风险汇总</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/five_equity_monthly_proxy_rolling_returns.csv">3/5/10年滚动序列</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/five_equity_monthly_proxy_rolling_distribution.csv">滚动分布统计</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/daily_and_monthly_qa.json">日频/月频QA</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/audit/qa_report.json">总体验收报告</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/reports/file_sha256_manifest.json">SHA256文件清单</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/manifest.json">项目Manifest</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>六、下一阶段尚未通过的内容</h2>
+    <ul>
+      <li><strong>官方SPTR：</strong>仍未取得2006年以来完整官方授权日频总回报序列。Shiller月频代理只做敏感性比较，不能替代官方SPTR。</li>
+      <li><strong>完整资产组合：</strong>债券全收益、黄金、现金利率和CPI尚未全部完成相同标准的原始来源及覆盖QA，因此52/28/10/10组合的真实回测、再平衡、通胀和50年支出测试暂不发布。</li>
+      <li><strong>可投资ETF表现：</strong>指数全收益不等于ETF净回报；基金成立日期、费用、跟踪误差、分红税和交易成本仍需分别建模。</li>
+      <li><strong>估值维度：</strong>PE、PB、股息率及历史分位数需要逐指数取得一致口径，不能仅凭收益表现下估值结论。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>七、来源、脚本和审计文件</h2>
+    <div class="links">
+      <a href="https://www.csindex.com.cn/">中证指数官网</a>
+      <a href="https://www.safe.gov.cn/safe/rmbhlzjj/index.html">SAFE人民币汇率中间价</a>
+      <a href="https://www.safe.gov.cn/safe/file/file/20260106/0f147e5357eb4c12a6406fc575cc21e8.xlsx">SAFE 1994—2025原始工作簿</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/scripts/dividend_low_vol/acquire_csi_fx.py">采集脚本</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/scripts/dividend_low_vol/normalize_monthly.py">标准化和回测脚本</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/scripts/dividend_low_vol/research_pipeline.py">Fail-closed QA脚本</a>
+      <a href="https://github.com/yuweijia1992/demo/blob/main/data/research/dividend-low-vol/README.md">数据目录与复算说明</a>
+    </div>
+    <p class="small">官方中证原始响应、索引基本信息、SAFE工作簿、2026网页原始HTML和所有标准化文件均保存在仓库内。具体SHA256以file_sha256_manifest.json和各QA报告为准。</p>
+  </section>
+  <footer>研究数据与模型展示，不构成投资建议。当前通过的是四条中证指数与汇率的核心数据验收，以及五资产股票共同月频代理比较；完整分散组合、真实SPTR和估值研究仍未完成。</footer>
+</main>
+</body>
+</html>
