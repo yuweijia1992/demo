@@ -1,0 +1,41 @@
+{
+  "generated_on": "2026-12-09",
+  "sources": {
+    "chinabond_cba00201_composite_wealth": {
+      "status": "MISSING"
+    },
+    "chinabond_treasury_7_10y_wealth_candidate": {
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    "worldbank_gold_monthly": {
+      "status": "MISSING"
+    },
+    "sge_au9999_daily": {
+      "status": "MISSING"
+    },
+    "boc_demand_deposit_cash": {
+      "status": "MISSING"
+    },
+    "nbs_cpi_monthly": {
+      "status": "MISSING"
+    }
+  },
+  "portfolio": {
+    "status": "BLOCKED_MISSING_INPUTS",
+    "missing": [
+      "cba00201",
+      "gold_worldbank",
+      "cash_boc",
+      "cpi_nbs"
+    ],
+    "required_inputs": {
+      "csi300": "data/research/dividend-low-vol/monthly/csi300_total_return_month_end.csv",
+      "sp500_cny_proxy": "data/research/dividend-low-vol/monthly/sp500_total_return_cny_monthly_proxy.csv",
+      "cba00201": "data/research/dividend-low-vol/monthly/chinabond_cba00201_wealth_month_end.csv",
+      "gold_worldbank": "data/research/dividend-low-vol/monthly/worldbank_gold_cny_per_gram_monthly_proxy.csv",
+      "cash_boc": "data/research/dividend-low-vol/monthly/boc_demand_deposit_cash_month_end.csv",
+      "cpi_nbs": "data/research/dividend-low-vol/monthly/nbs_cpi_monthly_level.csv"
+    }
+  },
+  "limitations": []
+}

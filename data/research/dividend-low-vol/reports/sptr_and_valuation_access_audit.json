@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-09T09:49:46.886027+00:00",
+  "sptr": {
+    "status": "BLOCKED_WAITING_FOR_OFFICIAL_SPDJI_EXPORT",
+    "expected_file": "raw/sptr_official_export.csv",
+    "expected_metadata": "raw/sptr_official_export_metadata.json",
+    "required_metadata": {
+      "publisher": "S&P Dow Jones Indices",
+      "index_name": "S&P 500",
+      "index_code": "SPTR",
+      "return_type": "TOTAL RETURN",
+      "frequency": "Daily",
+      "export_date": "YYYY-MM-DD",
+      "coverage_start": "YYYY-MM-DD",
+      "coverage_end": "YYYY-MM-DD",
+      "page_url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/"
+    },
+    "note": "S&P DJI's public website provides up to five years of daily history; older history requires subscription/licensed access. Do not substitute SPX Price Return."
+  },
+  "valuation": {
+    "status": "BLOCKED_WAITING_FOR_LIXINGER_TOKEN",
+    "provider": "理杏仁开放平台（第三方）",
+    "required_secret": "LIXINGER_TOKEN",
+    "indices": [
+      "000922",
+      "H30269",
+      "930955",
+      "000300"
+    ],
+    "metrics": [
+      "pe_ttm",
+      "pb",
+      "dyr"
+    ],
+    "history_policy": "按每个指数拆成不超过10年的请求区间；保留原始JSON与API覆盖范围。",
+    "note": "官方CSI指数资料可用于核对定义；长期历史PE/PB/股息率的日频面板当前没有可直接匿名下载的公开完整档案。"
+  }
+}
