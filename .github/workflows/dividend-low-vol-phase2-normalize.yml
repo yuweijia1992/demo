@@ -1,0 +1,54 @@
+name: Normalize phase-2 data and run portfolio backtests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/research/dividend-low-vol/raw/chinabond_*'
+      - 'data/research/dividend-low-vol/raw/sge_au9999_*'
+      - 'data/research/dividend-low-vol/raw/worldbank_gold_*'
+      - 'data/research/dividend-low-vol/raw/nbs_cpi_*'
+      - 'data/research/dividend-low-vol/raw/boc_*'
+      - 'data/research/dividend-low-vol/reports/phase2_multi_asset_acquisition.json'
+      - 'scripts/dividend_low_vol/normalize_phase2_and_backtest.py'
+      - 'scripts/dividend_low_vol/acquire_sptr_and_valuation.py'
+concurrency:
+  group: dividend-low-vol-phase2-normalize
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install analysis dependencies
+        run: pip install pandas numpy
+      - name: SPTR import gate and valuation source check
+        run: python scripts/dividend_low_vol/acquire_sptr_and_valuation.py
+        env:
+          LIXINGER_TOKEN: ${{ secrets.LIXINGER_TOKEN }}
+      - name: Normalize bond, gold, cash and CPI; run portfolio tests
+        run: python scripts/dividend_low_vol/normalize_phase2_and_backtest.py
+      - name: Commit normalized panel, portfolio results and audit reports
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/research/dividend-low-vol/monthly data/research/dividend-low-vol/reports data/research/dividend-low-vol/audit
+          if ! git diff --cached --quiet; then git commit -m "Normalize phase-2 assets and run portfolio stress tests"; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              sleep $((attempt * 3))
+              continue
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          echo "Could not push phase-2 normalization results after five retries" >&2
+          exit 1
