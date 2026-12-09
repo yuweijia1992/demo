@@ -177,6 +177,7 @@ def main():
  rows=[]
  for r in raw:
   vals={k:(f(r[FIELDS[k]])/100 if f(r[FIELDS[k]]) is not None else None) for k in list(make_weights(.4))+["cpi"]}
+  if r["date"]=="2016-09":continue  # quarantine unverified H11025 outlier pending independent cross-check
   if any(v is None for v in vals.values()):continue
   rows.append({"date":r["date"],**vals})
  segs=contiguous(rows)
