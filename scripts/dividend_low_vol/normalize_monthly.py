@@ -119,21 +119,25 @@ if safe_path.exists():
         "weekend_rows":int((safe.date.dt.weekday>=5).sum())
     }
 year=TODAY.year
-cfets_path=RAW/f"usd_cny_midpoint_cfets_{year}.csv"
-if cfets_path.exists():
-    cf=pd.read_csv(cfets_path)
-    cf["date"]=pd.to_datetime(cf["date"],errors="coerce")
-    cf["usd_cny"]=pd.to_numeric(cf["usd_cny"],errors="coerce")
-    cf=cf.dropna(subset=["date","usd_cny"]).sort_values("date")
-    cf=cf[cf["date"]>=pd.Timestamp(f"{year}-01-01")].copy()
-    cf["source"]="ChinaMoney/CFETS current-year central parity"
-    fx_parts.append(cf)
-    qa["fx"]["cfets_current_year"]={
-        "sha256":sha(cfets_path),"rows":int(len(cf)),
-        "first_date":cf.date.min().strftime("%Y-%m-%d") if len(cf) else None,
-        "last_date":cf.date.max().strftime("%Y-%m-%d") if len(cf) else None,
-        "duplicate_dates":int(cf.date.duplicated().sum()),
-        "weekend_rows":int((cf.date.dt.weekday>=5).sum())
+current_fx_path=RAW/f"usd_cny_midpoint_safe_{year}.csv"
+current_fx_source="SAFE official current-year query page"
+if not current_fx_path.exists():
+    current_fx_path=RAW/f"usd_cny_midpoint_cfets_{year}.csv"
+    current_fx_source="ChinaMoney/CFETS current-year central parity"
+if current_fx_path.exists():
+    cy=pd.read_csv(current_fx_path)
+    cy["date"]=pd.to_datetime(cy["date"],errors="coerce")
+    cy["usd_cny"]=pd.to_numeric(cy["usd_cny"],errors="coerce")
+    cy=cy.dropna(subset=["date","usd_cny"]).sort_values("date")
+    cy=cy[cy["date"]>=pd.Timestamp(f"{year}-01-01")].copy()
+    cy["source"]=current_fx_source
+    fx_parts.append(cy)
+    qa["fx"]["current_year"]={
+        "source":current_fx_source,"sha256":sha(current_fx_path),"rows":int(len(cy)),
+        "first_date":cy.date.min().strftime("%Y-%m-%d") if len(cy) else None,
+        "last_date":cy.date.max().strftime("%Y-%m-%d") if len(cy) else None,
+        "duplicate_dates":int(cy.date.duplicated().sum()),
+        "weekend_rows":int((cy.date.dt.weekday>=5).sum())
     }
 if fx_parts:
     fx=pd.concat(fx_parts,ignore_index=True).sort_values("date")
