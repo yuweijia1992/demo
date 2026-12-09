@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T08:51:11Z",
+  "generated_at": "2026-12-09T09:15:07Z",
   "status": "PASS_COMMON_SAMPLE_PROXY",
-  "matrix_sha256": "e663169a536ba101fb21173b4a0c795a2c9bd3bb17888b980c8455472badcc80",
+  "matrix_sha256": "274b102c508045e5f5b1566e0b78d4409f77ba9a0da674b8247b28edfe07ecd7",
   "sample": {
     "rows": 215,
     "segments": 2,
@@ -14,8 +14,8 @@
     "costs": "10bp and 25bp one-way turnover sensitivities; no tax/withholding",
     "crisis": "transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
     "inflation": "FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-    "fire": "50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 1,000 paths per cell",
-    "limitations": "Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities; 1,000 paths per cell."
+    "fire": "Baseline 50-year FIRE model retains 1,000 paths per cell. Stability extension: 35% and 40% equity, 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence tests: 35% equity, 100k spend, 10,000 paths per cell; worst observed contiguous 60-month real-return window is overlaid pre-retirement, post-retirement, or both. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
+    "limitations": "Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."
   },
   "risk_scenarios": {
     "35_equity": {
@@ -28,18 +28,18 @@
       "annual_rebalance_pre_fee": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.17778911648701823,
+        "worst_segment_max_drawdown": -0.1777891233585014,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03922663907400126,
-            "annualized_p05": -0.02344126268130642,
+            "annualized_median": 0.03922663773507651,
+            "annualized_p05": -0.023441255660729163,
             "negative_window_share": 0.1724137931034483
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.033826800938173474,
-            "annualized_p05": 0.003234528418411743,
+            "annualized_median": 0.033826805008003946,
+            "annualized_p05": 0.0032345280692565492,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -53,18 +53,18 @@
       "annual_rebalance_10bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.17778911648701823,
+        "worst_segment_max_drawdown": -0.1777891233585014,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.039184170407390306,
-            "annualized_p05": -0.023484873085072897,
+            "annualized_median": 0.03918416905399047,
+            "annualized_p05": -0.023484869608772385,
             "negative_window_share": 0.1724137931034483
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03378832133399445,
-            "annualized_p05": 0.003182110796130867,
+            "annualized_median": 0.033788325398287355,
+            "annualized_p05": 0.0031821104326916773,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -78,18 +78,18 @@
       "annual_rebalance_25bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.17778911648701823,
+        "worst_segment_max_drawdown": -0.1777891233585014,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03912045752024129,
-            "annualized_p05": -0.02358199776017451,
+            "annualized_median": 0.039120456145123716,
+            "annualized_p05": -0.023581994307744592,
             "negative_window_share": 0.1724137931034483
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03373059128594402,
-            "annualized_p05": 0.0031034474605423426,
+            "annualized_median": 0.033730595341928016,
+            "annualized_p05": 0.003103447075667899,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -121,18 +121,18 @@
       "annual_rebalance_pre_fee": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.20888690239249152,
+        "worst_segment_max_drawdown": -0.20888691024561534,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.038966869727109055,
-            "annualized_p05": -0.027072127489696098,
+            "annualized_median": 0.03896686861631293,
+            "annualized_p05": -0.02707212951034719,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03469944817639625,
-            "annualized_p05": 0.0016979660461331934,
+            "annualized_median": 0.03469944359962773,
+            "annualized_p05": 0.0016979700741840639,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -146,18 +146,18 @@
       "annual_rebalance_10bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.20888690239249152,
+        "worst_segment_max_drawdown": -0.20888691024561534,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03892244691805136,
-            "annualized_p05": -0.027111226344577567,
+            "annualized_median": 0.03892244579234405,
+            "annualized_p05": -0.027111228389725593,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.034658981772444086,
-            "annualized_p05": 0.0016258138719897905,
+            "annualized_median": 0.0346589771865955,
+            "annualized_p05": 0.0016258178831139788,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -171,18 +171,18 @@
       "annual_rebalance_25bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.20888690239249152,
+        "worst_segment_max_drawdown": -0.20888691024561534,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.038855800886172576,
-            "annualized_p05": -0.02716991975838503,
+            "annualized_median": 0.03885579973809228,
+            "annualized_p05": -0.027169921840288436,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03459827599467635,
-            "annualized_p05": 0.001517543574816039,
+            "annualized_median": 0.03459827139520444,
+            "annualized_p05": 0.0015175475605445417,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -214,18 +214,18 @@
       "annual_rebalance_pre_fee": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.22132601675468078,
+        "worst_segment_max_drawdown": -0.22132602500046072,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03875899167547758,
-            "annualized_p05": -0.02815665655363142,
+            "annualized_median": 0.03875899040559183,
+            "annualized_p05": -0.028156658789027445,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03504544026563439,
-            "annualized_p05": 0.00026890665524486056,
+            "annualized_median": 0.03504543540544214,
+            "annualized_p05": 0.00026890759780755506,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -239,18 +239,18 @@
       "annual_rebalance_10bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.22132601675468078,
+        "worst_segment_max_drawdown": -0.22132602500046072,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.038714002068146014,
-            "annualized_p05": -0.028196875369993647,
+            "annualized_median": 0.03871400079294052,
+            "annualized_p05": -0.02819687763045,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03500424828009141,
-            "annualized_p05": 0.0002082903833632078,
+            "annualized_median": 0.03500424341606512,
+            "annualized_p05": 0.00020829130932926719,
             "negative_window_share": 0.041237113402061855
           },
           "120": {
@@ -264,18 +264,18 @@
       "annual_rebalance_25bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.22132601675468078,
+        "worst_segment_max_drawdown": -0.22132602500046072,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03864650888323151,
-            "annualized_p05": -0.028257248519545232,
+            "annualized_median": 0.03864650760004262,
+            "annualized_p05": -0.0282572508176022,
             "negative_window_share": 0.1793103448275862
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03494245561986675,
-            "annualized_p05": 0.00011732255455434447,
+            "annualized_median": 0.03494245075008506,
+            "annualized_p05": 0.00011732345561628065,
             "negative_window_share": 0.05154639175257732
           },
           "120": {
@@ -307,18 +307,18 @@
       "annual_rebalance_pre_fee": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.23998468829796504,
+        "worst_segment_max_drawdown": -0.23998469713272896,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03856011966030315,
-            "annualized_p05": -0.030304619600332837,
+            "annualized_median": 0.038560123353446496,
+            "annualized_p05": -0.03030461910320352,
             "negative_window_share": 0.18620689655172415
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03554566071357579,
-            "annualized_p05": -0.0024424731836178324,
+            "annualized_median": 0.035545655418719235,
+            "annualized_p05": -0.002442463061355959,
             "negative_window_share": 0.07216494845360824
           },
           "120": {
@@ -332,18 +332,18 @@
       "annual_rebalance_10bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.23998468829796504,
+        "worst_segment_max_drawdown": -0.23998469713272896,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03851534642603838,
-            "annualized_p05": -0.030345782373172446,
+            "annualized_median": 0.038515350112570346,
+            "annualized_p05": -0.030345781898966775,
             "negative_window_share": 0.18620689655172415
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.035503472584612394,
-            "annualized_p05": -0.0025210924087969207,
+            "annualized_median": 0.03550346728535869,
+            "annualized_p05": -0.002521082304856215,
             "negative_window_share": 0.07216494845360824
           },
           "120": {
@@ -357,18 +357,18 @@
       "annual_rebalance_25bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.23998468829796504,
+        "worst_segment_max_drawdown": -0.23998469713272896,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.03844818410663242,
-            "annualized_p05": -0.030407549546888492,
+            "annualized_median": 0.038448187783246546,
+            "annualized_p05": -0.030407549107083143,
             "negative_window_share": 0.18620689655172415
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03544018907830915,
-            "annualized_p05": -0.0026390661912747857,
+            "annualized_median": 0.035440183772458944,
+            "annualized_p05": -0.0026390561148229574,
             "negative_window_share": 0.07216494845360824
           },
           "120": {
@@ -400,18 +400,18 @@
       "annual_rebalance_pre_fee": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.2835215885656275,
+        "worst_segment_max_drawdown": -0.2835215987746883,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.039090607216740514,
-            "annualized_p05": -0.03546710701340468,
+            "annualized_median": 0.039090605127912514,
+            "annualized_p05": -0.03546710691672912,
             "negative_window_share": 0.19310344827586207
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.03662509471494446,
-            "annualized_p05": -0.0066054269069399036,
+            "annualized_median": 0.03662508836157863,
+            "annualized_p05": -0.006605419706463156,
             "negative_window_share": 0.08247422680412371
           },
           "120": {
@@ -425,18 +425,18 @@
       "annual_rebalance_10bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.2835215885656275,
+        "worst_segment_max_drawdown": -0.2835215987746883,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.039048920912843954,
-            "annualized_p05": -0.035511028486330455,
+            "annualized_median": 0.03904891882232753,
+            "annualized_p05": -0.03551102839157805,
             "negative_window_share": 0.19310344827586207
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.036581027621921614,
-            "annualized_p05": -0.006665986157240256,
+            "annualized_median": 0.036581021264560754,
+            "annualized_p05": -0.006665978960980779,
             "negative_window_share": 0.08247422680412371
           },
           "120": {
@@ -450,18 +450,18 @@
       "annual_rebalance_25bp": {
         "segments": 2,
         "observations": 215,
-        "worst_segment_max_drawdown": -0.2835215885656275,
+        "worst_segment_max_drawdown": -0.2835215987746883,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_median": 0.0389863829362298,
-            "annualized_p05": -0.03557692435025192,
+            "annualized_median": 0.038986380843178736,
+            "annualized_p05": -0.03557692425838505,
             "negative_window_share": 0.19310344827586207
           },
           "60": {
             "windows": 97,
-            "annualized_median": 0.0365149251903234,
-            "annualized_p05": -0.006756856491256502,
+            "annualized_median": 0.03651491882696756,
+            "annualized_p05": -0.006756849301325385,
             "negative_window_share": 0.08247422680412371
           },
           "120": {
@@ -498,9 +498,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 16473796.135733629,
-            "ending_capital_p05_rmb": 4463597.853931348,
-            "ending_capital_p95_rmb": 48687169.06487202,
+            "median_ending_real_capital_rmb": 16473796.954369826,
+            "ending_capital_p05_rmb": 4463600.320913367,
+            "ending_capital_p95_rmb": 48687153.68628968,
             "median_depletion_year": 49
           },
           "inflation_5pct_first_5y": {
@@ -513,9 +513,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.006,
-            "median_ending_real_capital_rmb": 10987102.041540032,
-            "ending_capital_p05_rmb": 2146642.676644615,
-            "ending_capital_p95_rmb": 35051844.14427296,
+            "median_ending_real_capital_rmb": 10987101.252078345,
+            "ending_capital_p05_rmb": 2146642.549882034,
+            "ending_capital_p95_rmb": 35051846.40195868,
             "median_depletion_year": 44.5
           }
         },
@@ -530,9 +530,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 14957865.655128576,
-            "ending_capital_p05_rmb": 5484199.991755784,
-            "ending_capital_p95_rmb": 39603881.61289884,
+            "median_ending_real_capital_rmb": 14957866.04358601,
+            "ending_capital_p05_rmb": 5484200.545831311,
+            "ending_capital_p95_rmb": 39603886.64291253,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -545,9 +545,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 9990383.039444966,
-            "ending_capital_p05_rmb": 2994351.3088654974,
-            "ending_capital_p95_rmb": 28012465.57765303,
+            "median_ending_real_capital_rmb": 9990381.187982481,
+            "ending_capital_p05_rmb": 2994350.8827100997,
+            "ending_capital_p95_rmb": 28012469.075035427,
             "median_depletion_year": null
           }
         },
@@ -562,9 +562,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 10014892.756673317,
-            "ending_capital_p05_rmb": 3280609.1590409125,
-            "ending_capital_p95_rmb": 23329302.585109316,
+            "median_ending_real_capital_rmb": 10014894.259854889,
+            "ending_capital_p05_rmb": 3280608.6625833306,
+            "ending_capital_p95_rmb": 23329301.728319738,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -577,9 +577,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.006,
-            "median_ending_real_capital_rmb": 6298243.220593471,
-            "ending_capital_p05_rmb": 1466565.387174597,
-            "ending_capital_p95_rmb": 16072966.643064464,
+            "median_ending_real_capital_rmb": 6298243.196935123,
+            "ending_capital_p05_rmb": 1466565.3036326175,
+            "ending_capital_p95_rmb": 16072969.37798735,
             "median_depletion_year": 44.5
           }
         }
@@ -596,9 +596,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.004,
-            "median_ending_real_capital_rmb": 14473784.458529972,
-            "ending_capital_p05_rmb": 3434033.887164339,
-            "ending_capital_p95_rmb": 43299820.934947595,
+            "median_ending_real_capital_rmb": 14473785.008716233,
+            "ending_capital_p05_rmb": 3434034.3446153235,
+            "ending_capital_p95_rmb": 43299816.60325231,
             "median_depletion_year": 48.0
           },
           "inflation_5pct_first_5y": {
@@ -611,9 +611,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.022,
-            "median_ending_real_capital_rmb": 9278678.458788365,
-            "ending_capital_p05_rmb": 1085836.2813155875,
-            "ending_capital_p95_rmb": 31199207.30021965,
+            "median_ending_real_capital_rmb": 9278677.55231344,
+            "ending_capital_p05_rmb": 1085838.5471178438,
+            "ending_capital_p95_rmb": 31199205.781629916,
             "median_depletion_year": 43.0
           }
         },
@@ -628,9 +628,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 13494626.27197375,
-            "ending_capital_p05_rmb": 3769471.3114513196,
-            "ending_capital_p95_rmb": 38604460.39886434,
+            "median_ending_real_capital_rmb": 13494628.453980017,
+            "ending_capital_p05_rmb": 3769471.786479633,
+            "ending_capital_p95_rmb": 38604460.41377148,
             "median_depletion_year": 49.5
           },
           "inflation_5pct_first_5y": {
@@ -643,9 +643,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.008,
-            "median_ending_real_capital_rmb": 8613479.434234964,
-            "ending_capital_p05_rmb": 1448594.653606941,
-            "ending_capital_p95_rmb": 27181768.321276546,
+            "median_ending_real_capital_rmb": 8613480.060848273,
+            "ending_capital_p05_rmb": 1448594.6100386658,
+            "ending_capital_p95_rmb": 27181771.765818436,
             "median_depletion_year": 43.0
           }
         },
@@ -660,9 +660,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 8370376.901249041,
-            "ending_capital_p05_rmb": 2528386.7054912425,
-            "ending_capital_p95_rmb": 22031811.89988748,
+            "median_ending_real_capital_rmb": 8370376.668402611,
+            "ending_capital_p05_rmb": 2528386.9140757425,
+            "ending_capital_p95_rmb": 22031812.79881429,
             "median_depletion_year": 49
           },
           "inflation_5pct_first_5y": {
@@ -675,9 +675,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.023,
-            "median_ending_real_capital_rmb": 4834671.395280251,
-            "ending_capital_p05_rmb": 652680.5954962549,
-            "ending_capital_p95_rmb": 14943677.098090075,
+            "median_ending_real_capital_rmb": 4834671.7905247975,
+            "ending_capital_p05_rmb": 652680.5626539063,
+            "ending_capital_p95_rmb": 14943678.032086527,
             "median_depletion_year": 47
           }
         }
@@ -694,9 +694,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.007,
-            "median_ending_real_capital_rmb": 12337593.675098885,
-            "ending_capital_p05_rmb": 2348505.45520282,
-            "ending_capital_p95_rmb": 41127666.91463727,
+            "median_ending_real_capital_rmb": 12337593.286882453,
+            "ending_capital_p05_rmb": 2348506.094243843,
+            "ending_capital_p95_rmb": 41127673.32381172,
             "median_depletion_year": 44
           },
           "inflation_5pct_first_5y": {
@@ -709,9 +709,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.048,
-            "median_ending_real_capital_rmb": 7244958.653958804,
-            "ending_capital_p05_rmb": 36921.572111850764,
-            "ending_capital_p95_rmb": 27864613.37845239,
+            "median_ending_real_capital_rmb": 7244960.179247307,
+            "ending_capital_p05_rmb": 36921.47550602762,
+            "ending_capital_p95_rmb": 27864605.245368894,
             "median_depletion_year": 43.5
           }
         },
@@ -726,9 +726,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 11946315.492389139,
-            "ending_capital_p05_rmb": 2993580.7751710354,
-            "ending_capital_p95_rmb": 33955412.54894843,
+            "median_ending_real_capital_rmb": 11946317.184225993,
+            "ending_capital_p05_rmb": 2993580.8613357297,
+            "ending_capital_p95_rmb": 33955413.57772589,
             "median_depletion_year": 42
           },
           "inflation_5pct_first_5y": {
@@ -741,9 +741,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.025,
-            "median_ending_real_capital_rmb": 6850670.46865955,
-            "ending_capital_p05_rmb": 606120.3895206027,
-            "ending_capital_p95_rmb": 22529497.37299511,
+            "median_ending_real_capital_rmb": 6850671.147204941,
+            "ending_capital_p05_rmb": 606120.3757003396,
+            "ending_capital_p95_rmb": 22529498.607834212,
             "median_depletion_year": 47
           }
         },
@@ -758,9 +758,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.016,
-            "median_ending_real_capital_rmb": 7809501.428328283,
-            "ending_capital_p05_rmb": 1208416.2277885955,
-            "ending_capital_p95_rmb": 20056777.415158942,
+            "median_ending_real_capital_rmb": 7809503.800302582,
+            "ending_capital_p05_rmb": 1208415.959870253,
+            "ending_capital_p95_rmb": 20056776.366826914,
             "median_depletion_year": 46.0
           },
           "inflation_5pct_first_5y": {
@@ -773,9 +773,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.087,
-            "median_ending_real_capital_rmb": 4245935.913215388,
+            "median_ending_real_capital_rmb": 4245935.602339497,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 13076994.586309534,
+            "ending_capital_p95_rmb": 13076996.352490252,
             "median_depletion_year": 44
           }
         }
@@ -794,9 +794,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 17281874.20695734,
-            "ending_capital_p05_rmb": 3988849.898596964,
-            "ending_capital_p95_rmb": 56996453.33150504,
+            "median_ending_real_capital_rmb": 17281872.63371431,
+            "ending_capital_p05_rmb": 3988851.371712083,
+            "ending_capital_p95_rmb": 56996440.45555045,
             "median_depletion_year": 49
           },
           "inflation_5pct_first_5y": {
@@ -809,9 +809,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.01,
-            "median_ending_real_capital_rmb": 11620452.569250828,
-            "ending_capital_p05_rmb": 1640772.885593792,
-            "ending_capital_p95_rmb": 42283297.52582426,
+            "median_ending_real_capital_rmb": 11620452.289368398,
+            "ending_capital_p05_rmb": 1640772.5326030105,
+            "ending_capital_p95_rmb": 42283292.56121795,
             "median_depletion_year": 43.0
           }
         },
@@ -826,9 +826,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 15883712.994910028,
-            "ending_capital_p05_rmb": 5386403.381530282,
-            "ending_capital_p95_rmb": 45442697.18772623,
+            "median_ending_real_capital_rmb": 15883717.13353094,
+            "ending_capital_p05_rmb": 5386403.576746401,
+            "ending_capital_p95_rmb": 45442704.75089113,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -841,9 +841,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 10725755.618064413,
-            "ending_capital_p05_rmb": 2886707.866742831,
-            "ending_capital_p95_rmb": 32722811.651918612,
+            "median_ending_real_capital_rmb": 10725757.658154074,
+            "ending_capital_p05_rmb": 2886708.763018753,
+            "ending_capital_p95_rmb": 32722811.862743076,
             "median_depletion_year": 48
           }
         },
@@ -858,9 +858,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 10487371.908395775,
-            "ending_capital_p05_rmb": 3120490.2166678254,
-            "ending_capital_p95_rmb": 25986986.55880905,
+            "median_ending_real_capital_rmb": 10487373.194039227,
+            "ending_capital_p05_rmb": 3120490.171803212,
+            "ending_capital_p95_rmb": 25986990.507319216,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -873,9 +873,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.009,
-            "median_ending_real_capital_rmb": 6594094.170427799,
-            "ending_capital_p05_rmb": 1340965.0345016217,
-            "ending_capital_p95_rmb": 17888351.516092308,
+            "median_ending_real_capital_rmb": 6594094.92212297,
+            "ending_capital_p05_rmb": 1340965.541697431,
+            "ending_capital_p95_rmb": 17888351.820492424,
             "median_depletion_year": 43
           }
         }
@@ -892,9 +892,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.008,
-            "median_ending_real_capital_rmb": 15262627.841855332,
-            "ending_capital_p05_rmb": 2892478.140982873,
-            "ending_capital_p95_rmb": 50928256.42081784,
+            "median_ending_real_capital_rmb": 15262625.229404205,
+            "ending_capital_p05_rmb": 2892479.982846408,
+            "ending_capital_p95_rmb": 50928261.89148629,
             "median_depletion_year": 46.0
           },
           "inflation_5pct_first_5y": {
@@ -907,9 +907,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.029,
-            "median_ending_real_capital_rmb": 9699408.464596596,
-            "ending_capital_p05_rmb": 610017.0718185905,
-            "ending_capital_p95_rmb": 36514693.58085904,
+            "median_ending_real_capital_rmb": 9699406.989719432,
+            "ending_capital_p05_rmb": 610017.8798513014,
+            "ending_capital_p95_rmb": 36514685.02522857,
             "median_depletion_year": 40
           }
         },
@@ -924,9 +924,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 14545269.859053249,
-            "ending_capital_p05_rmb": 3646000.07953189,
-            "ending_capital_p95_rmb": 44472751.171927795,
+            "median_ending_real_capital_rmb": 14545268.623454759,
+            "ending_capital_p05_rmb": 3645999.9635866764,
+            "ending_capital_p95_rmb": 44472757.03094649,
             "median_depletion_year": 47.5
           },
           "inflation_5pct_first_5y": {
@@ -939,9 +939,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.014,
-            "median_ending_real_capital_rmb": 9415333.71059042,
-            "ending_capital_p05_rmb": 1302444.626299733,
-            "ending_capital_p95_rmb": 31908539.340256926,
+            "median_ending_real_capital_rmb": 9415334.313867982,
+            "ending_capital_p05_rmb": 1302443.705330776,
+            "ending_capital_p95_rmb": 31908536.844029035,
             "median_depletion_year": 46.5
           }
         },
@@ -956,9 +956,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 8813733.347917838,
-            "ending_capital_p05_rmb": 2357028.4078984475,
-            "ending_capital_p95_rmb": 24353693.540405877,
+            "median_ending_real_capital_rmb": 8813733.538806703,
+            "ending_capital_p05_rmb": 2357028.373176436,
+            "ending_capital_p95_rmb": 24353693.918166254,
             "median_depletion_year": 48.0
           },
           "inflation_5pct_first_5y": {
@@ -971,9 +971,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.028,
-            "median_ending_real_capital_rmb": 5111919.144462787,
-            "ending_capital_p05_rmb": 482231.12795820524,
-            "ending_capital_p95_rmb": 16701598.396958567,
+            "median_ending_real_capital_rmb": 5111918.406258583,
+            "ending_capital_p05_rmb": 482231.5164123776,
+            "ending_capital_p95_rmb": 16701598.574136855,
             "median_depletion_year": 45.0
           }
         }
@@ -990,9 +990,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.012,
-            "median_ending_real_capital_rmb": 12797615.951465216,
-            "ending_capital_p05_rmb": 1859758.8477861015,
-            "ending_capital_p95_rmb": 48612966.27925685,
+            "median_ending_real_capital_rmb": 12797616.146613399,
+            "ending_capital_p05_rmb": 1859759.0173707122,
+            "ending_capital_p95_rmb": 48612983.52618374,
             "median_depletion_year": 42.5
           },
           "inflation_5pct_first_5y": {
@@ -1005,9 +1005,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.071,
-            "median_ending_real_capital_rmb": 7598174.873165824,
+            "median_ending_real_capital_rmb": 7598175.376436275,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 33208022.82417237,
+            "ending_capital_p95_rmb": 33208025.492806897,
             "median_depletion_year": 44
           }
         },
@@ -1022,9 +1022,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 12781667.60114748,
-            "ending_capital_p05_rmb": 2790348.467648282,
-            "ending_capital_p95_rmb": 39332005.859432995,
+            "median_ending_real_capital_rmb": 12781669.313654901,
+            "ending_capital_p05_rmb": 2790349.771452459,
+            "ending_capital_p95_rmb": 39332005.931997836,
             "median_depletion_year": 42.5
           },
           "inflation_5pct_first_5y": {
@@ -1037,9 +1037,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.032,
-            "median_ending_real_capital_rmb": 7386360.81328872,
-            "ending_capital_p05_rmb": 362112.3658150062,
-            "ending_capital_p95_rmb": 26382758.85962916,
+            "median_ending_real_capital_rmb": 7386360.6162868915,
+            "ending_capital_p05_rmb": 362112.55928987835,
+            "ending_capital_p95_rmb": 26382756.432320964,
             "median_depletion_year": 45.5
           }
         },
@@ -1054,9 +1054,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.022,
-            "median_ending_real_capital_rmb": 8224851.706095556,
-            "ending_capital_p05_rmb": 1013527.623572975,
-            "ending_capital_p95_rmb": 22567487.460723758,
+            "median_ending_real_capital_rmb": 8224852.692437125,
+            "ending_capital_p05_rmb": 1013527.9652767368,
+            "ending_capital_p95_rmb": 22567486.855151642,
             "median_depletion_year": 45.0
           },
           "inflation_5pct_first_5y": {
@@ -1069,9 +1069,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.1,
-            "median_ending_real_capital_rmb": 4523356.717139615,
+            "median_ending_real_capital_rmb": 4523356.824928667,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 14969784.452577958,
+            "ending_capital_p95_rmb": 14969786.72166158,
             "median_depletion_year": 43.5
           }
         }
@@ -1090,9 +1090,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.004,
-            "median_ending_real_capital_rmb": 17657199.89063275,
-            "ending_capital_p05_rmb": 3703366.8864564365,
-            "ending_capital_p95_rmb": 61097460.90439368,
+            "median_ending_real_capital_rmb": 17657194.26585628,
+            "ending_capital_p05_rmb": 3703367.113192936,
+            "ending_capital_p95_rmb": 61097447.58515407,
             "median_depletion_year": 48.0
           },
           "inflation_5pct_first_5y": {
@@ -1105,9 +1105,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.013,
-            "median_ending_real_capital_rmb": 11789985.169671696,
-            "ending_capital_p05_rmb": 1488143.0132563445,
-            "ending_capital_p95_rmb": 45682889.969662815,
+            "median_ending_real_capital_rmb": 11789986.758623455,
+            "ending_capital_p05_rmb": 1488142.5631925557,
+            "ending_capital_p95_rmb": 45682883.99927648,
             "median_depletion_year": 43
           }
         },
@@ -1122,9 +1122,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 16227175.701092163,
-            "ending_capital_p05_rmb": 5312400.556280093,
-            "ending_capital_p95_rmb": 48208165.140712336,
+            "median_ending_real_capital_rmb": 16227176.891847026,
+            "ending_capital_p05_rmb": 5312401.05007043,
+            "ending_capital_p95_rmb": 48208165.9643673,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -1137,9 +1137,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 11044596.506145438,
-            "ending_capital_p05_rmb": 2833666.5258223843,
-            "ending_capital_p95_rmb": 34376433.54788526,
+            "median_ending_real_capital_rmb": 11044598.82107437,
+            "ending_capital_p05_rmb": 2833666.4707147544,
+            "ending_capital_p95_rmb": 34376438.03577544,
             "median_depletion_year": 47
           }
         },
@@ -1154,9 +1154,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.001,
-            "median_ending_real_capital_rmb": 10619579.129759923,
-            "ending_capital_p05_rmb": 3071926.6578357383,
-            "ending_capital_p95_rmb": 27335346.829729274,
+            "median_ending_real_capital_rmb": 10619579.744440045,
+            "ending_capital_p05_rmb": 3071926.945154271,
+            "ending_capital_p95_rmb": 27335345.481345862,
             "median_depletion_year": 49
           },
           "inflation_5pct_first_5y": {
@@ -1169,9 +1169,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.012,
-            "median_ending_real_capital_rmb": 6739501.375040889,
-            "ending_capital_p05_rmb": 1267185.0352308806,
-            "ending_capital_p95_rmb": 18898102.811823476,
+            "median_ending_real_capital_rmb": 6739501.433697327,
+            "ending_capital_p05_rmb": 1267185.5802313539,
+            "ending_capital_p95_rmb": 18898101.55835079,
             "median_depletion_year": 43.5
           }
         }
@@ -1188,9 +1188,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.009,
-            "median_ending_real_capital_rmb": 15730752.067209087,
-            "ending_capital_p05_rmb": 2746481.1160384943,
-            "ending_capital_p95_rmb": 54424909.89052913,
+            "median_ending_real_capital_rmb": 15730756.812976778,
+            "ending_capital_p05_rmb": 2746481.5878228405,
+            "ending_capital_p95_rmb": 54424918.65452063,
             "median_depletion_year": 46
           },
           "inflation_5pct_first_5y": {
@@ -1203,9 +1203,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.033,
-            "median_ending_real_capital_rmb": 9966754.574002191,
-            "ending_capital_p05_rmb": 426922.25692040316,
-            "ending_capital_p95_rmb": 38774867.57210033,
+            "median_ending_real_capital_rmb": 9966759.388952684,
+            "ending_capital_p05_rmb": 426923.66401788656,
+            "ending_capital_p95_rmb": 38774874.36797576,
             "median_depletion_year": 39
           }
         },
@@ -1220,9 +1220,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 14915546.59232508,
-            "ending_capital_p05_rmb": 3579312.459076888,
-            "ending_capital_p95_rmb": 47366080.10857508,
+            "median_ending_real_capital_rmb": 14915546.042057607,
+            "ending_capital_p05_rmb": 3579311.96541705,
+            "ending_capital_p95_rmb": 47366083.04179383,
             "median_depletion_year": 48
           },
           "inflation_5pct_first_5y": {
@@ -1235,9 +1235,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.014,
-            "median_ending_real_capital_rmb": 9670324.53875237,
-            "ending_capital_p05_rmb": 1236660.7416637265,
-            "ending_capital_p95_rmb": 33752386.25416313,
+            "median_ending_real_capital_rmb": 9670323.278002493,
+            "ending_capital_p05_rmb": 1236661.1406367356,
+            "ending_capital_p95_rmb": 33752383.487356186,
             "median_depletion_year": 45.0
           }
         },
@@ -1252,9 +1252,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 8942599.734031294,
-            "ending_capital_p05_rmb": 2270110.1925411834,
-            "ending_capital_p95_rmb": 25263669.785170816,
+            "median_ending_real_capital_rmb": 8942600.587634757,
+            "ending_capital_p05_rmb": 2270110.15840395,
+            "ending_capital_p95_rmb": 25263673.194658473,
             "median_depletion_year": 47
           },
           "inflation_5pct_first_5y": {
@@ -1267,9 +1267,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.031,
-            "median_ending_real_capital_rmb": 5237586.958814556,
-            "ending_capital_p05_rmb": 410783.7669048042,
-            "ending_capital_p95_rmb": 17432675.61323863,
+            "median_ending_real_capital_rmb": 5237585.995098879,
+            "ending_capital_p05_rmb": 410784.1994284716,
+            "ending_capital_p95_rmb": 17432675.857422307,
             "median_depletion_year": 45
           }
         }
@@ -1286,9 +1286,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.017,
-            "median_ending_real_capital_rmb": 13013726.533174884,
-            "ending_capital_p05_rmb": 1643840.439354606,
-            "ending_capital_p95_rmb": 51811111.88555239,
+            "median_ending_real_capital_rmb": 13013729.534840789,
+            "ending_capital_p05_rmb": 1643840.2094336934,
+            "ending_capital_p95_rmb": 51811116.184431605,
             "median_depletion_year": 45
           },
           "inflation_5pct_first_5y": {
@@ -1301,9 +1301,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.078,
-            "median_ending_real_capital_rmb": 7660792.512951208,
+            "median_ending_real_capital_rmb": 7660792.223101929,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 35734094.896577135,
+            "ending_capital_p95_rmb": 35734088.40382462,
             "median_depletion_year": 43.0
           }
         },
@@ -1318,9 +1318,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 13178585.061115392,
-            "ending_capital_p05_rmb": 2609291.064510416,
-            "ending_capital_p95_rmb": 41303056.21468349,
+            "median_ending_real_capital_rmb": 13178584.651012652,
+            "ending_capital_p05_rmb": 2609291.39796962,
+            "ending_capital_p95_rmb": 41303048.70466795,
             "median_depletion_year": 44
           },
           "inflation_5pct_first_5y": {
@@ -1333,9 +1333,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.037,
-            "median_ending_real_capital_rmb": 7674391.1622536685,
-            "ending_capital_p05_rmb": 262769.1878166962,
-            "ending_capital_p95_rmb": 28302647.572785184,
+            "median_ending_real_capital_rmb": 7674390.911418932,
+            "ending_capital_p05_rmb": 262768.205979943,
+            "ending_capital_p95_rmb": 28302643.62472575,
             "median_depletion_year": 46
           }
         },
@@ -1350,9 +1350,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.022,
-            "median_ending_real_capital_rmb": 8384652.721611048,
-            "ending_capital_p05_rmb": 948131.4303998025,
-            "ending_capital_p95_rmb": 23692774.08599861,
+            "median_ending_real_capital_rmb": 8384652.564820904,
+            "ending_capital_p05_rmb": 948131.4257311691,
+            "ending_capital_p95_rmb": 23692775.03023539,
             "median_depletion_year": 45.0
           },
           "inflation_5pct_first_5y": {
@@ -1365,9 +1365,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.102,
-            "median_ending_real_capital_rmb": 4627059.973386701,
+            "median_ending_real_capital_rmb": 4627059.763935741,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 15614171.616430173,
+            "ending_capital_p95_rmb": 15614169.91559318,
             "median_depletion_year": 43.0
           }
         }
@@ -1386,9 +1386,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.004,
-            "median_ending_real_capital_rmb": 18150687.307283334,
-            "ending_capital_p05_rmb": 3201798.253992361,
-            "ending_capital_p95_rmb": 67650276.10230392,
+            "median_ending_real_capital_rmb": 18150682.99970779,
+            "ending_capital_p05_rmb": 3201798.502964235,
+            "ending_capital_p95_rmb": 67650259.44732694,
             "median_depletion_year": 46.0
           },
           "inflation_5pct_first_5y": {
@@ -1401,9 +1401,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.017,
-            "median_ending_real_capital_rmb": 12071086.056964682,
-            "ending_capital_p05_rmb": 1207783.4785449482,
-            "ending_capital_p95_rmb": 50993340.749067195,
+            "median_ending_real_capital_rmb": 12071088.0677271,
+            "ending_capital_p05_rmb": 1207782.9650886804,
+            "ending_capital_p95_rmb": 50993334.94291701,
             "median_depletion_year": 42
           }
         },
@@ -1418,9 +1418,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 16876887.911382496,
-            "ending_capital_p05_rmb": 5153957.9900981905,
-            "ending_capital_p95_rmb": 52441309.33625252,
+            "median_ending_real_capital_rmb": 16876889.838466823,
+            "ending_capital_p05_rmb": 5153959.300629908,
+            "ending_capital_p95_rmb": 52441316.90951707,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -1433,9 +1433,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 11457380.53615152,
-            "ending_capital_p05_rmb": 2756454.567781664,
-            "ending_capital_p95_rmb": 37430511.730051875,
+            "median_ending_real_capital_rmb": 11457383.228683688,
+            "ending_capital_p05_rmb": 2756454.88572174,
+            "ending_capital_p95_rmb": 37430511.57764259,
             "median_depletion_year": 48.0
           }
         },
@@ -1450,9 +1450,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.005,
-            "median_ending_real_capital_rmb": 10862063.868624708,
-            "ending_capital_p05_rmb": 3006518.766944589,
-            "ending_capital_p95_rmb": 28812667.22416616,
+            "median_ending_real_capital_rmb": 10862064.258017901,
+            "ending_capital_p05_rmb": 3006520.093238588,
+            "ending_capital_p95_rmb": 28812667.604451273,
             "median_depletion_year": 50
           },
           "inflation_5pct_first_5y": {
@@ -1465,9 +1465,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.015,
-            "median_ending_real_capital_rmb": 6899440.330329977,
-            "ending_capital_p05_rmb": 1191955.1347835807,
-            "ending_capital_p95_rmb": 20369333.37245691,
+            "median_ending_real_capital_rmb": 6899440.019386866,
+            "ending_capital_p05_rmb": 1191955.2688991916,
+            "ending_capital_p95_rmb": 20369337.078360543,
             "median_depletion_year": 44
           }
         }
@@ -1484,9 +1484,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.014,
-            "median_ending_real_capital_rmb": 16151889.123885173,
-            "ending_capital_p05_rmb": 2361515.402551678,
-            "ending_capital_p95_rmb": 59426465.19501557,
+            "median_ending_real_capital_rmb": 16151894.161829587,
+            "ending_capital_p05_rmb": 2361515.661997184,
+            "ending_capital_p95_rmb": 59426481.04867887,
             "median_depletion_year": 45.0
           },
           "inflation_5pct_first_5y": {
@@ -1499,9 +1499,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.044,
-            "median_ending_real_capital_rmb": 10156789.207690388,
-            "ending_capital_p05_rmb": 156033.85501925458,
-            "ending_capital_p95_rmb": 43101889.9672215,
+            "median_ending_real_capital_rmb": 10156790.678085774,
+            "ending_capital_p05_rmb": 156034.62177942006,
+            "ending_capital_p95_rmb": 43101887.509959705,
             "median_depletion_year": 40.5
           }
         },
@@ -1516,9 +1516,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 15564498.765997376,
-            "ending_capital_p05_rmb": 3345051.4875341645,
-            "ending_capital_p95_rmb": 51985806.51687474,
+            "median_ending_real_capital_rmb": 15564496.713208577,
+            "ending_capital_p05_rmb": 3345052.5891176583,
+            "ending_capital_p95_rmb": 51985804.12541403,
             "median_depletion_year": 47
           },
           "inflation_5pct_first_5y": {
@@ -1531,9 +1531,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.016,
-            "median_ending_real_capital_rmb": 10045203.755044213,
-            "ending_capital_p05_rmb": 1110226.7678828216,
-            "ending_capital_p95_rmb": 36676427.78227684,
+            "median_ending_real_capital_rmb": 10045203.70143953,
+            "ending_capital_p05_rmb": 1110226.9385636372,
+            "ending_capital_p95_rmb": 36676424.708381794,
             "median_depletion_year": 44.0
           }
         },
@@ -1548,9 +1548,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.003,
-            "median_ending_real_capital_rmb": 9156115.749280795,
-            "ending_capital_p05_rmb": 2138610.9703967376,
-            "ending_capital_p95_rmb": 26918884.653968707,
+            "median_ending_real_capital_rmb": 9156115.633252598,
+            "ending_capital_p05_rmb": 2138612.0373086175,
+            "ending_capital_p95_rmb": 26918888.816165667,
             "median_depletion_year": 45
           },
           "inflation_5pct_first_5y": {
@@ -1563,9 +1563,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.034,
-            "median_ending_real_capital_rmb": 5380081.555979679,
-            "ending_capital_p05_rmb": 293963.9027475258,
-            "ending_capital_p95_rmb": 18619896.003405686,
+            "median_ending_real_capital_rmb": 5380081.35945062,
+            "ending_capital_p05_rmb": 293964.35475348984,
+            "ending_capital_p95_rmb": 18619896.226514336,
             "median_depletion_year": 45.0
           }
         }
@@ -1582,9 +1582,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.02,
-            "median_ending_real_capital_rmb": 13199083.618609793,
-            "ending_capital_p05_rmb": 1344197.103202342,
-            "ending_capital_p95_rmb": 56723312.14504658,
+            "median_ending_real_capital_rmb": 13199088.136239009,
+            "ending_capital_p05_rmb": 1344197.5532165412,
+            "ending_capital_p95_rmb": 56723328.55800892,
             "median_depletion_year": 42.0
           },
           "inflation_5pct_first_5y": {
@@ -1597,9 +1597,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.085,
-            "median_ending_real_capital_rmb": 7818705.927962973,
+            "median_ending_real_capital_rmb": 7818706.292217994,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 39324505.184553556,
+            "ending_capital_p95_rmb": 39324507.74001707,
             "median_depletion_year": 41
           }
         },
@@ -1614,9 +1614,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.004,
-            "median_ending_real_capital_rmb": 13606561.39501209,
-            "ending_capital_p05_rmb": 2460245.3047827804,
-            "ending_capital_p95_rmb": 44584310.56098694,
+            "median_ending_real_capital_rmb": 13606560.68415628,
+            "ending_capital_p05_rmb": 2460246.312828113,
+            "ending_capital_p95_rmb": 44584322.226315096,
             "median_depletion_year": 44.5
           },
           "inflation_5pct_first_5y": {
@@ -1629,9 +1629,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.044,
-            "median_ending_real_capital_rmb": 7980528.146516968,
-            "ending_capital_p05_rmb": 179720.56482183328,
-            "ending_capital_p95_rmb": 31194968.100777183,
+            "median_ending_real_capital_rmb": 7980529.047195108,
+            "ending_capital_p05_rmb": 179719.91544589304,
+            "ending_capital_p95_rmb": 31194965.25659611,
             "median_depletion_year": 45.0
           }
         },
@@ -1646,9 +1646,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.027,
-            "median_ending_real_capital_rmb": 8549163.29675866,
-            "ending_capital_p05_rmb": 827544.0717836462,
-            "ending_capital_p95_rmb": 25043248.855224345,
+            "median_ending_real_capital_rmb": 8549162.907050304,
+            "ending_capital_p05_rmb": 827543.6416975325,
+            "ending_capital_p95_rmb": 25043249.88719084,
             "median_depletion_year": 45
           },
           "inflation_5pct_first_5y": {
@@ -1661,9 +1661,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.109,
-            "median_ending_real_capital_rmb": 4753371.5957822,
+            "median_ending_real_capital_rmb": 4753371.744994917,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 16792115.430520188,
+            "ending_capital_p95_rmb": 16792118.059118763,
             "median_depletion_year": 43
           }
         }
@@ -1682,9 +1682,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.01,
-            "median_ending_real_capital_rmb": 18995255.02490866,
-            "ending_capital_p05_rmb": 2316263.1920322706,
-            "ending_capital_p95_rmb": 84383715.91576308,
+            "median_ending_real_capital_rmb": 18995255.093404472,
+            "ending_capital_p05_rmb": 2316262.681936315,
+            "ending_capital_p95_rmb": 84383723.92261247,
             "median_depletion_year": 44.5
           },
           "inflation_5pct_first_5y": {
@@ -1697,9 +1697,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.036,
-            "median_ending_real_capital_rmb": 12724564.89248308,
-            "ending_capital_p05_rmb": 554071.6756519617,
-            "ending_capital_p95_rmb": 62405894.29262027,
+            "median_ending_real_capital_rmb": 12724564.731915066,
+            "ending_capital_p05_rmb": 554072.1872722871,
+            "ending_capital_p95_rmb": 62405891.85412617,
             "median_depletion_year": 40.5
           }
         },
@@ -1714,9 +1714,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.0,
-            "median_ending_real_capital_rmb": 18513339.30437336,
-            "ending_capital_p05_rmb": 4826768.453708436,
-            "ending_capital_p95_rmb": 62875751.15206182,
+            "median_ending_real_capital_rmb": 18513341.344271734,
+            "ending_capital_p05_rmb": 4826769.904605854,
+            "ending_capital_p95_rmb": 62875742.54868729,
             "median_depletion_year": null
           },
           "inflation_5pct_first_5y": {
@@ -1729,9 +1729,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.007,
-            "median_ending_real_capital_rmb": 12577991.177639995,
-            "ending_capital_p05_rmb": 2542116.060241365,
-            "ending_capital_p95_rmb": 44274043.48866383,
+            "median_ending_real_capital_rmb": 12577992.949538361,
+            "ending_capital_p05_rmb": 2542117.278903964,
+            "ending_capital_p95_rmb": 44274049.47859649,
             "median_depletion_year": 48
           }
         },
@@ -1746,9 +1746,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.006,
-            "median_ending_real_capital_rmb": 11371117.308733612,
-            "ending_capital_p05_rmb": 2735520.185283969,
-            "ending_capital_p95_rmb": 33368784.60572796,
+            "median_ending_real_capital_rmb": 11371118.880685108,
+            "ending_capital_p05_rmb": 2735520.0254735923,
+            "ending_capital_p95_rmb": 33368784.88317495,
             "median_depletion_year": 46.0
           },
           "inflation_5pct_first_5y": {
@@ -1761,9 +1761,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.019,
-            "median_ending_real_capital_rmb": 7236399.435854791,
-            "ending_capital_p05_rmb": 1025602.5892021297,
-            "ending_capital_p95_rmb": 23584996.340923775,
+            "median_ending_real_capital_rmb": 7236401.351851227,
+            "ending_capital_p05_rmb": 1025602.7047763563,
+            "ending_capital_p95_rmb": 23584999.791824136,
             "median_depletion_year": 44
           }
         }
@@ -1780,9 +1780,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.023,
-            "median_ending_real_capital_rmb": 16973099.30459252,
-            "ending_capital_p05_rmb": 1614477.5682014157,
-            "ending_capital_p95_rmb": 74118716.36015277,
+            "median_ending_real_capital_rmb": 16973098.606547557,
+            "ending_capital_p05_rmb": 1614478.574988896,
+            "ending_capital_p95_rmb": 74118728.95225164,
             "median_depletion_year": 41
           },
           "inflation_5pct_first_5y": {
@@ -1795,9 +1795,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.066,
-            "median_ending_real_capital_rmb": 10843201.506750096,
+            "median_ending_real_capital_rmb": 10843204.065393945,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 53179391.35555656,
+            "ending_capital_p95_rmb": 53179403.668393135,
             "median_depletion_year": 41.5
           }
         },
@@ -1812,9 +1812,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.004,
-            "median_ending_real_capital_rmb": 16907480.76262574,
-            "ending_capital_p05_rmb": 3001196.792018439,
-            "ending_capital_p95_rmb": 62852408.91415387,
+            "median_ending_real_capital_rmb": 16907481.13549289,
+            "ending_capital_p05_rmb": 3001197.989228753,
+            "ending_capital_p95_rmb": 62852416.13787308,
             "median_depletion_year": 45.5
           },
           "inflation_5pct_first_5y": {
@@ -1827,9 +1827,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.025,
-            "median_ending_real_capital_rmb": 10973881.259601085,
-            "ending_capital_p05_rmb": 763798.181805041,
-            "ending_capital_p95_rmb": 44963307.70896584,
+            "median_ending_real_capital_rmb": 10973881.69477263,
+            "ending_capital_p05_rmb": 763798.053833475,
+            "ending_capital_p95_rmb": 44963309.098664165,
             "median_depletion_year": 45
           }
         },
@@ -1844,9 +1844,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.006,
-            "median_ending_real_capital_rmb": 9516975.339520097,
-            "ending_capital_p05_rmb": 1808462.2401496908,
-            "ending_capital_p95_rmb": 30742955.15299507,
+            "median_ending_real_capital_rmb": 9516975.175310194,
+            "ending_capital_p05_rmb": 1808462.2478630359,
+            "ending_capital_p95_rmb": 30742959.223500777,
             "median_depletion_year": 46.5
           },
           "inflation_5pct_first_5y": {
@@ -1859,9 +1859,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.05,
-            "median_ending_real_capital_rmb": 5619459.2737218775,
-            "ending_capital_p05_rmb": 39547.53468450141,
-            "ending_capital_p95_rmb": 21475211.596934278,
+            "median_ending_real_capital_rmb": 5619459.972185736,
+            "ending_capital_p05_rmb": 39548.26381776851,
+            "ending_capital_p95_rmb": 21475212.02711324,
             "median_depletion_year": 44.0
           }
         }
@@ -1878,9 +1878,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.037,
-            "median_ending_real_capital_rmb": 13654969.24796436,
-            "ending_capital_p05_rmb": 451805.57171104575,
-            "ending_capital_p95_rmb": 69791169.3554474,
+            "median_ending_real_capital_rmb": 13654967.182462916,
+            "ending_capital_p05_rmb": 451806.0854054878,
+            "ending_capital_p95_rmb": 69791152.65658987,
             "median_depletion_year": 42
           },
           "inflation_5pct_first_5y": {
@@ -1893,9 +1893,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.106,
-            "median_ending_real_capital_rmb": 8205261.889651909,
+            "median_ending_real_capital_rmb": 8205259.9321549665,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 49063244.798181,
+            "ending_capital_p95_rmb": 49063249.864401005,
             "median_depletion_year": 39.0
           }
         },
@@ -1910,9 +1910,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.005,
-            "median_ending_real_capital_rmb": 14690371.982076708,
-            "ending_capital_p05_rmb": 2124813.3151561935,
-            "ending_capital_p95_rmb": 53605115.22057889,
+            "median_ending_real_capital_rmb": 14690373.841562703,
+            "ending_capital_p05_rmb": 2124813.8238445064,
+            "ending_capital_p95_rmb": 53605118.48407783,
             "median_depletion_year": 44
           },
           "inflation_5pct_first_5y": {
@@ -1925,9 +1925,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.058,
-            "median_ending_real_capital_rmb": 8839990.025315598,
+            "median_ending_real_capital_rmb": 8839994.536672115,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 38055311.48464416,
+            "ending_capital_p95_rmb": 38055311.62244729,
             "median_depletion_year": 43.5
           }
         },
@@ -1942,9 +1942,9 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.033,
-            "median_ending_real_capital_rmb": 9061195.358110305,
-            "ending_capital_p05_rmb": 484243.95723109046,
-            "ending_capital_p95_rmb": 29245061.044412177,
+            "median_ending_real_capital_rmb": 9061194.951400444,
+            "ending_capital_p05_rmb": 484244.0996370554,
+            "ending_capital_p95_rmb": 29245066.85746248,
             "median_depletion_year": 42
           },
           "inflation_5pct_first_5y": {
@@ -1957,11 +1957,1219 @@
             "annual_rebalancing": true,
             "transaction_cost_bps_one_way": 10,
             "depletion_share": 0.127,
-            "median_ending_real_capital_rmb": 5058743.914588685,
+            "median_ending_real_capital_rmb": 5058743.22410422,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 19519609.724676885,
+            "ending_capital_p95_rmb": 19519613.455119297,
             "median_depletion_year": 42
           }
+        }
+      }
+    }
+  },
+  "fire_stability_10000": {
+    "35_equity": {
+      "12": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0089,
+          "median_ending_real_capital_rmb": 12632123.249356937,
+          "ending_capital_p05_rmb": 2331269.508259153,
+          "ending_capital_p95_rmb": 42164439.98282601,
+          "median_depletion_year": 45,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0063,
+          "median_ending_real_capital_rmb": 12672235.270203704,
+          "ending_capital_p05_rmb": 2403696.4506181623,
+          "ending_capital_p95_rmb": 41711286.032639466,
+          "median_depletion_year": 45,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0087,
+          "median_ending_real_capital_rmb": 12689786.815317802,
+          "ending_capital_p05_rmb": 2410535.7936231843,
+          "ending_capital_p95_rmb": 41958600.51329967,
+          "median_depletion_year": 45,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        }
+      },
+      "24": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.003,
+          "median_ending_real_capital_rmb": 12268383.641471356,
+          "ending_capital_p05_rmb": 2893579.734578343,
+          "ending_capital_p95_rmb": 33631973.515095755,
+          "median_depletion_year": 45.5,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0026,
+          "median_ending_real_capital_rmb": 12187470.338062175,
+          "ending_capital_p05_rmb": 3009471.119653377,
+          "ending_capital_p95_rmb": 33456568.824005954,
+          "median_depletion_year": 46.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0036,
+          "median_ending_real_capital_rmb": 12382567.489163082,
+          "ending_capital_p05_rmb": 3088832.5175839867,
+          "ending_capital_p95_rmb": 33980545.50294602,
+          "median_depletion_year": 45.5,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        }
+      },
+      "36": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0116,
+          "median_ending_real_capital_rmb": 7563795.638455502,
+          "ending_capital_p05_rmb": 1392605.555807384,
+          "ending_capital_p95_rmb": 19633123.23725644,
+          "median_depletion_year": 47.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0107,
+          "median_ending_real_capital_rmb": 7360377.541869383,
+          "ending_capital_p05_rmb": 1445916.9448935965,
+          "ending_capital_p95_rmb": 19861606.19906467,
+          "median_depletion_year": 46,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0098,
+          "median_ending_real_capital_rmb": 7560334.911078105,
+          "ending_capital_p05_rmb": 1563678.8599024466,
+          "ending_capital_p95_rmb": 20256315.11032518,
+          "median_depletion_year": 47.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9334463029746118,
+            "real_return_pct": -6.655369702538816
+          }
+        }
+      }
+    },
+    "40_equity": {
+      "12": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0149,
+          "median_ending_real_capital_rmb": 13207083.889638655,
+          "ending_capital_p05_rmb": 1812125.7892963546,
+          "ending_capital_p95_rmb": 50096453.27730429,
+          "median_depletion_year": 43,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0126,
+          "median_ending_real_capital_rmb": 13292975.639605258,
+          "ending_capital_p05_rmb": 1869503.61085787,
+          "ending_capital_p95_rmb": 49153945.305492796,
+          "median_depletion_year": 44.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 12,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0155,
+          "median_ending_real_capital_rmb": 13348158.531312484,
+          "ending_capital_p05_rmb": 1898536.776874779,
+          "ending_capital_p95_rmb": 49491881.51675005,
+          "median_depletion_year": 44,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        }
+      },
+      "24": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0044,
+          "median_ending_real_capital_rmb": 13207288.012603603,
+          "ending_capital_p05_rmb": 2748338.588981789,
+          "ending_capital_p95_rmb": 38954479.221824266,
+          "median_depletion_year": 44.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0043,
+          "median_ending_real_capital_rmb": 13159362.030541345,
+          "ending_capital_p05_rmb": 2844221.6138208243,
+          "ending_capital_p95_rmb": 38828314.81160813,
+          "median_depletion_year": 46,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 24,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0052,
+          "median_ending_real_capital_rmb": 13371070.971742429,
+          "ending_capital_p05_rmb": 2919098.5748634688,
+          "ending_capital_p95_rmb": 39384483.29100299,
+          "median_depletion_year": 44.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        }
+      },
+      "36": {
+        "20261209": {
+          "paths": 10000,
+          "seed": 20261209,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0154,
+          "median_ending_real_capital_rmb": 7967908.221557244,
+          "ending_capital_p05_rmb": 1203451.3826401818,
+          "ending_capital_p95_rmb": 21837522.401716977,
+          "median_depletion_year": 46.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261210": {
+          "paths": 10000,
+          "seed": 20261210,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.0154,
+          "median_ending_real_capital_rmb": 7757836.624786481,
+          "ending_capital_p05_rmb": 1257011.16108621,
+          "ending_capital_p95_rmb": 22348914.873541385,
+          "median_depletion_year": 46.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        },
+        "20261211": {
+          "paths": 10000,
+          "seed": 20261211,
+          "block_months": 36,
+          "stress_sequence": "none",
+          "dynamic_spending": false,
+          "initial_capital_rmb": 4000000,
+          "initial_annual_spending_rmb": 100000,
+          "depletion_share": 0.014,
+          "median_ending_real_capital_rmb": 7933087.283719592,
+          "ending_capital_p05_rmb": 1365130.453641442,
+          "ending_capital_p95_rmb": 22509548.2236524,
+          "median_depletion_year": 47.0,
+          "guardrail_rule": null,
+          "guardrail_adjustment_counts": {
+            "cuts": 0,
+            "raises": 0
+          },
+          "pre_retirement_stress_factor": 1.0,
+          "worst_60m_window": {
+            "months": 60,
+            "start": "2009-08",
+            "end": "2014-07",
+            "real_growth_factor": 0.9210275858412459,
+            "real_return_pct": -7.897241415875412
+          }
+        }
+      }
+    }
+  },
+  "sequence_risk_and_dynamic_spending": {
+    "12": {
+      "none_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "none",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0089,
+        "median_ending_real_capital_rmb": 12632123.249356937,
+        "ending_capital_p05_rmb": 2331269.508259153,
+        "ending_capital_p95_rmb": 42164439.98282601,
+        "median_depletion_year": 45,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "none_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "none",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0014,
+        "median_ending_real_capital_rmb": 11365110.10582593,
+        "ending_capital_p05_rmb": 2660468.2881256356,
+        "ending_capital_p95_rmb": 39839200.39416336,
+        "median_depletion_year": 46.5,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 4772,
+          "raises": 24988
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0154,
+        "median_ending_real_capital_rmb": 10749364.649246497,
+        "ending_capital_p05_rmb": 1511774.131005893,
+        "ending_capital_p95_rmb": 37491383.02442387,
+        "median_depletion_year": 44.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0021,
+        "median_ending_real_capital_rmb": 9740760.713130062,
+        "ending_capital_p05_rmb": 2308742.949590187,
+        "ending_capital_p95_rmb": 35382413.18940641,
+        "median_depletion_year": 44,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 6338,
+          "raises": 26266
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0325,
+        "median_ending_real_capital_rmb": 6634679.0415121205,
+        "ending_capital_p05_rmb": 360526.403709978,
+        "ending_capital_p95_rmb": 24394816.724725474,
+        "median_depletion_year": 45,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0033,
+        "median_ending_real_capital_rmb": 6353319.789200472,
+        "ending_capital_p05_rmb": 1680751.9628081166,
+        "ending_capital_p95_rmb": 23119100.437286258,
+        "median_depletion_year": 46,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 10815,
+          "raises": 29045
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0699,
+        "median_ending_real_capital_rmb": 5188153.715290548,
+        "ending_capital_p05_rmb": 0.0,
+        "ending_capital_p95_rmb": 20785443.48669161,
+        "median_depletion_year": 45,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 12,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0079,
+        "median_ending_real_capital_rmb": 5366646.619650057,
+        "ending_capital_p05_rmb": 1296097.6184927411,
+        "ending_capital_p95_rmb": 19934919.732553624,
+        "median_depletion_year": 47,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 15034,
+          "raises": 33781
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      }
+    },
+    "24": {
+      "none_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "none",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.003,
+        "median_ending_real_capital_rmb": 12268383.641471356,
+        "ending_capital_p05_rmb": 2893579.734578343,
+        "ending_capital_p95_rmb": 33631973.515095755,
+        "median_depletion_year": 45.5,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "none_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "none",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0002,
+        "median_ending_real_capital_rmb": 11038124.512275154,
+        "ending_capital_p05_rmb": 3065388.8233346576,
+        "ending_capital_p95_rmb": 31510181.11740787,
+        "median_depletion_year": 45.0,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 3469,
+          "raises": 23627
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0076,
+        "median_ending_real_capital_rmb": 10465377.878855877,
+        "ending_capital_p05_rmb": 2009199.2733634932,
+        "ending_capital_p95_rmb": 29752467.73783513,
+        "median_depletion_year": 46.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0006,
+        "median_ending_real_capital_rmb": 9422221.0545436,
+        "ending_capital_p05_rmb": 2680201.030477739,
+        "ending_capital_p95_rmb": 27837710.921721898,
+        "median_depletion_year": 47.0,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 4874,
+          "raises": 24794
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0186,
+        "median_ending_real_capital_rmb": 6387322.710750166,
+        "ending_capital_p05_rmb": 816214.9474370219,
+        "ending_capital_p95_rmb": 19158519.75330944,
+        "median_depletion_year": 46.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0006,
+        "median_ending_real_capital_rmb": 6092082.835039619,
+        "ending_capital_p05_rmb": 2040246.8837519495,
+        "ending_capital_p95_rmb": 18058369.727851752,
+        "median_depletion_year": 47.0,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 9531,
+          "raises": 28471
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0458,
+        "median_ending_real_capital_rmb": 4980449.677833351,
+        "ending_capital_p05_rmb": 82429.774597221,
+        "ending_capital_p95_rmb": 16265056.072386546,
+        "median_depletion_year": 45.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 24,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0025,
+        "median_ending_real_capital_rmb": 5164340.022032734,
+        "ending_capital_p05_rmb": 1650543.538228135,
+        "ending_capital_p95_rmb": 15477622.789700411,
+        "median_depletion_year": 48,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 14028,
+          "raises": 33375
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      }
+    },
+    "36": {
+      "none_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "none",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0116,
+        "median_ending_real_capital_rmb": 7563795.638455502,
+        "ending_capital_p05_rmb": 1392605.555807384,
+        "ending_capital_p95_rmb": 19633123.23725644,
+        "median_depletion_year": 47.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "none_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "none",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0003,
+        "median_ending_real_capital_rmb": 6583463.495469404,
+        "ending_capital_p05_rmb": 2080446.9877738724,
+        "ending_capital_p95_rmb": 17957827.125833083,
+        "median_depletion_year": 49,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 7162,
+          "raises": 23616
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0231,
+        "median_ending_real_capital_rmb": 6225689.283431843,
+        "ending_capital_p05_rmb": 685178.7669441673,
+        "ending_capital_p95_rmb": 17037958.99748624,
+        "median_depletion_year": 45,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "pre_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0017,
+        "median_ending_real_capital_rmb": 5508558.105353799,
+        "ending_capital_p05_rmb": 1754273.3929822252,
+        "ending_capital_p95_rmb": 15609147.629383946,
+        "median_depletion_year": 49,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 9493,
+          "raises": 24011
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0534,
+        "median_ending_real_capital_rmb": 3824777.075372301,
+        "ending_capital_p05_rmb": 0.0,
+        "ending_capital_p95_rmb": 11591018.92927131,
+        "median_depletion_year": 46.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "post_retirement_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "post_retirement",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0025,
+        "median_ending_real_capital_rmb": 3938247.723567714,
+        "ending_capital_p05_rmb": 1297977.4655435982,
+        "ending_capital_p95_rmb": 10834959.319079008,
+        "median_depletion_year": 48,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 14327,
+          "raises": 23726
+        },
+        "pre_retirement_stress_factor": 1.0,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_fixed": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": false,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.1128,
+        "median_ending_real_capital_rmb": 2760752.291436061,
+        "ending_capital_p05_rmb": 0.0,
+        "ending_capital_p95_rmb": 9620623.22028843,
+        "median_depletion_year": 45.0,
+        "guardrail_rule": null,
+        "guardrail_adjustment_counts": {
+          "cuts": 0,
+          "raises": 0
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
+        }
+      },
+      "pre_and_post_dynamic": {
+        "paths": 10000,
+        "seed": 20261209,
+        "block_months": 36,
+        "stress_sequence": "pre_and_post",
+        "dynamic_spending": true,
+        "initial_capital_rmb": 4000000,
+        "initial_annual_spending_rmb": 100000,
+        "depletion_share": 0.0077,
+        "median_ending_real_capital_rmb": 3415138.0938640414,
+        "ending_capital_p05_rmb": 899760.4246287376,
+        "ending_capital_p95_rmb": 9102842.579192575,
+        "median_depletion_year": 48,
+        "guardrail_rule": {
+          "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
+          "raise_5pct_if_withdrawal_rate_below_2_5pct": "cap 110% of base real spending",
+          "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
+        },
+        "guardrail_adjustment_counts": {
+          "cuts": 18688,
+          "raises": 25294
+        },
+        "pre_retirement_stress_factor": 0.9334463029746118,
+        "worst_60m_window": {
+          "months": 60,
+          "start": "2009-08",
+          "end": "2014-07",
+          "real_growth_factor": 0.9334463029746118,
+          "real_return_pct": -6.655369702538816
         }
       }
     }
