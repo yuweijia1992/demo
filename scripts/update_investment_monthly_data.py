@@ -644,6 +644,68 @@ def derive_rmb_returns(rows):
         # Portfolio return is never manufactured from component proxies.
         item.setdefault("portfolio_return_cny_pct","")
 
+def audit_h11025_daily_2016():
+    """Preserve official daily H11025 observations for Aug-Oct 2016."""
+    import hashlib
+    outdir=ROOT/"data"/"index-pit"/"cn"
+    outdir.mkdir(parents=True,exist_ok=True)
+    raw_path=outdir/"h11025-2016-08_10-daily.csv"
+    audit_path=outdir/"h11025-2016-08_10-audit.json"
+    headers={"User-Agent":USER_AGENT,"Referer":"https://www.csindex.com.cn/",
+             "X-Requested-With":"XMLHttpRequest","Accept":"application/json, text/javascript, */*; q=0.01"}
+    url="https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20160801&endDate=20161031"
+    payload=json.loads(urlopen(Request(url,headers=headers),timeout=90).read().decode("utf-8-sig"))
+    items=payload.get("data",[])
+    if isinstance(items,dict): items=items.get("data",[])
+    parsed=[]
+    for item in items:
+        if isinstance(item,dict):
+            dt=item.get("tradeDate") or item.get("date") or item.get("日期") or ""
+            level=num(item.get("close") or item.get("收盘"))
+            pub=item.get("publishDate") or item.get("publish_date") or item.get("发布日期") or ""
+            ret=num(item.get("changePct") or item.get("change_pct") or item.get("涨跌幅"))
+        elif isinstance(item,(list,tuple)) and len(item)>9:
+            dt=item[0]; level=num(item[9]); pub=""; ret=None
+        else: continue
+        digits=str(dt).replace("-","").replace("/","")[:8]
+        if len(digits)==8 and level is not None and level>0:
+            parsed.append({"trade_date":digits,"publication_date":str(pub),"index_level":level,"source_daily_return_pct":ret})
+    parsed.sort(key=lambda x:x["trade_date"])
+    if not parsed: raise RuntimeError("H11025 daily audit query returned no parseable official observations")
+    with raw_path.open("w",encoding="utf-8",newline="") as fh:
+        w=csv.DictWriter(fh,fieldnames=["trade_date","publication_date","index_level","source_daily_return_pct"])
+        w.writeheader(); w.writerows(parsed)
+    bydate={}
+    for x in parsed: bydate.setdefault(x["trade_date"],[]).append(x)
+    unique=[{"date":d,"level":arr[-1]["index_level"]} for d,arr in sorted(bydate.items())]
+    daily=[{"date":b["date"],"return_pct":(b["level"]/a["level"]-1)*100} for a,b in zip(unique,unique[1:])]
+    month_levels={}
+    for x in unique: month_levels[x["date"][:6]]=x["level"]
+    month_ret={}; months=sorted(month_levels)
+    for a,b in zip(months,months[1:]):
+        if int(b[:4])*12+int(b[4:6])==int(a[:4])*12+int(a[4:6])+1:
+            month_ret[b]=(month_levels[b]/month_levels[a]-1)*100
+    duplicates={d:len(v) for d,v in bydate.items() if len(v)>1}
+    audit={"index_code":"H11025","query_url":url,
+      "retrieved_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
+      "raw_file":str(raw_path.relative_to(ROOT)),
+      "raw_sha256":hashlib.sha256(raw_path.read_bytes()).hexdigest(),
+      "raw_rows_including_duplicates":len(parsed),"unique_trade_dates":len(unique),
+      "coverage_start":unique[0]["date"],"coverage_end":unique[-1]["date"],
+      "duplicate_dates":duplicates,"daily_return_observations":len(daily),
+      "max_daily_return_pct":max((x["return_pct"] for x in daily),default=None),
+      "min_daily_return_pct":min((x["return_pct"] for x in daily),default=None),
+      "largest_absolute_daily_moves":sorted(daily,key=lambda x:abs(x["return_pct"]),reverse=True)[:10],
+      "month_end_levels":month_levels,"derived_monthly_returns_pct":month_ret,
+      "derived_2016_09_return_pct":month_ret.get("201609"),
+      "publication_date_field_available":any(x["publication_date"] for x in parsed),
+      "publication_date_note":"Only populated when returned by official endpoint; blank is not inferred.",
+      "interpretation":"Raw duplicate rows retained. Derived levels use last returned row per date. No interpolation, zero-fill, winsorization or ETF splicing."}
+    audit_path.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    return {"raw_file":str(raw_path.relative_to(ROOT)),"audit_file":str(audit_path.relative_to(ROOT)),
+      "raw_sha256":audit["raw_sha256"],"rows":len(parsed),"unique_dates":len(unique),
+      "derived_2016_09_return_pct":audit["derived_2016_09_return_pct"],"duplicate_dates":len(duplicates)}
+
 def build_manifest(rows,source_stats,errors):
     manifest={}
     if MANIFEST.exists():
@@ -736,6 +798,11 @@ def build_manifest(rows,source_stats,errors):
 def main():
     rows=ensure_rows(read_existing())
     source_stats,errors={},{}
+    try:
+        source_stats["h11025_daily_2016_audit"] = audit_h11025_daily_2016()
+    except Exception as exc:
+        errors["h11025_daily_2016_audit"] = f"{type(exc).__name__}: {exc}"
+        print(f"[WARN] H11025 daily audit failed: {errors['h11025_daily_2016_audit']}")
     loaders=[
         ("csi300_h00300",lambda:load_csi_index_levels(rows)),
         ("sp500_total_return",lambda:load_sp500_total_return(rows)),
