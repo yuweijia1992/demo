@@ -275,7 +275,7 @@ try:
     fx_rows = []
     fx_raw_files = []
     fx_errors = []
-    start_dt = pd.Timestamp("2006-01-04")
+    start_dt = pd.Timestamp(f"{datetime.now().year}-01-01")
     end_dt = pd.Timestamp.now().normalize()
     cursor = start_dt
     window_no = 0
@@ -339,7 +339,7 @@ try:
     fx_dedup = sorted({d: v for d, v in fx_rows}.items())
     fx_duplicates = fx_raw_n - len(fx_dedup)
     if fx_dedup:
-        fx_path = RAW / "usd_cny_midpoint_cfets_2006_2026.csv"
+        fx_path = RAW / f"usd_cny_midpoint_cfets_{datetime.now().year}.csv"
         with fx_path.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in fx_dedup)
         gaps = [(pd.Timestamp(fx_dedup[i][0]) - pd.Timestamp(fx_dedup[i-1][0])).days for i in range(1, len(fx_dedup))]
@@ -353,7 +353,7 @@ try:
             "normalized_file": fx_path.name, "raw_window_files": fx_raw_files,
             "window_errors": fx_errors,
             "coverage_complete_for_target": (
-                fx_dedup[0][0] <= "2006-01-04" and
+                fx_dedup[0][0] <= start_dt.strftime("%Y-%m-%d") and
                 fx_dedup[-1][0] >= end_dt.strftime("%Y-%m-%d") and not fx_errors
             )
         })
@@ -371,10 +371,10 @@ report = {
     "cfets_usd_cny": cfets_audit,
     "limitations": [
         "CSIndex index-perf endpoint is an official publisher endpoint but its public interface documentation describes OHLC/index close fields; whether a requested H-code is a valid total-return index must be verified from returned indexCode/name and official index methodology.",
-        "The 1994-2025 SAFE workbook does not include 2026; 2026 must be appended from ChinaMoney official historical query or another separately labeled source.",
+        "The 1994-2025 SAFE workbook does not include 2026; append only the 2026 official ChinaMoney series and audit its consistency with the SAFE history.",
         "Index identity now requires returned indexCode, asset name, and an explicit total-return label; publication-date backfills are counted separately and do not fail coverage by themselves.",
         "SAFE workbook frequency is inferred from actual parsed dates and remains subject to manual structure review; it is not assumed daily.",
-        "CFETS ChinaMoney daily central-parity export is acquired in yearly chunks; raw XLSX and SHA256 are retained, and normalized daily data require subsequent date/gap/value QA."
+        "ChinaMoney 2026 daily central-parity records are requested through the public JSON history API; raw responses and SHA256 are retained for reproducibility."
     ]
 }
 (REPORTS / "first_csi_fx_acquisition_diagnostics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
