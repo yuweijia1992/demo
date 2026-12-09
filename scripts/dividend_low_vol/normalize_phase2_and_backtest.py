@@ -134,16 +134,23 @@ if cash_path.exists():
 else:
     qa["sources"]["boc_demand_deposit_cash"]={"status":"MISSING"}
 
-# CPI chained monthly index (base Dec-2005=100).
-cpi_path=MONTHLY/"nbs_cpi_chained_level_2005_12_100.csv"
+# CPI composite index: OECD/FRED monthly level through 2025-04, followed by
+# Eastmoney's NBS-derived monthly national sequential CPI changes from 2025-05.
+cpi_path=MONTHLY/"cpi_monthly_level_composite_2006_current.csv"
 cpi_monthly=None
 if cpi_path.exists():
     cpi=pd.read_csv(cpi_path)
-    cpi["cpi_level_2005_12_100"]=pd.to_numeric(cpi["cpi_level_2005_12_100"],errors="coerce")
-    cpi_monthly=cpi[["month","cpi_level_2005_12_100"]].dropna().sort_values("month")
+    if "cpi_level" not in cpi.columns and "cpi_level_2005_12_100" in cpi.columns:
+        cpi=cpi.rename(columns={"cpi_level_2005_12_100":"cpi_level"})
+    cpi["cpi_level"]=pd.to_numeric(cpi["cpi_level"],errors="coerce")
+    cpi_monthly=cpi[["month","cpi_level"]].dropna().sort_values("month")
     cpi_monthly.to_csv(MONTHLY/"nbs_cpi_monthly_level.csv",index=False)
-    qa["sources"]["nbs_cpi_monthly"]={"status":"AVAILABLE","rows":len(cpi_monthly),
-        "first_month":cpi_monthly.month.min(),"last_month":cpi_monthly.month.max()}
+    qa["sources"]["nbs_cpi_monthly"]={
+        "status":"AVAILABLE_COMPOSITE_NEEDS_OVERLAP_REVIEW","rows":len(cpi_monthly),
+        "first_month":cpi_monthly.month.min(),"last_month":cpi_monthly.month.max(),
+        "source_file":cpi_path.name,"sha256":sha(cpi_path),
+        "publisher_layers":"OECD/FRED through 2025-04; Eastmoney NBS-derived national CPI sequential changes from 2025-05."
+    }
 else:
     qa["sources"]["nbs_cpi_monthly"]={"status":"MISSING"}
 
@@ -193,7 +200,7 @@ else:
     series["gold"]=read_level(mandatory["gold_worldbank"],col="gold_cny_per_gram_proxy")
     series["cash"]=read_level(mandatory["cash_boc"],col="boc_demand_deposit_cash_index")
     cpi=pd.read_csv(mandatory["cpi_nbs"])
-    cpi=cpi[["month","cpi_level_2005_12_100"]]
+    cpi=cpi[["month","cpi_level"]]
     for k,v in list(series.items()):
         if k!="cpi":
             v=v.copy()
@@ -206,7 +213,7 @@ else:
     panel=panel[panel.month<CURRENT_MONTH].sort_values("month").reset_index(drop=True)
     asset_cols=["csi300","sp500_cny_proxy","h20269","h20955","h00922","bond","gold","cash"]
     returns=panel[asset_cols].pct_change()
-    cpi_ret=panel.cpi_level_2005_12_100.pct_change()
+    cpi_ret=panel.cpi_level.pct_change()
     rets=returns.iloc[1:].copy().reset_index(drop=True)
     rets["month"]=panel.month.iloc[1:].reset_index(drop=True)
     rets["cpi_inflation"]=cpi_ret.iloc[1:].reset_index(drop=True)
