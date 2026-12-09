@@ -236,7 +236,11 @@ def load_cash_h11025(rows):
     """Official CSI money-market fund total-return index; historical values are backfilled to its base date."""
     source={}
     headers={"User-Agent":USER_AGENT,"Referer":"https://www.csindex.com.cn/","X-Requested-With":"XMLHttpRequest","Accept":"application/json, text/javascript, */*; q=0.01"}
-    windows=[("20051230","20151231"),("20160101",TODAY.strftime("%Y%m%d")),("20160901","20170331")]
+    windows=[("20051230","20151231"),("20160101",TODAY.strftime("%Y%m%d"))]
+    # The broad query has historically omitted a six-month patch in late-2016/early-2017.
+    # Retry each month separately; retain only actual official daily observations.
+    windows += [(f"{y}{m:02d}01",f"{y}{m:02d}31") for y,m in
+                [(2016,10),(2016,11),(2016,12),(2017,1),(2017,2),(2017,3)]]
     for start,end in windows:
         url=f"https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate={start}&endDate={end}"
         req=Request(url,headers=headers)
