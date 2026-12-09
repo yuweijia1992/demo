@@ -265,110 +265,77 @@ try:
 except Exception as e:
     fx_audit.update({"status": "DOWNLOAD_OR_PARSE_ERROR", "error": repr(e)})
 
-# ChinaMoney / CFETS official USD/CNY central-parity daily history.
-# Public JSON API: POST with date/currency/page parameters in the URL.
-# The endpoint limits historical spans to <=360 days; use 180-day windows.
-CFETS_URL = "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew"
-cfets_audit = {"publisher": "中国外汇交易中心（中国货币网）",
-               "source_url": CFETS_URL, "frequency_expected": "daily_business_day"}
+# SAFE official current-year history page. The SAFE page explicitly states
+# observations are sourced from CFETS and provides the current-year query table.
+# Keep the complete HTML response and checksum; parse only its USD/CNY midpoint.
+SAFE_QUERY_URL = "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do"
+safe_2026_audit = {"publisher":"国家外汇管理局（数据来源：中国外汇交易中心）",
+                   "source_url":SAFE_QUERY_URL,"year":datetime.now().year}
 try:
-    fx_rows = []
-    fx_raw_files = []
-    fx_errors = []
-    start_dt = pd.Timestamp(f"{datetime.now().year}-01-01")
-    end_dt = pd.Timestamp.now().normalize()
-    cursor = start_dt
-    window_no = 0
-    while cursor <= end_dt:
-        window_end = min(cursor + pd.Timedelta(days=179), end_dt)
-        query = urlencode({
-            "startDate": cursor.strftime("%Y-%m-%d"),
-            "endDate": window_end.strftime("%Y-%m-%d"),
-            "currency": "USD/CNY", "pageNum": 1, "pageSize": 300
-        })
-        fx_url = CFETS_URL + "?" + query
-        window_no += 1
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-            "Referer": "http://www.chinamoney.com.cn/chinese/bkccpr/",
-            "Origin": "http://www.chinamoney.com.cn",
-            "Host": "www.chinamoney.com.cn",
-            "X-Requested-With": "XMLHttpRequest",
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/plain, */*",
-        }
-        try:
-            payload = post_bytes(fx_url, headers)
-            raw_name = f"chinamoney_usdcny_window_{window_no:03d}.json"
-            (RAW / raw_name).write_bytes(payload)
-            body = json.loads(payload.decode("utf-8-sig"))
-            recs = body.get("records", []) if isinstance(body, dict) else []
-            if not isinstance(recs, list):
-                recs = []
-            parsed_rows = 0
-            for rec in recs:
-                if not isinstance(rec, dict):
-                    continue
-                dt = pd.to_datetime(rec.get("date"), errors="coerce")
-                vals = rec.get("values") or []
-                if pd.isna(dt) or not vals:
-                    continue
-                try:
-                    raw_val = float(str(vals[0]).replace(",", ""))
-                except (TypeError, ValueError):
-                    continue
-                if raw_val <= 0:
-                    continue
-                fx_rows.append((dt.date().isoformat(), raw_val / 100.0 if raw_val > 20 else raw_val))
-                parsed_rows += 1
-            fx_raw_files.append({
-                "window": window_no, "start": cursor.strftime("%Y-%m-%d"),
-                "end": window_end.strftime("%Y-%m-%d"), "file": raw_name,
-                "bytes": len(payload), "sha256": sha(payload),
-                "records_returned": len(recs), "rows_parsed": parsed_rows,
-                "response_code": body.get("code") if isinstance(body, dict) else None,
-                "response_message": body.get("message") if isinstance(body, dict) else None,
-                "data_head": (body.get("data") or {}).get("head") if isinstance(body, dict) else None,
-            })
-        except Exception as exc:
-            fx_errors.append({"window": window_no, "start": cursor.strftime("%Y-%m-%d"),
-                              "end": window_end.strftime("%Y-%m-%d"), "url": fx_url, "error": repr(exc)})
-        cursor = window_end + pd.Timedelta(days=1)
-
-    fx_raw_n = len(fx_rows)
-    fx_dedup = sorted({d: v for d, v in fx_rows}.items())
-    fx_duplicates = fx_raw_n - len(fx_dedup)
-    if fx_dedup:
-        fx_path = RAW / f"usd_cny_midpoint_cfets_{datetime.now().year}.csv"
-        with fx_path.open("w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in fx_dedup)
-        gaps = [(pd.Timestamp(fx_dedup[i][0]) - pd.Timestamp(fx_dedup[i-1][0])).days for i in range(1, len(fx_dedup))]
-        cfets_audit.update({
-            "status": "ACQUIRED_NEEDS_QA" if not fx_errors else "PARTIAL_ACQUISITION_NEEDS_QA",
-            "rows_raw": fx_raw_n, "rows_after_dedup": len(fx_dedup),
-            "duplicate_dates_found": fx_duplicates,
-            "first_date": fx_dedup[0][0], "last_date": fx_dedup[-1][0],
-            "max_calendar_day_gap": max(gaps) if gaps else 0,
-            "median_calendar_day_gap": statistics.median(gaps) if gaps else None,
-            "normalized_file": fx_path.name, "raw_window_files": fx_raw_files,
-            "window_errors": fx_errors,
-            "coverage_complete_for_target": (
-                fx_dedup[0][0] <= start_dt.strftime("%Y-%m-%d") and
-                fx_dedup[-1][0] >= end_dt.strftime("%Y-%m-%d") and not fx_errors
-            )
+    query_start = f"{datetime.now().year}-01-01"
+    query_end = datetime.now().strftime("%Y-%m-%d")
+    query = urlencode({"startDate":query_start,"endDate":query_end,"queryYN":"true"})
+    query_url = SAFE_QUERY_URL + "?" + query
+    html_bytes = get_bytes(query_url, {
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Referer":"https://www.safe.gov.cn/safe/rmbhlzjj/index.html",
+        "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    })
+    html_path=RAW/f"safe_usdcny_{datetime.now().year}_query.html"
+    html_path.write_bytes(html_bytes)
+    html_text=html_bytes.decode("utf-8",errors="replace")
+    tables=pd.read_html(io.StringIO(html_text),header=0)
+    parsed=[]
+    table_audit=[]
+    for ti,df in enumerate(tables):
+        # Normalize possible one-level or multi-level HTML table headers.
+        if isinstance(df.columns,pd.MultiIndex):
+            cols=[" ".join(str(z) for z in tup if str(z)!="nan").strip() for tup in df.columns]
+        else:
+            cols=[str(c).strip() for c in df.columns]
+        lower=[c.lower() for c in cols]
+        dcol=next((i for i,c in enumerate(lower) if "日期" in c or c=="date"),None)
+        ucol=next((i for i,c in enumerate(lower) if "美元" in c or "usd/cny" in c),None)
+        table_audit.append({"table":ti,"rows":len(df),"columns":cols})
+        if dcol is None or ucol is None:
+            continue
+        for _,row in df.iterrows():
+            dt=pd.to_datetime(row.iloc[dcol],errors="coerce")
+            val=pd.to_numeric(row.iloc[ucol],errors="coerce")
+            if pd.notna(dt) and pd.notna(val) and float(val)>0:
+                rawv=float(val)
+                parsed.append((dt.date().isoformat(),rawv/100.0 if rawv>20 else rawv))
+    raw_n=len(parsed)
+    dedup=sorted({d:v for d,v in parsed}.items())
+    dup=raw_n-len(dedup)
+    safe_2026_path=RAW/f"usd_cny_midpoint_safe_{datetime.now().year}.csv"
+    if dedup:
+        with safe_2026_path.open("w",encoding="utf-8",newline="") as f:
+            w=csv.writer(f); w.writerow(["date","usd_cny"]); w.writerows((d,f"{v:.6f}") for d,v in dedup)
+        gaps=[(pd.Timestamp(dedup[i][0])-pd.Timestamp(dedup[i-1][0])).days for i in range(1,len(dedup))]
+        safe_2026_audit.update({
+            "status":"ACQUIRED_NEEDS_QA",
+            "query_start":query_start,"query_end":query_end,
+            "html_file":html_path.name,"html_bytes":len(html_bytes),"html_sha256":sha(html_bytes),
+            "rows_raw":raw_n,"rows_after_dedup":len(dedup),"duplicate_dates_found":dup,
+            "first_date":dedup[0][0],"last_date":dedup[-1][0],
+            "weekend_rows":sum(pd.Timestamp(d).weekday()>=5 for d,v in dedup),
+            "max_calendar_gap_days":max(gaps) if gaps else 0,
+            "normalized_file":safe_2026_path.name,"tables":table_audit,
+            "coverage_complete_for_2026":dedup[0][0] <= f"{datetime.now().year}-01-05" and dedup[-1][0] >= query_end
         })
     else:
-        cfets_audit.update({"status": "NO_PARSEABLE_ROWS",
-                            "raw_window_files": fx_raw_files, "window_errors": fx_errors})
+        safe_2026_audit.update({"status":"NO_PARSEABLE_ROWS","html_file":html_path.name,
+                                "html_sha256":sha(html_bytes),"tables":table_audit})
 except Exception as exc:
-    cfets_audit.update({"status": "ERROR", "error": repr(exc)})
+    safe_2026_audit.update({"status":"ERROR","error":repr(exc)})
 
 report = {
     "run_at_utc": datetime.now(timezone.utc).isoformat(),
     "start_date_requested": START, "end_date_requested": END,
     "index_source": CS_URL, "indexes": index_audit,
     "fx": fx_audit,
-    "cfets_usd_cny": cfets_audit,
+    "safe_2026_usd_cny": safe_2026_audit,
     "limitations": [
         "CSIndex index-perf endpoint is an official publisher endpoint but its public interface documentation describes OHLC/index close fields; whether a requested H-code is a valid total-return index must be verified from returned indexCode/name and official index methodology.",
         "The 1994-2025 SAFE workbook does not include 2026; append only the 2026 official ChinaMoney series and audit its consistency with the SAFE history.",
