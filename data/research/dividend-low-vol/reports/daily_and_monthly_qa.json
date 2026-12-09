@@ -132,7 +132,8 @@
     "rebased_file": "five_equity_common_monthly_panel_base1000.csv",
     "returns_file": "five_equity_common_monthly_returns.csv",
     "summary_file": "five_equity_monthly_proxy_summary.csv",
-    "rolling_file": "five_equity_monthly_proxy_rolling_returns.csv"
+    "rolling_file": "five_equity_monthly_proxy_rolling_returns.csv",
+    "rolling_distribution_file": "five_equity_monthly_proxy_rolling_distribution.csv"
   },
   "limitations": [
     "Only completed calendar months enter the common comparison panel; current partial month is excluded.",

@@ -1,0 +1,202 @@
+{
+  "project": "红利低波ETF 2006—2026历史回测与估值研究",
+  "generated_on": "2026-12-09",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": "data/research/dividend-low-vol/raw/csi300_total_return.csv",
+      "bytes": 142377,
+      "sha256": "dcadc68d07c756403dd8362bd1a59000fcb0f59c1d53b1e4dc27c20cefbdb90e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi300_total_return_basic_info_response.json",
+      "bytes": 779,
+      "sha256": "4a2c782da6c6465f7896c164e384135669c4a98c1f80ad0e8b4e11d4878099b7"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi300_total_return_details_response.json",
+      "bytes": 197,
+      "sha256": "00f6b5f06a54c3511661ac3da124eaa43b3b64eb36c8272185d8b5e7dcade246"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi300_total_return_source_response.json",
+      "bytes": 1789612,
+      "sha256": "b72046a36dbc32cca83ba862e5557afa63c44649423c20bfaf1c9a273ceee8fd"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol100_total_return.csv",
+      "bytes": 145119,
+      "sha256": "f85044843d62163cc59097282ea1f2f96009c2ea6af1c7baeec59e6ebcbab209"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol100_total_return_basic_info_response.json",
+      "bytes": 859,
+      "sha256": "be721a9c6336068b83dea3f95977abd6174bb199ba497065dc7f65dcf3831f54"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol100_total_return_details_response.json",
+      "bytes": 197,
+      "sha256": "00f6b5f06a54c3511661ac3da124eaa43b3b64eb36c8272185d8b5e7dcade246"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol100_total_return_source_response.json",
+      "bytes": 2159695,
+      "sha256": "d81b593b92a2d29d3711385a3f518a6fa3bb1c5b67543362c9f81adf7d74b4d7"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol_total_return.csv",
+      "bytes": 145046,
+      "sha256": "e65d3eeb51f0b2fef1b52950b40c1fdd99c3c8b1cc028ca7fcd45a124b0d27e6"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol_total_return_basic_info_response.json",
+      "bytes": 845,
+      "sha256": "a37341fcaa89583c21b326aa71b021fb8c2c4a91ef0e713c9c479cbedcc18b18"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol_total_return_details_response.json",
+      "bytes": 197,
+      "sha256": "00f6b5f06a54c3511661ac3da124eaa43b3b64eb36c8272185d8b5e7dcade246"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_lowvol_total_return_source_response.json",
+      "bytes": 2106375,
+      "sha256": "8df35e9eed615f997d3422cfe957e37174d175e03b8d9355372706ee2731fe0f"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_total_return.csv",
+      "bytes": 143029,
+      "sha256": "5f10d5c3bf907b018d9576813a4c4f2f0df532c986ce4769f1ddd39aa338ce90"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_total_return_basic_info_response.json",
+      "bytes": 804,
+      "sha256": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_total_return_details_response.json",
+      "bytes": 197,
+      "sha256": "00f6b5f06a54c3511661ac3da124eaa43b3b64eb36c8272185d8b5e7dcade246"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/csi_dividend_total_return_source_response.json",
+      "bytes": 1858507,
+      "sha256": "70a5377ac26a4c48356b7d9fcb97e93d1c3738dc6b4ea349d9c7e2d9d4c3dcd1"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/safe_usdcny_2026_query.html",
+      "bytes": 583728,
+      "sha256": "628453c46a33e31a3227704c0ed24a35b5f32b17b9c2caac77aa0ecc6b0b185e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/safe_usdcny_historical_1994_2025.xlsx",
+      "bytes": 1245071,
+      "sha256": "fe54b082d65ae5acc5e244f4ffb1402f4593102d1fdacbd7e7a9d3fbc50d4872"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/shiller_monthly_source.csv",
+      "bytes": 42014,
+      "sha256": "7503ffdf23fe6071de326f79dcfb608f540dd59a25affff7ecc05e795f21f28e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/sp500_monthly_source_manifest.json",
+      "bytes": 715,
+      "sha256": "044f03ca09c31ac49dac738c5044a0b59f62f0a693d9c353fcde05246fb9757a"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/sp500_total_return.csv",
+      "bytes": 54670,
+      "sha256": "6072829016d71b4baaf48ae74a5a6c5338a659d1d777fe5ceeeefb27703b185f"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/usd_cny_midpoint_daily_2006_current.csv",
+      "bytes": 395235,
+      "sha256": "6086448052f00085be099e1f05e394eb794fdbff6931d62991680f8e40778521"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/usd_cny_midpoint_from_safe_1994_2025.csv",
+      "bytes": 165452,
+      "sha256": "34980702497d0f034d1d4b45ab6623e57a554f560a02db07c586517b9073a71e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/usd_cny_midpoint_safe_2026.csv",
+      "bytes": 4760,
+      "sha256": "3b8cf202925a61fc78800562ff36c026bd888a5d284c39945036f6343422b01b"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/csi300_total_return_month_end.csv",
+      "bytes": 18987,
+      "sha256": "5c4be14f3074b6388f7031317de50f48927d20233f0b770ba84b753f12d78848"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/csi_dividend_lowvol100_total_return_month_end.csv",
+      "bytes": 22010,
+      "sha256": "8a7c3bc266dc375ec496fcadb6752f87402bf1f3094a66a3eb8df52c1397dc0f"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/csi_dividend_lowvol_total_return_month_end.csv",
+      "bytes": 21286,
+      "sha256": "7e166e98213b7f7b21ca22f82386eaad5681d4fb0fffcbdaae5da992d9ea6121"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/csi_dividend_total_return_month_end.csv",
+      "bytes": 19743,
+      "sha256": "ab0982fc9b67b8328e884a8f415dcf00ee0ea6765c90b69c790c8089fb9cf0a3"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/five_equity_common_monthly_panel_base1000.csv",
+      "bytes": 27829,
+      "sha256": "f2a4fd96a28af0567fcd02ea377353eedb56d3c9066a932b631e36d6e4a42f50"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/five_equity_common_monthly_returns.csv",
+      "bytes": 28127,
+      "sha256": "f24f7765a8e756f24d4aaedb58e20354cae8063f682fd3fd79e8cb05ee3c575e"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/sp500_total_return_cny_monthly_proxy.csv",
+      "bytes": 41429,
+      "sha256": "02cbd9b46654077e5138a1c44fff61c96b2b83f476c7ca3d4b64ee97db5add9f"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/usd_cny_month_end.csv",
+      "bytes": 15737,
+      "sha256": "25538554616ff05a62ffce2c3cee986265e3f36c9985c50804d6dd99daf6bfdd"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/daily_and_monthly_qa.json",
+      "bytes": 6500,
+      "sha256": "e5fc4f12aa9980cd78af97f5d09eaf97133f1da85322d399499610b41da2fff5"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/first_csi_fx_acquisition_diagnostics.json",
+      "bytes": 64773,
+      "sha256": "3619e74a52832cbde05b2182ee3ed6401e39ffb277fd3631032c044519527daa"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/five_equity_monthly_proxy_rolling_distribution.csv",
+      "bytes": 2310,
+      "sha256": "a46274be2a1f8793ea1ba131668e89615b35ad4d121ed3db1d93190639347c22"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/five_equity_monthly_proxy_rolling_returns.csv",
+      "bytes": 211342,
+      "sha256": "4e4bc465ab3adffa994008f8c81f71544f1a9ab57d46cb0d43b1d9cdafac21bf"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/five_equity_monthly_proxy_summary.csv",
+      "bytes": 762,
+      "sha256": "2ccc05cc40c3bac578c61759e81475b516e37aa310ae43f7db2d825797ca64f4"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/safe_fx_workbook_structure.json",
+      "bytes": 9910,
+      "sha256": "31f64cd35da51bf9750d037d05bd42233b481708d1b91547a9631e5796749240"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/shiller_monthly_qa_2026-12-08.json",
+      "bytes": 2084,
+      "sha256": "8dbe6848ecd1de139ca014847207ca8926775e7ab6e8f4032cfc236c367a80da"
+    }
+  ]
+}
