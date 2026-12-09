@@ -34,7 +34,7 @@ HEADERS = [
     "hang_seng_etf_2800_total_return_index_hkd","hang_seng_etf_2800_total_return_hkd_pct","hang_seng_etf_2800_total_return_cny_pct","hkd_per_usd",
     "cn_dividend_etf_510880_adj_total_return_index_cny","cn_dividend_etf_510880_total_return_cny_pct",
     "china_bond_wealth_index_cny","china_bond_wealth_return_cny_pct",
-    "cny_cash_index_h11025","china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct",
+    "cny_cash_index_h11025","cash_etf_511990_adj_total_return_index_cny","cash_etf_511990_total_return_cny_pct","china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct",
     "us_treasury_7_10y_total_return_index_usd","us_treasury_7_10y_total_return_pct","us_treasury_7_10y_total_return_cny_pct",
     "cny_cash_rate_pct","cny_cash_return_pct","us_tbill_1m_return_pct","us_tbill_1m_return_cny_pct",
     "china_cpi_index_2015_100","china_cpi_oecd_index_2015_100","china_cpi_un_mbs_index_raw","china_cpi_mom_pct","china_cpi_yoy_pct","us_cpi_index","us_cpi_yoy_pct",
@@ -261,15 +261,43 @@ def load_cash_h11025(rows):
     if not source:raise RuntimeError("CSIndex H11025 API returned no valid daily levels")
     for month,item in rows.items():
         if month in source:item["cny_cash_index_h11025"]=f"{source[month][1]:.8f}"
-    # H11025 base date is 2005-12-30 with base value 100; calculation predecessor only.
+    # H11025 official factsheet: base date 2005-12-30, base value 1000; predecessor only.
     first=prev_month(target_months()[0])
-    if first in rows and first not in source:rows[first]["cny_cash_index_h11025"]="100.00000000"
+    if first in rows and first not in source:rows[first]["cny_cash_index_h11025"]="1000.00000000"
     for month,item in rows.items():
         prior=rows.get(prev_month(month),{})
         cur=num(item.get("cny_cash_index_h11025"));prev=num(prior.get("cny_cash_index_h11025"))
         item["cny_cash_return_pct"]=f"{(cur/prev-1)*100:.8f}" if cur is not None and prev is not None and prev>0 else ""
     return {"months":len(source),"coverage_start":min(source),"coverage_end":max(source),
             "source":"CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"}
+
+
+def load_yahoo_511990_cash_etf(rows):
+    """Independent investable money-market ETF proxy; validation only, never spliced into H11025."""
+    period2=int(datetime(TODAY.year,TODAY.month,TODAY.day).timestamp())+86400
+    url=("https://query1.finance.yahoo.com/v8/finance/chart/511990.SS"
+         f"?period1=1356998400&period2={period2}&interval=1d&events=div%2Csplits")
+    payload=json.loads(fetch(url,timeout=90))
+    result=(payload.get("chart") or {}).get("result") or []
+    if not result:raise RuntimeError("Yahoo Finance returned no 511990.SS chart data")
+    item=result[0];timestamps=item.get("timestamp") or []
+    adj=((item.get("indicators") or {}).get("adjclose") or [{}])[0].get("adjclose") or []
+    monthly={}
+    for ts,value in zip(timestamps,adj):
+        level=num(value)
+        if level is None or level<=0:continue
+        dt=datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d");month=dt[:7]
+        if month not in monthly or dt>monthly[month][0]:monthly[month]=(dt,level)
+    if not monthly:raise RuntimeError("Yahoo 511990.SS adjusted-close series is empty")
+    for month,row in rows.items():
+        if month in monthly:row["cash_etf_511990_adj_total_return_index_cny"]=f"{monthly[month][1]:.8f}"
+    for month,row in rows.items():
+        prev=rows.get(prev_month(month),{})
+        cur=num(row.get("cash_etf_511990_adj_total_return_index_cny"))
+        old=num(prev.get("cash_etf_511990_adj_total_return_index_cny"))
+        row["cash_etf_511990_total_return_cny_pct"]=f"{(cur/old-1)*100:.8f}" if cur is not None and old is not None and old>0 else ""
+    return {"ticker":"511990.SS","months":len(monthly),"coverage_start":min(monthly),"coverage_end":max(monthly),
+            "source":"Yahoo Finance adjusted close; Huabao Tianyi money-market ETF; independent investable ETF proxy for cross-check only, not H11025"}
 
 def load_yahoo_511010(rows):
     """CNY government-bond ETF proxy using Yahoo auto-adjusted daily close (dividends/splits adjusted)."""
@@ -690,6 +718,19 @@ def build_manifest(rows,source_stats,errors):
         sources.append({"series":["cn_dividend_etf_510880_adj_total_return_index_cny","cn_dividend_etf_510880_total_return_cny_pct"],"name":"上证红利ETF 510880","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/510880.SS/history/","method":"月末auto-adjusted close构造含分红再投资ETF回报","caveat":"可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"})
     if not any("511010.SS" in str(x.get("name","")) for x in sources):
         sources.append({"series":["china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct"],"name":"国泰上证5年期国债ETF 511010","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/511010.SS/history/","method":"Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month","caveat":"2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"})
+    cash_return_201609 = num(rows.get("2016-09", {}).get("cny_cash_return_pct"))
+    cash_gaps = [m for m in sorted(rows) if num(rows[m].get("cny_cash_return_pct")) is None]
+    cash_alt = num(rows.get("2016-09", {}).get("cash_etf_511990_total_return_cny_pct"))
+    manifest["cash_quality_audit"] = {
+        "h11025_base_date": "2005-12-30",
+        "h11025_base_value": 1000,
+        "2016_09_h11025_return_pct": cash_return_201609,
+        "2016_09_flag": "REVIEW_OUTLIER" if cash_return_201609 is not None and abs(cash_return_201609) > 0.5 else "NO_THRESHOLD_FLAG",
+        "2016_09_511990_etf_proxy_return_pct": cash_alt,
+        "missing_h11025_return_months": cash_gaps,
+        "independent_source_status": "511990.SS Yahoo adjusted-close ETF proxy is a separate investable product cross-check, not an independent vendor copy of H11025 and not a replacement series.",
+        "policy": "Do not interpolate, zero-fill, winsorize, or splice H11025 and 511990. Investigate source-level daily observations and corporate-action adjustments before accepting the 2016-09 return."
+    }
     return manifest
 
 def main():
@@ -701,6 +742,7 @@ def main():
         ("world_bank_gold",lambda:load_gold_monthly(rows)),
         ("monthly_usd_cny",lambda:load_monthly_fx(rows)),
         ("csindex_h11025_cash",lambda:load_cash_h11025(rows)),
+        ("yahoo_511990_cash_etf_crosscheck",lambda:load_yahoo_511990_cash_etf(rows)),
         ("yahoo_511010_china_treasury_etf",lambda:load_yahoo_511010(rows)),
         ("chinabond_aggregate_wealth",lambda:load_chinabond_wealth(rows)),
         ("fred_macro_only",lambda:load_fred(rows)),
