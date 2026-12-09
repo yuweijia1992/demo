@@ -147,7 +147,7 @@ def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209,
    s=rng.choice(eligible);i=rng.randrange(len(s)-block+1);seq.extend(s[i:i+block])
   seq=seq[:600]; dead=None
   for t,r in enumerate(seq,1):
-   rs={k:f(r[FIELDS[k]])/100 for k in w}; cpi=f(r[FIELDS["cpi"]])/100
+   rs={k:f(r[k]) for k in w}; cpi=f(r["cpi"])
    if any(v is None for v in rs.values()) or cpi is None:continue
    if t>1 and (t-1)%12==0:
     turn=sum(abs(w[k]-wcur[k]) for k in w)/2
