@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-09T08:58:28.310644+00:00",
+  "run_at_utc": "2026-12-09T09:04:23.852898+00:00",
   "start_date_requested": "20060101",
   "end_date_requested": "20261209",
   "index_source": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
@@ -26,9 +26,17 @@
       "asset_name_match": true,
       "total_return_label_match": true,
       "publication_date": "2008-05-26",
-      "pre_publication_backfilled_rows": 579,
-      "first_date": "2006-01-01",
-      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 578,
+      "raw_first_date": "2006-01-01",
+      "raw_last_date": "2026-12-08",
+      "normalized_first_date": "2006-01-04",
+      "normalized_last_date": "2026-12-08",
+      "rows_after_dedup_including_nontrading": 5086,
+      "normalized_trading_rows": 5085,
+      "excluded_weekend_rows": 1,
+      "excluded_weekend_dates": [
+        "2006-01-01"
+      ],
       "duplicate_dates_found": 0,
       "outlier_daily_returns_abs_gt_20pct": [],
       "metadata_responses": {
@@ -72,9 +80,17 @@
       "asset_name_match": true,
       "total_return_label_match": true,
       "publication_date": "2013-12-19",
-      "pre_publication_backfilled_rows": 1932,
-      "first_date": "2006-01-01",
-      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 1931,
+      "raw_first_date": "2006-01-01",
+      "raw_last_date": "2026-12-08",
+      "normalized_first_date": "2006-01-04",
+      "normalized_last_date": "2026-12-08",
+      "rows_after_dedup_including_nontrading": 5086,
+      "normalized_trading_rows": 5085,
+      "excluded_weekend_rows": 1,
+      "excluded_weekend_dates": [
+        "2006-01-01"
+      ],
       "duplicate_dates_found": 0,
       "outlier_daily_returns_abs_gt_20pct": [],
       "metadata_responses": {
@@ -118,9 +134,17 @@
       "asset_name_match": true,
       "total_return_label_match": true,
       "publication_date": "2017-05-26",
-      "pre_publication_backfilled_rows": 2769,
-      "first_date": "2006-01-01",
-      "last_date": "2026-12-08",
+      "pre_publication_backfilled_rows": 2768,
+      "raw_first_date": "2006-01-01",
+      "raw_last_date": "2026-12-08",
+      "normalized_first_date": "2006-01-04",
+      "normalized_last_date": "2026-12-08",
+      "rows_after_dedup_including_nontrading": 5086,
+      "normalized_trading_rows": 5085,
+      "excluded_weekend_rows": 1,
+      "excluded_weekend_dates": [
+        "2006-01-01"
+      ],
       "duplicate_dates_found": 0,
       "outlier_daily_returns_abs_gt_20pct": [],
       "metadata_responses": {
@@ -165,8 +189,16 @@
       "total_return_label_match": true,
       "publication_date": "2005-04-08",
       "pre_publication_backfilled_rows": 0,
-      "first_date": "2006-01-01",
-      "last_date": "2026-12-08",
+      "raw_first_date": "2006-01-01",
+      "raw_last_date": "2026-12-08",
+      "normalized_first_date": "2006-01-04",
+      "normalized_last_date": "2026-12-08",
+      "rows_after_dedup_including_nontrading": 5086,
+      "normalized_trading_rows": 5085,
+      "excluded_weekend_rows": 1,
+      "excluded_weekend_dates": [
+        "2006-01-01"
+      ],
       "duplicate_dates_found": 0,
       "outlier_daily_returns_abs_gt_20pct": [],
       "metadata_responses": {
@@ -197,9 +229,9 @@
     "bytes": 1245071,
     "sha256": "fe54b082d65ae5acc5e244f4ffb1402f4593102d1fdacbd7e7a9d3fbc50d4872",
     "status": "PARSED_NEEDS_FREQUENCY_REVIEW",
-    "rows_raw": 15755,
+    "rows_raw": 7878,
     "rows_after_dedup": 7878,
-    "duplicate_dates_found": 7877,
+    "duplicate_dates_found": 0,
     "first_date": "1994-01-01",
     "last_date": "2025-12-31",
     "observed_frequency": "daily_or_business_daily",
@@ -215,6 +247,29 @@
       10,
       10
     ],
+    "weekend_rows_retained": 87,
+    "weekend_date_examples": [
+      "1994-01-01",
+      "1994-01-08",
+      "1994-01-15",
+      "1994-01-22",
+      "1994-01-29",
+      "1994-02-05",
+      "1994-02-19",
+      "1994-02-26",
+      "1994-03-05",
+      "1994-03-12",
+      "1994-03-19",
+      "1994-03-26",
+      "1996-02-17",
+      "1996-02-18",
+      "1996-09-28",
+      "1997-05-04",
+      "1997-06-28",
+      "1997-07-06",
+      "1997-07-13",
+      "1997-07-20"
+    ],
     "parse_details": [
       {
         "sheet": "Sheet0",
@@ -224,16 +279,6 @@
         "header_text": [
           "日期",
           "美元"
-        ]
-      },
-      {
-        "sheet": "Sheet0",
-        "header_row_zero_based": 1,
-        "date_column": 0,
-        "usd_column": 1,
-        "header_text": [
-          "日期 2025-12-31",
-          "美元 702.88"
         ]
       }
     ],
