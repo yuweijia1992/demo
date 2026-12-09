@@ -158,7 +158,10 @@ document.getElementById("csvInput").addEventListener("change",async e=>{const f=
   const r=await fetch("../data/investment-portfolio-stress-fire.json",{cache:"no-store"});
   if(!r.ok)throw new Error("结果文件尚未生成（HTTP "+r.status+"）");
   const d=await r.json(),sc=d.risk_scenarios||{},ff=d.fire_simulation||{};
-  status.textContent="状态："+d.status+"；共同样本："+d.sample.start+" 至 "+d.sample.end+"；"+d.sample.rows+"个月，"+d.sample.segments+"个连续区段。数据SHA256："+d.matrix_sha256;
+  let cashNote="H11025现金序列独立核验中";
+  try{const mr=await fetch("../data/investment-monthly-manifest.json",{cache:"no-store"});if(mr.ok){const m=await mr.json(),q=m.cash_quality_audit||{};cashNote="H11025 2016-09月收益："+(q["2016_09_h11025_return_pct"]==null?"缺失":q["2016_09_h11025_return_pct"].toFixed(4)+"%")+"；状态："+(q["2016_09_flag"]||"待核验")+"；511990独立ETF代理："+(q["2016_09_511990_etf_proxy_return_pct"]==null?"暂无数据":q["2016_09_511990_etf_proxy_return_pct"].toFixed(4)+"%")+"；缺失月："+(q["missing_h11025_return_months"]||[]).join("、");}}
+  catch(e){}
+  status.textContent="状态："+d.status+"；共同样本："+d.sample.start+" 至 "+d.sample.end+"；"+d.sample.rows+"个月，"+d.sample.segments+"个连续区段。数据SHA256："+d.matrix_sha256+"。"+cashNote;
   risk.innerHTML=["35_equity","40_equity","42_equity","45_equity","52_equity"].map(k=>{
    const x=sc[k]||{},a=x.allocation||{},z=x.annual_rebalance_pre_fee||{},c=x.annual_rebalance_10bp||{},d25=x.annual_rebalance_25bp||{},sh=x.instantaneous_crisis_shocks||{};
    return "<tr><td>"+p(a.equities)+" / "+p(a.china_bonds)+"</td><td>"+(z.observations||0)+"个月 / "+(z.segments||0)+"段</td><td>"+p(z.worst_segment_max_drawdown)+"</td><td>"+p(c.worst_segment_max_drawdown)+"</td><td>"+p(d25.worst_segment_max_drawdown)+"</td><td>"+p(sh.global_risk_off)+"</td><td>"+p(sh.stagflation)+"</td></tr>";
