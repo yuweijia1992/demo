@@ -40,6 +40,11 @@ def month_end(df, date_col="date", value_col="level"):
     return x
 
 qa={"run_date":date.today().isoformat(),"current_partial_month":CURRENT_MONTH,"indexes":{},"fx":{},"panel":{},"limitations":[]}
+ACQ_DIAG_PATH=REPORTS/"first_csi_fx_acquisition_diagnostics.json"
+try:
+    ACQ_DIAG=json.loads(ACQ_DIAG_PATH.read_text(encoding="utf-8"))
+except Exception:
+    ACQ_DIAG={}
 daily={}
 monthly_series={}
 
@@ -85,6 +90,7 @@ for key,meta in INDEXES.items():
         "trading_days_vs_h00300_missing":None,"trading_days_vs_h00300_extra":None,
         "month_end_rows":int(len(out)),
         "latest_month_is_partial":bool(len(out) and not bool(out.iloc[-1]["is_complete_month"])),
+        "current_acquisition_status":ACQ_DIAG.get("indexes",{}).get(key,{}).get("status","UNKNOWN"),
         "month_end_file":f"{key}_month_end.csv"
     }
 
@@ -153,12 +159,20 @@ if fx_parts:
     fxm[["month","month_end_date","usd_cny","source","is_complete_month"]].to_csv(MONTHLY/"usd_cny_month_end.csv",index=False)
     fxm=fxm.rename(columns={"usd_cny":"usd_cny"})
     fx_month=fxm[["month","usd_cny","month_end_date"]].rename(columns={"month_end_date":"fx_month_end_date"})
+    current_rows=fx[fx["date"]>=pd.Timestamp(f"{year}-01-01")]
+    current_year_complete=(len(current_rows)>0 and
+                           current_rows.date.min()<=pd.Timestamp(f"{year}-01-05") and
+                           current_rows.date.max()>=TODAY-pd.Timedelta(days=3))
     qa["fx"].update({
-        "combined_status":"PASS_HISTORICAL_ONLY" if fx["date"].max()<pd.Timestamp(f"{year}-01-01") else "PASS_WITH_CURRENT_YEAR_SOURCE" if fx["date"].max()>=TODAY-pd.Timedelta(days=3) else "PARTIAL_CURRENT_YEAR",
+        "combined_status":"PASS_WITH_CURRENT_YEAR_SOURCE" if current_year_complete else "HISTORICAL_ONLY_OR_PARTIAL_CURRENT_YEAR",
         "combined_rows":int(len(fx)),"first_date":fx.date.min().strftime("%Y-%m-%d"),
         "last_date":fx.date.max().strftime("%Y-%m-%d"),"duplicate_dates_removed":dup,
         "weekend_rows":fxweek,"daily_abs_change_gt_2pct":int(fx["abs_daily_change_gt_2pct"].sum()),
         "maximum_calendar_gap_days":int(fx.date.diff().dt.days.max()) if len(fx)>1 else None,
+        "current_year_first_date":current_rows.date.min().strftime("%Y-%m-%d") if len(current_rows) else None,
+        "current_year_last_date":current_rows.date.max().strftime("%Y-%m-%d") if len(current_rows) else None,
+        "current_year_rows":int(len(current_rows)),
+        "current_year_coverage_complete":bool(current_year_complete),
         "monthly_rows":int(len(fxm)),"monthly_file":"usd_cny_month_end.csv",
         "daily_file":"usd_cny_midpoint_daily_2006_current.csv"
     })
@@ -250,6 +264,7 @@ qa["limitations"].extend([
     "Only completed calendar months enter the common comparison panel; current partial month is excluded.",
     "The S&P 500 leg is a Shiller-derived monthly total-return proxy, not the official licensed SPTR history; daily SPTR drawdowns are not represented.",
     "This five-series equity comparison is not the full 52/28/10/10 portfolio backtest. Bonds, gold, cash, rebalancing, CPI and spending sequence tests require their own audited series.",
+    "For current-year USD/CNY, only the 2026 SAFE query table is appended to the 1994-2025 SAFE workbook. If the 2026 start or latest-date checks fail, the output is treated as partial and not a complete daily history.",
     "Dividend-index observations before their official publication dates are backfilled history. They are separated from the post-publication live observation period in each monthly file."
 ])
 out=REPORTS/"daily_and_monthly_qa.json"
