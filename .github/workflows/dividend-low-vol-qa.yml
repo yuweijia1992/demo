@@ -4,8 +4,13 @@ on:
   push:
     paths:
       - 'data/research/dividend-low-vol/raw/**'
+      - 'data/research/dividend-low-vol/monthly/**'
+      - 'data/research/dividend-low-vol/reports/**'
       - 'scripts/dividend_low_vol/**'
       - '.github/workflows/dividend-low-vol-qa.yml'
+concurrency:
+  group: dividend-low-vol-qa
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -24,5 +29,17 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add data/research/dividend-low-vol/audit
-          git diff --cached --quiet || git commit -m "Update dividend low-vol data QA report"
-          git push
+          if ! git diff --cached --quiet; then git commit -m "Update dividend low-vol data QA report"; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              sleep $((attempt * 3))
+              continue
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          echo "Could not push QA report after five retries" >&2
+          exit 1
