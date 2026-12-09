@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T09:44:38.646837+00:00",
+  "generated_at": "2026-12-09T09:51:33.729578+00:00",
   "sources": {
     "chinabond_cba00201_composite_wealth": {
       "key": "chinabond_cba00201_composite_wealth",
@@ -1968,1011 +1968,1264 @@
       "last_month": null,
       "duplicate_months": 0,
       "missing_months": 251,
+      "ambiguous_months": [],
       "monthly_file": "nbs_cpi_monthly_mom_2006_current.csv",
       "chained_index_file": null,
+      "request_mode": "One request per calendar year; comma-separated YYYYMM values.",
       "month_diagnostics": [
         {
           "month": "200601",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200602",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200603",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200604",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200605",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200606",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200607",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200608",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200609",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200610",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200611",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200612",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200701",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200702",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200703",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200704",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200705",
-          "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='data.stats.gov.cn', port=443): Max retries exceeded with url: /easyquery.htm (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')))\"))"
+          "status": "ERROR",
+          "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200706",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200707",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200708",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200709",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200710",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200711",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200712",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200801",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200802",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200803",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200804",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200805",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200806",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200807",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200808",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200809",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200810",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200811",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200812",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200901",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200902",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200903",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200904",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200905",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200906",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200907",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200908",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200909",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200910",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200911",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "200912",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201001",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201002",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201003",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201004",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201005",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201006",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201007",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201008",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201009",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201010",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201011",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201012",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201101",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201102",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201103",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201104",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201105",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201106",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201107",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201108",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201109",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201110",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201111",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201112",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201201",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201202",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201203",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201204",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201205",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201206",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201207",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201208",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201209",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201210",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201211",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201212",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201301",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201302",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201303",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201304",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201305",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201306",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201307",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201308",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201309",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201310",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201311",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201312",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201401",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201402",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201403",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201404",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201405",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201406",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201407",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201408",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201409",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201410",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201411",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201412",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201501",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201502",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201503",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201504",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201505",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201506",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201507",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201508",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201509",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201510",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201511",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201512",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201601",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201602",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201603",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201604",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201605",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201606",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201607",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201608",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201609",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201610",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201611",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201612",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201701",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201702",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201703",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201704",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201705",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201706",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201707",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201708",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201709",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201710",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201711",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201712",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201801",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201802",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201803",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201804",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201805",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201806",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201807",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201808",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201809",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201810",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201811",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201812",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201901",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201902",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201903",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201904",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201905",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201906",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201907",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201908",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201909",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201910",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201911",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "201912",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202001",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202002",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202003",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202004",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202005",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202006",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202007",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202008",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202009",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202010",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202011",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202012",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202101",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202102",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202103",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202104",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202105",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202106",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202107",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202108",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202109",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202110",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202111",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202112",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202201",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202202",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202203",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202204",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202205",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202206",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202207",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202208",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202209",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202210",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202211",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202212",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202301",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202302",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202303",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202304",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202305",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202306",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202307",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202308",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202309",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202310",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202311",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202312",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202401",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202402",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202403",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202404",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202405",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202406",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202407",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202408",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202409",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202410",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202411",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202412",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202501",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202502",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202503",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202504",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202505",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202506",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202507",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202508",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202509",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202510",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202511",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202512",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202601",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202602",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202603",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202604",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202605",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202606",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202607",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202608",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202609",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202610",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         },
         {
           "month": "202611",
+          "status": "ERROR",
           "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
         }
       ]
