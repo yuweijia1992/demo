@@ -5,7 +5,7 @@ Only publishes normalized series when the response explicitly contains valid
 daily observations. It never substitutes price-index codes for total-return codes.
 """
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 import csv, hashlib, json, re, sys, statistics, io
@@ -121,18 +121,23 @@ for key, meta in INDEXES.items():
             seen[item["date"]] = item["level"]
         records = sorted(seen.items())
         duplicate_count = raw_count - len(records)
+        # The vendor response includes 2006-01-01 (Sunday) as a historical
+        # base-point row. Preserve it in raw JSON, but exclude weekend rows
+        # from the normalized trading-day return series.
+        weekend_records = [(d, v) for d, v in records if pd.Timestamp(d).weekday() >= 5]
+        market_records = [(d, v) for d, v in records if pd.Timestamp(d).weekday() < 5]
         raw_sha = sha(payload)
         out = RAW / f"{key}.csv"
-        if records:
+        if market_records:
             with out.open("w", encoding="utf-8", newline="") as f:
-                w = csv.writer(f); w.writerow(["date", "level"]); w.writerows((d, f"{v:.10f}") for d, v in records)
+                w = csv.writer(f); w.writerow(["date", "level"]); w.writerows((d, f"{v:.10f}") for d, v in market_records)
         code_ok = bool(raw_codes) and raw_codes == [meta["code"]]
         base_name_ok, total_return_name_ok = index_name_ok(key, names)
         identity_ok = code_ok and base_name_ok and total_return_name_ok
-        prelaunch = sum(1 for d, _ in records if d < meta["expected_launch"])
-        returns = pd.Series([v for _, v in records]).pct_change().dropna() if records else pd.Series(dtype=float)
-        outliers = [{"date": records[i][0], "daily_return": float(returns.iloc[i-1])}
-                    for i in range(1, len(records)) if abs(float(returns.iloc[i-1])) > 0.20] if len(records) > 1 else []
+        prelaunch = sum(1 for d, _ in market_records if d < meta["expected_launch"])
+        returns = pd.Series([v for _, v in market_records]).pct_change().dropna() if market_records else pd.Series(dtype=float)
+        outliers = [{"date": market_records[i][0], "daily_return": float(returns.iloc[i-1])}
+                    for i in range(1, len(market_records)) if abs(float(returns.iloc[i-1])) > 0.20] if len(market_records) > 1 else []
         status = "PASS_IDENTITY_AND_STRUCTURE" if identity_ok and records and not duplicate_count else "FAIL_IDENTITY_OR_STRUCTURE"
         if not identity_ok or not records:
             index_failures.append(key)
@@ -143,16 +148,22 @@ for key, meta in INDEXES.items():
             "code_match": code_ok, "asset_name_match": base_name_ok,
             "total_return_label_match": total_return_name_ok,
             "publication_date": meta["expected_launch"], "pre_publication_backfilled_rows": prelaunch,
-            "first_date": records[0][0] if records else None,
-            "last_date": records[-1][0] if records else None,
+            "raw_first_date": records[0][0] if records else None,
+            "raw_last_date": records[-1][0] if records else None,
+            "normalized_first_date": market_records[0][0] if market_records else None,
+            "normalized_last_date": market_records[-1][0] if market_records else None,
+            "rows_after_dedup_including_nontrading": len(records),
+            "normalized_trading_rows": len(market_records),
+            "excluded_weekend_rows": len(weekend_records),
+            "excluded_weekend_dates": [d for d, _ in weekend_records],
             "duplicate_dates_found": duplicate_count,
             "outlier_daily_returns_abs_gt_20pct": outliers,
             "metadata_responses": metadata_audit,
-            "normalized_file": out.name if records else None, "status": status,
+            "normalized_file": out.name if market_records else None, "status": status,
             "response_code": body.get("code") if isinstance(body, dict) else None,
             "response_message": body.get("msg") if isinstance(body, dict) else None,
         }
-        parsed_by_key[key] = records
+        parsed_by_key[key] = market_records
     except Exception as e:
         index_audit[key] = {**meta, "request_url": url, "status": "ERROR", "error": repr(e)}
         index_failures.append(key)
@@ -184,14 +195,11 @@ try:
         max_rows = min(30, len(df))
         for hr in range(max_rows):
             header = [str(x).strip() for x in df.iloc[hr].tolist()]
-            prior = [str(x).strip() for x in df.iloc[hr-1].tolist()] if hr > 0 else [""] * len(header)
-            combined = [(prior[i] + " " + header[i]).strip().lower() for i in range(len(header))]
-            date_col = next((i for i, x in enumerate(combined) if any(t in x for t in ["日期", "date", "时间"])), None)
-            usd_col = next((i for i, x in enumerate(combined) if
-                            ("usd/cny" in x) or ("usd cny" in x) or
-                            ("美元" in x and not any(t in x for t in ["指数", "指数值"]))), None)
+            lower = [x.lower() for x in header]
+            date_col = next((i for i, x in enumerate(lower) if x in ["日期", "date", "交易日期"]), None)
+            usd_col = next((i for i, x in enumerate(lower) if x in ["美元", "usd/cny", "usd cny", "美元汇率"]), None)
             if date_col is not None and usd_col is not None and date_col != usd_col:
-                candidates.append((sheet_name, hr, date_col, usd_col, df, combined))
+                candidates.append((sheet_name, hr, date_col, usd_col, df, header))
     (REPORTS / "safe_fx_workbook_structure.json").write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding="utf-8")
     fx_records = []
     parse_details = []
@@ -211,6 +219,7 @@ try:
                               "header_text": [combined[dc], combined[uc]]})
     raw_fx_count = len(fx_records)
     fx_dedup = sorted({d: v for d, v in fx_records}.items())
+    fx_weekend = [(d, v) for d, v in fx_dedup if pd.Timestamp(d).weekday() >= 5]
     frequency = "unknown"
     gaps = []
     if len(fx_dedup) >= 2:
@@ -226,6 +235,8 @@ try:
                          "rows_after_dedup": len(fx_dedup), "duplicate_dates_found": raw_fx_count-len(fx_dedup),
                          "first_date": fx_dedup[0][0], "last_date": fx_dedup[-1][0],
                          "observed_frequency": frequency, "largest_day_gaps": gaps,
+                         "weekend_rows_retained": len(fx_weekend),
+                         "weekend_date_examples": [d for d, _ in fx_weekend[:20]],
                          "parse_details": parse_details, "normalized_file": fx_path.name})
     else:
         fx_audit.update({"status": "RAW_SAVED_PARSE_PENDING", "sheets": diagnostics,
@@ -317,7 +328,7 @@ except Exception as exc:
     cfets_audit.update({"status": "ERROR", "error": repr(exc)})
 
 report = {
-    "run_at_utc": datetime.now().astimezone().isoformat(),
+    "run_at_utc": datetime.now(timezone.utc).isoformat(),
     "start_date_requested": START, "end_date_requested": END,
     "index_source": CS_URL, "indexes": index_audit,
     "fx": fx_audit,
