@@ -133,7 +133,7 @@ def main():
             "No proxy may be relabeled as an official index."
           ]
         }
-        OUT.write_text(json.dumps(blocked,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        OUT.write_text(json.dumps(blocked,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         with CSV_OUT.open("w",encoding="utf-8",newline="") as f:
             csv.DictWriter(f,fieldnames=["month","nominal_return_cny_pct","china_cpi_mom_pct","real_return_cny_pct"]).writeheader()
         print(json.dumps({"status":blocked["status"],"draft_weight_sum":weight_sum,
