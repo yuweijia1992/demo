@@ -176,7 +176,7 @@ def main():
  with MATRIX.open(encoding="utf-8-sig",newline="") as fh: raw=list(csv.DictReader(fh))
  rows=[]
  for r in raw:
-  vals={k:f(r[FIELDS[k]]) for k in list(make_weights(.4))+["cpi"]}
+  vals={k:(f(r[FIELDS[k]])/100 if f(r[FIELDS[k]]) is not None else None) for k in list(make_weights(.4))+["cpi"]}
   if any(v is None for v in vals.values()):continue
   rows.append({"date":r["date"],**vals})
  segs=contiguous(rows)
