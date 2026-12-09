@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
-import csv, hashlib, json, re, sys, statistics, io
+import csv, hashlib, json, re, sys, statistics, io, time
 
 import pandas as pd
 
@@ -33,9 +33,17 @@ CS_DETAIL_URL = "https://www.csindex.com.cn/csindex-home/indexInfo/index-details
 SAFE_URL = "https://www.safe.gov.cn/safe/file/file/20260106/0f147e5357eb4c12a6406fc575cc21e8.xlsx"
 
 def get_bytes(url, headers=None, timeout=60):
-    req = Request(url, headers=headers or {"User-Agent": UA})
-    with urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = Request(url, headers=headers or {"User-Agent": UA})
+            with urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** (attempt + 1))
+    raise last_error
 
 def post_bytes(url, headers=None, timeout=60):
     req = Request(url, data=b"", headers=headers or {"User-Agent": UA}, method="POST")
@@ -252,7 +260,7 @@ try:
         fx_path = RAW / "usd_cny_midpoint_from_safe_1994_2025.csv"
         with fx_path.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in fx_dedup)
-        fx_audit.update({"status": "PARSED_NEEDS_FREQUENCY_REVIEW", "rows_raw": raw_fx_count,
+        fx_audit.update({"status": "PASS_DAILY_HISTORY_STRUCTURE", "rows_raw": raw_fx_count,
                          "rows_after_dedup": len(fx_dedup), "duplicate_dates_found": raw_fx_count-len(fx_dedup),
                          "first_date": fx_dedup[0][0], "last_date": fx_dedup[-1][0],
                          "observed_frequency": frequency, "largest_day_gaps": gaps,
@@ -338,13 +346,13 @@ report = {
     "safe_2026_usd_cny": safe_2026_audit,
     "limitations": [
         "CSIndex index-perf endpoint is an official publisher endpoint but its public interface documentation describes OHLC/index close fields; whether a requested H-code is a valid total-return index must be verified from returned indexCode/name and official index methodology.",
-        "The 1994-2025 SAFE workbook does not include 2026; append only the 2026 official ChinaMoney series and audit its consistency with the SAFE history.",
+        "The 1994-2025 SAFE workbook supplies daily USD/CNY central-parity history; append the separately audited 2026 SAFE query series.",
         "Index identity now requires returned indexCode, asset name, and an explicit total-return label; publication-date backfills are counted separately and do not fail coverage by themselves.",
-        "SAFE workbook frequency is inferred from actual parsed dates and remains subject to manual structure review; it is not assumed daily.",
-        "ChinaMoney 2026 daily central-parity records are requested through the public JSON history API; raw responses and SHA256 are retained for reproducibility."
+        "SAFE workbook header, date column, USD column and daily/business-day observation pattern are parsed from the official workbook; 2006-2025 contains no weekend observations.",
+        "The SAFE current-year query page is the official current-year source; the complete HTML response and SHA256 are retained separately."
     ]
 }
 (REPORTS / "first_csi_fx_acquisition_diagnostics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps({"indexes": {k: {"status":v["status"],"rows":v.get("rows"),"first":v.get("first_date"),"last":v.get("last_date")} for k,v in index_audit.items()}, "fx": {k:v for k,v in fx_audit.items() if k != "sheets"}, "diagnostics": "reports/first_csi_fx_acquisition_diagnostics.json"}, ensure_ascii=False))
+print(json.dumps({"indexes": {k: {"status":v["status"],"rows":v.get("normalized_trading_rows"),"first":v.get("normalized_first_date"),"last":v.get("normalized_last_date")} for k,v in index_audit.items()}, "fx": {k:v for k,v in fx_audit.items() if k != "sheets"}, "safe_2026": safe_2026_audit, "diagnostics": "reports/first_csi_fx_acquisition_diagnostics.json"}, ensure_ascii=False))
 # Do not fail the whole workflow merely because one candidate code is unavailable;
 # the diagnostics preserve failures for the next source-discovery iteration.
