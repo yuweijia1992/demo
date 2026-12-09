@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/dividend_low_vol/acquire_csi_fx.py'
+      - 'scripts/dividend_low_vol/*.py'
   workflow_dispatch:
 concurrency:
   group: dividend-low-vol-csi-fx-acquire
@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/research/dividend-low-vol/raw data/research/dividend-low-vol/reports
+          git add data/research/dividend-low-vol/raw data/research/dividend-low-vol/monthly data/research/dividend-low-vol/reports
           if ! git diff --cached --quiet; then git commit -m "Acquire CSI total-return candidates and SAFE FX history"; fi
           # Other scheduled jobs may update main while acquisition is running.
           # Rebase generated data on the latest main before pushing.
