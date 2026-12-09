@@ -124,6 +124,23 @@ repeat_a=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,1
 repeat_b=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,12,paths=100,seed=20261209,stress="post_retirement",dynamic=True)
 require(repeat_a==repeat_b,"fixed-seed FIRE simulation is not exactly reproducible on identical inputs")
 
+# Full independent rerun of the production builder: all 420,000 paths are regenerated
+# from the same source matrix and fixed seeds, then compared field-for-field.
+reference_result=json.loads(stress_path.read_text(encoding="utf-8"))
+original_out=firemod.OUT
+with tempfile.NamedTemporaryFile(prefix="fire-repeat-",suffix=".json",delete=False) as tmp:
+    repeat_output=Path(tmp.name)
+try:
+    firemod.OUT=repeat_output
+    firemod.main()
+    repeated_result=json.loads(repeat_output.read_text(encoding="utf-8"))
+finally:
+    firemod.OUT=original_out
+    repeat_output.unlink(missing_ok=True)
+reference_result.pop("generated_at",None)
+repeated_result.pop("generated_at",None)
+require(reference_result==repeated_result,"full fixed-seed 420,000-path rerun differs from committed FIRE output")
+
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
 ast.parse((ROOT/"scripts/build_real_return_tests.py").read_text(encoding="utf-8"))
