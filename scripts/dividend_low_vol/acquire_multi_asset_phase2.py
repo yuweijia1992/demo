@@ -256,71 +256,98 @@ except Exception as e:
 report["sources"]["worldbank_gold_monthly"]=wb
 
 # 4) NBS monthly CPI (new National Data release library)
+# The public cn-stats client accepts comma-separated monthly dates in one
+# request. Pull one calendar year per request, preserving the exact returned
+# rows by year to avoid hundreds of single-month HTTP calls.
 cpi={"publisher":"国家统计局国家数据发布库","dbcode":"hgyd",
      "indicator":"居民消费价格指数（上月=100）",
      "indicator_id":"b4fad2cf9e0e4af7815b7e9e2e95c5c7:f3904a1f5a384d54a3944ec6e2df3d1c",
      "status":"NOT_RUN"}
 try:
     from cnstats.stats import stats as nbs_stats
-    months=pd.period_range("2006-01",LAST_MONTH,freq="M").strftime("%Y%m").tolist()
+    start_year=int(START_MONTH[:4])
+    end_year=int(LAST_MONTH[:4])
     cpi_records=[]
     month_diag=[]
     raw_dir=RAW/"nbs_cpi_source_responses"
     raw_dir.mkdir(exist_ok=True)
-    for i,ym in enumerate(months,1):
+    for year in range(start_year,end_year+1):
+        months=[f"{year}{m:02d}" for m in range(1,13)
+                if f"{year}-{m:02d}"<=LAST_MONTH and f"{year}-{m:02d}">=START_MONTH]
+        if not months: continue
+        date_arg=",".join(months)
         try:
-            result=nbs_stats(cpi["indicator_id"],ym,dbcode="hgyd")
-            # Keep the exact client-level returned records by month, not just the
-            # derived index; the package calls the official new release endpoint.
+            result=nbs_stats(cpi["indicator_id"],date_arg,dbcode="hgyd")
             if isinstance(result,pd.DataFrame):
-                obj=result.fillna("").to_dict(orient="records")
                 rows=result.fillna("").values.tolist()
+                obj=result.fillna("").to_dict(orient="records")
             else:
                 obj=result
                 rows=to_rows(result)
-            (raw_dir/f"{ym}.json").write_text(json.dumps(obj,ensure_ascii=False,default=str),encoding="utf-8")
-            candidates=[]
+            (raw_dir/f"{year}.json").write_text(
+                json.dumps(obj,ensure_ascii=False,default=str),encoding="utf-8")
+            parsed_for_year={}
+            ambiguous=[]
             for row in rows:
-                txt=" ".join(str(x) for x in row)
-                if ym not in txt and not any(str(x).strip()==ym for x in row): continue
-                numeric=[]
-                for x in row:
-                    try:
-                        v=float(str(x).replace(",",""))
-                        if 50<=v<=150: numeric.append(v)
-                    except Exception: pass
-                if numeric:
-                    candidates.append((row,numeric[-1]))
-            # Prefer national total rows; otherwise only accept a unique candidate.
-            national=[x for x in candidates if "全国" in " ".join(map(str,x[0]))]
-            chosen=national if national else candidates
-            value=chosen[0][1] if len(chosen)==1 else None
-            if value is not None:
-                cpi_records.append((ym,float(value)))
-            month_diag.append({"month":ym,"rows_returned":len(rows),"candidates":len(candidates),
-                               "national_candidates":len(national),"selected_value":value})
+                if len(row)<4: continue
+                row_name=str(row[0]).strip()
+                row_month=str(row[-2]).strip()
+                if row_month not in months: continue
+                try: value=float(str(row[-1]).replace(",",""))
+                except Exception: continue
+                if not 50<=value<=150: continue
+                parsed_for_year.setdefault(row_month,[]).append({
+                    "name":row_name,"value":value,"row":[str(x) for x in row]
+                })
+            for ym in months:
+                items=parsed_for_year.get(ym,[])
+                if len(items)==1:
+                    cpi_records.append((ym,items[0]["value"]))
+                    month_diag.append({"month":ym,"status":"PASS_SINGLE_VALUE",
+                                       "name":items[0]["name"],"value":items[0]["value"]})
+                elif len(items)>1:
+                    # Only accept one unambiguous national aggregate. Never pick
+                    # the first row when category/region records conflict.
+                    national=[x for x in items if "全国" in x["name"]]
+                    if len(national)==1:
+                        cpi_records.append((ym,national[0]["value"]))
+                        month_diag.append({"month":ym,"status":"PASS_NATIONAL",
+                                           "name":national[0]["name"],"value":national[0]["value"],
+                                           "candidate_count":len(items)})
+                    else:
+                        ambiguous.append({"month":ym,"candidates":items})
+                        month_diag.append({"month":ym,"status":"AMBIGUOUS_CANDIDATES",
+                                           "candidate_count":len(items)})
+                else:
+                    month_diag.append({"month":ym,"status":"MISSING"})
         except Exception as exc:
-            month_diag.append({"month":ym,"error":repr(exc)})
-        if i%12==0: time.sleep(0.4)
+            for ym in months:
+                month_diag.append({"month":ym,"status":"ERROR","error":repr(exc)})
     cpi_records.sort()
-    dups=len(cpi_records)-len({m for m,v in cpi_records})
+    dup=len(cpi_records)-len({m for m,v in cpi_records})
     cpi_path=RAW/"nbs_cpi_monthly_mom_2006_current.csv"
-    write_csv(cpi_path,["month","cpi_mom_index_previous_month_100"],[(m,f"{v:.4f}") for m,v in cpi_records])
+    write_csv(cpi_path,["month","cpi_mom_index_previous_month_100"],
+              [(m,f"{v:.4f}") for m,v in cpi_records])
     if cpi_records:
         chain=100.0
         chained=[]
         for m,v in cpi_records:
             chain*=v/100.0
-            chained.append((m, v, chain))
+            chained.append((m,v,chain))
         cpi_level=MONTHLY/"nbs_cpi_chained_level_2005_12_100.csv"
         write_csv(cpi_level,["month","cpi_mom_index_previous_month_100","cpi_level_2005_12_100"],
                   [(m,f"{v:.4f}",f"{lv:.8f}") for m,v,lv in chained])
+    requested=[f"{y}-{m:02d}" for y in range(start_year,end_year+1) for m in range(1,13)
+               if f"{y}-{m:02d}">=START_MONTH and f"{y}-{m:02d}"<=LAST_MONTH]
+    got={m for m,v in cpi_records}
     cpi.update({"status":"ACQUIRED_NEEDS_QA" if cpi_records else "NO_PARSEABLE_RECORDS",
                 "rows":len(cpi_records),"first_month":cpi_records[0][0] if cpi_records else None,
                 "last_month":cpi_records[-1][0] if cpi_records else None,
-                "duplicate_months":dups,"missing_months":len(months)-len(set(m for m,v in cpi_records)),
+                "duplicate_months":dup,"missing_months":len(set(requested)-got),
+                "ambiguous_months":[x["month"] for x in month_diag if x["status"]=="AMBIGUOUS_CANDIDATES"],
                 "monthly_file":cpi_path.name,
                 "chained_index_file":"nbs_cpi_chained_level_2005_12_100.csv" if cpi_records else None,
+                "request_mode":"One request per calendar year; comma-separated YYYYMM values.",
                 "month_diagnostics":month_diag})
 except Exception as e:
     cpi.update({"status":"ERROR","error":repr(e)})
