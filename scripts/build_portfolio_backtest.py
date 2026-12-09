@@ -18,8 +18,8 @@ HORIZONS = (36, 60, 120)
 BLOCKS = (12, 24, 36)
 PATHS = 3000
 
-# Target weights sum to 100%. Regional equity splits and bond splits are
-# the user-confirmed baseline; EFA/EEM split "other markets" equally.
+# LEGACY DRAFT ONLY. These internal weights are NOT approved: they sum to 110.4%.
+# The script fails closed until a consistent 100% breakdown is approved.
 WEIGHTS = {
     "csi300_total_return_pct": 0.208,             # A shares 20.8% of total
     "sp500_total_return_cny_pct": 0.208,          # US shares 20.8%
@@ -104,7 +104,43 @@ def main():
     manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
     with MATRIX.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
     if len(rows)!=manifest.get("row_count"): raise RuntimeError("Matrix row count differs from manifest")
-    if abs(sum(WEIGHTS.values())-1)>1e-10: raise RuntimeError("Weights do not sum to 100%")
+    weight_sum=sum(WEIGHTS.values())
+    if abs(weight_sum-1)>1e-10:
+        # Fail closed: never publish a portfolio return series from an invalid allocation.
+        blocked={
+          "generated_at":manifest.get("generated_at"),
+          "status":"BLOCKED_WEIGHT_CONFIGURATION",
+          "matrix_file":"data/investment-monthly.csv",
+          "matrix_sha256":sha(MATRIX),
+          "manifest_sha256":sha(MANIFEST),
+          "target_allocation":{"equities":0.52,"bonds":0.28,"gold":0.10,"cash":0.10},
+          "draft_leg_weights":WEIGHTS,
+          "draft_weight_sum":weight_sum,
+          "excess_weight":weight_sum-1,
+          "reason":"The internal sleeve weights in the legacy draft sum to 110.4%, not 100%. The 52/28/10/10 asset-class totals are confirmed, but the regional equity and bond sub-weights require a consistent, explicitly approved breakdown. No portfolio returns are calculated.",
+          "data_diagnostics":{
+            k:{"observations":sum(num(r.get(k)) is not None for r in rows),
+               "start":next((r["date"] for r in rows if num(r.get(k)) is not None),None),
+               "end":next((r["date"] for r in reversed(rows) if num(r.get(k)) is not None),None)}
+            for k in WEIGHTS
+          },
+          "official_data_portfolio":{"status":"BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
+            "required_fields":["hang_seng_total_return_cny_pct","us_treasury_7_10y_total_return_cny_pct"],
+            "reason":"Official HSI TRI and official US Treasury 7-10y total-return monthly histories are not available in the audited matrix."},
+          "methodology_guardrails":[
+            "Monthly source returns are expressed in percentage points; convert each leg to decimal exactly once before weighting.",
+            "Never normalize incomplete asset weights to 100% or silently fill missing observations.",
+            "No proxy may be relabeled as an official index."
+          ]
+        }
+        OUT.write_text(json.dumps(blocked,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        with CSV_OUT.open("w",encoding="utf-8",newline="") as f:
+            csv.DictWriter(f,fieldnames=["month","nominal_return_cny_pct","china_cpi_mom_pct","real_return_cny_pct"]).writeheader()
+        print(json.dumps({"status":blocked["status"],"draft_weight_sum":weight_sum,
+                          "reason":blocked["reason"]},ensure_ascii=False,indent=2))
+        return
+    # Convert percentage-point leg returns to decimal exactly once after applying
+    # target weights (which are decimal portfolio fractions).
     # Official-data completeness gate: no HSI TRI and no official US Treasury 7-10y TRI.
     official_fields=["hang_seng_total_return_cny_pct","us_treasury_7_10y_total_return_cny_pct"]
     official_coverage={k:sum(num(r.get(k)) is not None for r in rows) for k in official_fields}
@@ -116,7 +152,7 @@ def main():
         if cpi is None or any(v is None for v in legs.values()): continue
         # Fixed monthly target weights are used for a conservative, reproducible
         # strategic-allocation baseline. Trading costs/taxes are not included.
-        nominal=sum(WEIGHTS[k]*legs[k] for k in WEIGHTS)/100.0
+        nominal=sum(WEIGHTS[k]*(legs[k]/100.0) for k in WEIGHTS)
         real=(1+nominal)/(1+cpi/100)-1
         portfolio.append({"month":r["date"],"nominal":nominal,"real":real})
     segs=segments(portfolio)
