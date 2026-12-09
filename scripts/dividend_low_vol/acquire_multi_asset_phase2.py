@@ -165,11 +165,14 @@ for spec in bond_specs:
     report["sources"][spec["key"]]=out
 
 # 2) Shanghai Gold Exchange Au99.99 official daily observations
+# SGE's public historical graph endpoint expects an application/x-www-form-urlencoded
+# POST field (not a JSON body). The response stores observations under "time".
 sge_url="https://www.sge.com.cn/graph/Dailyhq"
 sge={}
 try:
-    payload,headers=request_bytes(sge_url,method="POST",data=json.dumps({"instid":"Au99.99"}).encode("utf-8"),headers={
-        "Content-Type":"application/json;charset=UTF-8",
+    payload,headers=request_bytes(sge_url,method="POST",
+        data=urlencode({"instid":"Au99.99"}).encode("utf-8"),headers={
+        "Content-Type":"application/x-www-form-urlencoded; charset=UTF-8",
         "Referer":"https://www.sge.com.cn/sjzx/mrhq",
         "Origin":"https://www.sge.com.cn",
         "Accept":"application/json, text/javascript, */*; q=0.01",
@@ -177,18 +180,19 @@ try:
     })
     raw=save_raw("sge_au9999_source_response.json",payload)
     body=json.loads(payload.decode("utf-8-sig"))
-    rows=to_rows(body)
+    rows=body.get("time",[]) if isinstance(body,dict) else []
+    if not isinstance(rows,list): rows=[]
     parsed=[]
     for row in rows:
-        if len(row)<5: continue
+        if not isinstance(row,(list,tuple)) or len(row)<5: continue
         dt=parse_date(row[0])
         if pd.isna(dt): continue
         nums=[]
         for x in row[1:5]:
             try: nums.append(float(str(x).replace(",","")))
             except Exception: nums.append(float("nan"))
+        # Public response order is date, open, close, low, high.
         if len(nums)==4 and all(pd.notna(x) and x>0 for x in nums):
-            # SGE / public interface order: date, open, close, low, high.
             parsed.append((dt.date().isoformat(),nums[0],nums[1],nums[2],nums[3]))
     parsed.sort()
     raw_n=len(parsed)
@@ -199,11 +203,12 @@ try:
                   [(d,*[f"{x:.6f}" for x in v]) for d,v in sorted(dedup.items())])
     else: filename=None
     sge={"status":"ACQUIRED_NEEDS_QA" if dedup else "NO_PARSEABLE_ROWS","source_url":sge_url,
-         "raw_response":raw,"rows_raw":raw_n,"rows_after_dedup":len(dedup),
+         "raw_response":raw,"response_keys":list(body.keys()) if isinstance(body,dict) else [],
+         "rows_raw":raw_n,"rows_after_dedup":len(dedup),
          "duplicate_dates":raw_n-len(dedup),
          "first_date":min(dedup) if dedup else None,"last_date":max(dedup) if dedup else None,
-         "normalized_file":filename,"rows":len(rows),"sample_first":sorted(dedup.items())[:3],
-         "sample_last":sorted(dedup.items())[-3:]}
+         "normalized_file":filename,"rows_returned":len(rows),
+         "sample_first":sorted(dedup.items())[:3],"sample_last":sorted(dedup.items())[-3:]}
 except Exception as e:
     sge={"status":"ERROR","source_url":sge_url,"error":repr(e)}
 report["sources"]["sge_au9999_daily"]=sge
