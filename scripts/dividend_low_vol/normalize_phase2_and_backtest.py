@@ -220,11 +220,11 @@ else:
         rest=(0.52-lowvol_weight)/2.0
         label="base" if lowvol_weight==0 else f"h20269_{int(lowvol_weight*100)}pct"
         scenarios[label]={"csi300":rest,"sp500_cny_proxy":rest,"h20269":lowvol_weight,
-                          "h20955":0.0,"bond":0.28,"gold":0.10,"cash":0.10}
+                          "h20955":0.0,"h00922":0.0,"bond":0.28,"gold":0.10,"cash":0.10}
     for lowvol_weight in (0.10,0.15,0.20):
         rest=(0.52-lowvol_weight)/2.0
         scenarios[f"h20955_{int(lowvol_weight*100)}pct"]={
-            "csi300":rest,"sp500_cny_proxy":rest,"h20269":0.0,"h20955":lowvol_weight,
+            "csi300":rest,"sp500_cny_proxy":rest,"h20269":0.0,"h20955":lowvol_weight,"h00922":0.0,
             "bond":0.28,"gold":0.10,"cash":0.10
         }
     for dividend_weight in (0.10,0.15,0.20):
