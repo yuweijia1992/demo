@@ -24,7 +24,7 @@ HEADERS = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*", "Refer
 INDEXES = {
     "csi_dividend_total_return": {"code": "H00922", "name": "中证红利全收益", "expected_launch": "2008-05-26"},
     "csi_dividend_lowvol_total_return": {"code": "H20269", "name": "中证红利低波全收益", "expected_launch": "2013-12-19"},
-    "csi_dividend_lowvol100_total_return": {"code": "H20955", "name": "中证红利低波100全收益（代码待官方复核）", "expected_launch": "2017-05-26"},
+    "csi_dividend_lowvol100_total_return": {"code": "H20955", "name": "中证红利低波100全收益", "expected_launch": "2017-05-26"},
     "csi300_total_return": {"code": "H00300", "name": "沪深300全收益", "expected_launch": "2005-04-08"},
 }
 CS_URL = "https://www.csindex.com.cn/csindex-home/perf/index-perf"
