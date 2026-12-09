@@ -18,25 +18,23 @@ HORIZONS = (36, 60, 120)
 BLOCKS = (12, 24, 36)
 PATHS = 3000
 
-# LEGACY DRAFT ONLY. These internal weights are NOT approved: they sum to 110.4%.
-# The script fails closed until a consistent 100% breakdown is approved.
+# User-confirmed internal allocation on 2026-12-09; weights sum to 100%.
+# A-share dividend and HK legs use explicitly labeled investable ETF proxies.
 WEIGHTS = {
-    "csi300_total_return_pct": 0.208,             # A shares 20.8% of total
-    "sp500_total_return_cny_pct": 0.208,          # US shares 20.8%
-    "efa_developed_markets_etf_total_return_cny_pct": 0.104,
-    "eem_emerging_markets_etf_total_return_cny_pct": 0.104,
-    "china_bond_wealth_return_cny_pct": 0.196,    # China bonds 19.6%
-    "us_ief_7_10y_etf_total_return_cny_pct": 0.084,
+    "csi300_total_return_pct": 0.20,
+    "cn_dividend_etf_510880_total_return_cny_pct": 0.14,
+    "hang_seng_etf_2800_total_return_cny_pct": 0.08,
+    "sp500_total_return_cny_pct": 0.10,
+    "china_bond_wealth_return_cny_pct": 0.28,
     "gold_cny_return_pct": 0.10,
     "cny_cash_return_pct": 0.10,
 }
 NAMES = {
-    "csi300_total_return_pct": "A股：沪深300全收益",
+    "csi300_total_return_pct": "A股宽基：沪深300全收益",
+    "cn_dividend_etf_510880_total_return_cny_pct": "A股红利：上证红利ETF 510880代理",
+    "hang_seng_etf_2800_total_return_cny_pct": "港股：盈富基金2800.HK代理",
     "sp500_total_return_cny_pct": "美股：标普500全收益人民币",
-    "efa_developed_markets_etf_total_return_cny_pct": "其他市场：EFA代理",
-    "eem_emerging_markets_etf_total_return_cny_pct": "其他市场：EEM代理",
     "china_bond_wealth_return_cny_pct": "中国债券：中债综合财富",
-    "us_ief_7_10y_etf_total_return_cny_pct": "美国债券：IEF 7-10年ETF代理",
     "gold_cny_return_pct": "黄金：人民币金价",
     "cny_cash_return_pct": "现金：中证货币基金指数",
 }
@@ -114,8 +112,8 @@ def main():
           "matrix_sha256":sha(MATRIX),
           "manifest_sha256":sha(MANIFEST),
           "target_allocation":{"equities":0.52,"bonds":0.28,"gold":0.10,"cash":0.10},
-          "draft_leg_weights":WEIGHTS,
-          "draft_weight_sum":weight_sum,
+          "configured_leg_weights":WEIGHTS,
+          "configured_weight_sum":weight_sum,
           "excess_weight":weight_sum-1,
           "reason":"The internal sleeve weights in the legacy draft sum to 110.4%, not 100%. The 52/28/10/10 asset-class totals are confirmed, but the regional equity and bond sub-weights require a consistent, explicitly approved breakdown. No portfolio returns are calculated.",
           "data_diagnostics":{
@@ -181,14 +179,14 @@ def main():
         "worst_segment_max_drawdown":min((mdd([x["real"] for x in s]) for s in segs),default=None),
         "horizons":{}},
       "methodology":[
-        "Equity total 52%: A shares 20.8%, US 20.8%, other markets 20.8%; other markets split equally between EFA and EEM ETF proxies.",
-        "Bonds total 28%: ChinaBond Aggregate Wealth 19.6%, US IEF 7-10y ETF proxy 8.4%.",
+        "Equity total 52%: A-share broad 20% (CSI 300 total return), A-share dividend 14% (510880.SS adjusted-close ETF proxy), Hong Kong 8% (2800.HK adjusted-close ETF proxy), and US 10% (S&P 500 total return in CNY).",
+        "Bonds total 28%: ChinaBond Aggregate Wealth total-return series 28%.",
         "Gold 10%; CNY cash 10%. Target weights reset monthly; no transaction costs, taxes or withholding are deducted.",
         "Real CNY return=(1+nominal portfolio return)/(1+China CPI MoM)-1.",
         "Only months with every portfolio leg and CPI observed are retained; no interpolation, forward fill, zero fill or cross-gap windows.",
         "Historical rolling-window negative share is descriptive, not a forecast probability. Windows overlap.",
         "Block bootstrap uses 3,000 paths and 12/24/36-month blocks, resampling within one contiguous segment per path.",
-        "This is a proxy baseline, not an official-index portfolio. EFA/EEM/IEF are ETF proxies; CSI300 and S&P 500 return histories are third-party index data; gold is price return, not a total-return index."
+        "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
       ]}
     for h in HORIZONS:
         wins=[]
