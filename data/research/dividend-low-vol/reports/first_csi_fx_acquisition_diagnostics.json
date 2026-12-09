@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-09T09:07:16.794300+00:00",
+  "run_at_utc": "2026-12-09T09:08:28.537436+00:00",
   "start_date_requested": "20060101",
   "end_date_requested": "20261209",
   "index_source": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
@@ -9,8 +9,73 @@
       "name": "中证红利全收益",
       "expected_launch": "2008-05-26",
       "request_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00922&startDate=20060101&endDate=20261209",
-      "status": "ERROR",
-      "error": "TimeoutError('The read operation timed out')"
+      "http_payload_sha256": "70a5377ac26a4c48356b7d9fcb97e93d1c3738dc6b4ea349d9c7e2d9d4c3dcd1",
+      "payload_bytes": 1858507,
+      "raw_valid_rows": 5086,
+      "rows_after_dedup": 5086,
+      "unique_returned_codes": [
+        "H00922"
+      ],
+      "unique_names": [
+        "CSI Dividend TRI",
+        "CSI Dividend Total Return Index",
+        "中红收益",
+        "中证红利全收益指数"
+      ],
+      "code_match": true,
+      "asset_name_match": true,
+      "total_return_label_match": true,
+      "official_metadata_code_match": true,
+      "official_metadata_name_match": true,
+      "official_metadata_publish_date_match": true,
+      "official_metadata": {
+        "indexCode": "H00922",
+        "indexFullNameCn": "中证红利全收益指数",
+        "indexShortNameCn": "中红收益",
+        "indexFullNameEn": "CSI Dividend Total Return Index",
+        "publishDate": "2008-05-26",
+        "basicDate": "2004-12-31"
+      },
+      "publication_date": "2008-05-26",
+      "pre_publication_backfilled_rows": 578,
+      "raw_first_date": "2006-01-01",
+      "raw_last_date": "2026-12-08",
+      "normalized_first_date": "2006-01-04",
+      "normalized_last_date": "2026-12-08",
+      "rows_after_dedup_including_nontrading": 5086,
+      "normalized_trading_rows": 5085,
+      "excluded_weekend_rows": 1,
+      "excluded_weekend_dates": [
+        "2006-01-01"
+      ],
+      "duplicate_dates_found": 0,
+      "outlier_daily_returns_abs_gt_20pct": [],
+      "metadata_responses": {
+        "basic_info": {
+          "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-basic-info/H00922",
+          "sha256": "9698705a87b45a1a5aa6e50cd7f3dc9517f5e302e79b59aa7755bb0303dbe25e",
+          "bytes": 804,
+          "index_metadata": {
+            "indexCode": "H00922",
+            "indexFullNameCn": "中证红利全收益指数",
+            "indexShortNameCn": "中红收益",
+            "indexFullNameEn": "CSI Dividend Total Return Index",
+            "publishDate": "2008-05-26",
+            "basicDate": "2004-12-31"
+          }
+        },
+        "details": {
+          "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-details-data?fileLang=1&indexCode=H00922",
+          "sha256": "00f6b5f06a54c3511661ac3da124eaa43b3b64eb36c8272185d8b5e7dcade246",
+          "bytes": 197
+        }
+      },
+      "normalized_file": "csi_dividend_total_return.csv",
+      "status": "PASS_IDENTITY_AND_STRUCTURE",
+      "response_code": "200",
+      "response_message": "Success",
+      "missing_vs_csi300_trading_dates": 0,
+      "extra_vs_csi300_trading_dates": 0
     },
     "csi_dividend_lowvol_total_return": {
       "code": "H20269",
@@ -304,312 +369,25 @@
     "window_errors": [
       {
         "window": 1,
-        "start": "2006-01-04",
-        "end": "2006-07-02",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2006-01-04&endDate=2006-07-02&currency=USD%2FCNY&pageNum=1&pageSize=300",
+        "start": "2026-01-01",
+        "end": "2026-06-29",
+        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-01-01&endDate=2026-06-29&currency=USD%2FCNY&pageNum=1&pageSize=300",
         "error": "<HTTPError 403: 'Forbidden'>"
       },
       {
         "window": 2,
-        "start": "2006-07-03",
-        "end": "2006-12-29",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2006-07-03&endDate=2006-12-29&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 3,
-        "start": "2006-12-30",
-        "end": "2007-06-27",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2006-12-30&endDate=2007-06-27&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 4,
-        "start": "2007-06-28",
-        "end": "2007-12-24",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2007-06-28&endDate=2007-12-24&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 5,
-        "start": "2007-12-25",
-        "end": "2008-06-21",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2007-12-25&endDate=2008-06-21&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 6,
-        "start": "2008-06-22",
-        "end": "2008-12-18",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2008-06-22&endDate=2008-12-18&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 7,
-        "start": "2008-12-19",
-        "end": "2009-06-16",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2008-12-19&endDate=2009-06-16&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 8,
-        "start": "2009-06-17",
-        "end": "2009-12-13",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2009-06-17&endDate=2009-12-13&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 9,
-        "start": "2009-12-14",
-        "end": "2010-06-11",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2009-12-14&endDate=2010-06-11&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 10,
-        "start": "2010-06-12",
-        "end": "2010-12-08",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2010-06-12&endDate=2010-12-08&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 11,
-        "start": "2010-12-09",
-        "end": "2011-06-06",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2010-12-09&endDate=2011-06-06&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 12,
-        "start": "2011-06-07",
-        "end": "2011-12-03",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2011-06-07&endDate=2011-12-03&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 13,
-        "start": "2011-12-04",
-        "end": "2012-05-31",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2011-12-04&endDate=2012-05-31&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 14,
-        "start": "2012-06-01",
-        "end": "2012-11-27",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2012-06-01&endDate=2012-11-27&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 15,
-        "start": "2012-11-28",
-        "end": "2013-05-26",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2012-11-28&endDate=2013-05-26&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 16,
-        "start": "2013-05-27",
-        "end": "2013-11-22",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2013-05-27&endDate=2013-11-22&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 17,
-        "start": "2013-11-23",
-        "end": "2014-05-21",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2013-11-23&endDate=2014-05-21&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 18,
-        "start": "2014-05-22",
-        "end": "2014-11-17",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2014-05-22&endDate=2014-11-17&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 19,
-        "start": "2014-11-18",
-        "end": "2015-05-16",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2014-11-18&endDate=2015-05-16&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 20,
-        "start": "2015-05-17",
-        "end": "2015-11-12",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2015-05-17&endDate=2015-11-12&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 21,
-        "start": "2015-11-13",
-        "end": "2016-05-10",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2015-11-13&endDate=2016-05-10&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 22,
-        "start": "2016-05-11",
-        "end": "2016-11-06",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2016-05-11&endDate=2016-11-06&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 23,
-        "start": "2016-11-07",
-        "end": "2017-05-05",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2016-11-07&endDate=2017-05-05&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 24,
-        "start": "2017-05-06",
-        "end": "2017-11-01",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2017-05-06&endDate=2017-11-01&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 25,
-        "start": "2017-11-02",
-        "end": "2018-04-30",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2017-11-02&endDate=2018-04-30&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 26,
-        "start": "2018-05-01",
-        "end": "2018-10-27",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2018-05-01&endDate=2018-10-27&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 27,
-        "start": "2018-10-28",
-        "end": "2019-04-25",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2018-10-28&endDate=2019-04-25&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 28,
-        "start": "2019-04-26",
-        "end": "2019-10-22",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2019-04-26&endDate=2019-10-22&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 29,
-        "start": "2019-10-23",
-        "end": "2020-04-19",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2019-10-23&endDate=2020-04-19&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 30,
-        "start": "2020-04-20",
-        "end": "2020-10-16",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2020-04-20&endDate=2020-10-16&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 31,
-        "start": "2020-10-17",
-        "end": "2021-04-14",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2020-10-17&endDate=2021-04-14&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 32,
-        "start": "2021-04-15",
-        "end": "2021-10-11",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2021-04-15&endDate=2021-10-11&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 33,
-        "start": "2021-10-12",
-        "end": "2022-04-09",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2021-10-12&endDate=2022-04-09&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 34,
-        "start": "2022-04-10",
-        "end": "2022-10-06",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2022-04-10&endDate=2022-10-06&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 35,
-        "start": "2022-10-07",
-        "end": "2023-04-04",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2022-10-07&endDate=2023-04-04&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 36,
-        "start": "2023-04-05",
-        "end": "2023-10-01",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2023-04-05&endDate=2023-10-01&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 37,
-        "start": "2023-10-02",
-        "end": "2024-03-29",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2023-10-02&endDate=2024-03-29&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 38,
-        "start": "2024-03-30",
-        "end": "2024-09-25",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2024-03-30&endDate=2024-09-25&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 39,
-        "start": "2024-09-26",
-        "end": "2025-03-24",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2024-09-26&endDate=2025-03-24&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 40,
-        "start": "2025-03-25",
-        "end": "2025-09-20",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2025-03-25&endDate=2025-09-20&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 41,
-        "start": "2025-09-21",
-        "end": "2026-03-19",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2025-09-21&endDate=2026-03-19&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 42,
-        "start": "2026-03-20",
-        "end": "2026-09-15",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-03-20&endDate=2026-09-15&currency=USD%2FCNY&pageNum=1&pageSize=300",
-        "error": "<HTTPError 403: 'Forbidden'>"
-      },
-      {
-        "window": 43,
-        "start": "2026-09-16",
+        "start": "2026-06-30",
         "end": "2026-12-09",
-        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-09-16&endDate=2026-12-09&currency=USD%2FCNY&pageNum=1&pageSize=300",
+        "url": "http://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate=2026-06-30&endDate=2026-12-09&currency=USD%2FCNY&pageNum=1&pageSize=300",
         "error": "<HTTPError 403: 'Forbidden'>"
       }
     ]
   },
   "limitations": [
     "CSIndex index-perf endpoint is an official publisher endpoint but its public interface documentation describes OHLC/index close fields; whether a requested H-code is a valid total-return index must be verified from returned indexCode/name and official index methodology.",
-    "The 1994-2025 SAFE workbook does not include 2026; 2026 must be appended from ChinaMoney official historical query or another separately labeled source.",
+    "The 1994-2025 SAFE workbook does not include 2026; append only the 2026 official ChinaMoney series and audit its consistency with the SAFE history.",
     "Index identity now requires returned indexCode, asset name, and an explicit total-return label; publication-date backfills are counted separately and do not fail coverage by themselves.",
     "SAFE workbook frequency is inferred from actual parsed dates and remains subject to manual structure review; it is not assumed daily.",
-    "CFETS ChinaMoney daily central-parity export is acquired in yearly chunks; raw XLSX and SHA256 are retained, and normalized daily data require subsequent date/gap/value QA."
+    "ChinaMoney 2026 daily central-parity records are requested through the public JSON history API; raw responses and SHA256 are retained for reproducibility."
   ]
 }
