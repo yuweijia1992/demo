@@ -2,19 +2,43 @@
   "generated_on": "2026-12-09",
   "sources": {
     "chinabond_cba00201_composite_wealth": {
-      "status": "MISSING"
+      "status": "AVAILABLE_NEEDS_IDENTITY_REVIEW",
+      "rows": 300,
+      "first_month": "2002-01",
+      "last_month": "2026-12",
+      "sha256": "a7cae76c6e3b709d0d4a3ca7547c890ca5eccc9f7f22a2c71edf44c2ab05654c",
+      "file": "chinabond_cba00201_wealth_month_end.csv"
     },
     "chinabond_treasury_7_10y_wealth_candidate": {
-      "status": "MISSING_OR_UNVERIFIED"
+      "status": "AVAILABLE_CANDIDATE_ONLY",
+      "rows": 240,
+      "first_month": "2007-01",
+      "last_month": "2026-12",
+      "sha256": "f9994aaa6f2032fa5b38f8f677fe8ef3213a2f16b71069c6dfad245d97a92a86"
     },
     "worldbank_gold_monthly": {
-      "status": "MISSING"
+      "status": "AVAILABLE_PROXY",
+      "rows": 251,
+      "first_month": "2006-01",
+      "last_month": "2026-11",
+      "source_file": "worldbank_gold_monthly_usd_per_troy_oz.csv",
+      "source_sha256": "b59b906d98d78fa9d06a00da84990ff0a72af83574b15209d4435524606ca560",
+      "fx_file": "usd_cny_month_end.csv",
+      "method": "Monthly average USD/troy ounce multiplied by monthly SAFE USD/CNY mid-point and divided by 31.1034768."
     },
     "sge_au9999_daily": {
-      "status": "MISSING"
+      "status": "AVAILABLE_LOCAL_OFFICIAL_OVERLAP",
+      "rows": 121,
+      "first_month": "2016-12",
+      "last_month": "2026-12"
     },
     "boc_demand_deposit_cash": {
-      "status": "MISSING"
+      "status": "AVAILABLE_POSTED_RATE_PROXY",
+      "rows": 368,
+      "first_month": "1996-05",
+      "last_month": "2026-12",
+      "source_file": "boc_demand_deposit_cash_index_daily.csv",
+      "sha256": "8d2778b78a7eab73bb98c1db706bfa0689f9d66301342dc4dd0ac515b4295166"
     },
     "nbs_cpi_monthly": {
       "status": "MISSING"
@@ -23,9 +47,6 @@
   "portfolio": {
     "status": "BLOCKED_MISSING_INPUTS",
     "missing": [
-      "cba00201",
-      "gold_worldbank",
-      "cash_boc",
       "cpi_nbs"
     ],
     "required_inputs": {
@@ -37,5 +58,12 @@
       "cpi_nbs": "data/research/dividend-low-vol/monthly/nbs_cpi_monthly_level.csv"
     }
   },
-  "limitations": []
+  "limitations": [],
+  "gold_overlap": {
+    "months": 120,
+    "first_month": "2016-12",
+    "last_month": "2026-11",
+    "monthly_return_correlation": 0.7374988783777051,
+    "note": "World Bank monthly average and SGE domestic month-end price have different pricing/market conventions; used as cross-check, not spliced into one seamless series."
+  }
 }

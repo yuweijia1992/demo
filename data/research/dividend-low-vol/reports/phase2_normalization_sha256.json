@@ -3,9 +3,94 @@
   "algorithm": "SHA-256",
   "files": [
     {
+      "path": "data/research/dividend-low-vol/raw/boc_demand_deposit_cash_index_daily.csv",
+      "bytes": 402517,
+      "sha256": "8d2778b78a7eab73bb98c1db706bfa0689f9d66301342dc4dd0ac515b4295166"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/boc_demand_deposit_rate_steps.csv",
+      "bytes": 7167,
+      "sha256": "366742b53ed2c107f073e2ba0177575ee65c951c90d5cef26683a109fd50eb7c"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/chinabond_cba00201_composite_wealth.csv",
+      "bytes": 168354,
+      "sha256": "a7cae76c6e3b709d0d4a3ca7547c890ca5eccc9f7f22a2c71edf44c2ab05654c"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/chinabond_cba00201_composite_wealth_source_response.json",
+      "bytes": 155254,
+      "sha256": "f6d47ec91cb984b44f38d7af07787a1573b0ad9ad7e706f73ec81db377c57c03"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/chinabond_treasury_7_10y_wealth_candidate.csv",
+      "bytes": 134098,
+      "sha256": "f9994aaa6f2032fa5b38f8f677fe8ef3213a2f16b71069c6dfad245d97a92a86"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/chinabond_treasury_7_10y_wealth_candidate_source_response.json",
+      "bytes": 123613,
+      "sha256": "8810ec925163791ea2ea3f3a686cf9545b46ad378d3fcff7140e07ab56b14d9d"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/nbs_cpi_monthly_mom_2006_current.csv",
+      "bytes": 40,
+      "sha256": "7237291df3e9db9ec1dfdc7d82586aca3f42ae531e0ea3fe35661bb2d588c74a"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/sge_au9999_daily.csv",
+      "bytes": 135932,
+      "sha256": "759e35587c60c353a47742daac94c3dfe4815c982562f9132ea528d85c85351b"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/sge_au9999_source_response.json",
+      "bytes": 99027,
+      "sha256": "94eafe31a5a9aec6caec62a4b037419d10364c5fcd4a5ffe3eeb1ca91422a1b5"
+    },
+    {
+      "path": "data/research/dividend-low-vol/raw/worldbank_gold_monthly_usd_per_troy_oz.csv",
+      "bytes": 20148,
+      "sha256": "b59b906d98d78fa9d06a00da84990ff0a72af83574b15209d4435524606ca560"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/boc_demand_deposit_cash_month_end.csv",
+      "bytes": 8454,
+      "sha256": "88a3a072a7ad7401471630e6936648e5dd6c8d477c1969db45572b1d0cdbf3d1"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/chinabond_cba00201_wealth_month_end.csv",
+      "bytes": 5095,
+      "sha256": "d7c9e28d0e87a4dbdd128c3d3a065b68b99f6d083aa811a7fb12de22cdaa23b9"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/chinabond_treasury_7_10y_wealth_candidate_month_end.csv",
+      "bytes": 4068,
+      "sha256": "e8b151656352c02976b1b302f2cdec17178c5754e5e5a4a62c7b11752b2dbb3b"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/sge_au9999_month_end.csv",
+      "bytes": 1815,
+      "sha256": "4030c005f1dafca86d33505319c9b76cc155ac8d5616b2d09f52eb83a61f1751"
+    },
+    {
+      "path": "data/research/dividend-low-vol/monthly/worldbank_gold_cny_per_gram_monthly_proxy.csv",
+      "bytes": 6677,
+      "sha256": "52282e2dea2f731e5aa63e3447f13a5d61cb86c75dc1eb39e19789d8293693d0"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/phase2_multi_asset_acquisition.json",
+      "bytes": 112622,
+      "sha256": "0e5234e04dd3f97344e7616870343e81eacae42ee111e37ac6cdaec710a1f6fc"
+    },
+    {
+      "path": "data/research/dividend-low-vol/reports/phase2_multi_asset_sha256.json",
+      "bytes": 10957,
+      "sha256": "a0e0b0264d9ba867026c2cec9a7720eb1f9412ed2da43c6693b35b21edc063a8"
+    },
+    {
       "path": "data/research/dividend-low-vol/reports/phase2_normalization_and_portfolio_qa.json",
-      "bytes": 1285,
-      "sha256": "5bf4b33e51f833391c9c6e0b9e3e1a08ade69d35dcf17e95a12904f524a1f872"
+      "bytes": 2743,
+      "sha256": "9d2411838f37d8c625f1b58d7c97f3c4a36d64043572bc61c97b45aff43aa5ef"
     }
   ]
 }
