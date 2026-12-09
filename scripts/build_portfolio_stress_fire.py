@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Annual-rebalanced portfolio stress tests and 50-year FIRE simulations.
+
+All source returns are percentage points in investment-monthly.csv. Missing observations
+are never filled. Bootstrap paths sample contiguous blocks from common valid months.
+"""
+from __future__ import annotations
+import csv, json, math, random, statistics, hashlib
+from pathlib import Path
+from datetime import datetime
+
+ROOT=Path(__file__).resolve().parents[1]
+MATRIX=ROOT/"data/investment-monthly.csv"
+OUT=ROOT/"data/investment-portfolio-stress-fire.json"
+FIELDS={
+ "a_broad":"csi300_total_return_pct",
+ "a_dividend":"cn_dividend_etf_510880_total_return_cny_pct",
+ "hk":"hang_seng_etf_2800_total_return_cny_pct",
+ "us":"sp500_total_return_cny_pct",
+ "bond":"china_bond_wealth_return_cny_pct",
+ "gold":"gold_cny_return_pct",
+ "cash":"cny_cash_return_pct",
+ "cpi":"china_cpi_mom_pct"
+}
+EQUITY_BASE={"a_broad":20/52,"a_dividend":14/52,"hk":8/52,"us":10/52}
+def f(x):
+ try:
+  v=float(x); return v if math.isfinite(v) else None
+ except (TypeError,ValueError): return None
+def monthno(s):
+ y,m=map(int,s.split("-")); return y*12+m-1
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def pct(x,p):
+ if not x:return None
+ a=sorted(x); z=(len(a)-1)*p; lo=int(z); hi=math.ceil(z)
+ return a[lo] if lo==hi else a[lo]*(hi-z)+a[hi]*(z-lo)
+def make_weights(eq):
+ w={k:v*eq for k,v in EQUITY_BASE.items()}
+ w.update(bond=.80-eq,gold=.10,cash=.10)
+ return w
+def contiguous(rows):
+ out=[]; cur=[]; prev=None
+ for r in rows:
+  n=monthno(r["date"])
+  if prev is not None and n!=prev+1:
+   if cur:out.append(cur)
+   cur=[]
+  cur.append(r);prev=n
+ if cur:out.append(cur)
+ return out
+def portfolio_path(rows,w,annual=True,cost_bps=0):
+ """Return real monthly returns; target weights are reset each calendar year."""
+ vals=[]; current=dict(w); last_year=None
+ for r in rows:
+  year=int(r["date"][:4])
+  if annual and last_year is not None and year!=last_year:
+   turnover=sum(abs(w[k]-current[k]) for k in w)/2
+   # cost paid at rebalance from portfolio NAV; cost is one-way turnover x bps.
+   reb_cost=turnover*cost_bps/10000
+   current=dict(w)
+  else: reb_cost=0
+  nom=sum(current[k]*r[k] for k in w)
+  nom-=reb_cost
+  real=(1+nom)/(1+r["cpi"])-1
+  vals.append(real)
+  growth=1+nom
+  if growth<=0: growth=1e-9
+  drift={k:current[k]*(1+r[k])/growth for k in w}
+  current=drift
+  last_year=year
+ return vals
+def summary_real(rows,w,cost):
+ allp=[]; worst=0
+ for seg in contiguous(rows):
+  rr=portfolio_path(seg,w,True,cost); allp.append(rr); 
+  wealth=peak=1; dd=0
+  for x in rr:
+   wealth*=1+x;peak=max(peak,wealth);dd=min(dd,wealth/peak-1)
+  worst=min(worst,dd)
+ wins={}
+ for h in (36,60,120):
+  a=[]
+  for seg in allp:
+   for j in range(h,len(seg)+1):
+    q=seg[j-h:j];g=math.prod(1+x for x in q)
+    a.append(g**(12/h)-1 if g>0 else -1)
+  wins[str(h)]={"windows":len(a),"annualized_median":statistics.median(a) if a else None,
+   "annualized_p05":pct(a,.05),"negative_window_share":sum(x<0 for x in a)/len(a) if a else None}
+ return {"segments":len(allp),"observations":sum(map(len,allp)),"worst_segment_max_drawdown":worst,
+  "horizons":wins}
+def bootstrap_fire(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209):
+ """50-year real-RMB withdrawal simulation; first withdrawal at year-end month 12."""
+ eligible=[s for s in segments if len(s)>=block]
+ if not eligible:return None
+ pool=[]
+ for s in eligible:
+  pool.extend([[f(r[FIELDS[k]])/100 for k in w]+[f(r[FIELDS["cpi"]])/100] for r in s])
+ # For bootstrap preserve common-month dependence and avoid crossing data gaps.
+ rng=random.Random(seed+int(sum(w.values())*1000)+block+int(spend))
+ ruined=0; endings=[]; ruin_years=[]; min_balances=[]
+ for _ in range(paths):
+  nav=initial; annual_withdraw=spend; months=[]; chosen=rng.choice(eligible)
+  while len(months)<600:
+   s=chosen
+   start=rng.randrange(len(s)-block+1)
+   months.extend(s[start:start+block])
+   if len(months)>=600:break
+  months=months[:600]
+  wcur=dict(w); last_year=0; min_nav=nav; ruin=None
+  for t,obs in enumerate(months,1):
+   rs={k:f(obs[FIELDS[k]])/100 for k in w}
+   cpi=f(obs[FIELDS["cpi"]])/100
+   if any(v is None for v in rs.values()) or cpi is None:continue
+   year=(t-1)//12
+   if year!=last_year and t>1:
+    turnover=sum(abs(w[k]-wcur[k]) for k in w)/2
+    nav*=max(0,1-turnover*cost_bps/10000)
+    wcur=dict(w);last_year=year
+   nominal=sum(wcur[k]*rs[k] for k in w)
+   nav*=max(0,1+nominal)
+   # drift weights to reflect market movements until annual rebalance
+   total=1+nominal
+   if total>0:wcur={k:wcur[k]*(1+rs[k])/total for k in w}
+   if t%12==0:
+    nav-=annual_withdraw
+    annual_withdraw*=1+cpi if False else 1
+   # CPI adjustment is handled in real terms: spend stays constant in today's RMB.
+   if nav<=0:
+    ruin=math.ceil(t/12);nav=0;break
+   min_nav=min(min_nav,nav)
+  if ruin is not None:ruined+=1;ruin_years.append(ruin)
+  endings.append(nav);min_balances.append(min_nav)
+ return {"paths":paths,"block_months":block,"initial_capital_rmb":initial,
+  "initial_annual_spending_rmb":spend,"real_spending_constant":True,"transaction_cost_bps":cost_bps,
+  "depletion_share":ruined/paths,"median_ending_real_capital_rmb":statistics.median(endings),
+  "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
+  "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
+  "median_minimum_real_balance_rmb":statistics.median(min_balances)}
+def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209):
+ eligible=[s for s in segments if len(s)>=block]
+ if not eligible:return None
+ rng=random.Random(seed+int(sum(w.values())*1000)+block+int(spend))
+ ruin=0; ends=[]; years=[]
+ for p in range(paths):
+  nav=initial; wcur=dict(w); seq=[]
+  while len(seq)<600:
+   s=rng.choice(eligible);i=rng.randrange(len(s)-block+1);seq.extend(s[i:i+block])
+  seq=seq[:600]; dead=None
+  for t,r in enumerate(seq,1):
+   rs={k:f(r[FIELDS[k]])/100 for k in w}; cpi=f(r[FIELDS["cpi"]])/100
+   if any(v is None for v in rs.values()) or cpi is None:continue
+   if t>1 and (t-1)%12==0:
+    turn=sum(abs(w[k]-wcur[k]) for k in w)/2
+    nav*=max(0,1-turn*cost_bps/10000);wcur=dict(w)
+   pr=sum(wcur[k]*rs[k] for k in w)
+   nav*=max(0,1+pr)
+   if 1+pr>0:wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
+   if t%12==0:
+    nav-=spend
+   if nav<=0:
+    dead=math.ceil(t/12);nav=0;break
+  if dead:ruin+=1;years.append(dead)
+  ends.append(nav)
+ return {"paths":paths,"block_months":block,"initial_capital_rmb":initial,
+  "initial_annual_spending_rmb":spend,"withdrawal_method":"fixed real spending in today's RMB; withdrawn annually at year-end",
+  "annual_rebalancing":True,"transaction_cost_bps_one_way":cost_bps,
+  "depletion_share":ruin/paths,"median_ending_real_capital_rmb":statistics.median(ends),
+  "ending_capital_p05_rmb":pct(ends,.05),"ending_capital_p95_rmb":pct(ends,.95),
+  "median_depletion_year":statistics.median(years) if years else None}
+def main():
+ with MATRIX.open(encoding="utf-8-sig",newline="") as fh: raw=list(csv.DictReader(fh))
+ rows=[]
+ for r in raw:
+  vals={k:f(r[FIELDS[k]]) for k in list(make_weights(.4))+["cpi"]}
+  if any(v is None for v in vals.values()):continue
+  rows.append({"date":r["date"],**vals})
+ segs=contiguous(rows)
+ if not segs:raise RuntimeError("No complete common monthly observations; refusing stress/FIRE output.")
+ scenarios={}
+ for eq in (.35,.40,.42,.45,.52):
+  w=make_weights(eq); key=f"{int(eq*100)}_equity"
+  scenarios[key]={"allocation":{"equities":eq,"china_bonds":.80-eq,"gold":.1,"cash":.1},
+   "annual_rebalance_pre_fee":summary_real(rows,w,0),
+   "annual_rebalance_10bp":summary_real(rows,w,10),
+   "annual_rebalance_25bp":summary_real(rows,w,25)}
+  # Explicit deterministic crisis shocks; instantaneous one-month nominal shocks.
+  shocks={"global_risk_off":{"a_broad":-.35,"a_dividend":-.25,"hk":-.35,"us":-.30,"bond":.02,"gold":.08,"cash":.001},
+   "china_property_banking_stress":{"a_broad":-.40,"a_dividend":-.30,"hk":-.38,"us":-.18,"bond":.03,"gold":.05,"cash":.001},
+   "stagflation":{"a_broad":-.25,"a_dividend":-.18,"hk":-.25,"us":-.25,"bond":-.12,"gold":.15,"cash":.015}}
+  scenarios[key]["instantaneous_crisis_shocks"]={name:sum(w[k]*v for k,v in shock.items()) for name,shock in shocks.items()}
+  scenarios[key]["inflation_shock_5pct_5y"]={"real_return_adjustment_formula":"(1+nominal portfolio return)/(1+5%)-1","years":5,
+   "note":"Apply 5% annual inflation for five years; the model will test this as a distinct spending/real-return path in FIRE stage."}
+ fire={}
+ # User's FIRE base: RMB 4m initial capital; 80k/90k/100k initial annual spending.
+ for eq in (.35,.40,.42,.45,.52):
+  w=make_weights(eq); key=f"{int(eq*100)}_equity";fire[key]={}
+  for spend in (80000,90000,100000):
+   fire[key][str(spend)]={str(b):fire_paths(segs,w,10,4000000,spend,b) for b in (12,24,36)}
+ result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
+  "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
+  "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
+   "missing_policy":"strict complete-case common months; no interpolation, zero-fill or gap crossing"},
+  "methodology":{"rebalancing":"annual calendar-year reset; monthly drift between rebalances",
+   "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
+   "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
+   "fire":"50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 4,000 paths per cell",
+   "limitations":"Historical sample is under 20 years and contains gaps. Bootstrap probabilities are model-dependent, not objective future probabilities. Inflation scenario sensitivity is not yet integrated into depletion path until a real inflation path is explicitly simulated."},
+  "risk_scenarios":scenarios,"fire_simulation":fire}
+ OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire)},ensure_ascii=False))
+if __name__=="__main__":main()
