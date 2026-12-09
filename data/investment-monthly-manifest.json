@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-09T06:12:54Z",
+  "generated_at": "2026-12-09T06:19:07Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -219,6 +219,18 @@
       "field": "hkd_per_usd",
       "count": 251,
       "start": "2006-01",
+      "end": "2026-11"
+    },
+    {
+      "field": "cn_dividend_etf_510880_adj_total_return_index_cny",
+      "count": 227,
+      "start": "2008-01",
+      "end": "2026-11"
+    },
+    {
+      "field": "cn_dividend_etf_510880_total_return_cny_pct",
+      "count": 226,
+      "start": "2008-02",
       "end": "2026-11"
     },
     {
@@ -873,6 +885,50 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_cpi_oecd_index_2015_100"
+      ],
+      "name": "China monthly CPI (OECD via FRED)",
+      "source": "OECD Main Economic Indicators via FRED",
+      "url": "https://fred.stlouisfed.org/series/CHNCPIALLMINMEI",
+      "data_url": "https://fred.stlouisfed.org/data/CHNCPIALLMINMEI",
+      "method": "Monthly not-seasonally-adjusted CPI index, 2015=100; used through the latest published observation and cross-checked against UN MBS.",
+      "caveat": "OECD source series currently ends 2025-04; the later extension is sourced separately from UN MBS and is scaled only after overlap QA."
+    },
+    {
+      "series": [
+        "china_cpi_un_mbs_index_raw"
+      ],
+      "name": "China monthly all-items CPI index",
+      "source": "UN Statistics Division Monthly Bulletin of Statistics",
+      "url": "https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026",
+      "data_url": "https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx",
+      "method": "MBS web service series 5001, country M49 156; monthly observations; used only after scale validation against OECD/FRED overlap.",
+      "caveat": "UN MBS compiles official national-source statistics and notes revisions/breaks; raw XML and SHA256 are preserved under data/index-pit/cn."
+    },
+    {
+      "series": [
+        "cn_dividend_etf_510880_adj_total_return_index_cny",
+        "cn_dividend_etf_510880_total_return_cny_pct"
+      ],
+      "name": "上证红利ETF 510880",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/510880.SS/history/",
+      "method": "月末auto-adjusted close构造含分红再投资ETF回报",
+      "caveat": "可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -974,6 +1030,16 @@
     "hkd_per_usd": {
       "count": 251,
       "start": "2006-01",
+      "end": "2026-11"
+    },
+    "cn_dividend_etf_510880_adj_total_return_index_cny": {
+      "count": 227,
+      "start": "2008-01",
+      "end": "2026-11"
+    },
+    "cn_dividend_etf_510880_total_return_cny_pct": {
+      "count": 226,
+      "start": "2008-02",
       "end": "2026-11"
     },
     "china_bond_wealth_index_cny": {
@@ -1283,7 +1349,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "DGS10": {
           "months": 253,
@@ -1291,7 +1357,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "DFII10": {
           "months": 253,
@@ -1299,7 +1365,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "DTWEXBGS": {
           "months": 252,
@@ -1307,7 +1373,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "VIXCLS": {
           "months": 253,
@@ -1315,7 +1381,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "CPIAUCSL": {
           "months": 250,
@@ -1323,7 +1389,7 @@
           "end": "2026-10",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "FEDFUNDS": {
           "months": 252,
@@ -1331,7 +1397,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "DCOILBRENTEU": {
           "months": 253,
@@ -1339,7 +1405,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         },
         "CHNCPIALLMINMEI": {
           "months": 233,
@@ -1347,11 +1413,11 @@
           "end": "2025-04",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte"
         }
       },
       "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-09",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 12: invalid start byte",
       "successful_series": 9,
       "expected_series": 9
     },
@@ -1362,7 +1428,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-09",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "2f64289735d45f2afc42feae006c3566fbe619bb65460070d5554f4aee34eda0",
+      "raw_response_sha256": "41d505dd24b9ce50b62ddfa739f9fdbf260afeac15c68e17507d20aad34aefd0",
       "sample_fields": [
         "countrycode",
         "d1",
@@ -1387,6 +1453,13 @@
       "coverage_start": "2008-01",
       "coverage_end": "2026-12",
       "source": "Yahoo Finance adjusted close; Tracker Fund of Hong Kong; HKD total-return ETF proxy, not official Hang Seng TRI"
+    },
+    "yahoo_510880_cn_dividend_etf_proxy": {
+      "ticker": "510880.SS",
+      "months": 228,
+      "coverage_start": "2008-01",
+      "coverage_end": "2026-12",
+      "source": "Yahoo Finance adjusted close; SSE Dividend ETF 510880; CNY ETF proxy, not official dividend index TRI"
     },
     "yahoo_etf_total_returns": {
       "ticker_months": {
