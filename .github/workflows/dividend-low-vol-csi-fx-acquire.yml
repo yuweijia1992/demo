@@ -22,6 +22,8 @@ jobs:
         run: pip install pandas openpyxl
       - name: Acquire official CSI index candidates and SAFE FX workbook
         run: python scripts/dividend_low_vol/acquire_csi_fx.py
+      - name: Audit daily records and generate month-end RMB panels
+        run: python scripts/dividend_low_vol/normalize_monthly.py
       - name: Commit source files and diagnostics
         run: |
           git config user.name github-actions[bot]
