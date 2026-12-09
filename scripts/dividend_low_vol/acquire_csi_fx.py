@@ -37,6 +37,11 @@ def get_bytes(url, headers=None, timeout=60):
     with urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
+def post_bytes(url, headers=None, timeout=60):
+    req = Request(url, data=b"", headers=headers or {"User-Agent": UA}, method="POST")
+    with urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -245,8 +250,9 @@ try:
         query = urlencode({"startDate": chunk_start, "endDate": chunk_end, "currency": "USD/CNY"})
         fx_url = CFETS_URL + "?" + query
         try:
-            data = get_bytes(fx_url, {
+            data = post_bytes(fx_url, {
                 "User-Agent": UA,
+                "Content-Type": "application/x-www-form-urlencoded",
                 "Referer": "https://www.chinamoney.com.cn/chinese/bkccpr/",
                 "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/octet-stream,*/*",
                 "Origin": "https://www.chinamoney.com.cn",
