@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install workbook parser
-        run: pip install pandas openpyxl
+        run: pip install pandas openpyxl lxml
       - name: Acquire official CSI index candidates and SAFE FX workbook
         run: python scripts/dividend_low_vol/acquire_csi_fx.py
       - name: Audit daily records and generate month-end RMB panels
