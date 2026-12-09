@@ -34,14 +34,18 @@ def sha(p):
         for b in iter(lambda:f.read(1<<20),b""): h.update(b)
     return h.hexdigest()
 
-def read_level(path, col="level", date_col="date"):
+def read_level(path, col="level", date_col=None):
     df=pd.read_csv(path)
-    df[date_col]=pd.to_datetime(df[date_col],errors="coerce")
+    if date_col is None:
+        date_col="month" if "month" in df.columns else "date"
+    if date_col=="month":
+        df["month"]=df["month"].astype(str).str[:7]
+    else:
+        df["date"]=pd.to_datetime(df["date"],errors="coerce")
+        df["month"]=df["date"].dt.to_period("M").astype(str)
     df[col]=pd.to_numeric(df[col],errors="coerce")
-    df=df.dropna(subset=[date_col,col]).sort_values(date_col)
-    df=df.drop_duplicates(date_col,keep="last")
-    df["month"]=df[date_col].dt.to_period("M").astype(str)
-    df=df.groupby("month",as_index=False).tail(1).sort_values("month")
+    df=df.dropna(subset=["month",col]).sort_values("month")
+    df=df.drop_duplicates("month",keep="last")
     return df[["month",col]].reset_index(drop=True)
 
 def monthly_from_daily(path,col,name):
