@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
-import csv, hashlib, json, re, sys, statistics
+import csv, hashlib, json, re, sys, statistics, io
 
 import pandas as pd
 
@@ -228,16 +228,100 @@ try:
 except Exception as e:
     fx_audit.update({"status": "DOWNLOAD_OR_PARSE_ERROR", "error": repr(e)})
 
+# CFETS / ChinaMoney official daily USD/CNY central-parity history.
+# The SAFE archive is retained as an independent historical cross-check. This
+# one-year Excel export is the primary daily source for 2006-01-04 through today.
+CFETS_URL = "https://www.chinamoney.com.cn/dqs/rest/cm-u-bk-ccpr/CcprHisExcelNew"
+cfets_audit = {"publisher": "中国外汇交易中心（中国货币网）",
+               "source_url": CFETS_URL, "frequency_expected": "daily_business_day"}
+try:
+    fx_rows = []
+    fx_raw_files = []
+    fx_errors = []
+    this_year = datetime.now().year
+    for year in range(2006, this_year + 1):
+        chunk_start = "2006-01-04" if year == 2006 else f"{year}-01-01"
+        chunk_end = datetime.now().strftime("%Y-%m-%d") if year == this_year else f"{year}-12-31"
+        query = urlencode({"startDate": chunk_start, "endDate": chunk_end, "currency": "USD/CNY"})
+        fx_url = CFETS_URL + "?" + query
+        try:
+            data = get_bytes(fx_url, {
+                "User-Agent": UA,
+                "Referer": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+                "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/octet-stream,*/*",
+                "Origin": "https://www.chinamoney.com.cn",
+            })
+            raw_name = f"chinamoney_usdcny_{year}.xlsx"
+            raw_path = RAW / raw_name
+            raw_path.write_bytes(data)
+            fx_raw_files.append({"year": year, "file": raw_name, "bytes": len(data), "sha256": sha(data), "url": fx_url})
+            excel = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None)
+            for sheet_name, df in excel.items():
+                # Save a compact structural preview for every year/chunk.
+                if year == 2006:
+                    diagnostics_path = REPORTS / "chinamoney_fx_workbook_structure.json"
+                    prior_diag = {}
+                    if diagnostics_path.exists():
+                        try: prior_diag = json.loads(diagnostics_path.read_text(encoding="utf-8"))
+                        except Exception: prior_diag = {}
+                    prior_diag[str(year) + "_" + sheet_name] = {
+                        "shape": list(df.shape),
+                        "preview": df.head(12).fillna("").astype(str).values.tolist()
+                    }
+                    diagnostics_path.write_text(json.dumps(prior_diag, ensure_ascii=False, indent=2), encoding="utf-8")
+                for hr in range(min(25, len(df))):
+                    headers = [str(x).strip() for x in df.iloc[hr].tolist()]
+                    prior = [str(x).strip() for x in df.iloc[hr-1].tolist()] if hr > 0 else [""] * len(headers)
+                    combined = [(prior[i] + " " + headers[i]).strip().lower() for i in range(len(headers))]
+                    dcol = next((i for i, h in enumerate(combined) if any(t in h for t in ["日期", "date", "时间"])), None)
+                    ucol = next((i for i, h in enumerate(combined) if "usd/cny" in h or "美元" in h), None)
+                    if dcol is None or ucol is None or dcol == ucol:
+                        continue
+                    for _, row in df.iloc[hr+1:].iterrows():
+                        dt = pd.to_datetime(row.iloc[dcol], errors="coerce")
+                        val = pd.to_numeric(row.iloc[ucol], errors="coerce")
+                        if pd.notna(dt) and pd.notna(val) and float(val) > 0:
+                            raw_value = float(val)
+                            normalized = raw_value / 100.0 if raw_value > 20 else raw_value
+                            fx_rows.append((dt.date().isoformat(), normalized))
+                    break
+        except Exception as exc:
+            fx_errors.append({"year": year, "url": fx_url, "error": repr(exc)})
+    raw_n = len(fx_rows)
+    dedup = sorted({d: v for d, v in fx_rows}.items())
+    dup_n = raw_n - len(dedup)
+    if dedup:
+        out = RAW / "usd_cny_midpoint_cfets_2006_2026.csv"
+        with out.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f); w.writerow(["date", "usd_cny"]); w.writerows((d, f"{v:.6f}") for d, v in dedup)
+        day_gaps = [(pd.Timestamp(dedup[i][0]) - pd.Timestamp(dedup[i-1][0])).days for i in range(1, len(dedup))]
+        cfets_audit.update({
+            "status": "ACQUIRED_NEEDS_QA" if not fx_errors else "PARTIAL_ACQUISITION_NEEDS_QA",
+            "rows_raw": raw_n, "rows_after_dedup": len(dedup), "duplicate_dates_found": dup_n,
+            "first_date": dedup[0][0], "last_date": dedup[-1][0],
+            "max_calendar_day_gap": max(day_gaps) if day_gaps else 0,
+            "observed_median_calendar_gap": statistics.median(day_gaps) if day_gaps else None,
+            "normalized_file": out.name, "raw_chunk_files": fx_raw_files,
+            "chunk_errors": fx_errors,
+            "coverage_complete_for_target": dedup[0][0] <= "2006-01-04" and dedup[-1][0] >= datetime.now().strftime("%Y-%m-%d") and not fx_errors
+        })
+    else:
+        cfets_audit.update({"status": "NO_PARSEABLE_ROWS", "raw_chunk_files": fx_raw_files, "chunk_errors": fx_errors})
+except Exception as exc:
+    cfets_audit.update({"status": "ERROR", "error": repr(exc)})
+
 report = {
     "run_at_utc": datetime.now().astimezone().isoformat(),
     "start_date_requested": START, "end_date_requested": END,
     "index_source": CS_URL, "indexes": index_audit,
     "fx": fx_audit,
+    "cfets_usd_cny": cfets_audit,
     "limitations": [
         "CSIndex index-perf endpoint is an official publisher endpoint but its public interface documentation describes OHLC/index close fields; whether a requested H-code is a valid total-return index must be verified from returned indexCode/name and official index methodology.",
         "The 1994-2025 SAFE workbook does not include 2026; 2026 must be appended from ChinaMoney official historical query or another separately labeled source.",
         "Index identity now requires returned indexCode, asset name, and an explicit total-return label; publication-date backfills are counted separately and do not fail coverage by themselves.",
-        "SAFE workbook frequency is inferred from actual parsed dates and remains subject to manual structure review; it is not assumed daily."
+        "SAFE workbook frequency is inferred from actual parsed dates and remains subject to manual structure review; it is not assumed daily.",
+        "CFETS ChinaMoney daily central-parity export is acquired in yearly chunks; raw XLSX and SHA256 are retained, and normalized daily data require subsequent date/gap/value QA."
     ]
 }
 (REPORTS / "first_csi_fx_acquisition_diagnostics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
