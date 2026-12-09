@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-09T06:12:14Z",
+  "generated_at": "2026-12-09T06:12:54Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1283,7 +1283,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "DGS10": {
           "months": 253,
@@ -1291,7 +1291,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "DFII10": {
           "months": 253,
@@ -1299,7 +1299,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "DTWEXBGS": {
           "months": 252,
@@ -1307,7 +1307,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "VIXCLS": {
           "months": 253,
@@ -1315,7 +1315,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "CPIAUCSL": {
           "months": 250,
@@ -1323,7 +1323,7 @@
           "end": "2026-10",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "FEDFUNDS": {
           "months": 252,
@@ -1331,7 +1331,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "DCOILBRENTEU": {
           "months": 253,
@@ -1339,7 +1339,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         },
         "CHNCPIALLMINMEI": {
           "months": 233,
@@ -1347,11 +1347,11 @@
           "end": "2025-04",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte"
         }
       },
       "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-09",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x81 in position 10: invalid start byte",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 10: invalid start byte",
       "successful_series": 9,
       "expected_series": 9
     },
@@ -1362,7 +1362,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-09",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "c168a54afc5d334188008f24bba2bb56f8d4e4c97f0e58d2b0ebd8961afdafc2",
+      "raw_response_sha256": "2f64289735d45f2afc42feae006c3566fbe619bb65460070d5554f4aee34eda0",
       "sample_fields": [
         "countrycode",
         "d1",
