@@ -143,7 +143,7 @@ if current_fx_path.exists():
         "first_date":cy.date.min().strftime("%Y-%m-%d") if len(cy) else None,
         "last_date":cy.date.max().strftime("%Y-%m-%d") if len(cy) else None,
         "duplicate_dates":int(cy.date.duplicated().sum()),
-        "weekend_rows":int((cy.date.dt.weekday>=5).sum())
+        "weekend_rows":int((cy.date.dt.day_of_week>=5).sum())
     }
 if fx_parts:
     fx=pd.concat(fx_parts,ignore_index=True).sort_values("date")
@@ -248,13 +248,21 @@ if panel is not None and sp_cny is not None:
                 for k,val in zip(panel["month"],rr):
                     roll.append({"series":c.replace("_base1000",""),"window":label,"month":k,"rolling_return":val})
         pd.DataFrame(summary).to_csv(REPORTS/"five_equity_monthly_proxy_summary.csv",index=False)
-        pd.DataFrame(roll).to_csv(REPORTS/"five_equity_monthly_proxy_rolling_returns.csv",index=False)
+        rolling_df=pd.DataFrame(roll)
+        rolling_df.to_csv(REPORTS/"five_equity_monthly_proxy_rolling_returns.csv",index=False)
+        rolling_valid=rolling_df.dropna(subset=["rolling_return"])
+        rolling_dist=(rolling_valid.groupby(["series","window"])["rolling_return"]
+            .agg(n="count",minimum="min",p10=lambda x:x.quantile(0.10),
+                 median="median",p90=lambda x:x.quantile(0.90),maximum="max",
+                 positive_ratio=lambda x:(x>0).mean()).reset_index())
+        rolling_dist.to_csv(REPORTS/"five_equity_monthly_proxy_rolling_distribution.csv",index=False)
         qa["panel"]={"status":"PASS_FIVE_EQUITY_PROXY_PANEL","rows":int(len(panel)),
                      "first_month":panel.month.iloc[0],"last_month":panel.month.iloc[-1],
                      "assets":asset_cols,"rebased_file":"five_equity_common_monthly_panel_base1000.csv",
                      "returns_file":"five_equity_common_monthly_returns.csv",
                      "summary_file":"five_equity_monthly_proxy_summary.csv",
-                     "rolling_file":"five_equity_monthly_proxy_rolling_returns.csv"}
+                     "rolling_file":"five_equity_monthly_proxy_rolling_returns.csv",
+                     "rolling_distribution_file":"five_equity_monthly_proxy_rolling_distribution.csv"}
     else:
         qa["panel"]={"status":"INSUFFICIENT_COMMON_MONTHS","rows":int(len(panel))}
 else:
@@ -269,6 +277,27 @@ qa["limitations"].extend([
 ])
 out=REPORTS/"daily_and_monthly_qa.json"
 out.write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding="utf-8")
+
+# SHA256 inventory for all raw, normalized monthly and report artifacts.
+hash_inventory=[]
+for folder in [RAW,MONTHLY,REPORTS]:
+    for path in sorted(folder.glob("*")):
+        if not path.is_file() or path.name=="file_sha256_manifest.json":
+            continue
+        hash_inventory.append({
+            "path":str(path.relative_to(ROOT)).replace("\\","/"),
+            "bytes":path.stat().st_size,
+            "sha256":sha(path)
+        })
+hash_manifest={
+    "project":"红利低波ETF 2006—2026历史回测与估值研究",
+    "generated_on":date.today().isoformat(),
+    "algorithm":"SHA-256",
+    "files":hash_inventory
+}
+(REPORTS/"file_sha256_manifest.json").write_text(
+    json.dumps(hash_manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+
 print(json.dumps({
     "index_status":{k:v.get("status") for k,v in qa["indexes"].items()},
     "fx_status":qa["fx"].get("combined_status"),
