@@ -1,0 +1,28 @@
+{
+  "generated_utc": "2026-12-09T08:57:06.180255Z",
+  "assets": {
+    "sp500_total_return": {
+      "code": "SPTR",
+      "currency": "USD",
+      "sha256": "6072829016d71b4baaf48ae74a5a6c5338a659d1d777fe5ceeeefb27703b185f",
+      "bytes": 54670,
+      "metrics_native": {
+        "observations": 1869,
+        "start": "1871-02-01",
+        "end": "2026-10-01",
+        "CAGR": 0.09390804352014315,
+        "annualized_volatility": 0.14001774693075933,
+        "max_drawdown": -0.8175983140560543,
+        "sharpe_rf0_approx": 0.7129390072226255
+      }
+    }
+  },
+  "failures": [
+    "MISSING data/research/dividend-low-vol/raw/csi_dividend.csv",
+    "MISSING data/research/dividend-low-vol/raw/csi_dividend_lowvol.csv",
+    "MISSING data/research/dividend-low-vol/raw/csi_dividend_lowvol100.csv",
+    "MISSING data/research/dividend-low-vol/raw/csi300.csv",
+    "MISSING usd_cny.csv"
+  ],
+  "status": "FAIL"
+}
