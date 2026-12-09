@@ -32,6 +32,7 @@ HEADERS = [
     "usd_cny","usd_cny_change_pct",
     "hang_seng_total_return_index_hkd","hang_seng_total_return_pct","hang_seng_total_return_cny_pct",
     "hang_seng_etf_2800_total_return_index_hkd","hang_seng_etf_2800_total_return_hkd_pct","hang_seng_etf_2800_total_return_cny_pct","hkd_per_usd",
+    "cn_dividend_etf_510880_adj_total_return_index_cny","cn_dividend_etf_510880_total_return_cny_pct",
     "china_bond_wealth_index_cny","china_bond_wealth_return_cny_pct",
     "cny_cash_index_h11025","china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct",
     "us_treasury_7_10y_total_return_index_usd","us_treasury_7_10y_total_return_pct","us_treasury_7_10y_total_return_cny_pct",
@@ -292,6 +293,33 @@ def load_yahoo_511010(rows):
         row["china_treasury_etf_511010_total_return_cny_pct"]=f"{(cur/old-1)*100:.8f}" if cur is not None and old is not None and old>0 else ""
     return {"ticker":"511010.SS","months":len(monthly),"coverage_start":min(monthly),"coverage_end":max(monthly),
             "source":"Yahoo Finance adjusted close; CNY-listed 5-year China government bond ETF; ETF proxy, not ChinaBond wealth index"}
+
+def load_yahoo_510880_dividend_etf(rows):
+    """SSE Dividend ETF 510880.SS adjusted-close total-return proxy, CNY."""
+    period2=int(datetime(TODAY.year,TODAY.month,TODAY.day).timestamp())+86400
+    url=("https://query1.finance.yahoo.com/v8/finance/chart/510880.SS"
+         f"?period1=915148800&period2={period2}&interval=1d&events=div%2Csplits")
+    payload=json.loads(fetch(url,timeout=90))
+    result=(payload.get("chart") or {}).get("result") or []
+    if not result:raise RuntimeError("Yahoo Finance returned no 510880.SS chart data")
+    item=result[0];timestamps=item.get("timestamp") or []
+    adj=((item.get("indicators") or {}).get("adjclose") or [{}])[0].get("adjclose") or []
+    monthly={}
+    for ts,value in zip(timestamps,adj):
+        level=num(value)
+        if level is None or level<=0:continue
+        dt=datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d");month=dt[:7]
+        if month not in monthly or dt>monthly[month][0]:monthly[month]=(dt,level)
+    if not monthly:raise RuntimeError("Yahoo 510880.SS adjusted-close series is empty")
+    for month,row in rows.items():
+        if month in monthly:row["cn_dividend_etf_510880_adj_total_return_index_cny"]=f"{monthly[month][1]:.8f}"
+    for month,row in rows.items():
+        prev=rows.get(prev_month(month),{})
+        cur=num(row.get("cn_dividend_etf_510880_adj_total_return_index_cny"))
+        old=num(prev.get("cn_dividend_etf_510880_adj_total_return_index_cny"))
+        row["cn_dividend_etf_510880_total_return_cny_pct"]=f"{(cur/old-1)*100:.8f}" if cur is not None and old is not None and old>0 else ""
+    return {"ticker":"510880.SS","months":len(monthly),"coverage_start":min(monthly),"coverage_end":max(monthly),
+            "source":"Yahoo Finance adjusted close; SSE Dividend ETF 510880; CNY ETF proxy, not official dividend index TRI"}
 
 def load_hsi_2800_proxy(rows):
     """Tracker Fund of Hong Kong (2800.HK) adjusted-close proxy for HSI dividends reinvested."""
@@ -654,6 +682,8 @@ def build_manifest(rows,source_stats,errors):
         sources.append({"series":["china_bond_wealth_index_cny","china_bond_wealth_return_cny_pct"],"name":"中债-综合财富（总值）指数 CBA00201","source":"中债金融估值中心 / 中国债券信息网","url":"https://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query?locale=zh_CN","data_url":"https://yield.chinabond.com.cn/cbweb-mn/indices/singleIndexQueryResult","method":"官方CFZS_00日度财富指数水平取每月最后交易日；月收益=本月末/上月末-1","caveat":"指数数据再分发和作为业绩基准使用受中债授权条款约束；须核实许可。"});
     if not any("2800.HK" in str(x.get("name","")) for x in sources):
         sources.append({"series":["hang_seng_etf_2800_total_return_index_hkd","hang_seng_etf_2800_total_return_hkd_pct","hang_seng_etf_2800_total_return_cny_pct"],"name":"Tracker Fund of Hong Kong 2800.HK","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/2800.HK/history/","method":"月末adjusted close构造含分红再投资ETF回报，再按HKD/CNY换算","caveat":"可投资ETF代理，不是恒生官方HSIDV总股息累计指数；包含基金费用、跟踪误差及Yahoo数据源风险。"});
+    if not any("510880.SS" in str(x.get("name","")) for x in sources):
+        sources.append({"series":["cn_dividend_etf_510880_adj_total_return_index_cny","cn_dividend_etf_510880_total_return_cny_pct"],"name":"上证红利ETF 510880","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/510880.SS/history/","method":"月末auto-adjusted close构造含分红再投资ETF回报","caveat":"可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"})
     if not any("511010.SS" in str(x.get("name","")) for x in sources):
         sources.append({"series":["china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct"],"name":"国泰上证5年期国债ETF 511010","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/511010.SS/history/","method":"Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month","caveat":"2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"})
     return manifest
@@ -672,6 +702,7 @@ def main():
         ("fred_macro_only",lambda:load_fred(rows)),
         ("china_cpi_un_mbs",lambda:load_un_mbs_cpi(rows)),
         ("yahoo_2800_hk_total_return_proxy",lambda:load_hsi_2800_proxy(rows)),
+        ("yahoo_510880_cn_dividend_etf_proxy",lambda:load_yahoo_510880_dividend_etf(rows)),
         ("yahoo_etf_total_returns",lambda:load_yahoo_etf_monthly_returns(rows)),
         ("shiller_cross_check",lambda:load_shiller_validation(rows))
     ]
