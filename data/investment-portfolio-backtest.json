@@ -1,81 +1,187 @@
 {
-  "generated_at": "2026-12-09T06:19:07Z",
-  "status": "BLOCKED_WEIGHT_CONFIGURATION",
+  "generated_at": "2026-12-09T06:19:52Z",
+  "status": "PASS_PROXY_BASELINE",
   "matrix_file": "data/investment-monthly.csv",
-  "matrix_sha256": "73ed65d136ff66fb4c4769d1435d274701011f0c0d804db661656a40545d8082",
-  "manifest_sha256": "71b12a540a24d7785300fa0082ac48866778cacda2b61de2446a53860e9ec86d",
-  "target_allocation": {
+  "matrix_sha256": "75034ce115101677489ee89a419a76e3a59226038f4fd759019bd17435f92457",
+  "manifest_sha256": "0aee4626820fb136f7877e24c887e0dbed98fa27ad408a80a545c018a7b9fecf",
+  "weights_sum": 1.0,
+  "allocation": {
     "equities": 0.52,
     "bonds": 0.28,
     "gold": 0.1,
-    "cash": 0.1
-  },
-  "draft_leg_weights": {
-    "csi300_total_return_pct": 0.208,
-    "sp500_total_return_cny_pct": 0.208,
-    "efa_developed_markets_etf_total_return_cny_pct": 0.104,
-    "eem_emerging_markets_etf_total_return_cny_pct": 0.104,
-    "china_bond_wealth_return_cny_pct": 0.196,
-    "us_ief_7_10y_etf_total_return_cny_pct": 0.084,
-    "gold_cny_return_pct": 0.1,
-    "cny_cash_return_pct": 0.1
-  },
-  "draft_weight_sum": 1.104,
-  "excess_weight": 0.10400000000000009,
-  "reason": "The internal sleeve weights in the legacy draft sum to 110.4%, not 100%. The 52/28/10/10 asset-class totals are confirmed, but the regional equity and bond sub-weights require a consistent, explicitly approved breakdown. No portfolio returns are calculated.",
-  "data_diagnostics": {
-    "csi300_total_return_pct": {
-      "observations": 248,
-      "start": "2006-01",
-      "end": "2026-08"
+    "cash": 0.1,
+    "equity_regions": {
+      "A_shares": 0.208,
+      "US": 0.208,
+      "other_markets": 0.208
     },
-    "sp500_total_return_cny_pct": {
-      "observations": 247,
-      "start": "2006-01",
-      "end": "2026-07"
+    "other_markets_split": {
+      "EFA": 0.104,
+      "EEM": 0.104
     },
-    "efa_developed_markets_etf_total_return_cny_pct": {
-      "observations": 247,
-      "start": "2006-01",
-      "end": "2026-07"
-    },
-    "eem_emerging_markets_etf_total_return_cny_pct": {
-      "observations": 247,
-      "start": "2006-01",
-      "end": "2026-07"
-    },
-    "china_bond_wealth_return_cny_pct": {
-      "observations": 251,
-      "start": "2006-01",
-      "end": "2026-11"
-    },
-    "us_ief_7_10y_etf_total_return_cny_pct": {
-      "observations": 247,
-      "start": "2006-01",
-      "end": "2026-07"
-    },
-    "gold_cny_return_pct": {
-      "observations": 251,
-      "start": "2006-01",
-      "end": "2026-11"
-    },
-    "cny_cash_return_pct": {
-      "observations": 245,
-      "start": "2006-01",
-      "end": "2026-11"
+    "bond_split": {
+      "ChinaBond_aggregate_wealth": 0.196,
+      "US_IEF_7_10y_proxy": 0.084
     }
   },
+  "legs": [
+    {
+      "field": "csi300_total_return_pct",
+      "name": "A股宽基：沪深300全收益",
+      "weight": 0.2,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "cn_dividend_etf_510880_total_return_cny_pct",
+      "name": "A股红利：上证红利ETF 510880代理",
+      "weight": 0.14,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "hang_seng_etf_2800_total_return_cny_pct",
+      "name": "港股：盈富基金2800.HK代理",
+      "weight": 0.08,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "sp500_total_return_cny_pct",
+      "name": "美股：标普500全收益人民币",
+      "weight": 0.1,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "china_bond_wealth_return_cny_pct",
+      "name": "中国债券：中债综合财富",
+      "weight": 0.28,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "gold_cny_return_pct",
+      "name": "黄金：人民币金价",
+      "weight": 0.1,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    },
+    {
+      "field": "cny_cash_return_pct",
+      "name": "现金：中证货币基金指数",
+      "weight": 0.1,
+      "status": "OBSERVED_IN_PROXY_BASELINE"
+    }
+  ],
   "official_data_portfolio": {
     "status": "BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
     "required_fields": [
       "hang_seng_total_return_cny_pct",
       "us_treasury_7_10y_total_return_cny_pct"
     ],
-    "reason": "Official HSI TRI and official US Treasury 7-10y total-return monthly histories are not available in the audited matrix."
+    "observations": {
+      "hang_seng_total_return_cny_pct": 0,
+      "us_treasury_7_10y_total_return_cny_pct": 0
+    },
+    "reason": "Official HSI TRI and official US Treasury 7-10y total-return monthly histories are unavailable in the current audited matrix. The full official-data portfolio is not calculated; no proxy is relabeled as official."
   },
-  "methodology_guardrails": [
-    "Monthly source returns are expressed in percentage points; convert each leg to decimal exactly once before weighting.",
-    "Never normalize incomplete asset weights to 100% or silently fill missing observations.",
-    "No proxy may be relabeled as an official index."
-  ]
+  "proxy_portfolio": {
+    "status": "PASS",
+    "rebalancing": "Monthly reset to target weights; pre-tax/pre-fee; no transaction costs.",
+    "coverage_start": "2008-02",
+    "coverage_end": "2026-07",
+    "observations": 216,
+    "segments": 2,
+    "full_sample_annualized_real_return": null,
+    "worst_segment_max_drawdown": -0.3335691291141404,
+    "horizons": {
+      "36": {
+        "status": "PASS",
+        "windows": 146,
+        "annualized_return_median": 0.03759442064213325,
+        "annualized_return_p05": -0.03660143657313297,
+        "annualized_return_p95": 0.10661399921643072,
+        "probability_negative": 0.21232876712328766,
+        "max_drawdown_worst_segment": -0.3335691291141404,
+        "block_bootstrap": {
+          "12": {
+            "paths": 3000,
+            "block_months": 12,
+            "eligible_segments": 2,
+            "annualized_p05": -0.05511111516872247,
+            "annualized_median": 0.048373960111988246,
+            "annualized_p95": 0.1405967036880472,
+            "probability_negative": 0.219
+          },
+          "24": {
+            "paths": 3000,
+            "block_months": 24,
+            "eligible_segments": 2,
+            "annualized_p05": -0.04278971492912946,
+            "annualized_median": 0.047070432072829016,
+            "annualized_p95": 0.12973895097758428,
+            "probability_negative": 0.20366666666666666
+          },
+          "36": {
+            "paths": 3000,
+            "block_months": 36,
+            "eligible_segments": 2,
+            "annualized_p05": -0.03696455570463164,
+            "annualized_median": 0.0369131529481459,
+            "annualized_p95": 0.10728500735579294,
+            "probability_negative": 0.20566666666666666
+          }
+        }
+      },
+      "60": {
+        "status": "PASS",
+        "windows": 98,
+        "annualized_return_median": 0.035941018396207114,
+        "annualized_return_p05": -0.010864161240433599,
+        "annualized_return_p95": 0.0649497268772598,
+        "probability_negative": 0.14285714285714285,
+        "max_drawdown_worst_segment": -0.3335691291141404,
+        "block_bootstrap": {
+          "12": {
+            "paths": 3000,
+            "block_months": 12,
+            "eligible_segments": 2,
+            "annualized_p05": -0.04159337931167347,
+            "annualized_median": 0.04797519991760335,
+            "annualized_p95": 0.11822757787682263,
+            "probability_negative": 0.16966666666666666
+          },
+          "24": {
+            "paths": 3000,
+            "block_months": 24,
+            "eligible_segments": 2,
+            "annualized_p05": -0.02916032212198072,
+            "annualized_median": 0.04478079734843765,
+            "annualized_p95": 0.11030894651802806,
+            "probability_negative": 0.14233333333333334
+          },
+          "36": {
+            "paths": 3000,
+            "block_months": 36,
+            "eligible_segments": 2,
+            "annualized_p05": -0.028726475437593532,
+            "annualized_median": 0.037656062692990155,
+            "annualized_p95": 0.08905688043838035,
+            "probability_negative": 0.155
+          }
+        }
+      },
+      "120": {
+        "status": "INSUFFICIENT_SAMPLE",
+        "windows": 0
+      }
+    }
+  },
+  "methodology": [
+    "Equity total 52%: A-share broad 20% (CSI 300 total return), A-share dividend 14% (510880.SS adjusted-close ETF proxy), Hong Kong 8% (2800.HK adjusted-close ETF proxy), and US 10% (S&P 500 total return in CNY).",
+    "Bonds total 28%: ChinaBond Aggregate Wealth total-return series 28%.",
+    "Gold 10%; CNY cash 10%. Target weights reset monthly; no transaction costs, taxes or withholding are deducted.",
+    "Real CNY return=(1+nominal portfolio return)/(1+China CPI MoM)-1.",
+    "Only months with every portfolio leg and CPI observed are retained; no interpolation, forward fill, zero fill or cross-gap windows.",
+    "Historical rolling-window negative share is descriptive, not a forecast probability. Windows overlap.",
+    "Block bootstrap uses 3,000 paths and 12/24/36-month blocks, resampling within one contiguous segment per path.",
+    "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
+  ],
+  "portfolio_monthly_file": "data/investment-portfolio-monthly.csv",
+  "portfolio_monthly_sha256": "df424c72e02e79c8d1469b40ef1f42b3dcb25d4e9c4bfb17eed4f6f628a9fe3b"
 }
