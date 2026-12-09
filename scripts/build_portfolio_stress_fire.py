@@ -136,7 +136,7 @@ def bootstrap_fire(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261
   "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
   "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
   "median_minimum_real_balance_rmb":statistics.median(min_balances)}
-def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209):
+def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209,inflation_floor_annual=None):
  eligible=[s for s in segments if len(s)>=block]
  if not eligible:return None
  rng=random.Random(seed+int(sum(w.values())*1000)+block+int(spend))
@@ -153,7 +153,11 @@ def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209)
     turn=sum(abs(w[k]-wcur[k]) for k in w)/2
     nav*=max(0,1-turn*cost_bps/10000);wcur=dict(w)
    pr=sum(wcur[k]*rs[k] for k in w)
-   nav*=max(0,1+pr)
+   # Convert nominal portfolio return to real return. In the inflation stress,
+   # impose a 5% annual CPI floor for the first 60 months.
+   cpi_used=max(cpi,(1+inflation_floor_annual)**(1/12)-1) if inflation_floor_annual is not None and t<=60 else cpi
+   real_pr=(1+pr)/(1+cpi_used)-1
+   nav*=max(0,1+real_pr)
    if 1+pr>0:wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
    if t%12==0:
     nav-=spend
@@ -163,6 +167,7 @@ def fire_paths(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261209)
   ends.append(nav)
  return {"paths":paths,"block_months":block,"initial_capital_rmb":initial,
   "initial_annual_spending_rmb":spend,"withdrawal_method":"fixed real spending in today's RMB; withdrawn annually at year-end",
+  "inflation_stress_annual_floor":inflation_floor_annual,
   "annual_rebalancing":True,"transaction_cost_bps_one_way":cost_bps,
   "depletion_share":ruin/paths,"median_ending_real_capital_rmb":statistics.median(ends),
   "ending_capital_p05_rmb":pct(ends,.05),"ending_capital_p95_rmb":pct(ends,.95),
@@ -195,7 +200,8 @@ def main():
  for eq in (.35,.40,.42,.45,.52):
   w=make_weights(eq); key=f"{int(eq*100)}_equity";fire[key]={}
   for spend in (80000,90000,100000):
-   fire[key][str(spend)]={str(b):fire_paths(segs,w,10,4000000,spend,b) for b in (12,24,36)}
+   fire[key][str(spend)]={str(b):{"base":fire_paths(segs,w,10,4000000,spend,b),
+    "inflation_5pct_first_5y":fire_paths(segs,w,10,4000000,spend,b,inflation_floor_annual=.05)} for b in (12,24,36)}
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -203,6 +209,7 @@ def main():
   "methodology":{"rebalancing":"annual calendar-year reset; monthly drift between rebalances",
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
+   "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
    "fire":"50 years, 4m RMB initial capital, annual fixed-real withdrawals 80k/90k/100k, annual rebalance, 10bp one-way transaction cost, 12/24/36-month block bootstrap within contiguous sample segments, 4,000 paths per cell",
    "limitations":"Historical sample is under 20 years and contains gaps. Bootstrap probabilities are model-dependent, not objective future probabilities. Inflation scenario sensitivity is not yet integrated into depletion path until a real inflation path is explicitly simulated."},
   "risk_scenarios":scenarios,"fire_simulation":fire}
