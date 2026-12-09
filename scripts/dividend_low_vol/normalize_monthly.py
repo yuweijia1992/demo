@@ -55,7 +55,7 @@ for key,meta in INDEXES.items():
     df=df.dropna(subset=["date","level"]).sort_values("date").reset_index(drop=True)
     dup=int(df["date"].duplicated().sum())
     nonpositive=int((df["level"]<=0).sum())
-    weekends=int((df["date"].dt.weekday>=5).sum())
+    weekends=int((df["date"].dt.day_of_week>=5).sum())
     ret=df["level"].pct_change()
     out20=df.loc[ret.abs()>0.20,["date"]].copy()
     out20["daily_return"]=ret[ret.abs()>0.20].values
@@ -116,7 +116,7 @@ if safe_path.exists():
         "first_date":safe.date.min().strftime("%Y-%m-%d") if len(safe) else None,
         "last_date":safe.date.max().strftime("%Y-%m-%d") if len(safe) else None,
         "duplicate_dates":int(safe.date.duplicated().sum()),
-        "weekend_rows":int((safe.date.dt.weekday>=5).sum())
+        "weekend_rows":int((safe.date.dt.day_of_week>=5).sum())
     }
 year=TODAY.year
 current_fx_path=RAW/f"usd_cny_midpoint_safe_{year}.csv"
@@ -145,7 +145,7 @@ if fx_parts:
     fx=fx.drop_duplicates("date",keep="last").sort_values("date").reset_index(drop=True)
     fx["daily_return"]=fx["usd_cny"].pct_change()
     fx["abs_daily_change_gt_2pct"]=fx["daily_return"].abs()>0.02
-    fxweek=int((fx.date.dt.weekday>=5).sum())
+    fxweek=int((fx.date.dt.day_of_week>=5).sum())
     fx.to_csv(RAW/"usd_cny_midpoint_daily_2006_current.csv",index=False)
     fxm=month_end(fx)
     fxm["month_end_date"]=fxm["date"].dt.strftime("%Y-%m-%d")
@@ -205,7 +205,7 @@ for key,ser in monthly_series.items():
 if panel is not None and sp_cny is not None:
     panel=panel.merge(sp_cny[["month","level_cny_proxy","usd_cny","fx_month_end_date"]],on="month",how="inner")
     panel=panel[panel["month"]<CURRENT_MONTH].sort_values("month").reset_index(drop=True)
-    asset_cols=list(monthly_series.keys())+["level_cny_proxy"]
+    asset_cols=[k+"_level" for k in monthly_series.keys()]+["level_cny_proxy"]
     if len(panel)>1:
         for c in asset_cols:
             panel[c+"_base1000"]=panel[c]/panel[c].iloc[0]*1000.0
