@@ -180,10 +180,15 @@ if missing:
                      "required_inputs":{k:str(v.relative_to(ROOT)) for k,v in mandatory.items()}}
 else:
     series={}
-    series["csi300"]=read_level(mandatory["csi300"],col="csi300_total_return_level").rename(columns={"csi300_total_return_level":"csi300"})
+    series["csi300"]=read_level(mandatory["csi300"],col="level").rename(columns={"level":"csi300"})
     series["sp500_cny_proxy"]=read_level(mandatory["sp500_cny_proxy"],col="level_cny_proxy").rename(columns={"level_cny_proxy":"sp500_cny_proxy"})
-    series["h20269"]=read_level(lowvol_file,col="csi_dividend_lowvol_total_return_level").rename(columns={"csi_dividend_lowvol_total_return_level":"h20269"})
-    series["h20955"]=read_level(lowvol100_file,col="csi_dividend_lowvol100_total_return_level").rename(columns={"csi_dividend_lowvol100_total_return_level":"h20955"})
+    series["h20269"]=read_level(lowvol_file,col="level").rename(columns={"level":"h20269"})
+    series["h20955"]=read_level(lowvol100_file,col="level").rename(columns={"level":"h20955"})
+    h00922_file=MONTHLY/"csi_dividend_total_return_month_end.csv"
+    if h00922_file.exists():
+        series["h00922"]=read_level(h00922_file,col="level").rename(columns={"level":"h00922"})
+    else:
+        series["h00922"]=pd.DataFrame(columns=["month","h00922"])
     series["bond"]=read_level(mandatory["cba00201"],col="bond_composite_wealth")
     series["gold"]=read_level(mandatory["gold_worldbank"],col="gold_cny_per_gram_proxy")
     series["cash"]=read_level(mandatory["cash_boc"],col="boc_demand_deposit_cash_index")
@@ -195,11 +200,11 @@ else:
             v.columns=["month",k]
             series[k]=v
     panel=series["csi300"].copy()
-    for k in ("sp500_cny_proxy","h20269","h20955","bond","gold","cash"):
+    for k in ("sp500_cny_proxy","h20269","h20955","h00922","bond","gold","cash"):
         panel=panel.merge(series[k],on="month",how="inner")
     panel=panel.merge(cpi,on="month",how="inner")
     panel=panel[panel.month<CURRENT_MONTH].sort_values("month").reset_index(drop=True)
-    asset_cols=["csi300","sp500_cny_proxy","h20269","h20955","bond","gold","cash"]
+    asset_cols=["csi300","sp500_cny_proxy","h20269","h20955","h00922","bond","gold","cash"]
     returns=panel[asset_cols].pct_change()
     cpi_ret=panel.cpi_level_2005_12_100.pct_change()
     rets=returns.iloc[1:].copy().reset_index(drop=True)
@@ -222,6 +227,14 @@ else:
             "csi300":rest,"sp500_cny_proxy":rest,"h20269":0.0,"h20955":lowvol_weight,
             "bond":0.28,"gold":0.10,"cash":0.10
         }
+    for dividend_weight in (0.10,0.15,0.20):
+        rest=(0.52-dividend_weight)/2.0
+        scenarios[f"h00922_{int(dividend_weight*100)}pct"]={
+            "csi300":rest,"sp500_cny_proxy":rest,"h20269":0.0,"h20955":0.0,
+            "bond":0.28,"gold":0.10,"cash":0.10
+        }
+        scenarios[f"h00922_{int(dividend_weight*100)}pct"]["h00922"]=dividend_weight
+    asset_cols=["csi300","sp500_cny_proxy","h20269","h20955","h00922","bond","gold","cash"]
 
     def calc_portfolio(monthly_returns, weights, rebalance, cost_bps):
         w=np.array([weights[c] for c in asset_cols],dtype=float)
@@ -265,7 +278,7 @@ else:
                 cagr=float(wealth[-1]**(1/years)-1) if len(pr) and years>0 and wealth[-1]>0 else None
                 vol=float(np.std(pr,ddof=1)*math.sqrt(12)) if len(pr)>1 else None
                 rf=rets["cash"].to_numpy() if "cash" in rets else np.zeros(len(pr))
-                sharpe=float((np.mean(pr-rf)*12)/(vol/math.sqrt(12)) if vol and vol>0 else 0.0)
+                sharpe=float((np.mean(pr-rf)/np.std(pr-rf,ddof=1))*math.sqrt(12) if np.std(pr-rf,ddof=1)>0 else 0.0)
                 real=(1.0+pr)/(1.0+rets.cpi_inflation.to_numpy())-1.0
                 real_wealth=np.cumprod(1.0+real)
                 real_dd=real_wealth/np.maximum.accumulate(real_wealth)-1.0
