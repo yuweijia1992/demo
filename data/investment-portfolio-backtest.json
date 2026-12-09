@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T06:20:22Z",
+  "generated_at": "2026-12-09T06:22:18Z",
   "status": "PASS_PROXY_BASELINE",
   "matrix_file": "data/investment-monthly.csv",
-  "matrix_sha256": "73ed65d136ff66fb4c4769d1435d274701011f0c0d804db661656a40545d8082",
-  "manifest_sha256": "b3b3f5d564a16b41ff8650eda9ef8ff02aba8b198356b8cfe1196254c8c4e320",
+  "matrix_sha256": "077dd38e668cd90141d5d48acbebef2a517954beb0ac39a0964ab2ee50c187d1",
+  "manifest_sha256": "6af0d127cdbbc54dcf5dc76785b061636133873cfa1f7af13ebfa772eed8384c",
   "weights_sum": 1.0,
   "allocation": {
     "equities": 0.52,
@@ -67,14 +67,12 @@
   "official_data_portfolio": {
     "status": "BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
     "required_fields": [
-      "hang_seng_total_return_cny_pct",
-      "us_treasury_7_10y_total_return_cny_pct"
+      "hang_seng_total_return_cny_pct"
     ],
     "observations": {
-      "hang_seng_total_return_cny_pct": 0,
-      "us_treasury_7_10y_total_return_cny_pct": 0
+      "hang_seng_total_return_cny_pct": 0
     },
-    "reason": "Official HSI TRI and official US Treasury 7-10y total-return monthly histories are unavailable in the current audited matrix. The full official-data portfolio is not calculated; no proxy is relabeled as official."
+    "reason": "Official HSI TRI monthly history is unavailable in the current audited matrix. The full official-index equity portfolio is not calculated; 2800.HK remains a separately labeled investable ETF proxy. US Treasury data is not a leg in the confirmed allocation."
   },
   "proxy_portfolio": {
     "status": "PASS",
@@ -84,42 +82,42 @@
     "observations": 216,
     "segments": 2,
     "full_sample_annualized_real_return": null,
-    "worst_segment_max_drawdown": -0.333569122459062,
+    "worst_segment_max_drawdown": -0.3335691226282159,
     "horizons": {
       "36": {
         "status": "PASS",
         "windows": 146,
-        "annualized_return_median": 0.037594424097905255,
-        "annualized_return_p05": -0.03660144253109121,
-        "annualized_return_p95": 0.1066139971036541,
+        "annualized_return_median": 0.03759441136005337,
+        "annualized_return_p05": -0.03660142388009069,
+        "annualized_return_p95": 0.10661399527335669,
         "probability_negative": 0.21232876712328766,
-        "max_drawdown_worst_segment": -0.333569122459062,
+        "max_drawdown_worst_segment": -0.3335691226282159,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.05511111342693708,
-            "annualized_median": 0.048373971096723256,
-            "annualized_p95": 0.14059671004008295,
+            "annualized_p05": -0.055111110470275705,
+            "annualized_median": 0.04837397714131253,
+            "annualized_p95": 0.1405966972068874,
             "probability_negative": 0.219
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.042789720803804096,
-            "annualized_median": 0.04707042847616638,
-            "annualized_p95": 0.12973895632599694,
+            "annualized_p05": -0.042789737248303386,
+            "annualized_median": 0.04707043273535694,
+            "annualized_p95": 0.1297389286323526,
             "probability_negative": 0.20366666666666666
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.03696456650251945,
-            "annualized_median": 0.03691314715629623,
-            "annualized_p95": 0.10728500600760871,
+            "annualized_p05": -0.03696454027235141,
+            "annualized_median": 0.03691313708652855,
+            "annualized_p95": 0.10728500296591204,
             "probability_negative": 0.20566666666666666
           }
         }
@@ -127,37 +125,37 @@
       "60": {
         "status": "PASS",
         "windows": 98,
-        "annualized_return_median": 0.035941018354172516,
-        "annualized_return_p05": -0.010864153190513853,
-        "annualized_return_p95": 0.06494972495605265,
+        "annualized_return_median": 0.03594101875574285,
+        "annualized_return_p05": -0.010864163871050641,
+        "annualized_return_p95": 0.06494972869161342,
         "probability_negative": 0.14285714285714285,
-        "max_drawdown_worst_segment": -0.333569122459062,
+        "max_drawdown_worst_segment": -0.3335691226282159,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.04159339252858214,
-            "annualized_median": 0.047975198255394425,
-            "annualized_p95": 0.1182275720578881,
+            "annualized_p05": -0.0415933777202055,
+            "annualized_median": 0.04797519735789002,
+            "annualized_p95": 0.11822759267129224,
             "probability_negative": 0.16966666666666666
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.02916029457985092,
-            "annualized_median": 0.044780799990723485,
-            "annualized_p95": 0.1103089338992485,
+            "annualized_p05": -0.0291603066822781,
+            "annualized_median": 0.04478079771889909,
+            "annualized_p95": 0.1103089470719282,
             "probability_negative": 0.14233333333333334
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.028726486471277464,
-            "annualized_median": 0.03765606411625533,
-            "annualized_p95": 0.08905687202999495,
+            "annualized_p05": -0.02872648686020476,
+            "annualized_median": 0.03765606307144809,
+            "annualized_p95": 0.08905687185934616,
             "probability_negative": 0.155
           }
         }
@@ -179,5 +177,5 @@
     "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
   ],
   "portfolio_monthly_file": "data/investment-portfolio-monthly.csv",
-  "portfolio_monthly_sha256": "f2c33b47820e9d8340d63e044f5e7988b27eafc585ce0f9ccb91169fd129c649"
+  "portfolio_monthly_sha256": "a44ee530d70d195b643538b547e44392d8d773c115748a30cfbc73a983d3fb92"
 }
