@@ -1,28 +1,117 @@
 {
-  "generated_utc": "2026-12-09T09:16:33.570231Z",
-  "assets": {
-    "sp500_total_return": {
-      "code": "SPTR",
-      "currency": "USD",
-      "sha256": "6072829016d71b4baaf48ae74a5a6c5338a659d1d777fe5ceeeefb27703b185f",
-      "bytes": 54670,
-      "metrics_native": {
-        "observations": 1869,
-        "start": "1871-02-01",
-        "end": "2026-10-01",
-        "CAGR": 0.09390804352014315,
-        "annualized_volatility": 0.14001774693075933,
-        "max_drawdown": -0.8175983140560543,
-        "sharpe_rf0_approx": 0.7129390072226255
-      }
+  "generated_utc": "2026-12-09T09:17:53.216339+00:00",
+  "status": "PASS_WITH_LIMITATIONS",
+  "core_four_CSI_daily_QA": "PASS",
+  "indexes": {
+    "H00922": {
+      "identity_status": "PASS_IDENTITY_AND_STRUCTURE",
+      "daily_status": "PASS",
+      "rows": 5085,
+      "start": "2006-01-04",
+      "end": "2026-12-08",
+      "duplicates": 0,
+      "nonpositive_levels": 0,
+      "weekend_rows": 0,
+      "missing_vs_H00300": 0,
+      "extra_vs_H00300": 0,
+      "outliers_abs_gt_20pct": 0,
+      "max_abs_daily_return": 0.09413381303999324,
+      "sha256": "5f10d5c3bf907b018d9576813a4c4f2f0df532c986ce4769f1ddd39aa338ce90",
+      "bytes": 143029
+    },
+    "H20269": {
+      "identity_status": "PASS_IDENTITY_AND_STRUCTURE",
+      "daily_status": "PASS",
+      "rows": 5085,
+      "start": "2006-01-04",
+      "end": "2026-12-08",
+      "duplicates": 0,
+      "nonpositive_levels": 0,
+      "weekend_rows": 0,
+      "missing_vs_H00300": 0,
+      "extra_vs_H00300": 0,
+      "outliers_abs_gt_20pct": 0,
+      "max_abs_daily_return": 0.09607830059692524,
+      "sha256": "e65d3eeb51f0b2fef1b52950b40c1fdd99c3c8b1cc028ca7fcd45a124b0d27e6",
+      "bytes": 145046
+    },
+    "H20955": {
+      "identity_status": "PASS_IDENTITY_AND_STRUCTURE",
+      "daily_status": "PASS",
+      "rows": 5085,
+      "start": "2006-01-04",
+      "end": "2026-12-08",
+      "duplicates": 0,
+      "nonpositive_levels": 0,
+      "weekend_rows": 0,
+      "missing_vs_H00300": 0,
+      "extra_vs_H00300": 0,
+      "outliers_abs_gt_20pct": 0,
+      "max_abs_daily_return": 0.09651748609200106,
+      "sha256": "f85044843d62163cc59097282ea1f2f96009c2ea6af1c7baeec59e6ebcbab209",
+      "bytes": 145119
+    },
+    "H00300": {
+      "identity_status": "PASS_IDENTITY_AND_STRUCTURE",
+      "daily_status": "PASS",
+      "rows": 5085,
+      "start": "2006-01-04",
+      "end": "2026-12-08",
+      "duplicates": 0,
+      "nonpositive_levels": 0,
+      "weekend_rows": 0,
+      "missing_vs_H00300": 0,
+      "extra_vs_H00300": 0,
+      "outliers_abs_gt_20pct": 0,
+      "max_abs_daily_return": 0.09364713795106439,
+      "sha256": "dcadc68d07c756403dd8362bd1a59000fcb0f59c1d53b1e4dc27c20cefbdb90e",
+      "bytes": 142377
     }
   },
-  "failures": [
-    "MISSING data/research/dividend-low-vol/raw/csi_dividend.csv",
-    "MISSING data/research/dividend-low-vol/raw/csi_dividend_lowvol.csv",
-    "MISSING data/research/dividend-low-vol/raw/csi_dividend_lowvol100.csv",
-    "MISSING data/research/dividend-low-vol/raw/csi300.csv",
-    "MISSING usd_cny.csv"
+  "fx": {
+    "status": "PASS_WITH_CURRENT_YEAR_SOURCE",
+    "rows": 5086,
+    "start": "2006-01-04",
+    "end": "2026-12-09",
+    "current_year_rows": 226,
+    "current_year_coverage_complete": true,
+    "source_2006_2025": "SAFE official historical workbook",
+    "source_2026": "SAFE official current-year query page (data supplied by CFETS)",
+    "file_sha256": "6086448052f00085be099e1f05e394eb794fdbff6931d62991680f8e40778521"
+  },
+  "five_equity_monthly_panel": {
+    "status": "PASS_FIVE_EQUITY_PROXY_PANEL",
+    "rows": 250,
+    "first_month": "2006-01",
+    "last_month": "2026-10",
+    "assets": [
+      "csi_dividend_total_return_level",
+      "csi_dividend_lowvol_total_return_level",
+      "csi_dividend_lowvol100_total_return_level",
+      "csi300_total_return_level",
+      "level_cny_proxy"
+    ],
+    "rebased_file": "five_equity_common_monthly_panel_base1000.csv",
+    "returns_file": "five_equity_common_monthly_returns.csv",
+    "summary_file": "five_equity_monthly_proxy_summary.csv",
+    "rolling_file": "five_equity_monthly_proxy_rolling_returns.csv"
+  },
+  "sp500_proxy": {
+    "status": "AVAILABLE_PROXY_ONLY",
+    "rows": 250,
+    "first_month": "2006-01",
+    "last_month": "2026-10",
+    "source_file": "sp500_total_return.csv",
+    "source_sha256": "6072829016d71b4baaf48ae74a5a6c5338a659d1d777fe5ceeeefb27703b185f",
+    "fx_file": "usd_cny_month_end.csv",
+    "note": "Shiller monthly index uses monthly-average price construction and is not official daily SPTR. RMB conversion uses same-calendar-month month-end USD/CNY central parity."
+  },
+  "failures": [],
+  "limitations": [
+    "S&P 500 is a Shiller-derived monthly total-return proxy, not the official licensed SPTR history.",
+    "The five-equity comparison is not the full 52/28/10/10 portfolio; bonds, gold, cash, CPI, rebalancing and spending tests remain separate work.",
+    "Dividend-index observations before official publication dates are backfilled historical index values, not real-time investable observations."
   ],
-  "status": "FAIL"
+  "authoritative_qa_file": "data/research/dividend-low-vol/reports/daily_and_monthly_qa.json",
+  "authoritative_qa_sha256": "5f1cc414e6c8802ac1bc38d27bd891b50d35908ca075265f15355846ee138f30"
 }
