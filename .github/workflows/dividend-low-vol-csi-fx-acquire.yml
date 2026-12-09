@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/dividend_low_vol/*.py'
+      - 'scripts/dividend_low_vol/acquire_csi_fx.py'
+      - 'scripts/dividend_low_vol/normalize_monthly.py'
   workflow_dispatch:
 concurrency:
   group: dividend-low-vol-csi-fx-acquire
