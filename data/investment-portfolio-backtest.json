@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-09T06:12:14Z",
+  "status": "BLOCKED_WEIGHT_CONFIGURATION",
+  "matrix_file": "data/investment-monthly.csv",
+  "matrix_sha256": "8a74ae263300234c97b63de2dd315ef159608df10146bea962d6c886e4f2c41e",
+  "manifest_sha256": "26eabe512804b1b05f4a246cd5884c09150c35f4d7e342bc4e26389564fab142",
+  "target_allocation": {
+    "equities": 0.52,
+    "bonds": 0.28,
+    "gold": 0.1,
+    "cash": 0.1
+  },
+  "draft_leg_weights": {
+    "csi300_total_return_pct": 0.208,
+    "sp500_total_return_cny_pct": 0.208,
+    "efa_developed_markets_etf_total_return_cny_pct": 0.104,
+    "eem_emerging_markets_etf_total_return_cny_pct": 0.104,
+    "china_bond_wealth_return_cny_pct": 0.196,
+    "us_ief_7_10y_etf_total_return_cny_pct": 0.084,
+    "gold_cny_return_pct": 0.1,
+    "cny_cash_return_pct": 0.1
+  },
+  "draft_weight_sum": 1.104,
+  "excess_weight": 0.10400000000000009,
+  "reason": "The internal sleeve weights in the legacy draft sum to 110.4%, not 100%. The 52/28/10/10 asset-class totals are confirmed, but the regional equity and bond sub-weights require a consistent, explicitly approved breakdown. No portfolio returns are calculated.",
+  "data_diagnostics": {
+    "csi300_total_return_pct": {
+      "observations": 248,
+      "start": "2006-01",
+      "end": "2026-08"
+    },
+    "sp500_total_return_cny_pct": {
+      "observations": 247,
+      "start": "2006-01",
+      "end": "2026-07"
+    },
+    "efa_developed_markets_etf_total_return_cny_pct": {
+      "observations": 247,
+      "start": "2006-01",
+      "end": "2026-07"
+    },
+    "eem_emerging_markets_etf_total_return_cny_pct": {
+      "observations": 247,
+      "start": "2006-01",
+      "end": "2026-07"
+    },
+    "china_bond_wealth_return_cny_pct": {
+      "observations": 251,
+      "start": "2006-01",
+      "end": "2026-11"
+    },
+    "us_ief_7_10y_etf_total_return_cny_pct": {
+      "observations": 247,
+      "start": "2006-01",
+      "end": "2026-07"
+    },
+    "gold_cny_return_pct": {
+      "observations": 251,
+      "start": "2006-01",
+      "end": "2026-11"
+    },
+    "cny_cash_return_pct": {
+      "observations": 245,
+      "start": "2006-01",
+      "end": "2026-11"
+    }
+  },
+  "official_data_portfolio": {
+    "status": "BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
+    "required_fields": [
+      "hang_seng_total_return_cny_pct",
+      "us_treasury_7_10y_total_return_cny_pct"
+    ],
+    "reason": "Official HSI TRI and official US Treasury 7-10y total-return monthly histories are not available in the audited matrix."
+  },
+  "methodology_guardrails": [
+    "Monthly source returns are expressed in percentage points; convert each leg to decimal exactly once before weighting.",
+    "Never normalize incomplete asset weights to 100% or silently fill missing observations.",
+    "No proxy may be relabeled as an official index."
+  ]
+}\n
