@@ -107,6 +107,18 @@ require("china_bond_wealth_return_cny_pct" in headers,"ChinaBond wealth field mi
 stress_path=ROOT/"data/investment-portfolio-stress-fire.json"
 stress=json.loads(stress_path.read_text(encoding="utf-8"))
 matrix_sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest()
+backtest_path=ROOT/"data/investment-portfolio-backtest.json"
+portfolio_monthly_path=ROOT/"data/investment-portfolio-monthly.csv"
+backtest=json.loads(backtest_path.read_text(encoding="utf-8"))
+require(backtest.get("quarantined_months")==["2016-09"],"portfolio backtest must explicitly quarantine H11025 September 2016")
+with portfolio_monthly_path.open("r",encoding="utf-8-sig",newline="") as f:
+    portfolio_months=list(csv.DictReader(f))
+require(all(r.get("month")!="2016-09" for r in portfolio_months),"unverified H11025 September return leaked into portfolio monthly returns")
+proxy=backtest.get("proxy_portfolio",{})
+require(proxy.get("observations")==len(portfolio_months),"portfolio backtest observation count differs from portfolio monthly CSV")
+require(stress.get("sample",{}).get("rows")==proxy.get("observations"),"FIRE stress sample and historical backtest do not use the same quarantined sample")
+for scenario in backtest.get("risk_sensitivity",{}).values():
+    require(scenario.get("results",{}).get("observations")==proxy.get("observations"),"risk sensitivity does not use the same quarantined common sample")
 require(stress.get("matrix_sha256")==matrix_sha256,"FIRE stress JSON was not generated from the current monthly matrix")
 require(stress.get("generated_at") and manifest.get("generated_at") and stress["generated_at"]>=manifest["generated_at"],"FIRE stress output predates the current monthly manifest")
 stability=stress.get("fire_stability_10000",{})
