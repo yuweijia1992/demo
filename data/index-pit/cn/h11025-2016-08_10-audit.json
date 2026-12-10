@@ -1,13 +1,36 @@
 {
   "index_code": "H11025",
-  "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20160801&endDate=20161031",
-  "retrieved_at": "2026-12-09T08:53:08Z",
+  "query_urls": [
+    "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20160801&endDate=20160831",
+    "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20160901&endDate=20160930",
+    "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20161001&endDate=20161031"
+  ],
+  "query_windows": [
+    [
+      "20160801",
+      "20160831"
+    ],
+    [
+      "20160901",
+      "20160930"
+    ],
+    [
+      "20161001",
+      "20161031"
+    ]
+  ],
+  "retrieved_at": "2026-12-10T06:00:31Z",
   "raw_file": "data/index-pit/cn/h11025-2016-08_10-daily.csv",
-  "raw_sha256": "036b4ecf6bdf3bf5c34d8e37ae4c5d3f8250d9b19d84f5fe00b4014174b5686d",
+  "raw_sha256": "0c1c00a946086c0af25ac25c63cdaf29b97fd9fff4a0c2aad3b28d167c1974f2",
   "raw_rows_including_duplicates": 22,
   "unique_trade_dates": 22,
   "coverage_start": "20160801",
   "coverage_end": "20160830",
+  "month_row_counts": {
+    "201608": 22,
+    "201609": 0,
+    "201610": 0
+  },
   "duplicate_dates": {},
   "daily_return_observations": 21,
   "max_daily_return_pct": 0.020183380427885034,
@@ -59,7 +82,12 @@
   },
   "derived_monthly_returns_pct": {},
   "derived_2016_09_return_pct": null,
+  "2016_09_comparison": {
+    "derived_official_daily_month_return_pct": null,
+    "existing_monthly_matrix_return_pct": 1.68463321,
+    "difference_percentage_points": null
+  },
   "publication_date_field_available": false,
   "publication_date_note": "Only populated when returned by official endpoint; blank is not inferred.",
-  "interpretation": "Raw duplicate rows retained. Derived levels use last returned row per date. No interpolation, zero-fill, winsorization or ETF splicing."
-}\n
+  "interpretation": "Three month-sized official API queries are retained separately in the raw rows. Duplicate rows are preserved; derived levels use the last returned row per date. No interpolation, zero-fill, winsorization or ETF splicing."
+}
