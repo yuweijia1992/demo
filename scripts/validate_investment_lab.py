@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static validation for the Investment Lab V2.5 RMB monthly matrix with ETF proxies and GitHub Pages modules."""
 from __future__ import annotations
-import ast, csv, json, re, subprocess, tempfile, math
+import ast, csv, json, re, subprocess, tempfile, math, hashlib
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -81,6 +81,21 @@ for field,actual in [("china_cpi_index_2015_100",cpi_index_n),("china_cpi_mom_pc
 cash_n=sum(bool(r.get("cny_cash_return_pct")) for r in rows)
 require(0<cash_n<=len(rows),"H11025 cash total-return coverage must be positive and no greater than matrix months")
 require(manifest.get("coverage",{}).get("cny_cash_return_pct",{}).get("count")==cash_n,"H11025 cash coverage differs from manifest")
+
+# H11025 daily-source audit: incomplete retrieval must remain explicitly quarantined.
+h11025_audit_path=ROOT/"data/index-pit/cn/h11025-2016-08_10-audit.json"
+h11025_raw_path=ROOT/"data/index-pit/cn/h11025-2016-08_10-daily.csv"
+require(h11025_audit_path.exists() and h11025_raw_path.exists(),"H11025 daily audit artifacts are missing")
+h11025_audit=json.loads(h11025_audit_path.read_text(encoding="utf-8"))
+h11025_raw=h11025_raw_path.read_bytes()
+require(hashlib.sha256(h11025_raw).hexdigest()==h11025_audit.get("raw_sha256"),"H11025 raw daily CSV SHA256 differs from audit")
+with h11025_raw_path.open("r",encoding="utf-8-sig",newline="") as f:
+    h11025_daily=list(csv.DictReader(f))
+require(len(h11025_daily)==h11025_audit.get("raw_rows_including_duplicates"),"H11025 raw row count differs from audit")
+require(h11025_audit.get("month_row_counts",{}).get("201608")==22,"H11025 August daily coverage changed; review audit")
+require(h11025_audit.get("month_row_counts",{}).get("201609")==0 and h11025_audit.get("month_row_counts",{}).get("201610")==0,"H11025 September/October gaps must be explicitly represented")
+require(h11025_audit.get("derived_2016_09_return_pct") is None,"H11025 September return must not be derived without daily coverage")
+require("2016-09" in (ROOT/"scripts/build_portfolio_stress_fire.py").read_text(encoding="utf-8"),"H11025 September suspect return quarantine is missing")
 bond_n=sum(bool(r.get("china_treasury_etf_511010_total_return_cny_pct")) for r in rows)
 require(bond_n in (0,164),"511010 CNY Treasury ETF proxy must be pending or cover 164 months")
 require(not any(r.get("portfolio_return_cny_pct") for r in rows),"full portfolio return must remain blank until all strategic sleeves and policy weights are approved")
@@ -91,6 +106,9 @@ require("china_bond_wealth_return_cny_pct" in headers,"ChinaBond wealth field mi
 # FIRE simulation output integrity and fixed-seed reproducibility.
 stress_path=ROOT/"data/investment-portfolio-stress-fire.json"
 stress=json.loads(stress_path.read_text(encoding="utf-8"))
+matrix_sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest()
+require(stress.get("matrix_sha256")==matrix_sha256,"FIRE stress JSON was not generated from the current monthly matrix")
+require(stress.get("generated_at") and manifest.get("generated_at") and stress["generated_at"]>=manifest["generated_at"],"FIRE stress output predates the current monthly manifest")
 stability=stress.get("fire_stability_10000",{})
 sequence=stress.get("sequence_risk_and_dynamic_spending",{})
 stability_cells=[x for by_block in stability.values() for by_seed in by_block.values() for x in by_seed.values()]
