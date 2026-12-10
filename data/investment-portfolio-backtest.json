@@ -1,10 +1,14 @@
 {
-  "generated_at": "2026-12-10T06:01:34Z",
+  "generated_at": "2026-12-10T08:10:38Z",
   "status": "PASS_PROXY_BASELINE",
   "matrix_file": "data/investment-monthly.csv",
-  "matrix_sha256": "df5c5eee09ed5470fedf771c830b8b93a6acbb0dd2f9b0844ee261f83102006d",
-  "manifest_sha256": "a69ecaa461ba49149474f91b5cbe7cdd520e1e6186f019a41c5826496fcdc027",
+  "matrix_sha256": "c1ee6fa87fd8553f3878b4525870570792966b744fae6beaa97903481c5e830d",
+  "manifest_sha256": "1b5463f146dc1644f0d4e953c7bb0c4e4fa8a854b633d4f713880b575a5bf996",
   "weights_sum": 1.0,
+  "quarantined_months": [
+    "2016-09"
+  ],
+  "quarantine_policy": "Exclude H11025 2016-09 from portfolio backtests until official daily coverage is independently verified; retain raw monthly value in source matrix with audit flag.",
   "allocation": {
     "equities": 0.52,
     "bonds": 0.28,
@@ -79,84 +83,84 @@
     "rebalancing": "Monthly reset to target weights; pre-tax/pre-fee; no transaction costs.",
     "coverage_start": "2008-02",
     "coverage_end": "2026-07",
-    "observations": 216,
+    "observations": 215,
     "segments": 2,
     "full_sample_annualized_real_return": null,
-    "worst_segment_max_drawdown": -0.3335691185802019,
+    "worst_segment_max_drawdown": -0.3335691217738711,
     "horizons": {
       "36": {
         "status": "PASS",
-        "windows": 146,
-        "annualized_return_median": 0.03759441939769037,
-        "annualized_return_p05": -0.036601434618892204,
-        "annualized_return_p95": 0.1066139968829346,
-        "probability_negative": 0.21232876712328766,
-        "max_drawdown_worst_segment": -0.3335691185802019,
+        "windows": 145,
+        "annualized_return_median": 0.03757153317395412,
+        "annualized_return_p05": -0.03667404922964803,
+        "annualized_return_p95": 0.1067481966014422,
+        "probability_negative": 0.21379310344827587,
+        "max_drawdown_worst_segment": -0.3335691217738711,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.055111102654544115,
-            "annualized_median": 0.048373964503737765,
-            "annualized_p95": 0.14059670457826715,
-            "probability_negative": 0.219
+            "annualized_p05": -0.05591368580431813,
+            "annualized_median": 0.05045156780508564,
+            "annualized_p95": 0.14331670418704026,
+            "probability_negative": 0.22433333333333333
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.04278972562792218,
-            "annualized_median": 0.04707042585990329,
-            "annualized_p95": 0.12973895853389228,
-            "probability_negative": 0.20366666666666666
+            "annualized_p05": -0.043458827103283304,
+            "annualized_median": 0.04682053685806298,
+            "annualized_p95": 0.12672390307624326,
+            "probability_negative": 0.20633333333333334
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.036964555448233516,
-            "annualized_median": 0.03691315023250619,
-            "annualized_p95": 0.10728500265491148,
-            "probability_negative": 0.20566666666666666
+            "annualized_p05": -0.03750769801845466,
+            "annualized_median": 0.036913162012639944,
+            "annualized_p95": 0.10728500122051621,
+            "probability_negative": 0.203
           }
         }
       },
       "60": {
         "status": "PASS",
-        "windows": 98,
-        "annualized_return_median": 0.03594101787250559,
-        "annualized_return_p05": -0.010864162198888831,
-        "annualized_return_p95": 0.06494972658390129,
-        "probability_negative": 0.14285714285714285,
-        "max_drawdown_worst_segment": -0.3335691185802019,
+        "windows": 97,
+        "annualized_return_median": 0.035542841137087944,
+        "annualized_return_p05": -0.011053057070440351,
+        "annualized_return_p95": 0.06500840511704434,
+        "probability_negative": 0.14432989690721648,
+        "max_drawdown_worst_segment": -0.3335691217738711,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.041593376633381786,
-            "annualized_median": 0.04797520626530383,
-            "annualized_p95": 0.11822757756246549,
-            "probability_negative": 0.16966666666666666
+            "annualized_p05": -0.04184498044902764,
+            "annualized_median": 0.04746045783568942,
+            "annualized_p95": 0.11723535217235441,
+            "probability_negative": 0.16566666666666666
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.029160318220780142,
-            "annualized_median": 0.044780803962669036,
-            "annualized_p95": 0.11030893581975404,
-            "probability_negative": 0.14233333333333334
+            "annualized_p05": -0.029530277295773184,
+            "annualized_median": 0.04451101717756656,
+            "annualized_p95": 0.10837840114376357,
+            "probability_negative": 0.145
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.028726488448295735,
-            "annualized_median": 0.03765607250207437,
-            "annualized_p95": 0.08905686691989313,
-            "probability_negative": 0.155
+            "annualized_p05": -0.029663888533543015,
+            "annualized_median": 0.03705958780346241,
+            "annualized_p95": 0.0879645444271531,
+            "probability_negative": 0.16666666666666666
           }
         }
       },
@@ -172,6 +176,7 @@
     "Gold 10%; CNY cash 10%. Target weights reset monthly; no transaction costs, taxes or withholding are deducted.",
     "Real CNY return=(1+nominal portfolio return)/(1+China CPI MoM)-1.",
     "Only months with every portfolio leg and CPI observed are retained; no interpolation, forward fill, zero fill or cross-gap windows.",
+    "H11025 2016-09 is excluded from the primary backtest and every equity-risk sensitivity until official daily source coverage is verified.",
     "Historical rolling-window negative share is descriptive, not a forecast probability. Windows overlap.",
     "Block bootstrap uses 3,000 paths and 12/24/36-month blocks, resampling within one contiguous segment per path.",
     "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
@@ -196,22 +201,22 @@
       "results": {
         "coverage_start": "2008-02",
         "coverage_end": "2026-07",
-        "observations": 216,
+        "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.3335691185802019,
+        "worst_segment_max_drawdown": -0.3335691217738711,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
-            "windows": 146,
-            "annualized_return_median": 0.03759441939769037,
-            "annualized_return_p05": -0.036601434618892204,
-            "probability_negative": 0.21232876712328766
+            "windows": 145,
+            "annualized_return_median": 0.03757153317395412,
+            "annualized_return_p05": -0.03667404922964803,
+            "probability_negative": 0.21379310344827587
           },
           "60": {
-            "windows": 98,
-            "annualized_return_median": 0.03594101787250559,
-            "annualized_return_p05": -0.010864162198888831,
-            "probability_negative": 0.14285714285714285
+            "windows": 97,
+            "annualized_return_median": 0.035542841137087944,
+            "annualized_return_p05": -0.011053057070440351,
+            "probability_negative": 0.14432989690721648
           },
           "120": {
             "windows": 0,
@@ -241,22 +246,22 @@
       "results": {
         "coverage_start": "2008-02",
         "coverage_end": "2026-07",
-        "observations": 216,
+        "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.2905073075707286,
+        "worst_segment_max_drawdown": -0.29050731053083145,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
-            "windows": 146,
-            "annualized_return_median": 0.036607253669730944,
-            "annualized_return_p05": -0.030998744573254244,
-            "probability_negative": 0.19863013698630136
+            "windows": 145,
+            "annualized_return_median": 0.03653375210372123,
+            "annualized_return_p05": -0.031046143231584458,
+            "probability_negative": 0.2
           },
           "60": {
-            "windows": 98,
-            "annualized_return_median": 0.03516542412577073,
-            "annualized_return_p05": -0.007365627160448461,
-            "probability_negative": 0.10204081632653061
+            "windows": 97,
+            "annualized_return_median": 0.0347860163655509,
+            "annualized_return_p05": -0.007425100606227585,
+            "probability_negative": 0.10309278350515463
           },
           "120": {
             "windows": 0,
@@ -286,22 +291,22 @@
       "results": {
         "coverage_start": "2008-02",
         "coverage_end": "2026-07",
-        "observations": 216,
+        "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.27142100585930273,
+        "worst_segment_max_drawdown": -0.27142100870237607,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
-            "windows": 146,
-            "annualized_return_median": 0.03640157479924688,
-            "annualized_return_p05": -0.028757218648641475,
-            "probability_negative": 0.1917808219178082
+            "windows": 145,
+            "annualized_return_median": 0.03629191254274855,
+            "annualized_return_p05": -0.02876890830659833,
+            "probability_negative": 0.19310344827586207
           },
           "60": {
-            "windows": 98,
-            "annualized_return_median": 0.034345957923990866,
-            "annualized_return_p05": -0.006082237091034065,
-            "probability_negative": 0.10204081632653061
+            "windows": 97,
+            "annualized_return_median": 0.034032410945028735,
+            "annualized_return_p05": -0.006098171592216817,
+            "probability_negative": 0.10309278350515463
           },
           "120": {
             "windows": 0,
@@ -315,5 +320,5 @@
   },
   "risk_sensitivity_method": "45% and 42% equity scenarios proportionally scale the four equity sleeves from the approved 52% mix; the difference is transferred to ChinaBond. Gold/cash remain 10% each. All scenarios use the identical common valid months; monthly rebalancing; pre-fee/pre-tax.",
   "portfolio_monthly_file": "data/investment-portfolio-monthly.csv",
-  "portfolio_monthly_sha256": "f4bb71ee060bfdfbc75e7abba937701f7fb194d44785757aa269b083051bd69e"
+  "portfolio_monthly_sha256": "5dcd167440c39a0835e5c2477bf51e1fe43ae60c6dbabaa0d6b14c53e6516c78"
 }
