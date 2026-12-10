@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-10T08:10:38Z",
+  "generated_at": "2026-12-10T08:28:23Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -60,7 +60,7 @@
       "end": "2026-11"
     },
     "cny_cash_return_pct": {
-      "count": 245,
+      "count": 244,
       "start": "2006-01",
       "end": "2026-11"
     },
@@ -301,7 +301,7 @@
     },
     {
       "field": "cny_cash_return_pct",
-      "count": 245,
+      "count": 244,
       "start": "2006-01",
       "end": "2026-11"
     },
@@ -1462,7 +1462,7 @@
       "end": null
     },
     "cny_cash_return_pct": {
-      "count": 245,
+      "count": 244,
       "start": "2006-01",
       "end": "2026-11"
     },
@@ -1745,7 +1745,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "DGS10": {
           "months": 253,
@@ -1753,7 +1753,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "DFII10": {
           "months": 253,
@@ -1761,7 +1761,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "DTWEXBGS": {
           "months": 252,
@@ -1769,7 +1769,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "VIXCLS": {
           "months": 253,
@@ -1777,7 +1777,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "CPIAUCSL": {
           "months": 250,
@@ -1785,7 +1785,7 @@
           "end": "2026-10",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "FEDFUNDS": {
           "months": 252,
@@ -1793,7 +1793,7 @@
           "end": "2026-11",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "DCOILBRENTEU": {
           "months": 253,
@@ -1801,7 +1801,7 @@
           "end": "2026-12",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         },
         "CHNCPIALLMINMEI": {
           "months": 233,
@@ -1809,11 +1809,11 @@
           "end": "2025-04",
           "status": "PASS",
           "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte"
+          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
         }
       },
       "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-10",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 12: invalid start byte",
+      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte",
       "successful_series": 9,
       "expected_series": 9
     },
@@ -1824,7 +1824,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-09",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "20739a7f96ca53b7a6d90ea77936636b7e82a67ccaf25641af214d3286432fdb",
+      "raw_response_sha256": "a098f3dc7612d974bd0f830cc4b320be56d2ea3c8e5d3d3c7699df600dce4ba2",
       "sample_fields": [
         "countrycode",
         "d1",
@@ -1903,10 +1903,13 @@
   "cash_quality_audit": {
     "h11025_base_date": "2005-12-30",
     "h11025_base_value": 1000,
-    "2016_09_h11025_return_pct": 1.68463321,
-    "2016_09_flag": "REVIEW_OUTLIER",
+    "2016_09_h11025_return_pct": null,
+    "2016_09_unverified_level_change_candidate_pct": 1.6846332090787453,
+    "2016_09_flag": "QUARANTINED_NO_DAILY_COVERAGE",
+    "2016_09_official_daily_observations": 0,
     "2016_09_511990_etf_proxy_return_pct": 0.07000109,
     "missing_h11025_return_months": [
+      "2016-09",
       "2016-10",
       "2016-11",
       "2016-12",
@@ -1915,6 +1918,6 @@
       "2017-03"
     ],
     "independent_source_status": "511990.SS Yahoo adjusted-close ETF proxy is a separate investable product cross-check, not an independent vendor copy of H11025 and not a replacement series.",
-    "policy": "Do not interpolate, zero-fill, winsorize, or splice H11025 and 511990. Investigate source-level daily observations and corporate-action adjustments before accepting the 2016-09 return."
+    "policy": "2016-09 is retained only as an unverified level-change candidate and excluded from usable H11025 cash returns and all portfolio backtests until official daily coverage is independently verified. Do not interpolate, zero-fill, winsorize, or splice H11025 and 511990."
   }
 }
