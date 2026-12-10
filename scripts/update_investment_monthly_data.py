@@ -267,7 +267,10 @@ def load_cash_h11025(rows):
     for month,item in rows.items():
         prior=rows.get(prev_month(month),{})
         cur=num(item.get("cny_cash_index_h11025"));prev=num(prior.get("cny_cash_index_h11025"))
-        item["cny_cash_return_pct"]=f"{(cur/prev-1)*100:.8f}" if cur is not None and prev is not None and prev>0 else ""
+        # 2016-09 monthly level change is retained as an audit candidate, but
+        # excluded from usable cash returns until official daily coverage is obtained.
+        item["cny_cash_return_pct"]=(f"{(cur/prev-1)*100:.8f}"
+            if month!="2016-09" and cur is not None and prev is not None and prev>0 else "")
     return {"months":len(source),"coverage_start":min(source),"coverage_end":max(source),
             "source":"CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"}
 
@@ -799,18 +802,28 @@ def build_manifest(rows,source_stats,errors):
         sources.append({"series":["cn_dividend_etf_510880_adj_total_return_index_cny","cn_dividend_etf_510880_total_return_cny_pct"],"name":"上证红利ETF 510880","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/510880.SS/history/","method":"月末auto-adjusted close构造含分红再投资ETF回报","caveat":"可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"})
     if not any("511010.SS" in str(x.get("name","")) for x in sources):
         sources.append({"series":["china_treasury_etf_511010_adj_total_return_index_cny","china_treasury_etf_511010_total_return_cny_pct"],"name":"国泰上证5年期国债ETF 511010","source":"Yahoo Finance adjusted close","url":"https://finance.yahoo.com/quote/511010.SS/history/","method":"Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month","caveat":"2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"})
+    sep_level = num(rows.get("2016-09", {}).get("cny_cash_index_h11025"))
+    aug_level = num(rows.get("2016-08", {}).get("cny_cash_index_h11025"))
+    candidate_201609 = (sep_level/aug_level-1)*100 if sep_level is not None and aug_level else None
     cash_return_201609 = num(rows.get("2016-09", {}).get("cny_cash_return_pct"))
     cash_gaps = [m for m in sorted(rows) if num(rows[m].get("cny_cash_return_pct")) is None]
     cash_alt = num(rows.get("2016-09", {}).get("cash_etf_511990_total_return_cny_pct"))
+    daily_audit_path=ROOT/"data/index-pit/cn/h11025-2016-08_10-audit.json"
+    daily_audit={}
+    if daily_audit_path.exists():
+        try: daily_audit=json.loads(daily_audit_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError: daily_audit={}
     manifest["cash_quality_audit"] = {
         "h11025_base_date": "2005-12-30",
         "h11025_base_value": 1000,
         "2016_09_h11025_return_pct": cash_return_201609,
-        "2016_09_flag": "REVIEW_OUTLIER" if cash_return_201609 is not None and abs(cash_return_201609) > 0.5 else "NO_THRESHOLD_FLAG",
+        "2016_09_unverified_level_change_candidate_pct": candidate_201609,
+        "2016_09_flag": "QUARANTINED_NO_DAILY_COVERAGE",
+        "2016_09_official_daily_observations": daily_audit.get("month_row_counts",{}).get("201609",0),
         "2016_09_511990_etf_proxy_return_pct": cash_alt,
         "missing_h11025_return_months": cash_gaps,
         "independent_source_status": "511990.SS Yahoo adjusted-close ETF proxy is a separate investable product cross-check, not an independent vendor copy of H11025 and not a replacement series.",
-        "policy": "Do not interpolate, zero-fill, winsorize, or splice H11025 and 511990. Investigate source-level daily observations and corporate-action adjustments before accepting the 2016-09 return."
+        "policy": "2016-09 is retained only as an unverified level-change candidate and excluded from usable H11025 cash returns and all portfolio backtests until official daily coverage is independently verified. Do not interpolate, zero-fill, winsorize, or splice H11025 and 511990."
     }
     return manifest
 
