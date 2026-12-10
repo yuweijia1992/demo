@@ -17,6 +17,8 @@ CSV_OUT = ROOT / "data/investment-portfolio-monthly.csv"
 HORIZONS = (36, 60, 120)
 BLOCKS = (12, 24, 36)
 PATHS = 3000
+# Quarantine H11025 2016-09 until official daily observations are independently verified.
+QUARANTINED_MONTHS = {"2016-09"}
 
 # User-confirmed internal allocation on 2026-12-09; weights sum to 100%.
 # A-share dividend and HK legs use explicitly labeled investable ETF proxies.
@@ -101,6 +103,7 @@ def sha(path):
 def summarize_scenario(weights, rows):
     portfolio=[]
     for r in rows:
+        if r["date"] in QUARANTINED_MONTHS: continue
         cpi=num(r.get("china_cpi_mom_pct"))
         legs={k:num(r.get(k)) for k in weights}
         if cpi is None or any(v is None for v in legs.values()):continue
@@ -173,6 +176,7 @@ def main():
     # Proxy baseline: monthly rebalanced to the user-approved target weights.
     out=[]; portfolio=[]
     for r in rows:
+        if r["date"] in QUARANTINED_MONTHS: continue
         cpi=num(r.get("china_cpi_mom_pct"))
         legs={k:num(r.get(k)) for k in WEIGHTS}
         if cpi is None or any(v is None for v in legs.values()): continue
@@ -190,6 +194,8 @@ def main():
     result={"generated_at":manifest.get("generated_at"),"status":"PASS_PROXY_BASELINE" if segs else "BLOCKED",
       "matrix_file":"data/investment-monthly.csv","matrix_sha256":sha(MATRIX),
       "manifest_sha256":sha(MANIFEST),"weights_sum":sum(WEIGHTS.values()),
+      "quarantined_months":sorted(QUARANTINED_MONTHS),
+      "quarantine_policy":"Exclude H11025 2016-09 from portfolio backtests until official daily coverage is independently verified; retain raw monthly value in source matrix with audit flag.",
       "allocation":{"equities":0.52,"bonds":0.28,"gold":0.10,"cash":0.10,
         "equity_regions":{"A_share_broad":0.20,"A_share_dividend":0.14,"Hong_Kong":0.08,"US":0.10},
         "bond_split":{"ChinaBond_aggregate_wealth":0.28}},
@@ -211,6 +217,7 @@ def main():
         "Gold 10%; CNY cash 10%. Target weights reset monthly; no transaction costs, taxes or withholding are deducted.",
         "Real CNY return=(1+nominal portfolio return)/(1+China CPI MoM)-1.",
         "Only months with every portfolio leg and CPI observed are retained; no interpolation, forward fill, zero fill or cross-gap windows.",
+        "H11025 2016-09 is excluded from the primary backtest and every equity-risk sensitivity until official daily source coverage is verified.",
         "Historical rolling-window negative share is descriptive, not a forecast probability. Windows overlap.",
         "Block bootstrap uses 3,000 paths and 12/24/36-month blocks, resampling within one contiguous segment per path.",
         "This is a mixed investable/index proxy baseline, not a pure official-index portfolio. 510880.SS and 2800.HK are adjusted-close ETF proxies with fees/tracking effects; CSI300 and S&P 500 are index series; gold is price return, not a total-return index."
