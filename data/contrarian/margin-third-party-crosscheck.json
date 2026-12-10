@@ -1,33 +1,9 @@
 {
   "source": "同花顺融资融券历史公开页面",
   "source_url": "https://data.10jqka.com.cn/market/rzrq/",
-  "retrieved_at_utc": "2026-12-07T06:07:36.486449+00:00",
+  "retrieved_at_utc": "2026-12-10T16:23:35.909714+00:00",
   "data_tier": "third_party_cross_check",
   "rows": [
-    {
-      "date": "2026-11-23",
-      "ths_sse_financing_balance_cny": 1118933000000.0,
-      "ths_szse_financing_balance_cny": 1015874000000.0,
-      "ths_market_financing_balance_cny": 2134807000000.0,
-      "source_unit": "CNY",
-      "data_tier": "third_party_cross_check"
-    },
-    {
-      "date": "2026-11-24",
-      "ths_sse_financing_balance_cny": 1119533000000.0,
-      "ths_szse_financing_balance_cny": 1015495000000.0001,
-      "ths_market_financing_balance_cny": 2135028000000.0,
-      "source_unit": "CNY",
-      "data_tier": "third_party_cross_check"
-    },
-    {
-      "date": "2026-11-25",
-      "ths_sse_financing_balance_cny": 1109014000000.0,
-      "ths_szse_financing_balance_cny": 1005271999999.9999,
-      "ths_market_financing_balance_cny": 2114286000000.0,
-      "source_unit": "CNY",
-      "data_tier": "third_party_cross_check"
-    },
     {
       "date": "2026-11-26",
       "ths_sse_financing_balance_cny": 1101070000000.0,
@@ -83,10 +59,34 @@
       "ths_market_financing_balance_cny": 2185316999999.9998,
       "source_unit": "CNY",
       "data_tier": "third_party_cross_check"
+    },
+    {
+      "date": "2026-12-07",
+      "ths_sse_financing_balance_cny": 1143399000000.0,
+      "ths_szse_financing_balance_cny": 1037219000000.0,
+      "ths_market_financing_balance_cny": 2180618000000.0,
+      "source_unit": "CNY",
+      "data_tier": "third_party_cross_check"
+    },
+    {
+      "date": "2026-12-08",
+      "ths_sse_financing_balance_cny": 1148407000000.0,
+      "ths_szse_financing_balance_cny": 1039554000000.0001,
+      "ths_market_financing_balance_cny": 2187961000000.0,
+      "source_unit": "CNY",
+      "data_tier": "third_party_cross_check"
+    },
+    {
+      "date": "2026-12-09",
+      "ths_sse_financing_balance_cny": 1149094000000.0,
+      "ths_szse_financing_balance_cny": 1040771999999.9999,
+      "ths_market_financing_balance_cny": 2189866000000.0,
+      "source_unit": "CNY",
+      "data_tier": "third_party_cross_check"
     }
   ],
   "page_sha256": [
-    "9b2fe70fc2a5ccd48e3b515a9b76bce5a7dc79f9693c45c18b37380ef57ebdf7"
+    "b610f1e11a32549d79ce9e053c410f0ffa3fbec980cecd41f306afc10d0ac48b"
   ],
   "page_urls": [
     "https://data.10jqka.com.cn/market/rzrq/"
