@@ -1,17 +1,41 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T16:21:48.577263+00:00",
+  "generated_at": "2026-12-11T17:38:24.538916+00:00",
   "sources": {
     "margin": "SSE commonSoaQuery RZRQ_HZ_INFO + SZSE 1837_xxpl market-wide report",
     "etf": "SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
     "rights": "Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"
   },
   "margin": {
-    "status": "FAILED",
-    "error": "GET failed after retries: https://query.sse.com.cn/commonSoaQuery.do: 403 Client Error: Forbidden for url: https://query.sse.com.cn/commonSoaQuery.do?sqlId=RZRQ_HZ_INFO&isPagination=false&beginDate=2010-03-31&endDate=2026-12-10"
+    "status": "PARTIAL_WITH_DATE_GAPS",
+    "rows": 0,
+    "sse_rows": 4056,
+    "start": null,
+    "end": null,
+    "failed_dates": 4056
+  },
+  "margin_file": {
+    "file": "data/contrarian/official-margin-daily.json",
+    "sha256": "00276d413fb520b615ee640eca33d23817514643cf7fc4a90f2ec72a2237e0e6",
+    "bytes": 495052
   },
   "etf": {
-    "status": "FAILED",
-    "error": "SSE ETF query failed at 2012-01-02: GET failed after retries: https://query.sse.com.cn/commonQuery.do: 403 Client Error: Forbidden for url: https://query.sse.com.cn/commonQuery.do?isPagination=false&pageHelp.pageSize=10000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2012-01-02"
+    "status": "SUCCESS",
+    "rows": 16862,
+    "codes": [
+      "159915",
+      "510050",
+      "510300",
+      "510500",
+      "512100",
+      "588000"
+    ],
+    "start": "2012-01-04",
+    "end": "2026-12-11"
+  },
+  "etf_file": {
+    "file": "data/contrarian/official-etf-shares-daily.json",
+    "sha256": "10aba83b3d4dbe07cb9b86f6ed708b04c3f5b3fb8accb82e124b9401df13bbfe",
+    "bytes": 4626325
   }
 }
