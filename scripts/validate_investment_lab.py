@@ -116,6 +116,10 @@ backtest_path=ROOT/"data/investment-portfolio-backtest.json"
 portfolio_monthly_path=ROOT/"data/investment-portfolio-monthly.csv"
 backtest=json.loads(backtest_path.read_text(encoding="utf-8"))
 require(backtest.get("quarantined_months")==["2016-09"],"portfolio backtest must explicitly quarantine H11025 September 2016")
+require(not by_month["2016-09"].get("cny_cash_return_pct"),"unverified H11025 September return must be blank in the canonical monthly matrix")
+require(backtest.get("matrix_sha256")==matrix_sha256,"portfolio backtest JSON was not generated from the current monthly matrix")
+require(backtest.get("manifest_sha256")==hashlib.sha256((ROOT/"data/investment-monthly-manifest.json").read_bytes()).hexdigest(),"portfolio backtest JSON was not generated from the current monthly manifest")
+require(set(backtest.get("risk_sensitivity",{}))=={"52_equity","45_equity","42_equity","40_equity","35_equity"},"historical risk sensitivity must include all five equity ratios")
 with portfolio_monthly_path.open("r",encoding="utf-8-sig",newline="") as f:
     portfolio_months=list(csv.DictReader(f))
 require(all(r.get("month")!="2016-09" for r in portfolio_months),"unverified H11025 September return leaked into portfolio monthly returns")
@@ -125,6 +129,7 @@ require(stress.get("sample",{}).get("rows")==proxy.get("observations"),"FIRE str
 for scenario in backtest.get("risk_sensitivity",{}).values():
     require(scenario.get("results",{}).get("observations")==proxy.get("observations"),"risk sensitivity does not use the same quarantined common sample")
 require(stress.get("matrix_sha256")==matrix_sha256,"FIRE stress JSON was not generated from the current monthly matrix")
+require(backtest.get("matrix_sha256")==stress.get("matrix_sha256"),"historical backtest and FIRE outputs use different monthly matrices")
 require(stress.get("generated_at") and manifest.get("generated_at") and stress["generated_at"]>=manifest["generated_at"],"FIRE stress output predates the current monthly manifest")
 stability=stress.get("fire_stability_10000",{})
 sequence=stress.get("sequence_risk_and_dynamic_spending",{})
