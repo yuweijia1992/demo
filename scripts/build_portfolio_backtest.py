@@ -195,7 +195,7 @@ def main():
       "matrix_file":"data/investment-monthly.csv","matrix_sha256":sha(MATRIX),
       "manifest_sha256":sha(MANIFEST),"weights_sum":sum(WEIGHTS.values()),
       "quarantined_months":sorted(QUARANTINED_MONTHS),
-      "quarantine_policy":"Exclude H11025 2016-09 from portfolio backtests until official daily coverage is independently verified; retain raw monthly value in source matrix with audit flag.",
+      "quarantine_policy":"Exclude H11025 2016-09 from usable portfolio returns: canonical cny_cash_return_pct is blank; retain only the unverified level-change candidate in the manifest audit. No interpolation, zero-fill, winsorization or ETF splicing.",
       "allocation":{"equities":0.52,"bonds":0.28,"gold":0.10,"cash":0.10,
         "equity_regions":{"A_share_broad":0.20,"A_share_dividend":0.14,"Hong_Kong":0.08,"US":0.10},
         "bond_split":{"ChinaBond_aggregate_wealth":0.28}},
@@ -242,7 +242,7 @@ def main():
     equity_keys=["csi300_total_return_pct","cn_dividend_etf_510880_total_return_cny_pct",
                  "hang_seng_etf_2800_total_return_cny_pct","sp500_total_return_cny_pct"]
     risk_sensitivity={}
-    for equity_total in (0.52,0.45,0.42):
+    for equity_total in (0.52,0.45,0.42,0.40,0.35):
         scenario=dict(WEIGHTS)
         scale=equity_total/0.52
         for k in equity_keys:scenario[k]=WEIGHTS[k]*scale
@@ -252,7 +252,7 @@ def main():
             "bonds":0.80-equity_total,"gold":0.10,"cash":0.10},
             "leg_weights":scenario,"results":summarize_scenario(scenario,rows)}
     result["risk_sensitivity"]=risk_sensitivity
-    result["risk_sensitivity_method"]="45% and 42% equity scenarios proportionally scale the four equity sleeves from the approved 52% mix; the difference is transferred to ChinaBond. Gold/cash remain 10% each. All scenarios use the identical common valid months; monthly rebalancing; pre-fee/pre-tax."
+    result["risk_sensitivity_method"]="52%, 45%, 42%, 40% and 35% equity scenarios proportionally scale the four equity sleeves from the approved 52% mix; the difference is transferred to ChinaBond. Gold/cash remain 10% each. All scenarios use the identical strict complete-case common months; monthly rebalancing; pre-fee/pre-tax."
     CSV_OUT.parent.mkdir(parents=True,exist_ok=True)
     with CSV_OUT.open("w",encoding="utf-8",newline="") as f:
         wr=csv.DictWriter(f,fieldnames=["month","nominal_return_cny_pct","china_cpi_mom_pct","real_return_cny_pct"])
