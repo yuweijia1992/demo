@@ -575,9 +575,12 @@ def load_fred(rows):
                 f"?id={sid}&cosd={start_date}&coed={end_date}"
             )
             last_error = None
-            for attempt in range(3):
+            # Macro indicators are supplementary, not portfolio-return inputs.
+            # Keep fallback bounded so a slow FRED endpoint cannot consume the
+            # entire workflow budget; missing series remain missing and audited.
+            for attempt in range(2):
                 try:
-                    payload = fetch(url, timeout=90)
+                    payload = fetch(url, timeout=30)
                     for record in csv.DictReader(io.StringIO(payload)):
                         dt = record.get("observation_date") or record.get("DATE") or record.get("date") or ""
                         value = num(record.get(sid))
@@ -828,13 +831,19 @@ def build_manifest(rows,source_stats,errors):
     return manifest
 
 def main():
+    import time
+    started=time.monotonic()
     rows=ensure_rows(read_existing())
     source_stats,errors={},{}
+    print(f"[START] monthly refresh; existing_months={len(rows)}; target_end={TODAY:%Y-%m}",flush=True)
     try:
+        t=time.monotonic()
+        print("[START] h11025_daily_2016_audit",flush=True)
         source_stats["h11025_daily_2016_audit"] = audit_h11025_daily_2016()
+        print(f"[DONE] h11025_daily_2016_audit elapsed={time.monotonic()-t:.1f}s",flush=True)
     except Exception as exc:
         errors["h11025_daily_2016_audit"] = f"{type(exc).__name__}: {exc}"
-        print(f"[WARN] H11025 daily audit failed: {errors['h11025_daily_2016_audit']}")
+        print(f"[WARN] H11025 daily audit failed: {errors['h11025_daily_2016_audit']}",flush=True)
     loaders=[
         ("csi300_h00300",lambda:load_csi_index_levels(rows)),
         ("sp500_total_return",lambda:load_sp500_total_return(rows)),
@@ -852,16 +861,20 @@ def main():
         ("shiller_cross_check",lambda:load_shiller_validation(rows))
     ]
     for name,fn in loaders:
-        try:source_stats[name]=fn()
+        t=time.monotonic()
+        print(f"[START] {name}",flush=True)
+        try:
+            source_stats[name]=fn()
+            print(f"[DONE] {name} elapsed={time.monotonic()-t:.1f}s",flush=True)
         except Exception as exc:
             errors[name]=f"{type(exc).__name__}: {exc}"
-            print(f"[WARN] {name} refresh failed; retained existing observations: {errors[name]}")
+            print(f"[WARN] {name} elapsed={time.monotonic()-t:.1f}s; retained existing observations: {errors[name]}",flush=True)
     derive_rmb_returns(rows)
     try:
         source_stats["china_cpi_composite"] = derive_china_cpi(rows)
     except Exception as exc:
         errors["china_cpi_composite"] = f"{type(exc).__name__}: {exc}"
-        print(f"[WARN] China CPI composite not built: {errors['china_cpi_composite']}")
+        print(f"[WARN] China CPI composite not built: {errors['china_cpi_composite']}",flush=True)
     if not rows:raise RuntimeError("No monthly rows; refusing to write empty dataset.")
     months=target_months()
     output_rows={m:rows[m] for m in months}
@@ -877,7 +890,8 @@ def main():
         "hang_seng_total_return_pct","china_bond_wealth_return_cny_pct","cny_cash_return_pct",
         "portfolio_return_cny_pct"
     ]}
-    print(json.dumps({"rows":len(rows),"coverage":counts,"sources":source_stats,"errors":errors},ensure_ascii=False,indent=2))
+    print(json.dumps({"rows":len(rows),"coverage":counts,"sources":source_stats,"errors":errors,
+                      "total_elapsed_seconds":round(time.monotonic()-started,1)},ensure_ascii=False,indent=2),flush=True)
     if not source_stats:raise RuntimeError("All external refresh sources failed; no source observations retrieved.")
 
 if __name__=="__main__":
