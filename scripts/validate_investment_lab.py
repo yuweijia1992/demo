@@ -126,8 +126,17 @@ require(all(r.get("month")!="2016-09" for r in portfolio_months),"unverified H11
 proxy=backtest.get("proxy_portfolio",{})
 require(proxy.get("observations")==len(portfolio_months),"portfolio backtest observation count differs from portfolio monthly CSV")
 require(stress.get("sample",{}).get("rows")==proxy.get("observations"),"FIRE stress sample and historical backtest do not use the same quarantined sample")
-for scenario in backtest.get("risk_sensitivity",{}).values():
-    require(scenario.get("results",{}).get("observations")==proxy.get("observations"),"risk sensitivity does not use the same quarantined common sample")
+expected_equities={"52_equity":0.52,"45_equity":0.45,"42_equity":0.42,"40_equity":0.40,"35_equity":0.35}
+for key,expected_equity in expected_equities.items():
+    scenario=backtest["risk_sensitivity"][key]
+    allocation=scenario.get("allocation",{})
+    result=scenario.get("results",{})
+    require(math.isclose(allocation.get("equities",-1),expected_equity,abs_tol=1e-9),f"{key} equity allocation is incorrect")
+    require(math.isclose(allocation.get("bonds",-1),0.8-expected_equity,abs_tol=1e-9),f"{key} bond allocation is incorrect")
+    require(math.isclose(allocation.get("gold",-1),0.10,abs_tol=1e-9) and math.isclose(allocation.get("cash",-1),0.10,abs_tol=1e-9),f"{key} must preserve 10% gold and 10% cash")
+    require(result.get("observations")==proxy.get("observations"),f"{key} does not use the same quarantined common sample")
+    require(result.get("segments")==proxy.get("segments"),f"{key} does not use the same continuous sample segments")
+    require(isinstance(result.get("worst_segment_max_drawdown"),(int,float)) and math.isfinite(result["worst_segment_max_drawdown"]),f"{key} drawdown is missing or non-finite")
 require(stress.get("matrix_sha256")==matrix_sha256,"FIRE stress JSON was not generated from the current monthly matrix")
 require(backtest.get("matrix_sha256")==stress.get("matrix_sha256"),"historical backtest and FIRE outputs use different monthly matrices")
 require(stress.get("generated_at") and manifest.get("generated_at") and stress["generated_at"]>=manifest["generated_at"],"FIRE stress output predates the current monthly manifest")
@@ -147,6 +156,16 @@ for cell in fire_cells:
     require(cell["ending_capital_p05_rmb"]<=cell["median_ending_real_capital_rmb"]<=cell["ending_capital_p95_rmb"],"FIRE ending-capital quantiles are out of order")
 require(set(stability)=={"35_equity","40_equity"},"stability equity cases missing")
 require(set(sequence)=={"12","24","36"},"sequence block lengths missing")
+expected_seeds={"20261209","20261210","20261211"}
+for equity_case in ("35_equity","40_equity"):
+    require(set(stability[equity_case])=={"12","24","36"},f"{equity_case} stability block lengths are incomplete")
+    for block in ("12","24","36"):
+        require(set(stability[equity_case][block])==expected_seeds,f"{equity_case}/{block} must contain all three fixed seeds")
+for block in ("12","24","36"):
+    require(set(sequence[block])=={
+        "none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic",
+        "post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"
+    },f"{block}-month sequence-risk scenarios are incomplete")
 
 # Run the same synthetic 50-year path generator twice with an identical seed.
 # This tests RNG/path determinism without spending time rerunning all 420,000 paths.
@@ -209,6 +228,8 @@ for i,match in enumerate(re.finditer(r"<script\\b([^>]*)>(.*?)</script\\s*>",dec
 
 backtest_page=(ROOT/"articles/historical-backtest.html").read_text(encoding="utf-8")
 require("investment-real-return-tests.json" in backtest_page and "realReturnRows" in backtest_page,"historical backtest page must display the real RMB return report")
+require('["52_equity","45_equity","42_equity","40_equity","35_equity"]' in backtest_page,"historical backtest page must render all five equity-ratio scenarios")
+require("risk=d.risk_sensitivity||{}" in backtest_page and "riskEl.innerHTML=" in backtest_page,"historical backtest page must bind sensitivity rows to the backtest JSON")
 home=(ROOT/"articles/investment-lab.html").read_text(encoding="utf-8")
 require("financial-independence-simulator.html" in home,"homepage does not link to the 50-year simulator")
 risk=(ROOT/"articles/risk-monitor.html").read_text(encoding="utf-8")
