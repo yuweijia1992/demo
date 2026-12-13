@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-10T08:28:23Z",
+  "generated_at": "2026-12-13T07:47:05Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -65,19 +65,19 @@
       "end": "2026-11"
     },
     "china_cpi_index_2015_100": {
-      "count": 249,
+      "count": 250,
       "start": "2006-01",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     "china_cpi_mom_pct": {
       "count": 249,
-      "start": "2006-01",
-      "end": "2026-09"
+      "start": "2006-02",
+      "end": "2026-10"
     },
     "china_cpi_yoy_pct": {
       "count": 238,
-      "start": "2006-12",
-      "end": "2026-09"
+      "start": "2007-01",
+      "end": "2026-10"
     },
     "portfolio_return_cny_pct": {
       "count": 0,
@@ -319,9 +319,9 @@
     },
     {
       "field": "china_cpi_index_2015_100",
-      "count": 249,
+      "count": 250,
       "start": "2006-01",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     {
       "field": "china_cpi_oecd_index_2015_100",
@@ -331,21 +331,21 @@
     },
     {
       "field": "china_cpi_un_mbs_index_raw",
-      "count": 189,
+      "count": 190,
       "start": "2011-01",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     {
       "field": "china_cpi_mom_pct",
       "count": 249,
-      "start": "2006-01",
-      "end": "2026-09"
+      "start": "2006-02",
+      "end": "2026-10"
     },
     {
       "field": "china_cpi_yoy_pct",
       "count": 238,
-      "start": "2006-12",
-      "end": "2026-09"
+      "start": "2007-01",
+      "end": "2026-10"
     },
     {
       "field": "us_cpi_index",
@@ -1293,6 +1293,50 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_cpi_oecd_index_2015_100"
+      ],
+      "name": "China monthly CPI (OECD via FRED)",
+      "source": "OECD Main Economic Indicators via FRED",
+      "url": "https://fred.stlouisfed.org/series/CHNCPIALLMINMEI",
+      "data_url": "https://fred.stlouisfed.org/data/CHNCPIALLMINMEI",
+      "method": "Monthly not-seasonally-adjusted CPI index, 2015=100; used through the latest published observation and cross-checked against UN MBS.",
+      "caveat": "OECD source series currently ends 2025-04; the later extension is sourced separately from UN MBS and is scaled only after overlap QA."
+    },
+    {
+      "series": [
+        "china_cpi_un_mbs_index_raw"
+      ],
+      "name": "China monthly all-items CPI index",
+      "source": "UN Statistics Division Monthly Bulletin of Statistics",
+      "url": "https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026",
+      "data_url": "https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx",
+      "method": "MBS web service series 5001, country M49 156; monthly observations; used only after scale validation against OECD/FRED overlap.",
+      "caveat": "UN MBS compiles official national-source statistics and notes revisions/breaks; raw XML and SHA256 are preserved under data/index-pit/cn."
+    },
+    {
+      "series": [
+        "cn_dividend_etf_510880_adj_total_return_index_cny",
+        "cn_dividend_etf_510880_total_return_cny_pct"
+      ],
+      "name": "上证红利ETF 510880",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/510880.SS/history/",
+      "method": "月末auto-adjusted close构造含分红再投资ETF回报",
+      "caveat": "可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -1477,9 +1521,9 @@
       "end": null
     },
     "china_cpi_index_2015_100": {
-      "count": 249,
+      "count": 250,
       "start": "2006-01",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     "china_cpi_oecd_index_2015_100": {
       "count": 232,
@@ -1487,19 +1531,19 @@
       "end": "2025-04"
     },
     "china_cpi_un_mbs_index_raw": {
-      "count": 189,
+      "count": 190,
       "start": "2011-01",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     "china_cpi_mom_pct": {
       "count": 249,
-      "start": "2006-01",
-      "end": "2026-09"
+      "start": "2006-02",
+      "end": "2026-10"
     },
     "china_cpi_yoy_pct": {
       "count": 238,
-      "start": "2006-12",
-      "end": "2026-09"
+      "start": "2007-01",
+      "end": "2026-10"
     },
     "us_cpi_index": {
       "count": 249,
@@ -1683,7 +1727,7 @@
         "201610": 0
       },
       "derived_2016_09_return_pct": null,
-      "matrix_2016_09_return_pct": 1.68463321,
+      "matrix_2016_09_return_pct": null,
       "duplicate_dates": 0
     },
     "csi300_h00300": {
@@ -1740,91 +1784,91 @@
     "fred_macro_only": {
       "series": {
         "EXHKUS": {
-          "months": 252,
-          "start": "2005-12",
-          "end": "2026-11",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "DGS10": {
-          "months": 253,
-          "start": "2005-12",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "DFII10": {
-          "months": 253,
-          "start": "2005-12",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "DTWEXBGS": {
-          "months": 252,
-          "start": "2006-01",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "VIXCLS": {
-          "months": 253,
-          "start": "2005-12",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "CPIAUCSL": {
-          "months": 250,
-          "start": "2005-12",
-          "end": "2026-10",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "FEDFUNDS": {
-          "months": 252,
-          "start": "2005-12",
-          "end": "2026-11",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "DCOILBRENTEU": {
-          "months": 253,
-          "start": "2005-12",
-          "end": "2026-12",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         },
         "CHNCPIALLMINMEI": {
-          "months": 233,
-          "start": "2005-12",
-          "end": "2025-04",
-          "status": "PASS",
-          "method": "individual_fallback",
-          "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte"
+          "months": 0,
+          "start": null,
+          "end": null,
+          "status": "FAIL",
+          "error": "TimeoutError: The read operation timed out",
+          "batch_error": "TimeoutError: The read operation timed out"
         }
       },
-      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-10",
-      "batch_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x85 in position 10: invalid start byte",
-      "successful_series": 9,
+      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-13",
+      "batch_error": "TimeoutError: The read operation timed out",
+      "successful_series": 0,
       "expected_series": 9
     },
     "china_cpi_un_mbs": {
       "series_code": "5001",
       "country_m49": "156",
-      "months": 189,
+      "months": 190,
       "coverage_start": "2011-01",
-      "coverage_end": "2026-09",
+      "coverage_end": "2026-10",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "a098f3dc7612d974bd0f830cc4b320be56d2ea3c8e5d3d3c7699df600dce4ba2",
+      "raw_response_sha256": "64a275458833002752b00d86ac2e504dd064e022afb2ae23ba3b79a4c5ee4aa1",
       "sample_fields": [
         "countrycode",
         "d1",
@@ -1875,10 +1919,10 @@
     "china_cpi_composite": {
       "status": "PASS_CROSSCHECK_AND_SPLICE",
       "composite_months": 250,
-      "coverage_start": "2005-12",
-      "coverage_end": "2026-09",
-      "oecd_months": 233,
-      "un_mbs_months": 189,
+      "coverage_start": "2006-01",
+      "coverage_end": "2026-10",
+      "oecd_months": 232,
+      "un_mbs_months": 190,
       "overlap_months": 172,
       "splice_scale_oecd_over_un_mbs": 1.0,
       "recent_12m_relative_scale_range": 0.0,
