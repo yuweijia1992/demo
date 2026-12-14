@@ -168573,6 +168573,16 @@
     },
     {
       "date": "2026-12-11",
+      "code": "159915",
+      "name": "创业板ETF易方达",
+      "shares": 62027454900.0,
+      "exchange": "SZSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SZSE scsj_fund_jjgm"
+    },
+    {
+      "date": "2026-12-11",
       "code": "510050",
       "name": "50ETF",
       "shares": 25075566800.0,
@@ -168620,9 +168630,59 @@
       "unit": "shares",
       "source_unit": "10k_shares",
       "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-14",
+      "code": "510050",
+      "name": "50ETF",
+      "shares": 25007166800.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-14",
+      "code": "510300",
+      "name": "300ETF",
+      "shares": 59810887699.99999,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-14",
+      "code": "510500",
+      "name": "500ETF",
+      "shares": 14407368600.000002,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-14",
+      "code": "512100",
+      "name": "1000ETF",
+      "shares": 32665217599.999996,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-14",
+      "code": "588000",
+      "name": "科创50",
+      "shares": 105920668200.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
     }
   ],
-  "count": 16862,
+  "count": 16868,
   "codes": [
     "159915",
     "510050",
@@ -168632,7 +168692,7 @@
     "588000"
   ],
   "start": "2012-01-04",
-  "end": "2026-12-11",
+  "end": "2026-12-14",
   "listing_dates": {
     "510050": "2005-02-23",
     "510300": "2012-05-28",
@@ -168645,7 +168705,7 @@
     "510050": "2012-01-01",
     "510300": "2012-05-28",
     "510500": "2013-03-15",
-    "159915": "2016-12-11",
+    "159915": "2016-12-14",
     "512100": "2015-05-29",
     "588000": "2020-11-16"
   },

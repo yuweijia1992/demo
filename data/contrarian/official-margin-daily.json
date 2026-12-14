@@ -1,7 +1,7 @@
 {
   "source": "SSE commonSoaQuery RZRQ_HZ_INFO + SZSE 1837_xxpl market-wide report",
   "rows": [],
-  "sse_rows": 4056,
+  "sse_rows": 4057,
   "matched_rows": 0,
   "failures": [
     {
@@ -16227,6 +16227,10 @@
     {
       "date": "2026-12-10",
       "error": "SZSE margin columns unexpected 2026-12-10: []"
+    },
+    {
+      "date": "2026-12-11",
+      "error": "SZSE margin columns unexpected 2026-12-11: []"
     }
   ],
   "unmatched_dates": [
@@ -20285,7 +20289,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "start": null,
   "end": null
