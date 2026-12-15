@@ -1,17 +1,9 @@
 {
   "source": "同花顺融资融券历史公开页面",
   "source_url": "https://data.10jqka.com.cn/market/rzrq/",
-  "retrieved_at_utc": "2026-12-14T17:34:24.136190+00:00",
+  "retrieved_at_utc": "2026-12-15T21:54:47.053368+00:00",
   "data_tier": "third_party_cross_check",
   "rows": [
-    {
-      "date": "2026-11-30",
-      "ths_sse_financing_balance_cny": 1135798000000.0,
-      "ths_szse_financing_balance_cny": 1028296999999.9999,
-      "ths_market_financing_balance_cny": 2164094999999.9998,
-      "source_unit": "CNY",
-      "data_tier": "third_party_cross_check"
-    },
     {
       "date": "2026-12-01",
       "ths_sse_financing_balance_cny": 1143336000000.0,
@@ -83,10 +75,18 @@
       "ths_market_financing_balance_cny": 2189589000000.0,
       "source_unit": "CNY",
       "data_tier": "third_party_cross_check"
+    },
+    {
+      "date": "2026-12-14",
+      "ths_sse_financing_balance_cny": 1153536000000.0,
+      "ths_szse_financing_balance_cny": 1040374000000.0,
+      "ths_market_financing_balance_cny": 2193909999999.9998,
+      "source_unit": "CNY",
+      "data_tier": "third_party_cross_check"
     }
   ],
   "page_sha256": [
-    "a9eaac51a62f70fae605af2bff0aa2a3c3b5d53b85a0a888ece60d1f41b679fb"
+    "d2cb4740411d8af86d87a868499b1814bfb5feaab1da4e1dd88fbe333c4b1026"
   ],
   "page_urls": [
     "https://data.10jqka.com.cn/market/rzrq/"

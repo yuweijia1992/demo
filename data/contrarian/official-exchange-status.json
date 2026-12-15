@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-14T16:51:28.608541+00:00",
+  "generated_at": "2026-12-15T21:11:55.582548+00:00",
   "sources": {
     "margin": "SSE commonSoaQuery RZRQ_HZ_INFO + SZSE 1837_xxpl market-wide report",
     "etf": "SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
@@ -9,19 +9,19 @@
   "margin": {
     "status": "PARTIAL_WITH_DATE_GAPS",
     "rows": 0,
-    "sse_rows": 4057,
+    "sse_rows": 4058,
     "start": null,
     "end": null,
-    "failed_dates": 4057
+    "failed_dates": 4058
   },
   "margin_file": {
     "file": "data/contrarian/official-margin-daily.json",
-    "sha256": "d67ae4f69e1cbe17c5def1396697490edb5742c979d11be81ed4bef9f2be2343",
-    "bytes": 495174
+    "sha256": "aaaf03b811cd40ad625a754e03b2d63863e935114686a7dda824269479a29480",
+    "bytes": 495296
   },
   "etf": {
     "status": "SUCCESS",
-    "rows": 16868,
+    "rows": 16874,
     "codes": [
       "159915",
       "510050",
@@ -31,11 +31,11 @@
       "588000"
     ],
     "start": "2012-01-04",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
   },
   "etf_file": {
     "file": "data/contrarian/official-etf-shares-daily.json",
-    "sha256": "6384ed8632ca07c754925240b166447fdc31e8abea217e60aa48b2b3c38e7031",
-    "bytes": 4627994
+    "sha256": "3b4e4ab9db2b67196e2782b1ad81ce04b656acd5a65e44b070dc18466b382bd3",
+    "bytes": 4629663
   }
 }

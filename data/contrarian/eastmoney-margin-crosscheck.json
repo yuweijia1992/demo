@@ -1,7 +1,7 @@
 {
   "source": "东方财富数据中心公开融资融券历史汇总接口",
   "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
-  "retrieved_at_utc": "2026-12-14T17:34:01.181895+00:00",
+  "retrieved_at_utc": "2026-12-15T21:54:33.406778+00:00",
   "data_tier": "third_party_cross_check",
   "rows": [
     {
@@ -40573,27 +40573,37 @@
       "index_close": 3989.7512,
       "data_tier": "third_party_cross_check",
       "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-14",
+      "eastmoney_financing_balance_cny": 2201322988732.0,
+      "eastmoney_financing_buy_cny": 135888608556.0,
+      "eastmoney_financing_repay_cny": 131541644275.0,
+      "eastmoney_total_margin_balance_cny": 2231303332598.0,
+      "index_close": 3998.2548,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
     }
   ],
   "page_sha256": [
-    "eed66d2f6746b7f5def08e3773fc0e2f70e2659dc77c7c8caea608836542a2b9",
-    "24efc8a5ded869c086055e80208afed03b9b81a782479663481a582865e21961",
-    "0862e3718c26e945a052a4650ac36f91b9e3107360932beb447c3f0a005bd77b",
-    "dc3f8e0728a06ee7e06d421caf33345d47911e65627c055f6d0142f6c630b80e",
-    "a2c5d1216663eaff938632de67670f445ceec1f90f6acb5e7858001f9dbfdd51",
-    "a309ad30f251c23e7d73c8a85f67f16c2f6e97714afb35d1277c90c388189963",
-    "68b8b8bc01778b3bc32e93db15d8efec77b26294b8d3e62b9444ac33b7a9a1fd",
-    "1fbf45e0eee8891dbd5a5ba61ab0526d3864131902af66f3656c0a55aac4644e",
-    "5e9818cca24ea8f02f8a991e5984aacf956738f63623f27afe38ccb34b428127"
+    "6bee3b65264412447919c5ef5320a3bd9c7065e53b35eb6658856b33883e9434",
+    "2452a900a8c29efa8108a1e38d3b1700fe4eadbb2b76d47edfc7186dc9c0cddd",
+    "9ea5faed5b7ef6d2b09f7eee4de3a196ca2776ea8e3c6de613e0ada07b9b8d5e",
+    "47954ff540d72e64b65b0d4fe487fab46f155aef2d8e894cc3815937d2842689",
+    "b00d2c1dd9e2c97f8169d4f9a18764d3cf9da121baffc420d36194b6551ef8c1",
+    "623a9b1c400e7e3f85b391f3f9fe398578c5953c3b59de65d8d5291c288d436e",
+    "a4e5bbd2a730072d4a80f7e2a6a0d582a687255687d2232d33b0c4c2726d569f",
+    "449804e787068779ab79e65cf9327ce9e59bdf81158a21a085d63480fa8282eb",
+    "2319292be1777e85065b4441da4ef44c9241ec42bfa1ed71af8d6f6fcc242968"
   ],
   "status": "SUCCESS",
   "report_name": "RPTA_RZRQ_LSHJ",
-  "row_count": 4057,
+  "row_count": 4058,
   "first_date": "2010-03-31",
-  "last_date": "2026-12-11",
+  "last_date": "2026-12-14",
   "pages_requested": 9,
-  "raw_payload_sha256": "8782a6b6bf44cd0d584bd1b86df1f4fd00b10b9eb99c108020ac05a96ca56743",
-  "raw_payload_bytes": 3102303,
+  "raw_payload_sha256": "06fdb92e8f254241f04625c12207b32792f50c4c2c9d5ad4b3493f5ac1fc973c",
+  "raw_payload_bytes": 3103078,
   "duplicate_dates": 0,
   "official_overlap_count": 0,
   "official_comparisons": [],
