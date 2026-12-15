@@ -1,16 +1,16 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-14T17:51:05.010662+00:00",
+  "generated_at": "2026-12-15T21:58:41.743343+00:00",
   "vix": {
     "status": "DOWNLOADED_AND_TRANSFORMED",
     "source": "Cboe",
     "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-    "raw_rows_internal": 9336,
+    "raw_rows_internal": 9337,
     "start": "1990-01-02",
-    "end": "2026-12-11",
+    "end": "2026-12-14",
     "monthly_signal_rows": 443,
     "signals_file": "data/contrarian/vix-monthly-signals.json",
-    "signals_sha256": "ba2cb4bb14bdca5c88b48e62b92ec23b5f76aa9fc304880cda19a4950f9781cf"
+    "signals_sha256": "afd619e39923e5784a2f9a27b28f7f470f16d74ff0412fccea5a8b494bed5105"
   },
   "margin": {
     "status": "BLOCKED_NO_TOKEN"
