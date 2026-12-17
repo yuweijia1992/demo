@@ -168693,6 +168693,16 @@
     },
     {
       "date": "2026-12-15",
+      "code": "159915",
+      "name": "创业板ETF易方达",
+      "shares": 62784454900.0,
+      "exchange": "SZSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SZSE scsj_fund_jjgm"
+    },
+    {
+      "date": "2026-12-15",
       "code": "510050",
       "name": "50ETF",
       "shares": 25006266800.0,
@@ -168740,9 +168750,69 @@
       "unit": "shares",
       "source_unit": "10k_shares",
       "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "159915",
+      "name": "创业板ETF易方达",
+      "shares": 62654454900.0,
+      "exchange": "SZSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SZSE scsj_fund_jjgm"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "510050",
+      "name": "50ETF",
+      "shares": 25007166800.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "510300",
+      "name": "300ETF",
+      "shares": 60036787699.99999,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "510500",
+      "name": "500ETF",
+      "shares": 14799368600.000002,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "512100",
+      "name": "1000ETF",
+      "shares": 33337217599.999996,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-16",
+      "code": "588000",
+      "name": "科创50",
+      "shares": 105758668200.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
     }
   ],
-  "count": 16874,
+  "count": 16881,
   "codes": [
     "159915",
     "510050",
@@ -168752,7 +168822,7 @@
     "588000"
   ],
   "start": "2012-01-04",
-  "end": "2026-12-15",
+  "end": "2026-12-16",
   "listing_dates": {
     "510050": "2005-02-23",
     "510300": "2012-05-28",
@@ -168765,7 +168835,7 @@
     "510050": "2012-01-01",
     "510300": "2012-05-28",
     "510500": "2013-03-15",
-    "159915": "2016-12-15",
+    "159915": "2016-12-17",
     "512100": "2015-05-29",
     "588000": "2020-11-16"
   },
