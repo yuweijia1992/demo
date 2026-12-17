@@ -3,7 +3,7 @@
   "source": "Cboe VIX historical daily close; transformed to monthly percentile/z-score regime features",
   "source_url": "https://www.cboe.com/tradable-products/vix/vix-historical-data/",
   "method": "Monthly last-trading-day features; rolling 252/1260 trading-day percentile ranks and 252-day z-score. Raw daily levels are not published.",
-  "generated_at": "2026-12-16T13:39:13.672611+00:00",
+  "generated_at": "2026-12-17T08:42:34.425183+00:00",
   "rows": [
     {
       "month": "1990-01",
