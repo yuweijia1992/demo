@@ -23,6 +23,13 @@ for block,b in cmp["blocks"].items():
         assert set(modes)=={"fixed","dynamic"}
         for mode,metrics in modes.items():
             assert metrics["paths"]==10000
+            assert metrics["depleted_paths"] + metrics["surviving_paths"] == 10000
+            assert abs(metrics["depletion_share"] - metrics["depleted_paths"]/10000) < 1e-12
+            assert abs(metrics["survival_share"] - metrics["surviving_paths"]/10000) < 1e-12
+            assert metrics["guardrail_adjustment_counts_total_across_paths"]["cuts"] >= 0
+            assert metrics["guardrail_adjustment_counts_total_across_paths"]["raises"] >= 0
+            assert metrics["guardrail_adjustments_mean_per_path"]["cuts"] >= 0
+            assert metrics["guardrail_adjustments_mean_per_path"]["raises"] >= 0
             for key in ("depletion_share","survival_share"):
                 assert 0<=metrics[key]<=1
             assert abs(metrics["depletion_share"]+metrics["survival_share"]-1)<1e-12
