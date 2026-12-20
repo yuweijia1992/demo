@@ -1,0 +1,42 @@
+name: Build audited 50-year FIRE comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_portfolio_stress_fire.py"
+      - "scripts/test_fire_simulation.py"
+      - ".github/workflows/build-fire-simulation.yml"
+      - "data/investment-monthly.csv"
+permissions:
+  contents: write
+concurrency:
+  group: fire-simulation-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile simulation
+        run: python -m py_compile scripts/build_portfolio_stress_fire.py
+      - name: Rebuild 50-year FIRE scenarios
+        run: python scripts/build_portfolio_stress_fire.py
+      - name: Validate coverage, common paths and output metrics
+        run: python scripts/test_fire_simulation.py
+      - name: Commit reproducible outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/investment-portfolio-stress-fire.json
+          if git diff --cached --quiet; then
+            echo "No FIRE output changes."
+          else
+            git commit -m "Rebuild audited 50-year FIRE comparison"
+            git pull --rebase origin main
+            git push origin main
+          fi
