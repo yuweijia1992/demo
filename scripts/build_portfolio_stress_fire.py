@@ -187,27 +187,56 @@ def worst_60m_window(rows,w):
     return win,{"months":60,"start":win[0]["date"],"end":win[-1]["date"],
                 "real_growth_factor":g,"real_return_pct":(g-1)*100}
 
+def build_fire_path_plans(segments,block,paths,seed,horizon_months=600):
+    """Pre-generate bootstrap block selections independently of portfolio weights."""
+    eligible=[seg for seg in segments if len(seg)>=block]
+    if not eligible:
+        raise RuntimeError(f"No eligible historical segment for {block}-month blocks.")
+    rng=random.Random(seed)
+    plans=[]
+    for _ in range(paths):
+        chunks=[]; remaining=horizon_months
+        while remaining>0:
+            seg_idx=rng.randrange(len(eligible))
+            seg=eligible[seg_idx]
+            start=rng.randrange(len(seg)-block+1)
+            take=min(block,remaining)
+            chunks.append((seg_idx,start,take))
+            remaining-=take
+        plans.append(chunks)
+    return plans
+
+
 def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
-                   stress="none",dynamic=False):
+                   stress="none",dynamic=False,path_plans=None):
     """50y FIRE simulation with explicit pre/post-retirement worst-60m sequence overlays."""
     eligible=[s for s in segments if len(s)>=block]
     if not eligible:return None
     worst,stress_meta=worst_60m_window([r for s in segments for r in s],w)
     pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
     rng=random.Random(seed)
+    if path_plans is not None and len(path_plans)!=paths:
+        raise RuntimeError("Pre-generated FIRE path plan count does not match requested paths.")
     ruined=0; endings=[]; ruin_years=[]; spend_cuts=0; spend_raises=0
     consumptions=[]; cuts_per_path=[]; raises_per_path=[]
     path_digest=hashlib.sha256()
     segment_ids={id(seg):idx for idx,seg in enumerate(eligible)}
-    for _ in range(paths):
+    for path_idx in range(paths):
         nav=initial*pre_factor
         seq=[]
         if stress in ("post_retirement","pre_and_post"):
             seq.extend(worst)
-        while len(seq)<600:
-            s=rng.choice(eligible); i=rng.randrange(len(s)-block+1)
-            path_digest.update(f"{segment_ids[id(s)]}:{i};".encode("ascii"))
-            seq.extend(s[i:i+block])
+        if path_plans is None:
+            while len(seq)<600:
+                s=rng.choice(eligible); i=rng.randrange(len(s)-block+1)
+                path_digest.update(f"{segment_ids[id(s)]}:{i};".encode("ascii"))
+                seq.extend(s[i:i+block])
+        else:
+            for seg_idx,start,take in path_plans[path_idx]:
+                if seg_idx<0 or seg_idx>=len(eligible) or take<=0 or take>block:
+                    raise RuntimeError("Invalid pre-generated FIRE path chunk.")
+                path_digest.update(f"{seg_idx}:{start}:{take};".encode("ascii"))
+                seq.extend(eligible[seg_idx][start:start+take])
         seq=seq[:600]
         wcur=dict(w); current_spend=float(spend); dead=None
         total_consumed=0.0; path_cuts=path_raises=0
@@ -432,27 +461,28 @@ def main():
  # 10k paths per cell, three fixed seeds and three contiguous block lengths. Identical
  # seeds and block lengths deliberately reuse the same bootstrap block-selection paths.
  stability={}
- for eq in (.35,.40,.42,.45,.52):
-  w=make_weights(eq); key=f"{int(eq*100)}_equity"
-  stability[key]={}
-  for b in (12,24,36):
-   stability[key][str(b)]={}
-   for sd in (20261209,20261210,20261211):
-    stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,1000,sd,"none",False)
+ for b in (12,24,36):
+  for sd in (20261209,20261210,20261211):
+   plans=build_fire_path_plans(segs,b,1000,sd,600)
+   for eq in (.35,.40,.42,.45,.52):
+    w=make_weights(eq); key=f"{int(eq*100)}_equity"
+    stability.setdefault(key,{}).setdefault(str(b),{})
+    stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,1000,sd,"none",False,path_plans=plans)
  # 10k common-path sequence-risk and dynamic-withdrawal tests for the target 42/45/52% equity cases.
  # The same fixed-seed sampled historical blocks are replayed across all three allocations;
  # portfolio-specific worst-60m overlays are intentionally retained for each allocation.
  sequence={}
- for eq in (.35,.42,.45,.52):
-  equity_key=f"{int(eq*100)}_equity"
-  sequence[equity_key]={}
-  w_eq=make_weights(eq)
-  for b in (12,24,36):
-   sequence[equity_key][str(b)]={}
-   for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
+ for b in (12,24,36):
+  for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
+   prefix=60 if stress in ("post_retirement","pre_and_post") else 0
+   plans=build_fire_path_plans(segs,b,10000,20261209,600-prefix)
+   for eq in (.35,.42,.45,.52):
+    equity_key=f"{int(eq*100)}_equity"
+    sequence.setdefault(equity_key,{}).setdefault(str(b),{})
+    w_eq=make_weights(eq)
     for dynamic in (False,True):
      label=stress+("_dynamic" if dynamic else "_fixed")
-     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,80000,b,10000,20261209,stress,dynamic)
+     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,80000,b,10000,20261209,stress,dynamic,path_plans=plans)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
