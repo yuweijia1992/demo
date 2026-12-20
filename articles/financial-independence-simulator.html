@@ -104,22 +104,28 @@ function sensitivity(p){
 }
 function percentile(a,q){const s=[...a].sort((x,y)=>x-y);if(!s.length)return null;const k=(s.length-1)*q,lo=Math.floor(k),hi=Math.ceil(k);return s[lo]+(s[hi]-s[lo])*(k-lo);}
 function bootstrap(returns,p,block,n){
+ const groups=[];let current=[],previous=null;
+ const monthNo=d=>{const a=d.split("-").map(Number);return a[0]*12+a[1]-1;};
+ returns.forEach(r=>{const m=monthNo(r.date);if(previous!==null&&m!==previous+1){if(current.length>=block)groups.push(current);current=[];}current.push(r);previous=m;});
+ if(current.length>=block)groups.push(current);
+ if(!groups.length)return null;
+ let state=20261220>>>0;
+ const rand=()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;};
  const horizon=p.years*12,ending=[],ruinYears=[];
  for(let sim=0;sim<n;sim++){
   let bal=p.capital,idx=0,ruin=null;
   while(idx<horizon&&bal>0){
-   const start=Math.floor(Math.random()*Math.max(1,returns.length-block+1));
+   const group=groups[Math.floor(rand()*groups.length)],start=Math.floor(rand()*(group.length-block+1));
    for(let j=0;j<block&&idx<horizon;j++,idx++){
     const year=Math.floor(idx/12),spend=p.spend*Math.pow(1+p.infl,year)/12;
     bal-=spend;
     if(bal<=0){bal=0;ruin=idx/12;break;}
-    bal*=1+returns[start+j];
+    bal*=1+group[start+j].value;
    }
   }
-  ending.push(bal);
-  if(ruin!==null)ruinYears.push(ruin);
+  ending.push(bal);if(ruin!==null)ruinYears.push(ruin);
  }
- return {success:ending.filter(x=>x>0).length/n,median:percentile(ending,.5),p10:percentile(ending,.1),medianRuin:ruinYears.length?percentile(ruinYears,.5):null};
+ return {success:ending.filter(x=>x>0).length/n,median:percentile(ending,.5),p10:percentile(ending,.1),medianRuin:ruinYears.length?percentile(ruinYears,.5):null,segments:groups.length,seed:20261220};
 }
 let data=await C.load(),port=C.portfolioReturns(data.rows);
 function run(){
@@ -134,7 +140,7 @@ function run(){
    $("bootstrapStatus").textContent="已检测到"+port.length+"个月真实人民币组合回报，允许历史区块抽样。结果仍受样本期限制，不代表未来真实概率。";
    $("bootstrapRows").innerHTML=[12,24,36].map(b=>{
     if(port.length<b){return '<tr><td>'+b+'个月</td><td colspan="5">样本不足</td></tr>';}
-    const r=bootstrap(port.map(x=>x.value),p,b,p.n);
+    const r=bootstrap(port,p,b,p.n); if(!r){return '<tr><td>'+b+'个月</td><td colspan="5">连续样本不足</td></tr>';}
     return '<tr><td>'+b+'个月</td><td>'+p.n+'</td><td>'+fmtPct(r.success)+'</td><td>'+money(r.median)+'</td><td>'+money(r.p10)+'</td><td>'+(r.medianRuin===null?"未耗尽":r.medianRuin.toFixed(1)+"年")+'</td></tr>';
    }).join("");
   }else{
