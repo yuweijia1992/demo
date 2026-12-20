@@ -76,4 +76,42 @@ try:
 finally:
     Path(js_path).unlink(missing_ok=True)
 
-print(f"PASS: {len(id_set)} unique HTML IDs; {len(selectors)} static JS selectors; inline JavaScript syntax valid.")
+# Also exercise the companion decision engine, which consumes the same browser-stored holdings.
+decision_page = Path("articles/investment-decision-engine.html")
+decision_html = decision_page.read_text(encoding="utf-8")
+decision_parser = PageParser()
+decision_parser.feed(decision_html)
+decision_parser.close()
+decision_duplicates = sorted({x for x in decision_parser.ids if decision_parser.ids.count(x) > 1})
+if decision_duplicates:
+    raise SystemExit(f"Decision engine has duplicate HTML IDs: {decision_duplicates}")
+
+decision_ids = set(decision_parser.ids)
+decision_js = "\\n".join(decision_parser.inline_scripts)
+decision_selectors = set(re.findall(r"\\$\\(['\\"]([A-Za-z][A-Za-z0-9_-]*)['\\"]\\)", decision_js))
+decision_missing = sorted(decision_selectors - decision_ids)
+if decision_missing:
+    raise SystemExit(f"Decision engine references missing HTML IDs: {decision_missing}")
+
+decision_required = {"exportAll", "calcRisk", "saveInputs", "runDecision", "saveDecision", "exportLog", "clearLog"}
+if decision_required - decision_ids:
+    raise SystemExit(f"Decision engine controls missing: {sorted(decision_required - decision_ids)}")
+
+decision_buttons = set(re.findall(r'<button\\b[^>]*\\bid=["\\']([^"\\']+)["\\']', decision_html, re.IGNORECASE))
+decision_unwired = []
+for button_id in sorted(decision_buttons):
+    pattern = r"\\$\\(['\\"]" + re.escape(button_id) + r"['\\"]\\)\\.(?:onclick|addEventListener)"
+    if not re.search(pattern, decision_js):
+        decision_unwired.append(button_id)
+if decision_unwired:
+    raise SystemExit(f"Decision engine buttons without handlers: {decision_unwired}")
+
+with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
+    tmp.write(decision_js)
+    decision_js_path = tmp.name
+try:
+    subprocess.run(["node", "--check", decision_js_path], check=True)
+finally:
+    Path(decision_js_path).unlink(missing_ok=True)
+
+print(f"PASS: control center {len(id_set)} IDs/{len(selectors)} selectors; decision engine {len(decision_ids)} IDs/{len(decision_selectors)} selectors; both inline scripts parse and all buttons are wired.")
