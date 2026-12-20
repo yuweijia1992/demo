@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: fire-simulation-build
+  group: investment-lab-fire-build
   cancel-in-progress: true
 jobs:
   build:
