@@ -228,6 +228,11 @@ pages=[
 for rel in pages:
     html=(ROOT/rel).read_text(encoding="utf-8")
     require("../assets/investment-data-core.js" in html,f"{rel} does not load the shared monthly data layer")
+    if rel=="articles/financial-independence-simulator.html":
+        require('id="fireResearchStatus"' in html and 'id="fireResearchRows"' in html,"FIRE simulator is missing the high-precision research result tables")
+        require("investment-portfolio-stress-fire.json" in html,"FIRE simulator does not link/load the audited high-precision output")
+        require("Math.random" not in html and "20261220>>>0" in html,"browser bootstrap must be deterministic, not Math.random")
+        require("m!==previous+1" in html,"browser bootstrap must preserve contiguous month blocks and never bridge data gaps")
     for i,match in enumerate(re.finditer(r"<script\b([^>]*)>(.*?)</script\s*>",html,re.I|re.S),1):
         attrs,body=match.group(1),match.group(2)
         if re.search(r"\bsrc\s*=",attrs,re.I) or not body.strip(): continue
