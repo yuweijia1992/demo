@@ -28,6 +28,25 @@ jobs:
         run: python scripts/update_macro_dashboard.py
       - name: Archive public credit-stress proxies
         run: python scripts/fetch_credit_stress_history.py
+      - name: Validate macro snapshot before publishing
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("data/macro-dashboard.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          series = data.get("series", {})
+          valid = [k for k, v in series.items() if isinstance(v, dict) and isinstance(v.get("value"), (int, float)) and v.get("date")]
+          required = {"us10y_nominal", "us10y_real", "vix", "dxy_broad", "usdcny"}
+          missing = sorted(k for k in required if k not in valid)
+          generated = datetime.fromisoformat(data["generated_at"].replace("Z", "+00:00"))
+          age_hours = (datetime.now(timezone.utc) - generated.astimezone(timezone.utc)).total_seconds() / 3600
+          print(f"Valid observations: {len(valid)}/{len(series)}; missing core: {missing}; age: {age_hours:.1f}h")
+          if data.get("status") == "error" or len(valid) < 12 or missing or age_hours > 2:
+              raise SystemExit("Macro snapshot failed quality gate; previous published snapshot must be preserved.")
+          PY
       - name: Commit changed snapshot
         run: |
           if git diff --quiet -- data/macro-dashboard.json data/macro; then
