@@ -196,6 +196,8 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
     pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
     rng=random.Random(seed)
     ruined=0; endings=[]; ruin_years=[]; spend_cuts=0; spend_raises=0
+    path_digest=hashlib.sha256()
+    segment_ids={id(seg):idx for idx,seg in enumerate(eligible)}
     for _ in range(paths):
         nav=initial*pre_factor
         seq=[]
@@ -203,6 +205,7 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
             seq.extend(worst)
         while len(seq)<600:
             s=rng.choice(eligible); i=rng.randrange(len(s)-block+1)
+            path_digest.update(f"{segment_ids[id(s)]}:{i};".encode("ascii"))
             seq.extend(s[i:i+block])
         seq=seq[:600]
         wcur=dict(w); current_spend=float(spend); dead=None
@@ -242,6 +245,7 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
                          "measurement":"current annual real spending divided by portfolio value immediately before year-end withdrawal"}
                         if dynamic else None),
       "guardrail_adjustment_counts":{"cuts":spend_cuts,"raises":spend_raises},
+      "bootstrap_path_sha256":path_digest.hexdigest(),
       "pre_retirement_stress_factor":pre_factor,
       "worst_60m_window":stress_meta}
 
@@ -276,25 +280,31 @@ def main():
   for spend in (80000,90000,100000):
    fire[key][str(spend)]={str(b):{"base":fire_paths(segs,w,10,4000000,spend,b),
     "inflation_5pct_first_5y":fire_paths(segs,w,10,4000000,spend,b,inflation_floor_annual=.05)} for b in (12,24,36)}
- # Higher-precision stability: two risk-focused equity weights, 100k real annual spend,
- # 10k paths per cell, three fixed seeds and three contiguous block lengths.
+ # Higher-precision stability: all five portfolio equity weights, 100k real annual spend,
+ # 10k paths per cell, three fixed seeds and three contiguous block lengths. Identical
+ # seeds and block lengths deliberately reuse the same bootstrap block-selection paths.
  stability={}
- for eq in (.35,.40):
+ for eq in (.35,.40,.42,.45,.52):
   w=make_weights(eq); key=f"{int(eq*100)}_equity"
   stability[key]={}
   for b in (12,24,36):
    stability[key][str(b)]={}
    for sd in (20261209,20261210,20261211):
     stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,10000,sd,"none",False)
- # Sequence-risk and dynamic-withdrawal stress tests on the 35% equity research baseline.
+ # Sequence-risk and dynamic-withdrawal tests on 35%, 42%, 45% and 52% equity.
+ # For each block length, every equity weight receives the same seeded bootstrap
+ # block selections; only portfolio returns and its own worst-60m overlay differ.
  sequence={}
- w35=make_weights(.35)
- for b in (12,24,36):
-  sequence[str(b)]={}
-  for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
-   for dynamic in (False,True):
-    label=stress+("_dynamic" if dynamic else "_fixed")
-    sequence[str(b)][label]=fire_guardrail(segs,w35,4000000,100000,b,10000,20261209,stress,dynamic)
+ for eq in (.35,.42,.45,.52):
+  equity_key=f"{int(eq*100)}_equity"
+  sequence[equity_key]={}
+  w_eq=make_weights(eq)
+  for b in (12,24,36):
+   sequence[equity_key][str(b)]={}
+   for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
+    for dynamic in (False,True):
+     label=stress+("_dynamic" if dynamic else "_fixed")
+     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,100000,b,10000,20261209,stress,dynamic)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -303,7 +313,7 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability extension: 35% and 40% equity, 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence tests: 35% equity, 100k spend, 10,000 paths per cell; worst observed contiguous 60-month real-return window is overlaid pre-retirement, post-retirement, or both. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. High-precision stability: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 100k spend, 10,000 paths per cell, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Corresponding equity cases share identical seeded bootstrap block-selection paths, audited by SHA256 path fingerprints. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_10000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
