@@ -44,7 +44,7 @@ if duplicates:
     raise SystemExit(f"Duplicate HTML IDs: {duplicates}")
 
 id_set = set(parser.ids)
-selectors = set(re.findall(r"\$\(['\"]([A-Za-z][A-Za-z0-9_-]*)['\"]\)", "\n".join(parser.inline_scripts)))
+selectors = set(re.findall(r"""\$\(['"]([A-Za-z][A-Za-z0-9_-]*)['"]\)""", "\\n".join(parser.inline_scripts)))
 missing = sorted(selectors - id_set)
 if missing:
     raise SystemExit(f"JavaScript references missing HTML IDs: {missing}")
@@ -58,10 +58,10 @@ if missing_required:
     raise SystemExit(f"Required control center elements missing: {missing_required}")
 
 js_source = "\\n".join(parser.inline_scripts)
-button_ids = set(re.findall(r'<button\b[^>]*\bid=["\\']([^"\\']+)["\\']', html, re.IGNORECASE))
+button_ids = set(re.findall(r"""<button\b[^>]*\bid=["']([^"']+)["']""", html, re.IGNORECASE))
 unwired = []
 for button_id in sorted(button_ids - {"themeToggle"}):
-    pattern = r"\$\(['\\"]" + re.escape(button_id) + r"['\\"]\)\.(?:onclick|addEventListener)"
+    pattern = r"""\$\(['"]""" + re.escape(button_id) + r"""['"]\)\.(?:onclick|addEventListener)"""
     if not re.search(pattern, js_source):
         unwired.append(button_id)
 if unwired:
@@ -88,7 +88,7 @@ if decision_duplicates:
 
 decision_ids = set(decision_parser.ids)
 decision_js = "\\n".join(decision_parser.inline_scripts)
-decision_selectors = set(re.findall(r"\$\(['\"]([A-Za-z][A-Za-z0-9_-]*)['\"]\)", decision_js))
+decision_selectors = set(re.findall(r"""\$\(['"]([A-Za-z][A-Za-z0-9_-]*)['"]\)""", decision_js))
 decision_missing = sorted(decision_selectors - decision_ids)
 if decision_missing:
     raise SystemExit(f"Decision engine references missing HTML IDs: {decision_missing}")
@@ -97,10 +97,10 @@ decision_required = {"exportAll", "calcRisk", "saveInputs", "runDecision", "save
 if decision_required - decision_ids:
     raise SystemExit(f"Decision engine controls missing: {sorted(decision_required - decision_ids)}")
 
-decision_buttons = set(re.findall(r'<button\b[^>]*\bid=["\\']([^"\\']+)["\\']', decision_html, re.IGNORECASE))
+decision_buttons = set(re.findall(r"""<button\b[^>]*\bid=["']([^"']+)["']""", decision_html, re.IGNORECASE))
 decision_unwired = []
 for button_id in sorted(decision_buttons):
-    pattern = r"\$\(['\"]" + re.escape(button_id) + r"['\"]\)\.(?:onclick|addEventListener)"
+    pattern = r"""\$\(['"]""" + re.escape(button_id) + r"""['"]\)\.(?:onclick|addEventListener)"""
     if not re.search(pattern, decision_js):
         decision_unwired.append(button_id)
 if decision_unwired:
