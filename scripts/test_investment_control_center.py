@@ -88,7 +88,7 @@ if decision_duplicates:
 
 decision_ids = set(decision_parser.ids)
 decision_js = "\\n".join(decision_parser.inline_scripts)
-decision_selectors = set(re.findall(r"\$\(['\"]([A-Za-z][A-Za-z0-9_-]*)['\"]\\)", decision_js))
+decision_selectors = set(re.findall(r"\$\(['\"]([A-Za-z][A-Za-z0-9_-]*)['\"]\)", decision_js))
 decision_missing = sorted(decision_selectors - decision_ids)
 if decision_missing:
     raise SystemExit(f"Decision engine references missing HTML IDs: {decision_missing}")
