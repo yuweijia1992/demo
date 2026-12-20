@@ -182,7 +182,7 @@ for block in ("12","24","36"):
         require(len(hashes)==1,f"sequence bootstrap paths differ across equity weights at {block}m/{scenario}")
 
 # Run the same synthetic 50-year path generator twice with an identical seed.
-# This tests RNG/path determinism without spending time rerunning all 420,000 paths.
+# This tests RNG/path determinism without spending time rerunning all 1,410,000 production paths.
 import importlib.util, math
 spec=importlib.util.spec_from_file_location("portfolio_stress_fire",ROOT/"scripts/build_portfolio_stress_fire.py")
 firemod=importlib.util.module_from_spec(spec)
