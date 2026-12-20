@@ -6,21 +6,13 @@ on:
     workflows: ["Refresh Investment Lab monthly data", "Build audited 50-year FIRE comparison"]
     types: [completed]
     branches: [main]
-  push:
-    branches: [main]
-    paths:
-      - "scripts/validate_investment_lab.py"
-      - "data/investment-portfolio-stress-fire.json"
-      - "data/investment-monthly.csv"
-      - "data/investment-monthly-manifest.json"
-      - "articles/financial-independence-simulator.html"
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
