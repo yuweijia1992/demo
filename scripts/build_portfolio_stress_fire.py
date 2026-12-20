@@ -196,6 +196,7 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
     pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
     rng=random.Random(seed)
     ruined=0; endings=[]; ruin_years=[]; spend_cuts=0; spend_raises=0
+    consumptions=[]; cuts_per_path=[]; raises_per_path=[]
     path_digest=hashlib.sha256()
     segment_ids={id(seg):idx for idx,seg in enumerate(eligible)}
     for _ in range(paths):
@@ -209,6 +210,7 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
             seq.extend(s[i:i+block])
         seq=seq[:600]
         wcur=dict(w); current_spend=float(spend); dead=None
+        total_consumed=0.0; path_cuts=path_raises=0
         for t,r in enumerate(seq,1):
             rs={k:f(r[k]) for k in w}; cpi=f(r["cpi"])
             if any(v is None for v in rs.values()) or cpi is None: continue
@@ -220,31 +222,40 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
             if 1+pr>0: wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
             if t%12==0:
                 prewithdraw=nav
-                nav-=current_spend
+                paid=min(current_spend,max(0.0,nav))
+                total_consumed+=paid
+                nav-=paid
+                if paid+1e-8<current_spend or nav<=1e-8:
+                    dead=math.ceil(t/12); nav=0; break
                 if dynamic and nav>0 and prewithdraw>0:
                     wr=current_spend/prewithdraw
                     if wr>0.035:
                         nxt=max(spend*.75,current_spend*.90)
-                        if nxt<current_spend: spend_cuts+=1
+                        if nxt<current_spend: path_cuts+=1
                         current_spend=nxt
                     elif wr<0.025:
                         nxt=min(spend*1.10,current_spend*1.05)
-                        if nxt>current_spend: spend_raises+=1
+                        if nxt>current_spend: path_raises+=1
                         current_spend=nxt
-            if nav<=0:
-                dead=math.ceil(t/12); nav=0; break
         if dead: ruined+=1; ruin_years.append(dead)
-        endings.append(nav)
+        endings.append(nav); consumptions.append(total_consumed)
+        spend_cuts+=path_cuts; spend_raises+=path_raises
+        cuts_per_path.append(path_cuts); raises_per_path.append(path_raises)
     return {"paths":paths,"seed":seed,"block_months":block,"stress_sequence":stress,
       "dynamic_spending":dynamic,"initial_capital_rmb":initial,"initial_annual_spending_rmb":spend,
       "depletion_share":ruined/paths,"median_ending_real_capital_rmb":statistics.median(endings),
       "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
+      "median_cumulative_real_consumption_rmb":statistics.median(consumptions),
+      "cumulative_real_consumption_p05_rmb":pct(consumptions,.05),
+      "cumulative_real_consumption_p95_rmb":pct(consumptions,.95),
+      "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumptions)[:max(1,math.ceil(paths*.05))]),
       "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
       "guardrail_rule":({"reduce_10pct_if_withdrawal_rate_above_3_5pct":"floor 75% of base real spending",
                          "raise_5pct_if_withdrawal_rate_below_2_5pct":"cap 110% of base real spending",
                          "measurement":"current annual real spending divided by portfolio value immediately before year-end withdrawal"}
                         if dynamic else None),
       "guardrail_adjustment_counts":{"cuts":spend_cuts,"raises":spend_raises},
+      "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cuts_per_path),"raises":statistics.mean(raises_per_path)},
       "bootstrap_path_sha256":path_digest.hexdigest(),
       "pre_retirement_stress_factor":pre_factor,
       "worst_60m_window":stress_meta}
@@ -428,11 +439,11 @@ def main():
    stability[key][str(b)]={}
    for sd in (20261209,20261210,20261211):
     stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,1000,sd,"none",False)
- # Sequence-risk and dynamic-withdrawal tests on 35%, 42%, 45% and 52% equity.
- # For each block length, every equity weight receives the same seeded bootstrap
- # block selections; only portfolio returns and its own worst-60m overlay differ.
+ # 10k common-path sequence-risk and dynamic-withdrawal tests for the target 42/45/52% equity cases.
+ # The same fixed-seed sampled historical blocks are replayed across all three allocations;
+ # portfolio-specific worst-60m overlays are intentionally retained for each allocation.
  sequence={}
- for eq in (.35,.42,.45,.52):
+ for eq in (.42,.45,.52):
   equity_key=f"{int(eq*100)}_equity"
   sequence[equity_key]={}
   w_eq=make_weights(eq)
@@ -441,7 +452,7 @@ def main():
    for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
     for dynamic in (False,True):
      label=stress+("_dynamic" if dynamic else "_fixed")
-     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,100000,b,1000,20261209,stress,dynamic)
+     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,80000,b,10000,20261209,stress,dynamic)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -450,10 +461,10 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 100k spend, 1,000 paths per cell, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. New 42/45/52 comparison: 10,000 paths per cell, 80k initial real annual spending, 50-year horizon, 12/24/36-month blocks; the same pre-generated 600-month bootstrap paths are replayed across allocations and spending modes. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Guardrail adjustment totals are pooled across paths and also reported as a per-path mean.",
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means.",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
-  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending_1000":sequence}
+  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending_10000":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells":sum(len(v)*3 for v in stability.values()),"sequence_cells":sum(len(v) for v in sequence.values())},ensure_ascii=False))
+ print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":sum(len(v)*3 for v in stability.values()),"sequence_cells_10000":sum(len(v) for v in sequence.values())},ensure_ascii=False))
 if __name__=="__main__":main()
