@@ -143,29 +143,43 @@ require(stress.get("generated_at") and manifest.get("generated_at") and stress["
 stability=stress.get("fire_stability_10000",{})
 sequence=stress.get("sequence_risk_and_dynamic_spending",{})
 stability_cells=[x for by_block in stability.values() for by_seed in by_block.values() for x in by_seed.values()]
-sequence_cells=[x for by_block in sequence.values() for x in by_block.values()]
+sequence_cells=[x for by_equity in sequence.values() for by_block in by_equity.values() for x in by_block.values()]
 fire_cells=stability_cells+sequence_cells
-require(len(stability_cells)==18,"10k stability simulation must contain 18 cells")
-require(len(sequence_cells)==24,"sequence-risk simulation must contain 24 cells")
-require(len(fire_cells)==42,"FIRE high-precision simulation must contain exactly 42 cells")
+require(len(stability_cells)==45,"10k stability simulation must contain 45 cells (five equity weights x three blocks x three seeds)")
+require(len(sequence_cells)==96,"sequence-risk simulation must contain 96 cells (four equity weights x three blocks x eight scenarios)")
+require(len(fire_cells)==141,"FIRE high-precision simulation must contain exactly 141 cells")
 for cell in fire_cells:
     require(cell.get("paths")==10000,"every high-precision FIRE cell must contain exactly 10,000 paths")
     for key in ("depletion_share","median_ending_real_capital_rmb","ending_capital_p05_rmb","ending_capital_p95_rmb"):
         require(isinstance(cell.get(key),(int,float)) and math.isfinite(cell[key]),f"invalid FIRE result field: {key}")
     require(0<=cell["depletion_share"]<=1,"FIRE depletion share outside [0,1]")
     require(cell["ending_capital_p05_rmb"]<=cell["median_ending_real_capital_rmb"]<=cell["ending_capital_p95_rmb"],"FIRE ending-capital quantiles are out of order")
-require(set(stability)=={"35_equity","40_equity"},"stability equity cases missing")
-require(set(sequence)=={"12","24","36"},"sequence block lengths missing")
+expected_stability_equities={"35_equity","40_equity","42_equity","45_equity","52_equity"}
+expected_sequence_equities={"35_equity","42_equity","45_equity","52_equity"}
+require(set(stability)==expected_stability_equities,"stability equity cases missing")
+require(set(sequence)==expected_sequence_equities,"sequence-risk equity cases missing")
 expected_seeds={"20261209","20261210","20261211"}
-for equity_case in ("35_equity","40_equity"):
+for equity_case in expected_stability_equities:
     require(set(stability[equity_case])=={"12","24","36"},f"{equity_case} stability block lengths are incomplete")
     for block in ("12","24","36"):
         require(set(stability[equity_case][block])==expected_seeds,f"{equity_case}/{block} must contain all three fixed seeds")
+for equity_case in expected_sequence_equities:
+    require(set(sequence[equity_case])=={"12","24","36"},f"{equity_case} sequence block lengths are incomplete")
+    for block in ("12","24","36"):
+        require(set(sequence[equity_case][block])=={
+            "none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic",
+            "post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"
+        },f"{equity_case}/{block}-month sequence-risk scenarios are incomplete")
+
+# Verify that identical block lengths/seeds use exactly the same sampled block selections.
 for block in ("12","24","36"):
-    require(set(sequence[block])=={
-        "none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic",
-        "post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"
-    },f"{block}-month sequence-risk scenarios are incomplete")
+    for seed in expected_seeds:
+        hashes={stability[equity][block][seed]["bootstrap_path_sha256"] for equity in expected_stability_equities}
+        require(len(hashes)==1,f"stability bootstrap paths differ across equity weights at {block}m/{seed}")
+    for scenario in ("none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic",
+                     "post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"):
+        hashes={sequence[equity][block][scenario]["bootstrap_path_sha256"] for equity in expected_sequence_equities}
+        require(len(hashes)==1,f"sequence bootstrap paths differ across equity weights at {block}m/{scenario}")
 
 # Run the same synthetic 50-year path generator twice with an identical seed.
 # This tests RNG/path determinism without spending time rerunning all 420,000 paths.
@@ -183,7 +197,7 @@ repeat_a=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,1
 repeat_b=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,12,paths=100,seed=20261209,stress="post_retirement",dynamic=True)
 require(repeat_a==repeat_b,"fixed-seed FIRE simulation is not exactly reproducible on identical inputs")
 
-# Full independent rerun of the production builder: all 420,000 paths are regenerated
+# Full independent rerun of the production builder: all 1,410,000 paths are regenerated
 # from the same source matrix and fixed seeds, then compared field-for-field.
 reference_result=json.loads(stress_path.read_text(encoding="utf-8"))
 original_out=firemod.OUT
@@ -198,7 +212,7 @@ finally:
     repeat_output.unlink(missing_ok=True)
 reference_result.pop("generated_at",None)
 repeated_result.pop("generated_at",None)
-require(reference_result==repeated_result,"full fixed-seed 420,000-path rerun differs from committed FIRE output")
+require(reference_result==repeated_result,"full fixed-seed 1,410,000-path rerun differs from committed FIRE output")
 
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
