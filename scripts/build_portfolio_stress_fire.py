@@ -272,6 +272,10 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
         "cap":"110% of base real annual spending"
       },
       "common_random_paths":True,
+      "path_horizon_months":600,
+      "path_plan_count_per_block":paths,
+      "sample_plan_method":"The exact same pre-generated 600-month chunk plan list is replayed for all three allocations and both spending modes within each block length.",
+      "depletion_definition":"A path is depleted in the year-end withdrawal year if the full real spending amount cannot be paid or post-withdrawal NAV is at or below 1e-8 RMB.",
       "blocks":{}
     }
     for block in block_lengths:
@@ -299,10 +303,12 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
             for mode in ("fixed","dynamic"):
                 ending=[]; consumption=[]; ruin_years=[]
                 cuts=raises=0
+                cuts_per_path=[]; raises_per_path=[]
                 for chunks in plans:
                     nav=float(initial); wcur=dict(w)
                     annual_spend=float(base_spend)
                     total_consumed=0.0; dead_year=None
+                    path_cuts=path_raises=0
                     month_no=0
                     for seg_idx,start,take in chunks:
                         seg=block_eligible[seg_idx]
@@ -326,7 +332,9 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                                 paid=min(annual_spend,max(0.0,nav))
                                 total_consumed+=paid
                                 nav-=paid
-                                if paid+1e-8<annual_spend:
+                                if paid+1e-8<annual_spend or nav<=1e-8:
+                                    # A fully paid withdrawal that leaves NAV at zero is depletion
+                                    # in this year, not one year later.
                                     dead_year=month_no//12
                                     nav=0.0
                                     break
@@ -334,16 +342,18 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                                     wr=annual_spend/prewithdraw
                                     if wr>0.035:
                                         nxt=max(base_spend*.75,annual_spend*.90)
-                                        if nxt<annual_spend: cuts+=1
+                                        if nxt<annual_spend: path_cuts+=1
                                         annual_spend=nxt
                                     elif wr<0.025:
                                         nxt=min(base_spend*1.10,annual_spend*1.05)
-                                        if nxt>annual_spend: raises+=1
+                                        if nxt>annual_spend: path_raises+=1
                                         annual_spend=nxt
                         if dead_year is not None:
                             break
                     ending.append(nav)
                     consumption.append(total_consumed)
+                    cuts+=path_cuts; raises+=path_raises
+                    cuts_per_path.append(path_cuts); raises_per_path.append(path_raises)
                     if dead_year is not None:
                         ruin_years.append(dead_year)
                 key=f"{int(eq*100)}_equity"
@@ -359,7 +369,10 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                     "cumulative_real_consumption_p95_rmb":pct(consumption,.95),
                     "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumption)[:max(1,math.ceil(paths*.05))]),
                     "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
-                    "guardrail_adjustment_counts":{"cuts":cuts,"raises":raises},
+                    "guardrail_adjustment_counts_total_across_paths":{"cuts":cuts,"raises":raises},
+                    "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cuts_per_path),"raises":statistics.mean(raises_per_path)},
+                    "depleted_paths":len(ruin_years),
+                    "surviving_paths":paths-len(ruin_years),
                     "sample_plan_sha256":plan_hash
                 }
         block_out["same_paths_verified"]=len({
