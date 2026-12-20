@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-20T07:40:37Z",
+  "generated_at": "2026-12-20T08:33:35Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1797,12 +1797,6 @@
       "coverage_end": "2026-11",
       "source": "datasets/exchange-rates monthly.csv; China, CNY per USD; Fed G.5 monthly average"
     },
-    "csindex_h11025_cash": {
-      "months": 247,
-      "coverage_start": "2005-12",
-      "coverage_end": "2026-12",
-      "source": "CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"
-    },
     "yahoo_511990_cash_etf_crosscheck": {
       "ticker": "511990.SS",
       "months": 149,
@@ -1904,7 +1898,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-10",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "dc2c79c7038c5065111babd1ef2fb61eab68732970d76e958bbb25634959bee8",
+      "raw_response_sha256": "4f82abcf0e532f11d129c973eb5f3bae27418d5d177af4209f7f8791e3c2b459",
       "sample_fields": [
         "countrycode",
         "d1",
@@ -1967,6 +1961,7 @@
     }
   },
   "refresh_errors": {
+    "csindex_h11025_cash": "TimeoutError: The read operation timed out",
     "chinabond_aggregate_wealth": "HTTPError: HTTP Error 504: Gateway Time-out"
   },
   "portfolio_return_ready": false,
