@@ -52,12 +52,21 @@ if missing:
 required = {
     "calcBtn", "saveBtn", "exportBtn", "resetBtn", "addRebBtn",
     "exportRebBtn", "macroRefreshBtn", "simBtn", "simChart", "simRows",
+    "fireBlock", "fireComparisonStatus", "fireSample", "fireInitial",
+    "firePaths", "fireComparisonRows", "fireComparisonFootnote",
 }
 missing_required = sorted(required - id_set)
 if missing_required:
     raise SystemExit(f"Required control center elements missing: {missing_required}")
 
 js_source = "\\n".join(parser.inline_scripts)
+# The live dashboard must consume the audited FIRE JSON, not only the local deterministic calculator.
+for token in ("fire_comparison_42_45_52_common_paths", "investment-portfolio-stress-fire.json",
+              "loadFireComparison", "renderFireComparison", "PASS_COMMON_SAMPLE_PROXY"):
+    if token not in html:
+        raise SystemExit(f"FIRE comparison dashboard integration missing: {token}")
+if "cache:'no-store'" not in html and 'cache:"no-store"' not in html:
+    raise SystemExit("FIRE comparison fetch must bypass stale browser cache")
 button_ids = set(re.findall(r"""<button\b[^>]*\bid=["']([^"']+)["']""", html, re.IGNORECASE))
 unwired = []
 for button_id in sorted(button_ids - {"themeToggle"}):
