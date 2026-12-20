@@ -28,7 +28,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="#holdings">持仓</a><a href="#allocation">全球配置</a><a href="#rebalance">年度再平衡</a><a href="#macro">宏观监控</a><a href="#risk">风险</a><a href="investment-decision-engine.html">估值与决策引擎</a><a href="#simulator">提款模拟</a><a href="#audit">数据审计</a><a href="investment-lab.html">投资实验室</a></nav><button id="themeToggle" class="theme-btn" aria-label="切换深色模式">◐</button></div></header>
 <main class="wrap">
-<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V1.0</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
+<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.0</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
 <section class="section" id="holdings"><h2>01 / 录入实际持仓</h2><p class="sub">金额按人民币计。数据仅保存在当前浏览器本地；建议定期导出备份。</p>
 <div class="fields">
 <div><label for="capital">组合总资产（元）</label><input id="capital" type="number" min="0" step="1000" value="4000000"></div>
@@ -89,7 +89,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 </div><div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">当前关键缺口</h3><ul class="note"><li>恒生官方全收益指数历史序列及再分发许可。</li><li>人民币对冲海外债券的长期可比序列。</li><li>中国全市场、红利、港股等统一口径的完整总回报与估值历史。</li><li>宏观指标实时接入、来源时间戳与失败告警。</li><li>可投资产品费用、税务和账户可买性核验。</li></ul><div class="actions"><a class="btn" href="../data/investment-monthly-manifest.json">查看月度矩阵Manifest</a><a class="btn" href="../data/research/monthly_coverage_audit.csv">查看月份覆盖审计</a><a class="btn" href="../data/research/index_data_acquisition_status.csv">查看数据获取状态</a><a class="btn" href="equity-allocation-sensitivity.html">查看配置回测研究</a><a class="btn" href="portfolio-final-plan.html">查看组合政策方案</a></div></div>
 </section>
 <section class="section"><h2>08 / 执行纪律</h2><div class="grid3"><div class="panel"><h3>每月</h3><p class="note">更新资产市值、支出、现金覆盖年限；检查数据更新时间与异常值。</p></div><div class="panel"><h3>每季度</h3><p class="note">检查地区与行业集中度、汇率敞口、利率风险、产品跟踪误差与流动性。</p></div><div class="panel"><h3>每年</h3><p class="note">按批准的政策权重再平衡；复核支出预算、通胀假设、风险承受力和数据质量。</p></div></div><p class="note" style="margin-top:14px">纪律建议：先用新增现金流和分红修正偏离，再考虑卖出；不要因单一宏观指标或短期涨跌改变长期配置。若组合回撤达到10%/15%/20%，触发风险复核而非机械止损。</p></section>
-</main><footer class="wrap">余暮投资实验室 · 投资控制台 V1.1 · 研究工具，不构成投资建议。</footer>
+</main><footer class="wrap">余暮投资实验室 · 投资控制台 V2.0 · 研究工具，不构成投资建议。</footer>
 <script src="../script.js"></script>
 <script>
 const $=id=>document.getElementById(id), money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'), pct=n=>(n*100).toFixed(2)+'%', ids=['equity','bond','gold','cash'], names=['股票','债券','黄金','现金'];
@@ -97,13 +97,13 @@ function val(id){return Number($(id).value)||0}
 function targets(){return [val('equityTarget'),val('bondTarget'),val('goldTarget'),val('cashTarget')].map(x=>x/100)}
 function holdings(){return ids.map(k=>val(k+'Now'))}
 function calculate(){
- const cap=val('capital'), ts=targets(), hs=holdings(), sum=ts.reduce((a,b)=>a+b,0), actual=hs.reduce((a,b)=>a+b,0);
+ const cap=val('capital'), ts=targets(), hs=holdings(), sum=ts.reduce((a,b)=>a+b,0), actual=hs.reduce((a,b)=>a+b,0), validTargets=cap>0&&Math.abs(sum-1)<.001, complete=cap>0&&Math.abs(actual-cap)<=Math.max(1000,cap*.005);
  $('actualTotal').textContent=money(actual);$('unallocated').textContent=money(cap-actual);$('cashYears').textContent=(val('annualSpend')? (hs[3]/val('annualSpend')).toFixed(1):'—')+'年';$('targetSum').textContent=pct(sum);
  $('targetSum').className=sum>0.999&&sum<1.001?'good':'bad';
- $('allocationRows').innerHTML=ids.map((k,i)=>{let target=cap*ts[i], w=actual?hs[i]/actual:0, drift=w-ts[i], trade=target-hs[i], threshold=i<2?.05:.02, status=Math.abs(drift)>threshold?'触发复核':'阈值内';return '<tr><td>'+names[i]+'</td><td>'+pct(ts[i])+'</td><td>'+money(target)+'</td><td>'+money(hs[i])+'</td><td>'+pct(w)+'</td><td>'+((drift>=0?'+':'')+pct(drift))+'</td><td>'+(trade>=0?'增加 ':'减少 ')+money(Math.abs(trade))+'</td><td>'+status+'</td></tr>'}).join('');
- const stress=[[-.20,-.03,-.05,0],[-.40,-.05,-.10,0],[-.50,-.10,-.15,0]];
- stress.forEach((s,i)=>{$('stress'+(i+1)).textContent=pct(s.reduce((a,r,j)=>a+ts[j]*r,0))});
- $('riskStatus').textContent='目标权重合计 '+pct(sum)+'。'+(Math.abs(sum-1)>.001?'权重合计不等于100%，请先修正。':'按当前目标权重完成静态压力测试；若实际持仓未录入，结果仅反映目标组合。');
+ $('allocationRows').innerHTML=ids.map((k,i)=>{let target=cap*ts[i], w=actual?hs[i]/actual:0, drift=w-ts[i], trade=target-hs[i], threshold=i<2?.05:.02, status=actual===0?'待录入':Math.abs(drift)>threshold?'触发复核':'阈值内', tradeText=!validTargets?'先修正目标权重':!complete?'持仓未完整':(trade>=0?'增加 ':'减少 ')+money(Math.abs(trade));return '<tr><td>'+names[i]+'</td><td>'+pct(ts[i])+'</td><td>'+money(target)+'</td><td>'+money(hs[i])+'</td><td>'+pct(w)+'</td><td>'+(actual?((drift>=0?'+':'')+pct(drift)):'—')+'</td><td>'+tradeText+'</td><td>'+status+'</td></tr>'}).join('');
+ const stress=[[-.20,-.03,-.05,0],[-.40,-.05,-.10,0],[-.50,-.10,-.15,0]], riskWeights=complete?hs.map(x=>x/actual):ts;
+ stress.forEach((s,i)=>{$('stress'+(i+1)).textContent=pct(s.reduce((a,r,j)=>a+r*riskWeights[j],0))});
+ $('riskStatus').textContent=!validTargets?'目标权重合计 '+pct(sum)+'，请先修正至100%。':complete?'已按完整实际持仓权重计算静态压力测试。':'实际持仓尚未完整覆盖组合总资产；当前按目标权重计算压力测试，不代表真实持仓风险。';
  $('homeDataStatus')?.textContent; 
 }
 function persist(){let obj={};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>obj[id]=$(id).value);localStorage.setItem('ym-investment-control-v1',JSON.stringify(obj));}
@@ -141,11 +141,14 @@ $('exportRebBtn').onclick=()=>{const rows=[['日期','结论','总资产','股�
 async function loadMacro(){
  $('macroUpdateStatus').textContent='正在读取…';
  try{
-  const res=await fetch('../data/macro-dashboard.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const d=await res.json();
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+  const res=await fetch('../data/macro-dashboard.json?ts='+Date.now(),{cache:'no-store',signal:controller.signal});clearTimeout(timeout);if(!res.ok)throw new Error('HTTP '+res.status);const d=await res.json();
   const defs=[['us10y_nominal','美国10年期国债','%'],['us10y_real','美国10年期实际利率','%'],['vix','VIX波动率','点'],['dxy_broad','美元广义指数','点'],['usdcny','美元兑人民币','元'],['brent','布伦特原油','美元/桶'],['fed_funds','联邦基金利率','%'],['us_cpi_index','美国CPI指数水平','指数']];
   $('macroCards').innerHTML=defs.map(([k,label,unit])=>{const s=d.series?.[k];const v=s?.value;return '<article class="panel"><small class="note">'+label+'</small><strong style="display:block;font-size:24px;margin:8px 0">'+(v==null?'暂无':Number(v).toFixed(2)+' '+unit)+'</strong><p class="note">'+(s?.date?'观测日：'+s.date:'尚无观测')+' · '+(s?.series_id||'等待首次更新')+'</p></article>'}).join('');
   const alerts=d.alerts||[];$('macroAlerts').innerHTML=alerts.length?alerts.map(a=>'<div class="status '+(a.level==='high'?'bad':'warn')+'">'+a.message+'（当前 '+a.value+'；阈值 '+a.threshold+'）</div>').join(''):'<span class="good">当前已发布数据未触发预设阈值。缺失指标不视为正常。</span>';if(d.status==='error')$('macroAlerts').innerHTML='<span class="bad">全部宏观序列抓取失败；不能据此判断市场风险正常。</span>';else if(d.status==='partial')$('macroAlerts').innerHTML+='<p class="warn">部分宏观序列抓取失败，未抓到的数据不视为正常。</p>';
-  $('macroUpdateStatus').textContent=d.generated_at?'数据生成：'+new Date(d.generated_at).toLocaleString('zh-CN'):'等待首次自动抓取';
+  const generated=d.generated_at?new Date(d.generated_at):null, ageHours=generated?(Date.now()-generated.getTime())/36e5:Infinity, stale=ageHours>36;
+  $('macroUpdateStatus').textContent=generated?'数据生成：'+generated.toLocaleString('zh-CN'):'等待首次自动抓取';
+  if(stale)$('macroUpdateStatus').textContent+=' · 数据已超过36小时，需检查自动更新';
   if(d.errors&&Object.keys(d.errors).length)$('macroUpdateStatus').textContent+=' · '+Object.keys(d.errors).length+'项抓取失败';
  }catch(e){$('macroUpdateStatus').textContent='读取失败：'+e.message;$('macroCards').innerHTML='<div class="status warn">宏观数据文件尚未生成或暂时不可用。自动更新任务首次成功后会显示指标。</div>'}
 }
