@@ -357,8 +357,7 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                     "median_cumulative_real_consumption_rmb":statistics.median(consumption),
                     "cumulative_real_consumption_p05_rmb":pct(consumption,.05),
                     "cumulative_real_consumption_p95_rmb":pct(consumption,.95),
-                    "worst_5pct_lifetime_real_consumption_mean_rmb":(
-                        statistics.mean(sorted(consumption)[:max(1,math.ceil(paths*.05))])),
+                    "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumption)[:max(1,math.ceil(paths*.05))]),
                     "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
                     "guardrail_adjustment_counts":{"cuts":cuts,"raises":raises},
                     "sample_plan_sha256":plan_hash
