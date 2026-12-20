@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-20T07:48:43+00:00",
+  "generated_at": "2026-12-20T07:49:31+00:00",
   "timezone": "UTC",
-  "status": "partial",
+  "status": "ok",
   "source": "Federal Reserve Bank of St. Louis FRED public CSV graph endpoint",
   "source_url": "https://fred.stlouisfed.org/",
   "series": {
@@ -42,11 +42,13 @@
       "value": 2.15
     },
     "vix": {
-      "series_id": "VIXCLS",
+      "series_id": "CBOE VIX",
       "label": "VIX",
       "unit": "index",
-      "date": "2026-12-17",
-      "value": 20.38
+      "source": "Cboe Global Markets",
+      "source_url": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
+      "date": "12/18/2026",
+      "value": 17.39
     },
     "dxy_broad": {
       "series_id": "DTWEXBGS",
@@ -66,15 +68,15 @@
       "series_id": "DCOILBRENTEU",
       "label": "Brent crude",
       "unit": "USD/barrel",
-      "value": null,
-      "date": null
+      "date": "2026-12-15",
+      "value": 83.33
     },
     "fed_funds": {
       "series_id": "FEDFUNDS",
       "label": "Federal funds effective rate",
       "unit": "%",
-      "value": null,
-      "date": null
+      "date": "2026-11-01",
+      "value": 3.88
     },
     "us_cpi_index": {
       "series_id": "CPIAUCSL",
@@ -135,10 +137,7 @@
       "message": "Chicago Fed信用条件子指数转正：信用条件较长期均值偏紧（不是信用利差）。"
     }
   ],
-  "errors": {
-    "brent": "HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden",
-    "fed_funds": "HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden"
-  },
+  "errors": {},
   "limitations": [
     "FRED series update frequencies differ; latest observation dates are shown per series.",
     "The snapshot fetches recent observations only; use separately archived history files for backtests.",
