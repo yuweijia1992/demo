@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "articles/investment-control-center.html"
+      - "articles/investment-decision-engine.html"
       - "scripts/test_investment_control_center.py"
       - ".github/workflows/test-investment-control-center.yml"
   pull_request:
