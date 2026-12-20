@@ -57,6 +57,16 @@ missing_required = sorted(required - id_set)
 if missing_required:
     raise SystemExit(f"Required control center elements missing: {missing_required}")
 
+js_source = "\\n".join(parser.inline_scripts)
+button_ids = set(re.findall(r'<button\\b[^>]*\\bid=["\\']([^"\\']+)["\\']', html, re.IGNORECASE))
+unwired = []
+for button_id in sorted(button_ids - {"themeToggle"}):
+    pattern = rf"\\$\\(['\\"]{re.escape(button_id)}['\\"]\\)\\.(?:onclick|addEventListener)"
+    if not re.search(pattern, js_source):
+        unwired.append(button_id)
+if unwired:
+    raise SystemExit(f"Buttons without JavaScript handlers: {unwired}")
+
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
     tmp.write("\n".join(parser.inline_scripts))
     js_path = tmp.name
