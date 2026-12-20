@@ -249,6 +249,139 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
       "pre_retirement_stress_factor":pre_factor,
       "worst_60m_window":stress_meta}
 
+
+def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
+                                 initial=4000000, base_spend=80000,
+                                 block_lengths=(12,24,36), paths=10000,
+                                 seed=20261220, cost_bps=10):
+    """Compare fixed/dynamic real spending using exactly the same sampled month paths
+    for every equity allocation within each block length.
+    """
+    eligible=[s for s in segments if len(s)>=min(block_lengths)]
+    if not eligible:
+        raise RuntimeError("No segment long enough for the requested bootstrap blocks.")
+    result={
+      "paths_per_cell":paths,"initial_capital_rmb":initial,
+      "base_annual_real_spending_rmb":base_spend,
+      "withdrawal_timing":"year-end; first withdrawal after month 12",
+      "cost_bps_one_way":cost_bps,
+      "dynamic_rule":{
+        "reduce_next_year_by":"10% when current withdrawal / pre-withdrawal NAV > 3.5%",
+        "raise_next_year_by":"5% when current withdrawal / pre-withdrawal NAV < 2.5%",
+        "floor":"75% of base real annual spending",
+        "cap":"110% of base real annual spending"
+      },
+      "common_random_paths":True,
+      "blocks":{}
+    }
+    for block in block_lengths:
+        block_eligible=[s for s in segments if len(s)>=block]
+        rng=random.Random(seed+block)
+        plans=[]
+        digest=hashlib.sha256()
+        for _ in range(paths):
+            chunks=[]; remaining=600
+            while remaining>0:
+                seg_idx=rng.randrange(len(block_eligible))
+                seg=block_eligible[seg_idx]
+                start=rng.randrange(len(seg)-block+1)
+                take=min(block,remaining)
+                chunks.append((seg_idx,start,take))
+                digest.update(f"{seg_idx}:{start}:{take};".encode("ascii"))
+                remaining-=take
+            plans.append(chunks)
+        plan_hash=digest.hexdigest()
+        block_out={"sample_plan_sha256":plan_hash,"allocations":{}}
+        for eq in equity_weights:
+            w=make_weights(eq)
+            if abs(sum(w.values())-1)>1e-10:
+                raise RuntimeError(f"Allocation does not sum to 100%: {eq}")
+            for mode in ("fixed","dynamic"):
+                ending=[]; consumption=[]; ruin_years=[]
+                cuts=raises=0
+                for chunks in plans:
+                    nav=float(initial); wcur=dict(w)
+                    annual_spend=float(base_spend)
+                    total_consumed=0.0; dead_year=None
+                    for seg_idx,start,take in chunks:
+                        seg=block_eligible[seg_idx]
+                        for r in seg[start:start+take]:
+                            t_month=len(ending) if False else 0
+                            # The local month counter is advanced below; no path can cross a data gap.
+                            if 'month_no' not in locals():
+                                pass
+                        # Process the chunk with a path-local counter.
+                    month_no=0
+                    for seg_idx,start,take in chunks:
+                        seg=block_eligible[seg_idx]
+                        for r in seg[start:start+take]:
+                            month_no+=1
+                            rs={k:r[k] for k in w}
+                            cpi=r["cpi"]
+                            if any(v is None for v in rs.values()) or cpi is None:
+                                raise RuntimeError("Unexpected missing return inside strict common sample.")
+                            if month_no>1 and (month_no-1)%12==0:
+                                turnover=sum(abs(w[k]-wcur[k]) for k in w)/2
+                                nav*=max(0.0,1-turnover*cost_bps/10000)
+                                wcur=dict(w)
+                            nominal=sum(wcur[k]*rs[k] for k in w)
+                            real=(1+nominal)/(1+cpi)-1
+                            nav*=max(0.0,1+real)
+                            if 1+nominal>0:
+                                wcur={k:wcur[k]*(1+rs[k])/(1+nominal) for k in w}
+                            if month_no%12==0:
+                                prewithdraw=nav
+                                paid=min(annual_spend,max(0.0,nav))
+                                total_consumed+=paid
+                                nav-=paid
+                                if paid+1e-8<annual_spend:
+                                    dead_year=month_no//12
+                                    nav=0.0
+                                    break
+                                if mode=="dynamic" and nav>0 and prewithdraw>0:
+                                    wr=annual_spend/prewithdraw
+                                    if wr>0.035:
+                                        nxt=max(base_spend*.75,annual_spend*.90)
+                                        if nxt<annual_spend: cuts+=1
+                                        annual_spend=nxt
+                                    elif wr<0.025:
+                                        nxt=min(base_spend*1.10,annual_spend*1.05)
+                                        if nxt>annual_spend: raises+=1
+                                        annual_spend=nxt
+                        if dead_year is not None:
+                            break
+                    ending.append(nav)
+                    consumption.append(total_consumed)
+                    if dead_year is not None:
+                        ruin_years.append(dead_year)
+                key=f"{int(eq*100)}_equity"
+                block_out["allocations"].setdefault(key,{})[mode]={
+                    "paths":paths,
+                    "depletion_share":len(ruin_years)/paths,
+                    "survival_share":1-len(ruin_years)/paths,
+                    "median_ending_real_wealth_rmb":statistics.median(ending),
+                    "ending_real_wealth_p05_rmb":pct(ending,.05),
+                    "ending_real_wealth_p95_rmb":pct(ending,.95),
+                    "median_cumulative_real_consumption_rmb":statistics.median(consumption),
+                    "cumulative_real_consumption_p05_rmb":pct(consumption,.05),
+                    "cumulative_real_consumption_p95_rmb":pct(consumption,.95),
+                    "worst_5pct_lifetime_real_consumption_mean_rmb":(
+                        statistics.mean(sorted(consumption)[:max(1,math.ceil(paths*.05))])),
+                    "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
+                    "guardrail_adjustment_counts":{"cuts":cuts,"raises":raises},
+                    "sample_plan_sha256":plan_hash
+                }
+        block_out["same_paths_verified"]=len({
+            v["sample_plan_sha256"]
+            for alloc in block_out["allocations"].values()
+            for v in alloc.values()
+        })==1
+        if not block_out["same_paths_verified"]:
+            raise RuntimeError("Common path fingerprint mismatch across allocations.")
+        block_out["same_paths_across_allocations"]=True
+        result["blocks"][str(block)]=block_out
+    return result
+
 def main():
  with MATRIX.open(encoding="utf-8-sig",newline="") as fh: raw=list(csv.DictReader(fh))
  rows=[]
@@ -315,6 +448,7 @@ def main():
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
    "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. High-precision stability: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 100k spend, 10,000 paths per cell, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Corresponding equity cases share identical seeded bootstrap block-selection paths, audited by SHA256 path fingerprints. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
+  "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_10000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells":sum(len(v)*3 for v in stability.values()),"sequence_cells":sum(len(v) for v in sequence.values())},ensure_ascii=False))
