@@ -28,7 +28,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="#holdings">持仓</a><a href="#allocation">全球配置</a><a href="#rebalance">年度再平衡</a><a href="#macro">宏观监控</a><a href="#risk">风险</a><a href="investment-decision-engine.html">估值与决策引擎</a><a href="#simulator">提款模拟</a><a href="#audit">数据审计</a><a href="investment-lab.html">投资实验室</a></nav><button id="themeToggle" class="theme-btn" aria-label="切换深色模式">◐</button></div></header>
 <main class="wrap">
-<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.1</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
+<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.2</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
 <section class="section" id="holdings"><h2>01 / 录入实际持仓</h2><p class="sub">金额按人民币计。数据仅保存在当前浏览器本地；建议定期导出备份。</p>
 <div class="fields">
 <div><label for="capital">组合总资产（元）</label><input id="capital" type="number" min="0" step="1000" value="4000000"></div>
@@ -73,12 +73,26 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <section class="section" id="simulator"><h2>06 / 50年提款模拟</h2><p class="sub">确定性情景计算：先施加初始冲击，再于每年年初提款，最后按年度收益率增长。结果不是成功概率；不包含税务、临时大额支出或未来收入。</p>
 <div class="fields">
 <div><label for="simCapital">起始资产（元）</label><input id="simCapital" type="number" value="4000000" step="10000"></div>
-<div><label for="simSpend">首年支出（元）</label><input id="simSpend" type="number" value="90000" step="1000"></div>
+<div><label for="simSpend">首年支出（元）</label><input id="simSpend" type="number" value="80000" step="1000"></div>
 <div><label for="simInflation">年通胀（%）</label><input id="simInflation" type="number" value="2.5" step=".1"></div>
 <div><label for="simReturn">年名义组合收益（%）</label><input id="simReturn" type="number" value="4.5" step=".1"></div>
 <div><label for="simCrash">初始一次性冲击（%）</label><input id="simCrash" type="number" value="0" step="1"></div>
 <div><label for="simYears">模拟年数</label><input id="simYears" type="number" value="50" min="1" max="80"></div>
-</div><div class="actions"><button id="simBtn">运行提款模拟</button></div><div class="grid3" style="margin:18px 0"><div class="kpi"><small>期末资产</small><strong id="simEnd">—</strong></div><div class="kpi"><small>资产耗尽年份</small><strong id="simDeplete">未耗尽</strong></div><div class="kpi"><small>首年提款率</small><strong id="simRate">—</strong></div></div><svg id="simChart" class="chart" viewBox="0 0 900 260" role="img" aria-label="50年资产余额变化图"></svg><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>年份</th><th>年初资产</th><th>当年提款</th><th>收益率</th><th>年末资产</th></tr></thead><tbody id="simRows"></tbody></table></div><p class="note">当年提款按年初通胀调整。若资产不足以覆盖提款，则当年末余额记为0并记录耗尽年份。名义收益和通胀是假设输入，建议分别测试低收益、高通胀和早期暴跌情景。</p></section>
+</div><div class="actions"><button id="simBtn">运行提款模拟</button></div><div class="grid3" style="margin:18px 0"><div class="kpi"><small>期末资产</small><strong id="simEnd">—</strong></div><div class="kpi"><small>资产耗尽年份</small><strong id="simDeplete">未耗尽</strong></div><div class="kpi"><small>首年提款率</small><strong id="simRate">—</strong></div></div><svg id="simChart" class="chart" viewBox="0 0 900 260" role="img" aria-label="50年资产余额变化图"></svg><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>年份</th><th>年初资产</th><th>当年提款</th><th>收益率</th><th>年末资产</th></tr></thead><tbody id="simRows"></tbody></table></div><p class="note">当年提款按年初通胀调整。若资产不足以覆盖提款，则当年末余额记为0并记录耗尽年份。名义收益和通胀是假设输入，建议分别测试低收益、高通胀和早期暴跌情景。</p>
+<div class="panel" id="fireComparisonPanel" style="margin-top:20px">
+ <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+  <div><span class="pill">10,000条共同路径 / 每单元</span><h3 style="margin:10px 0 4px">历史代理样本：50年FIRE概率模拟</h3><p class="note" id="fireComparisonStatus">正在读取可复现模拟结果…</p></div>
+  <div><label for="fireBlock">Bootstrap区块长度</label><select id="fireBlock"><option value="12">12个月</option><option value="24">24个月</option><option value="36">36个月</option></select></div>
+ </div>
+ <div class="grid3" style="margin:14px 0">
+  <div class="kpi"><small>历史共同样本</small><strong id="fireSample">—</strong></div>
+  <div class="kpi"><small>初始资产 / 首年消费</small><strong id="fireInitial">—</strong></div>
+  <div class="kpi"><small>每种配置路径数</small><strong id="firePaths">—</strong></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>股票比例</th><th>消费规则</th><th>50年耗尽率</th><th>50年存续率</th><th>期末实际财富中位数</th><th>累计实际消费中位数</th><th>最差5%生命周期消费均值</th></tr></thead><tbody id="fireComparisonRows"><tr><td colspan="7">正在读取…</td></tr></tbody></table></div>
+ <p class="note" id="fireComparisonFootnote" style="margin-top:12px">结果以今日人民币计。动态消费规则：提款率高于3.5%时次年减少10%，低于2.5%时次年增加5%；消费下限为基准的75%，上限为110%。</p>
+ <div class="actions"><a class="btn" href="../data/investment-portfolio-stress-fire.json" target="_blank" rel="noopener">查看完整模拟JSON</a><a class="btn secondary" href="https://github.com/yuweijia1992/demo/actions/runs/50599802388" target="_blank" rel="noopener">查看模拟运行记录</a></div>
+</div></section>
 <section class="section" id="audit"><h2>07 / 数据质量与研究状态</h2><p class="sub">以下状态来自网站现有数据清单，不等同于全部资产已完成正式回测。</p><div class="audit">
 <article><span class="pill">月度矩阵</span><h3>2006-01 至 2026-10</h3><p class="note">250个统一月份；字段覆盖情况因资产而异，不能把矩阵行数理解为每条序列均完整。</p></article>
 <article><span class="pill">债券</span><h3>中债财富候选序列</h3><p class="note">主矩阵250个月；产品代码公开交叉核验，接口映射与数据授权仍待书面确认。</p></article>
@@ -155,5 +169,38 @@ async function loadMacro(){
 $('macroRefreshBtn').onclick=loadMacro;
 ['equityTarget','capital','regionCN','regionHK','regionUS','regionDev','regionEM','equityNow'].forEach(id=>$(id).addEventListener('input',renderRegions));
 $('rebDate').value=new Date().toISOString().slice(0,10);renderRegions();renderRebalances();loadMacro();setInterval(loadMacro,15*60*1000);
-$('simBtn').onclick=simulate;load();calculate();simulate();
+let fireComparisonData=null;
+const fmtRmb=n=>'¥'+Math.round(Number(n)||0).toLocaleString('zh-CN');
+const fmtPct=n=>(Number(n)*100).toFixed(2)+'%';
+function renderFireComparison(){
+ const d=fireComparisonData;if(!d)return;
+ const block=$('fireBlock').value,b=d.fire_comparison_42_45_52_common_paths?.blocks?.[block];
+ if(!b){$('fireComparisonRows').innerHTML='<tr><td colspan="7">该区块长度结果缺失，不能展示。</td></tr>';return}
+ const allocs=['42_equity','45_equity','52_equity'];
+ const names={'42_equity':'42%','45_equity':'45%','52_equity':'52%'};
+ $('fireComparisonRows').innerHTML=allocs.map(k=>['fixed','dynamic'].map(mode=>{
+  const m=b.allocations?.[k]?.[mode];if(!m)return '<tr><td>'+names[k]+'</td><td>'+mode+'</td><td colspan="5">数据缺失</td></tr>';
+  return '<tr><td>'+names[k]+'</td><td>'+(mode==='fixed'?'固定8万元':'动态消费')+'</td><td>'+fmtPct(m.depletion_share)+'</td><td>'+fmtPct(m.survival_share)+'</td><td>'+fmtRmb(m.median_ending_real_wealth_rmb)+'</td><td>'+fmtRmb(m.median_cumulative_real_consumption_rmb)+'</td><td>'+fmtRmb(m.worst_5pct_lifetime_real_consumption_mean_rmb)+'</td></tr>';
+ }).join('')).join('');
+ $('fireComparisonStatus').textContent='质量状态：'+d.status+' · 生成时间：'+new Date(d.generated_at).toLocaleString('zh-CN')+' · 区块'+block+'个月 · 同一组市场路径已核验';
+ $('fireSample').textContent=d.sample.rows+'个月 / '+d.sample.segments+'段';
+ $('fireInitial').textContent=fmtRmb(d.fire_comparison_42_45_52_common_paths.initial_capital_rmb)+' / '+fmtRmb(d.fire_comparison_42_45_52_common_paths.base_annual_real_spending_rmb);
+ $('firePaths').textContent=Number(d.fire_comparison_42_45_52_common_paths.paths_per_cell).toLocaleString('zh-CN');
+ $('fireComparisonFootnote').textContent='样本区间：'+d.sample.start+' 至 '+d.sample.end+'。历史共同样本仅'+d.sample.rows+'个月，且分为'+d.sample.segments+'段；每个区块分别抽取10,000条600个月路径。该结果是历史代理样本下的Bootstrap模型输出，不是未来50年客观概率。动态消费按提款率规则调整，消费以今日人民币计。';
+}
+async function loadFireComparison(){
+ $('fireComparisonStatus').textContent='正在读取最新模拟数据…';
+ try{
+  const res=await fetch('../data/investment-portfolio-stress-fire.json?ts='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const d=await res.json(),c=d.fire_comparison_42_45_52_common_paths;
+  if(d.status!=='PASS_COMMON_SAMPLE_PROXY'||!c||c.paths_per_cell!==10000||!c.blocks?.['12']||!c.blocks?.['24']||!c.blocks?.['36'])throw new Error('模拟结果未通过展示前完整性检查');
+  fireComparisonData=d;renderFireComparison();
+ }catch(e){
+  $('fireComparisonStatus').textContent='模拟数据读取失败：'+e.message;
+  $('fireComparisonRows').innerHTML='<tr><td colspan="7">没有可验证的新模拟结果。请勿使用旧版或不完整结果作决策。</td></tr>';
+ }
+}
+$('fireBlock').addEventListener('change',renderFireComparison);
+$('simBtn').onclick=simulate;load();calculate();simulate();loadFireComparison();
 </script></body></html>
