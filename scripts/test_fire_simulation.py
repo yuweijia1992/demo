@@ -57,4 +57,47 @@ for block,b in cmp["blocks"].items():
                         "worst_5pct_lifetime_real_consumption_mean_rmb"):
                 assert metrics[key]>=0, f"Invalid {key} in {allocation}/{mode}/{block}"
             assert metrics["sample_plan_sha256"]==b["sample_plan_sha256"]
-print("FIRE QA PASS: 42/45/52 equity, 10,000 paths, 12/24/36-month blocks, fixed/dynamic spending, common path hashes and consumption/wealth metrics.")
+# High-precision sequential-bear tests: 35% defensive reference plus 42/45/52% target cases.
+sequence=d.get("sequence_risk_and_dynamic_spending")
+assert isinstance(sequence,dict), "Missing 10k sequence-risk results"
+expected_equities={"35_equity","42_equity","45_equity","52_equity"}
+expected_labels={
+    "none_fixed","none_dynamic",
+    "pre_retirement_fixed","pre_retirement_dynamic",
+    "post_retirement_fixed","post_retirement_dynamic",
+    "pre_and_post_fixed","pre_and_post_dynamic"
+}
+assert set(sequence)==expected_equities
+assert sum(len(by_block) for by_block in sequence.values())==12
+for equity,by_block in sequence.items():
+    assert set(by_block)=={"12","24","36"}
+    for block,scenarios in by_block.items():
+        assert set(scenarios)==expected_labels, f"Incomplete sequence scenarios: {equity}/{block}"
+        for label,m in scenarios.items():
+            assert m["paths"]==10000, f"Wrong path count: {equity}/{block}/{label}"
+            assert m["block_months"]==int(block)
+            assert len(m["bootstrap_path_sha256"])==64
+            assert 0<=m["depletion_share"]<=1
+            assert m["ending_capital_p05_rmb"]<=m["median_ending_real_capital_rmb"]<=m["ending_capital_p95_rmb"]
+            assert m["cumulative_real_consumption_p05_rmb"]<=m["median_cumulative_real_consumption_rmb"]<=m["cumulative_real_consumption_p95_rmb"]
+            assert 0<=m["worst_5pct_lifetime_real_consumption_mean_rmb"]<=m["median_cumulative_real_consumption_rmb"]
+# Same sampled bootstrap blocks must be reused across equity weights for each block/scenario.
+for block in ("12","24","36"):
+    for label in expected_labels:
+        hashes={sequence[equity][block][label]["bootstrap_path_sha256"] for equity in expected_equities}
+        assert len(hashes)==1, f"Sequence common-path mismatch at {block}m/{label}"
+# Stability cells: 5 allocations x 3 blocks x 3 fixed seeds, 1,000 paths each.
+stability=d.get("fire_stability_1000",{})
+assert set(stability)=={"35_equity","40_equity","42_equity","45_equity","52_equity"}
+for equity,by_block in stability.items():
+    assert set(by_block)=={"12","24","36"}
+    for block,by_seed in by_block.items():
+        assert set(by_seed)=={"20261209","20261210","20261211"}
+        for seed,m in by_seed.items():
+            assert m["paths"]==1000 and m["block_months"]==int(block)
+            assert len(m["bootstrap_path_sha256"])==64
+for block in ("12","24","36"):
+    for seed in ("20261209","20261210","20261211"):
+        hashes={stability[equity][block][seed]["bootstrap_path_sha256"] for equity in stability}
+        assert len(hashes)==1, f"Stability common-path mismatch at {block}m/{seed}"
+print("FIRE QA PASS: stability 45 cells + sequence 96 cells + common-path 42/45/52, 10,000 paths, 12/24/36-month blocks, fixed/dynamic spending, common path hashes and consumption/wealth metrics.")
