@@ -21,6 +21,24 @@ SERIES = {
     "financial_stress_kc": ("KCFSI", "Kansas City Financial Stress Index", "index"),
 }
 
+def latest_cboe_vix():
+    """Use Cboe's own public daily history when FRED blocks VIXCLS."""
+    url = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; InvestmentLabResearch/2.1)",
+        "Accept": "text/csv,*/*",
+        "Cache-Control": "no-cache",
+    })
+    with urllib.request.urlopen(req, timeout=35) as response:
+        raw = response.read().decode("utf-8-sig")
+    rows = csv.DictReader(io.StringIO(raw))
+    for row in reversed(list(rows)):
+        date, value = row.get("DATE"), row.get("CLOSE")
+        if date and value and value not in (".", "ND", "nan"):
+            return {"date": date, "value": float(value)}
+    raise ValueError("No numeric closing observations in Cboe VIX history")
+
+
 def latest(series_id):
     # A short recent window is enough for the live snapshot and avoids multi-decade payloads.
     start = (datetime.now(timezone.utc).date() - timedelta(days=550)).isoformat()
@@ -56,7 +74,14 @@ data, errors = {}, {}
 # Sequential requests reduce the chance of FRED throttling or timing out concurrent calls.
 for key, (sid, label, unit) in SERIES.items():
     try:
-        data[key] = {"series_id": sid, "label": label, "unit": unit, **latest(sid)}
+        if key == "vix":
+            observation = latest_cboe_vix()
+            data[key] = {"series_id": "CBOE VIX", "label": label, "unit": unit,
+                         "source": "Cboe Global Markets",
+                         "source_url": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
+                         **observation}
+        else:
+            data[key] = {"series_id": sid, "label": label, "unit": unit, **latest(sid)}
     except Exception as exc:
         data[key] = {"series_id": sid, "label": label, "unit": unit,
                      "value": None, "date": None}
