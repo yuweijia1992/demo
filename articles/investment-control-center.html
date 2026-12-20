@@ -81,7 +81,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 </div><div class="actions"><button id="simBtn">运行提款模拟</button></div><div class="grid3" style="margin:18px 0"><div class="kpi"><small>期末资产</small><strong id="simEnd">—</strong></div><div class="kpi"><small>资产耗尽年份</small><strong id="simDeplete">未耗尽</strong></div><div class="kpi"><small>首年提款率</small><strong id="simRate">—</strong></div></div><svg id="simChart" class="chart" viewBox="0 0 900 260" role="img" aria-label="50年资产余额变化图"></svg><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>年份</th><th>年初资产</th><th>当年提款</th><th>收益率</th><th>年末资产</th></tr></thead><tbody id="simRows"></tbody></table></div><p class="note">当年提款按年初通胀调整。若资产不足以覆盖提款，则当年末余额记为0并记录耗尽年份。名义收益和通胀是假设输入，建议分别测试低收益、高通胀和早期暴跌情景。</p>
 <div class="panel" id="fireComparisonPanel" style="margin-top:20px">
  <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-  <div><span class="pill">10,000条共同路径 / 每单元</span><h3 style="margin:10px 0 4px">历史代理样本：50年FIRE概率模拟</h3><p class="note" id="fireComparisonStatus">正在读取可复现模拟结果…</p></div>
+  <div><span class="pill">10,000条共同路径 / 每单元</span><h3 style="margin:10px 0 4px">历史代理样本：50年FIRE Bootstrap模拟（模型耗尽率）</h3><p class="note" id="fireComparisonStatus">正在读取可复现模拟结果…</p></div>
   <div><label for="fireBlock">Bootstrap区块长度</label><select id="fireBlock"><option value="12">12个月</option><option value="24">24个月</option><option value="36">36个月</option></select></div>
  </div>
  <div class="grid3" style="margin:14px 0">
@@ -91,7 +91,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
  </div>
  <div class="tablewrap"><table><thead><tr><th>股票比例</th><th>消费规则</th><th>50年耗尽率</th><th>50年存续率</th><th>期末实际财富中位数</th><th>累计实际消费中位数</th><th>最差5%生命周期消费均值</th></tr></thead><tbody id="fireComparisonRows"><tr><td colspan="7">正在读取…</td></tr></tbody></table></div>
  <p class="note" id="fireComparisonFootnote" style="margin-top:12px">结果以今日人民币计。动态消费规则：提款率高于3.5%时次年减少10%，低于2.5%时次年增加5%；消费下限为基准的75%，上限为110%。</p>
- <div class="actions"><a class="btn" href="../data/investment-portfolio-stress-fire.json" target="_blank" rel="noopener">查看完整模拟JSON</a><a class="btn secondary" href="https://github.com/yuweijia1992/demo/actions/runs/50599802388" target="_blank" rel="noopener">查看模拟运行记录</a></div>
+ <div class="actions"><a class="btn" href="../data/investment-portfolio-stress-fire.json" target="_blank" rel="noopener">查看完整模拟JSON</a><a class="btn secondary" href="https://github.com/yuweijia1992/demo/actions/workflows/build-fire-simulation.yml" target="_blank" rel="noopener">查看模拟运行记录</a></div>
 </div></section>
 <section class="section" id="audit"><h2>07 / 数据质量与研究状态</h2><p class="sub">以下状态来自网站现有数据清单，不等同于全部资产已完成正式回测。</p><div class="audit">
 <article><span class="pill">月度矩阵</span><h3>2006-01 至 2026-10</h3><p class="note">250个统一月份；字段覆盖情况因资产而异，不能把矩阵行数理解为每条序列均完整。</p></article>
