@@ -65,11 +65,11 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">自动警报</h3><div id="macroAlerts" class="note">读取中…</div></div>
 <p class="note" id="macroFootnote">数据源：Federal Reserve Bank of St. Louis FRED。DXY使用广义贸易加权美元指数DTWEXBGS，不是ICE DXY；CPI当前展示指数水平，不冒充同比通胀。宏观警报仅提示复核，不触发买卖操作。</p>
 </section>
-<section class="section" id="risk"><h2>02 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
+<section class="section" id="risk"><h2>05 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
 <div class="panel"><span class="pill">温和压力</span><h3>股票 -20%</h3><p class="note">债券 -3% · 黄金 -5% · 现金 0%</p><strong id="stress1">—</strong></div>
 <div class="panel"><span class="pill">严重压力</span><h3>股票 -40%</h3><p class="note">债券 -5% · 黄金 -10% · 现金 0%</p><strong id="stress2">—</strong></div>
 <div class="panel"><span class="pill">极端压力</span><h3>股票 -50%</h3><p class="note">债券 -10% · 黄金 -15% · 现金 0%</p><strong id="stress3">—</strong></div>
-</div><div class="status" id="riskStatus">先录入持仓，再运行风险检查。</div><p class="note">当前压力测试按目标配置权重计算，不代表资产相关性在危机中保持稳定。股债可能同时下跌，汇率、流动性、产品跟踪误差和租金上涨也会改变真实结果。</p></section>
+</div><div class="status" id="riskStatus">先录入持仓，再运行风险检查。</div><p class="note">完整录入实际持仓时按实际权重计算；未完整录入时按目标权重估算。静态冲击不代表资产相关性在危机中保持稳定。股债可能同时下跌，汇率、流动性、产品跟踪误差和租金上涨也会改变真实结果。</p></section>
 <section class="section" id="simulator"><h2>06 / 50年提款模拟</h2><p class="sub">确定性情景计算：先施加初始冲击，再于每年年初提款，最后按年度收益率增长。结果不是成功概率；不包含税务、临时大额支出或未来收入。</p>
 <div class="fields">
 <div><label for="simCapital">起始资产（元）</label><input id="simCapital" type="number" value="4000000" step="10000"></div>
@@ -97,7 +97,7 @@ function val(id){return Number($(id).value)||0}
 function targets(){return [val('equityTarget'),val('bondTarget'),val('goldTarget'),val('cashTarget')].map(x=>x/100)}
 function holdings(){return ids.map(k=>val(k+'Now'))}
 function calculate(){
- const cap=val('capital'), ts=targets(), hs=holdings(), sum=ts.reduce((a,b)=>a+b,0), actual=hs.reduce((a,b)=>a+b,0), validTargets=cap>0&&Math.abs(sum-1)<.001, complete=cap>0&&Math.abs(actual-cap)<=Math.max(1000,cap*.005);
+ const cap=val('capital'), ts=targets(), hs=holdings(), sum=ts.reduce((a,b)=>a+b,0), actual=hs.reduce((a,b)=>a+b,0), validTargets=cap>0&&ts.every(x=>x>=0&&x<=1)&&Math.abs(sum-1)<.001, complete=cap>0&&hs.every(x=>x>=0)&&Math.abs(actual-cap)<=Math.max(1000,cap*.005);
  $('actualTotal').textContent=money(actual);$('unallocated').textContent=money(cap-actual);$('cashYears').textContent=(val('annualSpend')? (hs[3]/val('annualSpend')).toFixed(1):'—')+'年';$('targetSum').textContent=pct(sum);
  $('targetSum').className=sum>0.999&&sum<1.001?'good':'bad';
  $('allocationRows').innerHTML=ids.map((k,i)=>{let target=cap*ts[i], w=actual?hs[i]/actual:0, drift=w-ts[i], trade=target-hs[i], threshold=i<2?.05:.02, status=actual===0?'待录入':Math.abs(drift)>threshold?'触发复核':'阈值内', tradeText=!validTargets?'先修正目标权重':!complete?'持仓未完整':(trade>=0?'增加 ':'减少 ')+money(Math.abs(trade));return '<tr><td>'+names[i]+'</td><td>'+pct(ts[i])+'</td><td>'+money(target)+'</td><td>'+money(hs[i])+'</td><td>'+pct(w)+'</td><td>'+(actual?((drift>=0?'+':'')+pct(drift)):'—')+'</td><td>'+tradeText+'</td><td>'+status+'</td></tr>'}).join('');
@@ -109,8 +109,8 @@ function calculate(){
 function persist(){let obj={};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>obj[id]=$(id).value);localStorage.setItem('ym-investment-control-v1',JSON.stringify(obj));}
 function load(){try{let o=JSON.parse(localStorage.getItem('ym-investment-control-v1')||'{}');Object.entries(o).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}}
 $('calcBtn').onclick=calculate;$('saveBtn').onclick=()=>{persist();alert('已保存到当前浏览器。')};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>$(id).addEventListener('input',calculate));
-$('resetBtn').onclick=()=>{ids.forEach(k=>$(k+'Now').value=0);localStorage.removeItem('ym-investment-control-v1');calculate()};
-$('exportBtn').onclick=()=>{let rows=[['资产','目标权重','目标金额','实际金额'],...ids.map((k,i)=>[names[i],targets()[i],val('capital')*targets()[i],val(k+'Now')])];let csv='\\ufeff'+rows.map(r=>r.join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='投资持仓与目标配置.csv';a.click();URL.revokeObjectURL(a.href)};
+$('resetBtn').onclick=()=>{ids.forEach(k=>$(k+'Now').value=0);['regionCN','regionHK','regionUS','regionDev','regionEM'].forEach(k=>$(k).value='');localStorage.removeItem('ym-investment-control-v1');calculate();renderRegions()};
+$('exportBtn').onclick=()=>{let rows=[['资产','目标权重','目标金额','实际金额'],...ids.map((k,i)=>[names[i],targets()[i],val('capital')*targets()[i],val(k+'Now')])];let csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='投资持仓与目标配置.csv';a.click();URL.revokeObjectURL(a.href)};
 function simulate(){
  let balance=val('simCapital')*(1-val('simCrash')/100), spend=val('simSpend'), inf=val('simInflation')/100, ret=val('simReturn')/100, years=Math.max(1,Math.min(80,Math.floor(val('simYears'))||50)), depletion=null, data=[];
  for(let y=1;y<=years;y++){let start=balance, draw=spend*Math.pow(1+inf,y-1);if(balance<=0){depletion=depletion||y;data.push({y,start:0,draw,ret,end:0});continue}balance=Math.max(0,balance-draw);balance*=1+ret;if(balance<=0&&depletion===null)depletion=y;data.push({y,start,draw,ret,end:balance})}
