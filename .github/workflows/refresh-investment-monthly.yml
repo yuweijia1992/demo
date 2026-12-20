@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: investment-monthly-refresh
+  group: investment-lab-fire-build
   cancel-in-progress: false
 
 jobs:
