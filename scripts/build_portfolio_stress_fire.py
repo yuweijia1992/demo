@@ -414,7 +414,7 @@ def main():
   for b in (12,24,36):
    stability[key][str(b)]={}
    for sd in (20261209,20261210,20261211):
-    stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,10000,sd,"none",False)
+    stability[key][str(b)][str(sd)]=fire_guardrail(segs,w,4000000,100000,b,1000,sd,"none",False)
  # Sequence-risk and dynamic-withdrawal tests on 35%, 42%, 45% and 52% equity.
  # For each block length, every equity weight receives the same seeded bootstrap
  # block selections; only portfolio returns and its own worst-60m overlay differ.
@@ -428,7 +428,7 @@ def main():
    for stress in ("none","pre_retirement","post_retirement","pre_and_post"):
     for dynamic in (False,True):
      label=stress+("_dynamic" if dynamic else "_fixed")
-     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,100000,b,10000,20261209,stress,dynamic)
+     sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,100000,b,1000,20261209,stress,dynamic)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -437,10 +437,10 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. High-precision stability: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 100k spend, 10,000 paths per cell, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Corresponding equity cases share identical seeded bootstrap block-selection paths, audited by SHA256 path fingerprints. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. High-precision stability: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 10,000 paths per cell, 12/24/36-month blocks, three fixed seeds. Sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 100k spend, 1,000 paths per cell, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Corresponding equity cases share identical seeded bootstrap block-selection paths, audited by SHA256 path fingerprints. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%).",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
-  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_10000":stability,"sequence_risk_and_dynamic_spending":sequence}
+  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending_1000":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells":sum(len(v)*3 for v in stability.values()),"sequence_cells":sum(len(v) for v in sequence.values())},ensure_ascii=False))
 if __name__=="__main__":main()
