@@ -150,10 +150,14 @@ for cell in stability_cells:
     require(cell.get("paths")==1000,"stability cells must contain 1,000 paths")
 for cell in sequence_cells:
     require(cell.get("paths")==10000,"every high-precision sequence-risk cell must contain exactly 10,000 paths")
-    for key in ("depletion_share","median_ending_real_capital_rmb","ending_capital_p05_rmb","ending_capital_p95_rmb"):
+    for key in ("depletion_share","median_ending_real_capital_rmb","ending_capital_p05_rmb","ending_capital_p95_rmb",
+                "median_cumulative_real_consumption_rmb","cumulative_real_consumption_p05_rmb",
+                "cumulative_real_consumption_p95_rmb","worst_5pct_lifetime_real_consumption_mean_rmb"):
         require(isinstance(cell.get(key),(int,float)) and math.isfinite(cell[key]),f"invalid 10k sequence result field: {key}")
     require(0<=cell["depletion_share"]<=1,"sequence depletion share outside [0,1]")
     require(cell["ending_capital_p05_rmb"]<=cell["median_ending_real_capital_rmb"]<=cell["ending_capital_p95_rmb"],"sequence ending-capital quantiles are out of order")
+    require(cell["cumulative_real_consumption_p05_rmb"]<=cell["median_cumulative_real_consumption_rmb"]<=cell["cumulative_real_consumption_p95_rmb"],"sequence cumulative-consumption quantiles are out of order")
+    require(0<=cell["worst_5pct_lifetime_real_consumption_mean_rmb"]<=cell["median_cumulative_real_consumption_rmb"],"worst-5% consumption mean is outside valid range")
     require(cell.get("block_months") in (12,24,36),"sequence block length missing or invalid")
     require(isinstance(cell.get("bootstrap_path_sha256"),str) and len(cell["bootstrap_path_sha256"])==64,"sequence bootstrap path hash missing")
 expected_stability_equities={"35_equity","40_equity","42_equity","45_equity","52_equity"}
