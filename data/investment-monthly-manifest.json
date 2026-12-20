@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-13T07:47:05Z",
+  "generated_at": "2026-12-20T07:40:37Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1337,6 +1337,50 @@
       "url": "https://finance.yahoo.com/quote/511010.SS/history/",
       "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
       "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
+    },
+    {
+      "series": [
+        "china_cpi_oecd_index_2015_100"
+      ],
+      "name": "China monthly CPI (OECD via FRED)",
+      "source": "OECD Main Economic Indicators via FRED",
+      "url": "https://fred.stlouisfed.org/series/CHNCPIALLMINMEI",
+      "data_url": "https://fred.stlouisfed.org/data/CHNCPIALLMINMEI",
+      "method": "Monthly not-seasonally-adjusted CPI index, 2015=100; used through the latest published observation and cross-checked against UN MBS.",
+      "caveat": "OECD source series currently ends 2025-04; the later extension is sourced separately from UN MBS and is scaled only after overlap QA."
+    },
+    {
+      "series": [
+        "china_cpi_un_mbs_index_raw"
+      ],
+      "name": "China monthly all-items CPI index",
+      "source": "UN Statistics Division Monthly Bulletin of Statistics",
+      "url": "https://unstats.un.org/unsd/mbs/app/DataView.aspx?cid=156&p=M&tid=6&yearfrom=2006&yearto=2026",
+      "data_url": "https://unstats.un.org/UNSD/mbs/api/wsMbsServices.asmx",
+      "method": "MBS web service series 5001, country M49 156; monthly observations; used only after scale validation against OECD/FRED overlap.",
+      "caveat": "UN MBS compiles official national-source statistics and notes revisions/breaks; raw XML and SHA256 are preserved under data/index-pit/cn."
+    },
+    {
+      "series": [
+        "cn_dividend_etf_510880_adj_total_return_index_cny",
+        "cn_dividend_etf_510880_total_return_cny_pct"
+      ],
+      "name": "上证红利ETF 510880",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/510880.SS/history/",
+      "method": "月末auto-adjusted close构造含分红再投资ETF回报",
+      "caveat": "可投资ETF代理，不是中证红利/上证红利官方全收益指数；含管理费、跟踪误差及Yahoo数据源风险。"
+    },
+    {
+      "series": [
+        "china_treasury_etf_511010_adj_total_return_index_cny",
+        "china_treasury_etf_511010_total_return_cny_pct"
+      ],
+      "name": "国泰上证5年期国债ETF 511010",
+      "source": "Yahoo Finance adjusted close",
+      "url": "https://finance.yahoo.com/quote/511010.SS/history/",
+      "method": "Yahoo auto-adjusted daily close (dividends/splits adjusted), resampled to last trading day each month",
+      "caveat": "2013年成立，单只5年期国债ETF代理；不等于中债综合财富指数，数据源可能修订。"
     }
   ],
   "coverage": {
@@ -1773,14 +1817,6 @@
       "coverage_end": "2026-12",
       "source": "Yahoo Finance adjusted close; CNY-listed 5-year China government bond ETF; ETF proxy, not ChinaBond wealth index"
     },
-    "chinabond_aggregate_wealth": {
-      "index_code": "CBA00201",
-      "index_name": "中债-综合财富（总值）指数",
-      "months": 300,
-      "coverage_start": "2002-01",
-      "coverage_end": "2026-12",
-      "source": "ChinaBond official CFZS_00 daily total-wealth index, sampled at final trading day each month"
-    },
     "fred_macro_only": {
       "series": {
         "EXHKUS": {
@@ -1856,7 +1892,7 @@
           "batch_error": "TimeoutError: The read operation timed out"
         }
       },
-      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-13",
+      "batch_request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXHKUS%2CDGS10%2CDFII10%2CDTWEXBGS%2CVIXCLS%2CCPIAUCSL%2CFEDFUNDS%2CDCOILBRENTEU%2CCHNCPIALLMINMEI&cosd=2005-12-01&coed=2026-12-20",
       "batch_error": "TimeoutError: The read operation timed out",
       "successful_series": 0,
       "expected_series": 9
@@ -1868,7 +1904,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-10",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "64a275458833002752b00d86ac2e504dd064e022afb2ae23ba3b79a4c5ee4aa1",
+      "raw_response_sha256": "dc2c79c7038c5065111babd1ef2fb61eab68732970d76e958bbb25634959bee8",
       "sample_fields": [
         "countrycode",
         "d1",
@@ -1930,7 +1966,9 @@
       "policy": "OECD/FRED monthly CPI is used through its final observation. UN MBS extends the series only if the latest 12 overlapping months have a stable level ratio with relative range <=1.5%. No interpolation or forward-fill."
     }
   },
-  "refresh_errors": {},
+  "refresh_errors": {
+    "chinabond_aggregate_wealth": "HTTPError: HTTP Error 504: Gateway Time-out"
+  },
   "portfolio_return_ready": false,
   "source_additions": {
     "hkd_per_usd": {
