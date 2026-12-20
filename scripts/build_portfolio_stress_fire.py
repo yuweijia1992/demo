@@ -303,14 +303,6 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                     nav=float(initial); wcur=dict(w)
                     annual_spend=float(base_spend)
                     total_consumed=0.0; dead_year=None
-                    for seg_idx,start,take in chunks:
-                        seg=block_eligible[seg_idx]
-                        for r in seg[start:start+take]:
-                            t_month=len(ending) if False else 0
-                            # The local month counter is advanced below; no path can cross a data gap.
-                            if 'month_no' not in locals():
-                                pass
-                        # Process the chunk with a path-local counter.
                     month_no=0
                     for seg_idx,start,take in chunks:
                         seg=block_eligible[seg_idx]
