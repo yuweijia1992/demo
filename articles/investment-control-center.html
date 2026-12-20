@@ -104,7 +104,7 @@ function calculate(){
  const stress=[[-.20,-.03,-.05,0],[-.40,-.05,-.10,0],[-.50,-.10,-.15,0]], riskWeights=complete?hs.map(x=>x/actual):ts;
  stress.forEach((s,i)=>{$('stress'+(i+1)).textContent=pct(s.reduce((a,r,j)=>a+r*riskWeights[j],0))});
  $('riskStatus').textContent=!validTargets?'目标权重合计 '+pct(sum)+'，请先修正至100%。':complete?'已按完整实际持仓权重计算静态压力测试。':'实际持仓尚未完整覆盖组合总资产；当前按目标权重计算压力测试，不代表真实持仓风险。';
- $('homeDataStatus')?.textContent; 
+  
 }
 function persist(){let obj={};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>obj[id]=$(id).value);localStorage.setItem('ym-investment-control-v1',JSON.stringify(obj));}
 function load(){try{let o=JSON.parse(localStorage.getItem('ym-investment-control-v1')||'{}');Object.entries(o).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}}
