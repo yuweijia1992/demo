@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static validation for the Investment Lab monthly matrix, FIRE paths, and GitHub Pages modules."""
+"""Static validation for the Investment Lab monthly matrix, FIRE paths, and GitHub Pages modules (push-trigger enabled)."""
 from __future__ import annotations
 import ast, csv, json, re, subprocess, tempfile, math, hashlib
 from pathlib import Path
