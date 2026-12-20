@@ -443,7 +443,7 @@ def main():
  # The same fixed-seed sampled historical blocks are replayed across all three allocations;
  # portfolio-specific worst-60m overlays are intentionally retained for each allocation.
  sequence={}
- for eq in (.42,.45,.52):
+ for eq in (.35,.42,.45,.52):
   equity_key=f"{int(eq*100)}_equity"
   sequence[equity_key]={}
   w_eq=make_weights(eq)
@@ -461,10 +461,10 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means.",
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means.",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
-  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending_10000":sequence}
+  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":sum(len(v)*3 for v in stability.values()),"sequence_cells_10000":sum(len(v) for v in sequence.values())},ensure_ascii=False))
 if __name__=="__main__":main()
