@@ -148,7 +148,7 @@ async function loadMacro(){
   const alerts=d.alerts||[];$('macroAlerts').innerHTML=alerts.length?alerts.map(a=>'<div class="status '+(a.level==='high'?'bad':'warn')+'">'+a.message+'（当前 '+a.value+'；阈值 '+a.threshold+'）</div>').join(''):'<span class="good">当前已发布数据未触发预设阈值。缺失指标不视为正常。</span>';if(d.status==='error')$('macroAlerts').innerHTML='<span class="bad">全部宏观序列抓取失败；不能据此判断市场风险正常。</span>';else if(d.status==='partial')$('macroAlerts').innerHTML+='<p class="warn">部分宏观序列抓取失败，未抓到的数据不视为正常。</p>';
   const generated=d.generated_at?new Date(d.generated_at):null, ageHours=generated?(Date.now()-generated.getTime())/36e5:Infinity, stale=ageHours>96;
   $('macroUpdateStatus').textContent=generated?'数据生成：'+generated.toLocaleString('zh-CN'):'等待首次自动抓取';
-  if(stale)$('macroUpdateStatus').textContent+=' · 数据已超过36小时，需检查自动更新';
+  if(stale)$('macroUpdateStatus').textContent+=' · 数据已超过96小时，需检查自动更新';
   if(d.errors&&Object.keys(d.errors).length)$('macroUpdateStatus').textContent+=' · '+Object.keys(d.errors).length+'项抓取失败';
  }catch(e){$('macroUpdateStatus').textContent='读取失败：'+e.message;$('macroCards').innerHTML='<div class="status warn">宏观数据文件尚未生成或暂时不可用。自动更新任务首次成功后会显示指标。</div>'}
 }
