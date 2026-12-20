@@ -58,10 +58,10 @@ if missing_required:
     raise SystemExit(f"Required control center elements missing: {missing_required}")
 
 js_source = "\\n".join(parser.inline_scripts)
-button_ids = set(re.findall(r'<button\\b[^>]*\\bid=["\\']([^"\\']+)["\\']', html, re.IGNORECASE))
+button_ids = set(re.findall(r'<button\b[^>]*\bid=["\\']([^"\\']+)["\\']', html, re.IGNORECASE))
 unwired = []
 for button_id in sorted(button_ids - {"themeToggle"}):
-    pattern = rf"\\$\\(['\\"]{re.escape(button_id)}['\\"]\\)\\.(?:onclick|addEventListener)"
+    pattern = r"\$\(['\\"]" + re.escape(button_id) + r"['\\"]\)\.(?:onclick|addEventListener)"
     if not re.search(pattern, js_source):
         unwired.append(button_id)
 if unwired:
