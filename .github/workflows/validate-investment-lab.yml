@@ -6,6 +6,15 @@ on:
     workflows: ["Refresh Investment Lab monthly data"]
     types: [completed]
     branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "scripts/validate_investment_lab.py"
+      - "scripts/build_portfolio_stress_fire.py"
+      - "data/investment-portfolio-stress-fire.json"
+      - "data/investment-monthly.csv"
+      - "data/investment-monthly-manifest.json"
+      - "articles/financial-independence-simulator.html"
 
 permissions:
   contents: read
