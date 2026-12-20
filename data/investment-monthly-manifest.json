@@ -1,6 +1,6 @@
 {
   "dataset_version": "2.5.0",
-  "generated_at": "2026-12-20T08:59:29Z",
+  "generated_at": "2026-12-20T10:14:25Z",
   "dataset_file": "data/investment-monthly.csv",
   "frequency": "monthly",
   "row_count": 251,
@@ -1841,6 +1841,12 @@
       "coverage_end": "2026-11",
       "source": "datasets/exchange-rates monthly.csv; China, CNY per USD; Fed G.5 monthly average"
     },
+    "csindex_h11025_cash": {
+      "months": 247,
+      "coverage_start": "2005-12",
+      "coverage_end": "2026-12",
+      "source": "CSIndex H11025 official daily total-return index; base 2005-12-30; published 2016-08-31"
+    },
     "yahoo_511990_cash_etf_crosscheck": {
       "ticker": "511990.SS",
       "months": 149,
@@ -1950,7 +1956,7 @@
       "coverage_start": "2011-01",
       "coverage_end": "2026-10",
       "raw_response_file": "data/index-pit/cn/china-cpi-un-mbs-response.xml",
-      "raw_response_sha256": "4ad4e097ebd21696b364566c9a2fac80d5b61b91745ff81b677e16250ee774ef",
+      "raw_response_sha256": "444ceae91d3d7dc2e93cbddd486ca5d532383ed67a7f2a4b70ca0a82a6b1579d",
       "sample_fields": [
         "countrycode",
         "d1",
