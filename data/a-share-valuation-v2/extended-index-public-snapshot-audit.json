@@ -1,0 +1,21 @@
+{
+  "status": "CURATED_PUBLIC_SNAPSHOT",
+  "generated_at_utc": "2026-12-21",
+  "observations": 4,
+  "source": "Guchacha public index valuation pages",
+  "method": "Manually transcribed current PE-TTM/PB/PS-TTM/dividend-yield values from public page text; not a raw API download and not a continuous historical panel.",
+  "csv": "data/a-share-valuation-v2/extended-index-public-snapshot.csv",
+  "csv_sha256": "289bb06cdb1a2b3a54717adcfbbb900339089adb2080aa045b8552a239ec00ea",
+  "records": [
+    {"asset":"创业板指","index_code":"399006","as_of_date":"2026-12-17","source_url":"https://guchacha.com/index-valuation/399006","pb_method":"页面公布值"},
+    {"asset":"科创50","index_code":"000688","as_of_date":"2026-12-17","source_url":"https://guchacha.com/index-valuation/000688","pb_method":"页面公布值"},
+    {"asset":"中证A500","index_code":"000510","as_of_date":"2026-12-18","source_url":"https://guchacha.com/index-valuation/000510","pb_method":"第三方页面按当日成分股总市值加权自算"},
+    {"asset":"中证红利","index_code":"000922","as_of_date":"2026-12-17","source_url":"https://guchacha.com/index-valuation/000922","pb_method":"第三方页面按当日成分股总市值加权自算"}
+  ],
+  "limitations": [
+    "不同历史窗口的页面分位摘要存在不一致，本表故意不收录PE/PB分位。",
+    "这是第三方网页当前值快照，不是原始数据商的可重复API下载。",
+    "该快照不参与核心宽基综合评分，也不与核心Legulegu月度序列拼接。",
+    "公开展示时需注明来源并遵守原始来源与第三方网站的使用条款。"
+  ]
+}
