@@ -15,6 +15,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - `raw/hfq/*.csv`: per-security HFQ adjusted daily price observations used by the output, with SHA256 and provider recorded in the audit.
 
 - `a-share-valuation-bootstrap-audit.json`: issuer-paired cluster bootstrap and calendar moving-block bootstrap for cheap (0-20%) versus expensive (80-100%) PE/PB buckets, by 12/36/60-month horizon.
+- `a-share-valuation-chronological-splits.json` and `.csv`: fixed early/middle/recent-holdout signal-date comparisons across PE/PB and 12/36/60-month outcomes; descriptive only, with overlapping-window caveats.
 - The price manifest reports returns between observations with the observed calendar gap; only intervals of four calendar days or less are counted as near-daily moves, avoiding false alerts across suspensions/long gaps.
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
 - `delisted-price-pilot/delisted-price-pilot.csv` and `delisted-price-pilot-audit.json`: stratified sample of SZSE delisted securities checking HFQ price coverage up to the official termination date; this pilot is not linked into the forward-return panel.
@@ -50,3 +51,7 @@ The bootstrap audit reports two distinct uncertainty intervals for the cheap-min
 - Calendar moving-block bootstrap: compute equal-weighted cross-sectional issuer returns by month, form the monthly cheap-minus-expensive spread, then resample contiguous calendar blocks whose length equals the forward-return horizon.
 
 The two intervals address different dependence dimensions and are not causal tests. Issuer-cluster 95% intervals are suppressed below 10 paired issuers; calendar block intervals are suppressed below five effective valid blocks. The proportion of positive bootstrap draws is not a p-value. The effective number of long time blocks is small for 36- and 60-month horizons. The initial historical security master is only a source-audited current/delisted/suspended register; it is not yet a point-in-time monthly all-A-share universe and does not supply delisting proceeds or corporate-action-adjusted returns.
+
+## Chronological holdout validation
+
+The pipeline now also divides signal dates into three fixed windows: 2006-2012, 2013-2018 and a recent holdout of 2019-2021. The boundaries are fixed in advance and are not optimized against future returns. All three forward horizons can mature by the 2026 data cutoff. This remains a descriptive time-split comparison, not a fitted model; monthly windows overlap and no p-values are reported.
