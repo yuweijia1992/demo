@@ -496,5 +496,17 @@ def main():
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":sum(len(seeds) for blocks in stability.values() for seeds in blocks.values()),"stability_paths_total":sum(cell["paths"] for blocks in stability.values() for seeds in blocks.values() for cell in seeds.values()),"sequence_cells_10000":sum(len(cells) for blocks in sequence.values() for cells in blocks.values()),"sequence_paths_total":sum(cell["paths"] for blocks in sequence.values() for cells in blocks.values()),"common_comparison_cells":sum(len(alloc)*2 for alloc in (block["allocations"] for block in result["fire_comparison_42_45_52_common_paths"]["blocks"].values()))},ensure_ascii=False))
+ stability_cells=sum(len(seed_cells) for block_cells in stability.values() for seed_cells in block_cells.values())
+ stability_paths=sum(cell["paths"] for block_cells in stability.values() for seed_cells in block_cells.values() for cell in seed_cells.values())
+ sequence_cells=0
+ sequence_paths=0
+ for block_cells in sequence.values():
+  for scenario_cells in block_cells.values():
+   sequence_cells+=len(scenario_cells)
+   sequence_paths+=sum(item["paths"] for item in scenario_cells.values())
+ common_cells=0
+ for block_result in result["fire_comparison_42_45_52_common_paths"]["blocks"].values():
+  for allocation_result in block_result["allocations"].values():
+   common_cells+=len(allocation_result)
+ print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":stability_cells,"stability_paths_total":stability_paths,"sequence_cells_10000":sequence_cells,"sequence_paths_total":sequence_paths,"common_comparison_cells":common_cells},ensure_ascii=False))
 if __name__=="__main__":main()
