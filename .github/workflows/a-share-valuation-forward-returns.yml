@@ -1,0 +1,41 @@
+name: A-share valuation to forward-return research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 18 2 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a-share-valuation-forward-returns
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install akshare pandas
+      - name: Build valuation, announcement-date and forward-return panel
+        run: python scripts/build_a_share_valuation_return_study.py
+      - name: Commit audited data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/valuation-return-study
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh A-share valuation forward-return research panel"
+            git push
+          else
+            echo "No research data changes."
+          fi
