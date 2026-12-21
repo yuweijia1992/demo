@@ -21,7 +21,13 @@ import akshare as ak
 # Bound requests to public exchange endpoints so a stalled source cannot hang CI.
 _original_session_request = requests.sessions.Session.request
 def _request_with_timeout(self, method, url, **kwargs):
-    kwargs.setdefault("timeout", 20)
+    requested = kwargs.get("timeout")
+    if requested is None:
+        kwargs["timeout"] = 20
+    elif isinstance(requested, (int, float)) and requested > 20:
+        kwargs["timeout"] = 20
+    elif isinstance(requested, tuple):
+        kwargs["timeout"] = tuple(min(20, x) for x in requested)
     return _original_session_request(self, method, url, **kwargs)
 requests.sessions.Session.request = _request_with_timeout
 
@@ -164,6 +170,30 @@ def save_raw(df, key):
     return {"file": str(path.relative_to(ROOT)), "rows": int(len(df)), "sha256": sha(path)}
 
 
+def load_recent_complete_register(max_age_days=7):
+    """Reuse the entire recent register only when its CSV and every raw source hash match."""
+    audit_path = OUT / "historical-security-master-audit.json"
+    csv_path = OUT / "historical-security-master.csv"
+    if not audit_path.is_file() or not csv_path.is_file():
+        return None
+    try:
+        previous = json.loads(audit_path.read_text(encoding="utf-8"))
+        generated = datetime.fromisoformat(previous["generated_at_utc"].replace("Z", "+00:00"))
+        age_days = (datetime.now(timezone.utc) - generated).total_seconds() / 86400
+        if age_days < 0 or age_days > max_age_days:
+            return None
+        if sha(csv_path) != previous.get("output_sha256"):
+            return None
+        source_files = previous.get("source_files") or {}
+        for meta in source_files.values():
+            source_path = ROOT / meta.get("file", "")
+            if not source_path.is_file() or sha(source_path) != meta.get("sha256"):
+                return None
+        return previous
+    except Exception:
+        return None
+
+
 def load_recent_source_snapshots(max_age_days=7):
     """Reuse a recent, hash-verified source snapshot to avoid repeated spot/API calls."""
     audit_path = OUT / "historical-security-master-audit.json"
@@ -195,6 +225,19 @@ def load_recent_source_snapshots(max_age_days=7):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    complete_cache = load_recent_complete_register(max_age_days=7)
+    if complete_cache is not None:
+        print(json.dumps({
+            "status": "SNAPSHOT_REGISTER_REUSED",
+            "reused_from_audit_generated_at_utc": complete_cache.get("generated_at_utc"),
+            "record_count": complete_cache.get("record_count"),
+            "source_files": complete_cache.get("source_files"),
+            "output_file": complete_cache.get("output_file"),
+            "output_sha256": complete_cache.get("output_sha256"),
+            "source_hashes_verified": True,
+        }, ensure_ascii=False, indent=2))
+        return
+
     sources, cached_manifests, cached_generated_at, previous_errors = load_recent_source_snapshots()
     errors = {}
     calls = [
