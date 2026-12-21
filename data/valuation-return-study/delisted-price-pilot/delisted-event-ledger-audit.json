@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "status": "SOURCE_AUDITED_EVENT_LEDGER_WITH_UNVERIFIED_FIELDS_PRESERVED",
+  "generated_at_utc": "2026-12-21T10:30:06.061895+00:00",
+  "as_of_date": "2026-12-21",
+  "input_pilot_csv": "data/valuation-return-study/delisted-price-pilot/delisted-price-pilot.csv",
+  "input_pilot_csv_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf",
+  "sample_rows": 24,
+  "event_types": {
+    "PUBLIC_FLOAT_SHARE_EXCHANGE": 1,
+    "POST_DELISTING_AGENCY_TRANSFER": 1,
+    "OTC_TRANSFER_THEN_RELISTING_SAME_ISSUER": 1,
+    "CONDITIONAL_REMAINING_SHARE_CASH_TENDER": 1,
+    "ABSORPTION_MERGER_SHARE_EXCHANGE": 4,
+    "POST_DELISTING_OTC_TRANSFER": 14,
+    "TRADE_BASED_DELISTING": 1,
+    "TRADE_BASED_DELISTING_POST_EXIT_TRANSFER_PENDING": 1
+  },
+  "records_with_primary_source_urls": 24,
+  "unclassified_codes": [],
+  "known_share_exchange_events": [
+    "000508",
+    "000578",
+    "300186",
+    "000780",
+    "002013"
+  ],
+  "known_conditional_cash_tenders": [
+    "000866"
+  ],
+  "known_otc_codes": [
+    {
+      "security_code": "000658",
+      "otc_code": "400022"
+    },
+    {
+      "security_code": "000765",
+      "otc_code": "400038"
+    },
+    {
+      "security_code": "000693",
+      "otc_code": "400075"
+    },
+    {
+      "security_code": "000939",
+      "otc_code": "400096"
+    },
+    {
+      "security_code": "002147",
+      "otc_code": "400130"
+    },
+    {
+      "security_code": "300325",
+      "otc_code": "400143"
+    },
+    {
+      "security_code": "300336",
+      "otc_code": "400180"
+    },
+    {
+      "security_code": "002751",
+      "otc_code": "400188"
+    },
+    {
+      "security_code": "002113",
+      "otc_code": "400197"
+    },
+    {
+      "security_code": "002433",
+      "otc_code": "400221"
+    },
+    {
+      "security_code": "000982",
+      "otc_code": "400236"
+    },
+    {
+      "security_code": "002665",
+      "otc_code": "400247"
+    },
+    {
+      "security_code": "000413",
+      "otc_code": "400254"
+    },
+    {
+      "security_code": "000622",
+      "otc_code": "400277"
+    },
+    {
+      "security_code": "000638",
+      "otc_code": "400293"
+    }
+  ],
+  "important_controls": [
+    "OTC initial quote ranges are not realized execution prices and are not cash recovery values.",
+    "A board confirmation code or expected entry date is not the same as a verified first trading date.",
+    "Share-conversion ratios apply only to the classes and record-date holders specified in the source notice.",
+    "Conditional cash-tender prices apply only to shares validly tendered and settled; they are not blanket redemption prices.",
+    "Vendor last-price date is not automatically the official last trading date.",
+    "No missing successor, board code, actual price or cash recovery is imputed.",
+    "No row in this event ledger is automatically admitted to the main return panel; complete daily total-return and corporate-action linkage is still required."
+  ],
+  "output_file": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
+  "output_sha256": "a47761dba49e06ea2f39c7f8eebb533639cc03cc40b9fb0305237d1afef10392"
+}

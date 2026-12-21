@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:14:45.899474Z",
+  "generated_at_utc": "2026-12-21T10:30:58.317095Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -712,6 +712,94 @@
     },
     "admissible_for_full_historical_strategy_backtest": false,
     "output_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf"
+  },
+  "delisted_event_ledger_audit": {
+    "status": "SOURCE_AUDITED_EVENT_LEDGER_WITH_UNVERIFIED_FIELDS_PRESERVED",
+    "sample_rows": 24,
+    "event_types": {
+      "PUBLIC_FLOAT_SHARE_EXCHANGE": 1,
+      "POST_DELISTING_AGENCY_TRANSFER": 1,
+      "OTC_TRANSFER_THEN_RELISTING_SAME_ISSUER": 1,
+      "CONDITIONAL_REMAINING_SHARE_CASH_TENDER": 1,
+      "ABSORPTION_MERGER_SHARE_EXCHANGE": 4,
+      "POST_DELISTING_OTC_TRANSFER": 14,
+      "TRADE_BASED_DELISTING": 1,
+      "TRADE_BASED_DELISTING_POST_EXIT_TRANSFER_PENDING": 1
+    },
+    "records_with_primary_source_urls": 24,
+    "known_share_exchange_events": [
+      "000508",
+      "000578",
+      "300186",
+      "000780",
+      "002013"
+    ],
+    "known_conditional_cash_tenders": [
+      "000866"
+    ],
+    "known_otc_codes": [
+      {
+        "security_code": "000658",
+        "otc_code": "400022"
+      },
+      {
+        "security_code": "000765",
+        "otc_code": "400038"
+      },
+      {
+        "security_code": "000693",
+        "otc_code": "400075"
+      },
+      {
+        "security_code": "000939",
+        "otc_code": "400096"
+      },
+      {
+        "security_code": "002147",
+        "otc_code": "400130"
+      },
+      {
+        "security_code": "300325",
+        "otc_code": "400143"
+      },
+      {
+        "security_code": "300336",
+        "otc_code": "400180"
+      },
+      {
+        "security_code": "002751",
+        "otc_code": "400188"
+      },
+      {
+        "security_code": "002113",
+        "otc_code": "400197"
+      },
+      {
+        "security_code": "002433",
+        "otc_code": "400221"
+      },
+      {
+        "security_code": "000982",
+        "otc_code": "400236"
+      },
+      {
+        "security_code": "002665",
+        "otc_code": "400247"
+      },
+      {
+        "security_code": "000413",
+        "otc_code": "400254"
+      },
+      {
+        "security_code": "000622",
+        "otc_code": "400277"
+      },
+      {
+        "security_code": "000638",
+        "otc_code": "400293"
+      }
+    ],
+    "output_sha256": "a47761dba49e06ea2f39c7f8eebb533639cc03cc40b9fb0305237d1afef10392"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
@@ -1491,12 +1579,13 @@
     "financial_announcement_date": "PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
     "security_universe": "FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
     "historical_security_master": "PARTIAL_CURRENT_AND_DELISTED_SNAPSHOT; NOT_A_POINT_IN_TIME_MONTHLY_UNIVERSE",
-    "delisted_securities": "PRICE_COVERAGE_PILOT_ONLY; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; POST_DELISTING_RECOVERY_NOT_RESEARCHED",
+    "delisted_event_ledger": "SOURCE_AUDITED_24_NAME_PILOT; SHARE_EXCHANGE_AND_OTC_EVENTS_PARTIALLY_VERIFIED; NOT_A_COMPLETE_ALL_DELISTED_RETURN_SERIES",
+    "delisted_securities": "PARTIAL_24_NAME_EVENT_LEDGER_AND_PRICE_PILOT; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; DAILY_POST_EXIT_TOTAL_RETURN_AND_REALIZED_RECOVERY_NOT_RECONSTRUCTED",
     "official_total_return": "MISSING",
     "hfq_adjustment_methodology": "WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
     "causal_strategy_claim": "BLOCKED_UNTIL_ALL_GATES_PASS"
   },
-  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities checks price coverage only and is not included in this forward-return panel; post-delisting recoveries and delisted-security valuations remain unverified.",
+  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities has a source-audited event ledger for some share exchanges, conditional tenders and OTC transfers, but remains outside this forward-return panel; daily successor returns and realized post-delisting recoveries are not yet reconstructed.",
   "output_file": "data/valuation-return-study/a-share-valuation-forward-returns.csv",
   "output_sha256": "010d10fb3de0c72a17f4a499e067a8ff7ae24b2cc696ba22e485e7dfd9d50c94"
 }
