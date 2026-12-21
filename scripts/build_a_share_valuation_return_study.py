@@ -14,7 +14,15 @@ from statistics import median
 from datetime import date, datetime
 from pathlib import Path
 import pandas as pd
+import requests
 import akshare as ak
+
+# Bound all provider calls so one stalled quote server cannot hang the monthly job.
+_original_session_request = requests.sessions.Session.request
+def _request_with_timeout(self, method, url, **kwargs):
+    kwargs.setdefault("timeout", 15)
+    return _original_session_request(self, method, url, **kwargs)
+requests.sessions.Session.request = _request_with_timeout
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIVERSE = ROOT / "data/valuation-history/universe.json"
