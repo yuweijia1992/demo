@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "status": "POST_CONVERSION_SUCCESSOR_HFQ_WEALTH_GROWTH_PROXY",
-  "generated_at_utc": "2026-12-21T10:34:35.092989+00:00",
+  "generated_at_utc": "2026-12-21T10:39:35.890441+00:00",
   "data_cutoff_date": "2026-12-21",
   "source_event_ledger": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
   "source_event_ledger_sha256": "a9290a78331534939bfdb5c7d81e804070e2259b11fcb8bc0a5489e886259537",
@@ -170,6 +170,9 @@
       "max_close": 42.44,
       "nonpositive_rows": 0,
       "max_abs_return_between_observations": 0.3301343570057582,
+      "calendar_days_for_max_abs_return": 47,
+      "max_abs_return_gap_le_4_calendar_days": 0.30710059171597626,
+      "return_gt_30pct_gap_le_4_calendar_days_count": 1,
       "file": "data/valuation-return-study/delisted-price-pilot/successor-share-returns/raw/000931.csv",
       "sha256": "76e2d0ef22e381dae6f74c70914eed3ecb9c1508428f000042c1015139666b6a",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
@@ -184,6 +187,9 @@
       "max_close": 269.33,
       "nonpositive_rows": 0,
       "max_abs_return_between_observations": 2.008267769035872,
+      "calendar_days_for_max_abs_return": 468,
+      "max_abs_return_gap_le_4_calendar_days": 0.08927231807951985,
+      "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "file": "data/valuation-return-study/delisted-price-pilot/successor-share-returns/raw/000792.csv",
       "sha256": "99126b392e741dca0edcf4bd5d16aa1db5af943c3774d20b3b6bdbbdbaa94484",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
@@ -198,6 +204,9 @@
       "max_close": 68.13,
       "nonpositive_rows": 0,
       "max_abs_return_between_observations": 0.11073369565217372,
+      "calendar_days_for_max_abs_return": 1,
+      "max_abs_return_gap_le_4_calendar_days": 0.11073369565217372,
+      "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "file": "data/valuation-return-study/delisted-price-pilot/successor-share-returns/raw/300498.csv",
       "sha256": "c7ab9a94aafd5e4955c86c3c33b6758bcf4b3bbb1124cfca12bb4dd1c6f14e37",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
@@ -212,6 +221,9 @@
       "max_close": 30.03,
       "nonpositive_rows": 0,
       "max_abs_return_between_observations": 0.10004185851820857,
+      "calendar_days_for_max_abs_return": 1,
+      "max_abs_return_gap_le_4_calendar_days": 0.10004185851820857,
+      "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "file": "data/valuation-return-study/delisted-price-pilot/successor-share-returns/raw/001289.csv",
       "sha256": "300152773ac3c78b7f9e23ca13f9491f9959b35a3b01d78c108181b1b6554c22",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
@@ -226,6 +238,9 @@
       "max_close": 53.65,
       "nonpositive_rows": 0,
       "max_abs_return_between_observations": 0.0928735632183908,
+      "calendar_days_for_max_abs_return": 3,
+      "max_abs_return_gap_le_4_calendar_days": 0.0928735632183908,
+      "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "file": "data/valuation-return-study/delisted-price-pilot/successor-share-returns/raw/600372.csv",
       "sha256": "3c2b1f8ef8fce95dbc0f9b96252330943b0cfdb09175eaefb2ba8a27e3c1b8c0",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"

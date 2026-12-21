@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:35:26.606715Z",
+  "generated_at_utc": "2026-12-21T10:40:29.669542Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -809,6 +809,63 @@
     "pre_conversion_price_bridge_reconstructed": false,
     "full_old_security_lifetime_returns_reconstructed": false,
     "cash_tenders_and_dissenting_shareholder_cash_options_excluded": true,
+    "price_files": [
+      {
+        "successor_code": "000931",
+        "successor_name": "中关村科技",
+        "first_date": "1999-07-12",
+        "last_date": "2026-12-21",
+        "nonpositive_rows": 0,
+        "max_abs_return_between_observations": 0.3301343570057582,
+        "calendar_days_for_max_abs_return": 47,
+        "max_abs_return_gap_le_4_calendar_days": 0.30710059171597626,
+        "return_gt_30pct_gap_le_4_calendar_days_count": 1
+      },
+      {
+        "successor_code": "000792",
+        "successor_name": "盐湖钾肥（后续为盐湖股份）",
+        "first_date": "2011-03-28",
+        "last_date": "2026-12-21",
+        "nonpositive_rows": 0,
+        "max_abs_return_between_observations": 2.008267769035872,
+        "calendar_days_for_max_abs_return": 468,
+        "max_abs_return_gap_le_4_calendar_days": 0.08927231807951985,
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+      },
+      {
+        "successor_code": "300498",
+        "successor_name": "温氏股份",
+        "first_date": "2015-11-02",
+        "last_date": "2026-12-21",
+        "nonpositive_rows": 0,
+        "max_abs_return_between_observations": 0.11073369565217372,
+        "calendar_days_for_max_abs_return": 1,
+        "max_abs_return_gap_le_4_calendar_days": 0.11073369565217372,
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+      },
+      {
+        "successor_code": "001289",
+        "successor_name": "龙源电力",
+        "first_date": "2022-01-24",
+        "last_date": "2026-12-21",
+        "nonpositive_rows": 0,
+        "max_abs_return_between_observations": 0.10004185851820857,
+        "calendar_days_for_max_abs_return": 1,
+        "max_abs_return_gap_le_4_calendar_days": 0.10004185851820857,
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+      },
+      {
+        "successor_code": "600372",
+        "successor_name": "中航电子（后续中航机载）",
+        "first_date": "2023-03-16",
+        "last_date": "2026-12-21",
+        "nonpositive_rows": 0,
+        "max_abs_return_between_observations": 0.0928735632183908,
+        "calendar_days_for_max_abs_return": 3,
+        "max_abs_return_gap_le_4_calendar_days": 0.0928735632183908,
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+      }
+    ],
     "output_csv_sha256": "d70389967fdf2dacc9049112e2f2a26556fbbab91dfd049ea8703c03f99255c4"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
