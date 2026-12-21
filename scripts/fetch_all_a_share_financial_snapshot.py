@@ -76,7 +76,8 @@ def fetch_f10_main(date):
     result=payload.get("result") or {}
     data=result.get("data") if isinstance(result,dict) else None
     if not isinstance(data,list):raise RuntimeError(f"F10 mainfinadata returned no data for {date}")
-    pages=int(result.get("pages") or 1)
+    provider_count=int(result.get("count") or len(data))
+    pages=int(result.get("pages") or math.ceil(provider_count/5000) or 1)
     rows=list(data)
     for page in range(2,pages+1):
         params["p"]=str(page)
@@ -88,7 +89,7 @@ def fetch_f10_main(date):
         time.sleep(.15)
     if len(rows)<1000:raise RuntimeError(f"F10 mainfinadata coverage too small: {len(rows)}")
     return rows,{"report":"RPT_F10_FINANCE_MAINFINADATA","report_date":date,"rows":len(rows),
-      "pages":pages,"has_roic":any("ROIC" in x or "ROIC_TTM" in x for x in rows)}
+      "provider_count":provider_count,"pages":pages,"has_roic":any("ROIC" in x or "ROIC_TTM" in x for x in rows)}
 
 def main():
     now=datetime.now(timezone.utc)
