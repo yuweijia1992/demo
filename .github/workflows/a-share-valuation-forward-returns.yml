@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: a-share-valuation-forward-returns
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -35,10 +35,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add data/valuation-return-study
           if ! git diff --cached --quiet; then
             git commit -m "Refresh A-share valuation forward-return research panel"
-            git pull --rebase origin main
             git push
           else
             echo "No research data changes."
