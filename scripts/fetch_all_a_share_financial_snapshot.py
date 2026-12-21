@@ -72,8 +72,8 @@ def main():
     if len(summary)<1000:raise RuntimeError(f"summary coverage too small: {len(summary)}")
     spot_path=OUT/"all-a-share-current-snapshot.csv"
     if not spot_path.exists():raise RuntimeError("current all-A snapshot is required for universe filtering")
-    import pandas as pd
-    spot_codes=set(str(x).strip() for x in pd.read_csv(spot_path,dtype={"code":str})["code"].dropna())
+    with spot_path.open("r",encoding="utf-8-sig",newline="") as f:
+        spot_codes={str(row.get("code","")).strip() for row in csv.DictReader(f) if row.get("code")}
     raw_summary=write_raw("financial-summary",summary_date,summary)
     raw_balance=write_raw("balance-sheet",balance_date,balance)
     raw_cash=write_raw("cash-flow",cash_date,cashflow)
