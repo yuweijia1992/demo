@@ -383,6 +383,7 @@ def main():
     security_master_audit_path = OUT / "historical-security-master-audit.json"
     delisted_pilot_audit_path = OUT / "delisted-price-pilot" / "delisted-price-pilot-audit.json"
     delisted_event_audit_path = OUT / "delisted-price-pilot" / "delisted-event-ledger-audit.json"
+    successor_return_audit_path = OUT / "delisted-price-pilot" / "successor-share-returns" / "successor-share-post-conversion-audit.json"
     security_master_audit = (
         json.loads(security_master_audit_path.read_text(encoding="utf-8"))
         if security_master_audit_path.exists() else {}
@@ -394,6 +395,10 @@ def main():
     delisted_event_audit = (
         json.loads(delisted_event_audit_path.read_text(encoding="utf-8"))
         if delisted_event_audit_path.exists() else {}
+    )
+    successor_return_audit = (
+        json.loads(successor_return_audit_path.read_text(encoding="utf-8"))
+        if successor_return_audit_path.exists() else {}
     )
     security_master_summary = {
         "status": security_master_audit.get("status"),
@@ -430,6 +435,17 @@ def main():
         "output_sha256": delisted_event_audit.get("output_sha256"),
     }
 
+    successor_return_summary = {
+        "status": successor_return_audit.get("status"),
+        "documented_share_conversion_events": successor_return_audit.get("documented_share_conversion_events"),
+        "successor_price_series_success": successor_return_audit.get("successor_price_series_success"),
+        "successor_price_series_failures": successor_return_audit.get("successor_price_series_failures"),
+        "pre_conversion_price_bridge_reconstructed": successor_return_audit.get("pre_conversion_price_bridge_reconstructed"),
+        "full_old_security_lifetime_returns_reconstructed": successor_return_audit.get("full_old_security_lifetime_returns_reconstructed"),
+        "cash_tenders_and_dissenting_shareholder_cash_options_excluded": successor_return_audit.get("cash_tenders_and_dissenting_shareholder_cash_options_excluded"),
+        "output_csv_sha256": successor_return_audit.get("output_csv_sha256"),
+    }
+
     # Backward-compatible key retained for existing consumers of the first pilot audit.
     legacy_pe_36m = [
         {"bucket": ("cheap_0_20" if x["bucket"] == "0_20" else
@@ -453,6 +469,7 @@ def main():
       "historical_security_master_audit":security_master_summary,
       "delisted_price_pilot_audit":delisted_pilot_summary,
       "delisted_event_ledger_audit":delisted_event_summary,
+      "delisted_successor_return_audit":successor_return_summary,
       "pit_join_policy":"Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
       "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
       "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only",
@@ -466,12 +483,13 @@ def main():
         "security_universe":"FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
         "historical_security_master":"PARTIAL_CURRENT_AND_DELISTED_SNAPSHOT; NOT_A_POINT_IN_TIME_MONTHLY_UNIVERSE",
         "delisted_event_ledger":"SOURCE_AUDITED_24_NAME_PILOT; SHARE_EXCHANGE_AND_OTC_EVENTS_PARTIALLY_VERIFIED; NOT_A_COMPLETE_ALL_DELISTED_RETURN_SERIES",
+        "delisted_successor_returns":"POST_CONVERSION_HFQ_PROXY_FOR_DOCUMENTED_SHARE_EXCHANGES_ONLY; PRE_CONVERSION_BRIDGE_AND_CASH_OPTIONS_NOT_RECONSTRUCTED",
         "delisted_securities":"PARTIAL_24_NAME_EVENT_LEDGER_AND_PRICE_PILOT; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; DAILY_POST_EXIT_TOTAL_RETURN_AND_REALIZED_RECOVERY_NOT_RECONSTRUCTED",
         "official_total_return":"MISSING",
         "hfq_adjustment_methodology":"WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
         "causal_strategy_claim":"BLOCKED_UNTIL_ALL_GATES_PASS"
       },
-      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities has a source-audited event ledger for some share exchanges, conditional tenders and OTC transfers, but remains outside this forward-return panel; daily successor returns and realized post-delisting recoveries are not yet reconstructed.",
+      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities has a source-audited event ledger for some share exchanges, conditional tenders and OTC transfers, plus a separate post-conversion successor HFQ wealth-growth proxy for five documented conversions; these remain outside this forward-return panel, and the old-share-to-conversion bridge, dissenting-shareholder cash options and realized recoveries are not fully reconstructed.",
       "output_file":str(output.relative_to(ROOT)),"output_sha256":sha(output)
     }
     (OUT/"a-share-valuation-forward-returns-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
