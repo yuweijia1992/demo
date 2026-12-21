@@ -1,0 +1,68 @@
+{
+  "status": "SNAPSHOT_REGISTER_ONLY",
+  "generated_at_utc": "2026-12-21T09:28:15.552171+00:00",
+  "provider": "AKShare exchange listing and delisting interfaces",
+  "source_files": {
+    "sse_main_a": {
+      "file": "data/valuation-return-study/raw/security-register/sse_main_a.csv",
+      "rows": 1700,
+      "sha256": "6e527029571f43d0b9b7e78cedb84555f7a787e3a99f87fad63d22006490ff99"
+    },
+    "sse_star_a": {
+      "file": "data/valuation-return-study/raw/security-register/sse_star_a.csv",
+      "rows": 618,
+      "sha256": "de0cfa72e61bcdc6e00f221949c22f6098499e512e4ec4cda7dafac589449d12"
+    },
+    "bse_a": {
+      "file": "data/valuation-return-study/raw/security-register/bse_a.csv",
+      "rows": 360,
+      "sha256": "c15b5f1a702edcf8c389b5ccdba43b12aa8915d9a32cbdc9fdc3683017506323"
+    },
+    "sse_delisted": {
+      "file": "data/valuation-return-study/raw/security-register/sse_delisted.csv",
+      "rows": 163,
+      "sha256": "46881d0c030f10804ff876db0602dc97bdff875f3351db3c3fa5928f83cb9365"
+    },
+    "szse_delisted": {
+      "file": "data/valuation-return-study/raw/security-register/szse_delisted.csv",
+      "rows": 214,
+      "sha256": "bc207d892efddd2b921997649dc4fd5ec252655ebdaa50ab89689b3526481299"
+    },
+    "szse_suspended": {
+      "file": "data/valuation-return-study/raw/security-register/szse_suspended.csv",
+      "rows": 0,
+      "sha256": "b42f2099187886def637d6aa840022266e05cb6c987a9394e708e23cd505eb46"
+    },
+    "szse_a_fallback": {
+      "file": "data/valuation-return-study/raw/security-register/szse_a_fallback.csv",
+      "rows": 5582,
+      "sha256": "26b526754d9102eb471d9f2c740a19866902df75d8cff0c269214c348b470c2b"
+    }
+  },
+  "source_errors": {
+    "szse_a": "RuntimeError('stock_info_sz_name_code failed for all supported choices: [\"ConnectionError(ProtocolError(\\'Connection aborted.\\', ConnectionResetError(104, \\'Connection reset by peer\\')))\"]')"
+  },
+  "szse_current_source": "sina_spot_fallback",
+  "szse_current_listing_dates_available": false,
+  "record_count": 5929,
+  "counts_by_exchange_and_record_type": {
+    "BSE:current_listed": 360,
+    "SSE:current_listed": 2318,
+    "SSE:officially_delisted": 156,
+    "SZSE:current_listed": 2904,
+    "SZSE:officially_delisted": 191
+  },
+  "missing_listing_date_rows": 2904,
+  "official_delisted_rows_missing_exit_date": 0,
+  "historical_coverage_gaps": [
+    "This is a current snapshot of official current/delisted/suspended lists, not a complete dated constituent universe for each historical month.",
+    "A historical Beijing Stock Exchange delisting source is not included in this initial AKShare source set.",
+    "Mergers, share swaps, privatizations, bankruptcies, relistings and post-delisting cash recoveries require event-level reconciliation.",
+    "Names and codes can change; this initial extract does not reconstruct all historical aliases or issuer succession relationships.",
+    "Delisted securities still require historical price/dividend/action data before their investment returns can be calculated."
+  ],
+  "point_in_time_monthly_universe_ready": false,
+  "delisted_security_returns_ready": false,
+  "output_file": "data/valuation-return-study/historical-security-master.csv",
+  "output_sha256": "a8db01c98df365849d961f442366556d844bf310470dbab975383a48e16ca1b2"
+}
