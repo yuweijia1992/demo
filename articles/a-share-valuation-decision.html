@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A股市场估值判断系统：指数PE/PB历史分位、估值评分、风险提示和仓位区间。">
+<title>A股估值判断系统 V1.0</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#182432;--muted:#697887;--line:#e3e8ed;--navy:#152b40;--blue:#356d91;--green:#258267;--amber:#b7802f;--red:#bd5b55;--shadow:0 8px 24px rgba(22,40,58,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1360px;margin:auto;padding:24px 26px 60px}.hero{background:linear-gradient(120deg,#142b40,#24516b);color:#fff;border-radius:20px;padding:28px 30px;box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:2px;color:#b7d4e4}.hero h1{font-size:30px;line-height:1.25;margin:8px 0}.hero p{color:#d6e3eb;max-width:900px;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chip{font-size:10px;border:1px solid #ffffff40;border-radius:99px;padding:4px 9px;color:#e5eef3}
+.section{margin-top:22px}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 2px 11px}.head h2{font-size:17px;margin:0}.head p{font-size:11px;color:var(--muted);margin:0}
+.grid{display:grid;gap:12px}.kpis{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-width:0}.label{font-size:11px;color:var(--muted)}.big{font-size:26px;font-weight:750;margin:5px 0 0}.sub{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar select,.toolbar input,.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.toolbar button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;font-size:12px}.toolbar button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%;min-width:820px;font-size:12px}th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f8fafb;color:var(--muted);font-size:10px;font-weight:650}tbody tr:last-child td{border:0}.num{font-variant-numeric:tabular-nums;font-weight:650}.tag{border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700}.cheap{color:#216c55;background:#e5f3ed}.fair{color:#78612c;background:#f5f0df}.expensive{color:#a15b24;background:#fbefdf}.rich{color:#a84743;background:#f9e9e8}.neutral{color:#536474;background:#edf1f4}
+.meter{height:8px;background:#edf1f4;border-radius:99px;overflow:hidden;margin-top:7px}.meter i{height:100%;display:block;background:linear-gradient(90deg,#4b9b83,#d5a34c,#bd625b);border-radius:99px}
+.score{font-size:42px;font-weight:760;line-height:1.15}.score-caption{font-size:12px;color:var(--muted)}.signal{display:inline-block;padding:6px 10px;border-radius:99px;font-weight:700;font-size:11px;margin:9px 0}
+.field{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.field input{width:100%}.field input[type=range]{padding:0;accent-color:var(--blue)}.explain{background:#f8fafb;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:12px;color:var(--muted);line-height:1.7}
+.note{border-left:3px solid var(--blue);background:#f1f6f9;padding:12px 14px;border-radius:0 9px 9px 0;font-size:11px;color:#526473}.warning{border-left-color:var(--amber);background:#fbf7ee}.source{font-size:11px;color:var(--muted);line-height:1.8}.source a{color:#356d91}
+.list{display:grid;gap:9px}.list-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.list-row:last-child{border:0}.footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:22px}.hero h1{font-size:25px}}
+@media(max-width:460px){.kpis{grid-template-columns:1fr 1fr}.big{font-size:21px}.head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">Y.M. INVESTMENT LAB · A-SHARE VALUATION</div><h1>A股估值判断系统</h1><p>以历史估值分位衡量市场贵贱，以盈利与资产质量校正估值，再把估值转化为有纪律的分批投资区间。系统不预测短期涨跌，也不把缺失数据伪装成结论。</p><div class="hero-meta"><span class="chip">指数层：PE-TTM / PB</span><span class="chip">5年 / 10年滚动分位</span><span class="chip">可追溯原始数据</span><span class="chip" id="asof">数据加载中</span></div></header>
+
+<section class="section"><div class="head"><h2>市场估值温度</h2><p>基于已验收的四条宽基指数历史序列</p></div><div class="grid kpis">
+<div class="card"><div class="label">综合估值便宜度</div><div class="big" id="marketScore">—</div><div class="sub" id="marketState">等待数据</div></div>
+<div class="card"><div class="label">当前最便宜（已覆盖指数）</div><div class="big" id="cheapest">—</div><div class="sub" id="cheapDetail">按当前分位计算</div></div>
+<div class="card"><div class="label">当前最贵（已覆盖指数）</div><div class="big" id="richest">—</div><div class="sub" id="richDetail">按当前分位计算</div></div>
+<div class="card"><div class="label">数据完整性</div><div class="big" id="coverage">—</div><div class="sub" id="coverageDetail">PE/PB有效序列检查</div></div>
+</div></section>
+
+<section class="section"><div class="head"><h2>01 / 宽基指数估值矩阵</h2><p>估值分位越低越便宜；股息率分位越高越便宜</p></div>
+<div class="card" style="margin-bottom:10px"><div class="toolbar"><label class="label">历史窗口</label><button class="active" data-window="10">10年分位</button><button data-window="5" >5年分位</button><label class="label" style="margin-left:10px">评分口径</label><select id="method"><option value="balanced">PE 55% + PB 45%</option><option value="pe">只看PE</option><option value="pb">只看PB</option></select><button id="reload">重新读取数据</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>指数</th><th>PE-TTM</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>估值便宜度</th><th>判断</th><th>样本区间</th></tr></thead><tbody id="indexRows"><tr><td colspan="8">正在读取历史估值数据…</td></tr></tbody></table></div>
+</section>
+
+<section class="section"><div class="head"><h2>02 / 指数估值深度判断</h2><p>选择指数，查看估值与可执行的研究区间</p></div><div class="grid two">
+<div class="card"><div class="toolbar"><select id="indexSelect"><option value="CSI 300">沪深300</option><option value="SSE 50">上证50</option><option value="CSI 500">中证500</option><option value="CSI 1000">中证1000</option></select><span class="sub" id="selectedDate">—</span></div>
+<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:18px"><div><div class="label">估值便宜度</div><div class="score" id="detailScore">—</div><div class="score-caption">0–100，越高越便宜</div></div><div><div class="label">估值状态</div><div class="signal neutral" id="detailSignal">等待数据</div><div class="sub" id="detailTarget">—</div></div></div>
+<div style="margin-top:18px"><div class="label">PE历史分位</div><div class="meter"><i id="peMeter" style="width:0"></i></div><div class="sub" id="peText">—</div></div>
+<div style="margin-top:14px"><div class="label">PB历史分位</div><div class="meter"><i id="pbMeter" style="width:0"></i></div><div class="sub" id="pbText">—</div></div>
+<div class="explain" id="detailExplain" style="margin-top:16px">数据加载后显示具体解释。</div></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:14px">估值评分 → 研究仓位区间</h3><div class="source">这是研究模型的仓位上限参考，不是自动交易指令。实际仓位还需考虑盈利趋势、宏观环境、组合回撤和个人风险预算。</div>
+<div class="list" style="margin-top:14px"><div class="list-row"><span>极度低估（便宜度 ≥ 80）</span><b>股票仓位 75–90%</b></div><div class="list-row"><span>低估（65–80）</span><b>60–75%</b></div><div class="list-row"><span>合理（45–65）</span><b>45–60%</b></div><div class="list-row"><span>偏贵（30–45）</span><b>30–45%</b></div><div class="list-row"><span>高估（低于30）</span><b>20–30%</b></div></div>
+<div class="note warning" style="margin-top:14px">不因估值低就满仓：若盈利持续下修、资产负债表恶化、行业供给过剩或存在重大治理风险，应降低仓位甚至排除。</div></div></div>
+</section>
+
+<section class="section"><div class="head"><h2>03 / 自定义估值决策器</h2><p>可对尚未接入历史数据库的指数、行业或个股进行情景分析</p></div><div class="grid two">
+<div class="card"><h3 style="margin:0 0 8px;font-size:14px">输入当前估值分位</h3>
+<div class="field"><label>PE历史分位（%）</label><input id="customPE" type="range" min="0" max="100" value="35"><b id="customPEv">35%</b></div>
+<div class="field"><label>PB历史分位（%）</label><input id="customPB" type="range" min="0" max="100" value="40"><b id="customPBv">40%</b></div>
+<div class="field"><label>股息率历史分位（%）</label><input id="customDY" type="range" min="0" max="100" value="65"><b id="customDYv">65%</b></div>
+<div class="field"><label>盈利质量（0–100）</label><input id="quality" type="range" min="0" max="100" value="60"><b id="qualityv">60</b></div>
+<div class="field"><label>宏观环境（0–100）</label><input id="macro" type="range" min="0" max="100" value="50"><b id="macrov">50</b></div></div>
+<div class="card"><div class="label">综合研究评分</div><div class="score" id="customScore">—</div><div class="signal neutral" id="customSignal">—</div><div class="sub" id="customAllocation">—</div><div class="explain" id="customExplain" style="margin-top:14px"></div><div class="source" style="margin-top:10px">评分公式：估值便宜度 60% + 盈利质量 25% + 宏观环境 15%。估值便宜度 = PE便宜度与PB便宜度加权，并可纳入股息率便宜度。输入值是情景假设，不代表数据库观测。</div></div>
+</div></section>
+
+<section class="section"><div class="head"><h2>04 / 数据质量与边界</h2><p>数据不完整时宁可留空，不进行跨口径拼接</p></div><div class="grid three">
+<div class="card"><b>已接入：宽基估值</b><p class="source">上证50、沪深300、中证500、中证1000。PE-TTM与PB分别存储，月度采样保留实际观测日期、原始来源与SHA256。</p></div>
+<div class="card"><b>待接入：行业估值</b><p class="source">申万一级/二级行业PE、PB、股息率历史序列尚未通过本系统的数据准入审计。本版不展示伪造的行业排名。</p></div>
+<div class="card"><b>待接入：个股点时估值</b><p class="source">需要历史成分股、公告日财务、退市样本和复权价格，才能避免幸存者偏差与未来函数。个股分析请进入公司估值引擎。</p></div>
+</div><div class="note" style="margin-top:12px">数据截止：当前仓库估值矩阵已验收的完整月份为2026-11。此页面读取仓库内历史矩阵，不承诺盘中实时更新。15年分位、股息率和行业分位未通过数据审计前不参与指数评分。</div></section>
+
+<section class="section"><div class="head"><h2>05 / 数据来源与复核</h2><p>来源、口径和审计文件可直接打开</p></div><div class="card source">
+<div>主数据：<a href="../data/index-valuation/valuation-monthly-partial.csv" target="_blank">A股指数估值月度长表 CSV</a></div>
+<div>审计报告：<a href="../data/index-valuation/README-2026-12-07-collection-upgrade.md" target="_blank">2026-12-07数据采集与验收报告</a></div>
+<div>来源审计：<a href="../data/index-valuation/valuation-source-audit.json" target="_blank">valuation-source-audit.json</a></div>
+<div>数据哈希：<a href="../data/index-valuation/SHA256SUMS-current.txt" target="_blank">SHA256SUMS-current.txt</a></div>
+<div>公司估值：<a href="./valuation-engine.html">49家公司估值决策引擎</a>　｜　市场综合系统：<a href="./global-index-valuation.html">全球指数估值监测</a></div>
+</div></section>
+<footer class="footer">A股估值判断系统 V1.0 · 研究工具，不构成投资建议。估值分位不是未来收益保证；所有历史数据须注意指数编制、成分股和财务口径变化。</footer>
+</main>
+<script>
+const DATA_URL='../data/index-valuation/valuation-monthly-partial.csv';
+const NAME={'SSE 50':'上证50','CSI 300':'沪深300','CSI 500':'中证500','CSI 1000':'中证1000'};
+let rows=[],windowYears=10,method='balanced';
+function parseCSV(s){const out=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))out.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);out.push(row)}const h=out.shift().map(x=>x.replace(/^\uFEFF/,''));return out.map(a=>Object.fromEntries(h.map((k,i)=>[k,a[i]??''])));}
+function n(v){const x=Number(v);return Number.isFinite(x)?x:null}
+function latestBy(asset,metric){return rows.filter(r=>r.asset===asset&&r.metric===metric&&r.value!=='' ).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)||null}
+function percentile(r){return n(r?.[windowYears+'Y_percentile'])}
+function scoreFor(asset){const pe=latestBy(asset,'PE_TTM'),pb=latestBy(asset,'PB');const p=percentile(pe),b=percentile(pb);if(p===null&&b===null)return null;let val;if(method==='pe')val=p===null?null:100-p;else if(method==='pb')val=b===null?null:100-b;else{const arr=[];if(p!==null)arr.push([100-p,.55]);if(b!==null)arr.push([100-b,.45]);val=arr.reduce((s,x)=>s+x[0]*x[1],0)/arr.reduce((s,x)=>s+x[1],0)}return {pe,pb,score:val,date:pe?.date||pb?.date};}
+function state(s){return s>=80?['极度低估','cheap','股票研究仓位 75–90%']:s>=65?['低估','cheap','股票研究仓位 60–75%']:s>=45?['合理','fair','股票研究仓位 45–60%']:s>=30?['偏贵','expensive','股票研究仓位 30–45%']:['高估','rich','股票研究仓位 20–30%']}
+function fmt(x,d=2){return x===null||x===undefined?'—':Number(x).toFixed(d)}
+function render(){const assets=['SSE 50','CSI 300','CSI 500','CSI 1000'];const scores=assets.map(a=>[a,scoreFor(a)]).filter(x=>x[1]);const valid=scores.map(x=>x[1].score);const avg=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null;
+document.getElementById('marketScore').textContent=avg===null?'—':avg.toFixed(1)+'/100';document.getElementById('marketState').textContent=avg===null?'没有可用分位数据':state(avg)[0]+' · 等权平均，不代表可直接买卖';
+const sorted=[...scores].sort((a,b)=>b[1].score-a[1].score);document.getElementById('cheapest').textContent=sorted[0]?NAME[sorted[0][0]]:'—';document.getElementById('cheapDetail').textContent=sorted[0]?'便宜度 '+sorted[0][1].score.toFixed(1):'—';document.getElementById('richest').textContent=sorted.at(-1)?NAME[sorted.at(-1)[0]]:'—';document.getElementById('richDetail').textContent=sorted.at(-1)?'便宜度 '+sorted.at(-1)[1].score.toFixed(1):'—';document.getElementById('coverage').textContent=scores.length+'/4';document.getElementById('coverageDetail').textContent='已取得有效PE/PB估值序列';
+document.getElementById('indexRows').innerHTML=assets.map(a=>{const x=scoreFor(a);if(!x)return '<tr><td>'+NAME[a]+'</td><td colspan="7">暂无满足当前窗口的有效数据</td></tr>';const st=state(x.score);const start=[x.pe?.date,x.pb?.date].filter(Boolean).sort()[0];return '<tr><td><b>'+NAME[a]+'</b></td><td class="num">'+fmt(n(x.pe?.value))+'</td><td>'+fmt(x.pe?percentile(x.pe):null,1)+'%</td><td class="num">'+fmt(n(x.pb?.value))+'</td><td>'+fmt(x.pb?percentile(x.pb):null,1)+'%</td><td><b>'+x.score.toFixed(1)+'</b><div class="meter" style="width:90px"><i style="width:'+x.score+'%"></i></div></td><td><span class="tag '+st[1]+'">'+st[0]+'</span></td><td>'+start+' 至 '+x.date+'</td></tr>'}).join('');
+renderDetail();}
+function renderDetail(){const a=document.getElementById('indexSelect').value,x=scoreFor(a);if(!x){document.getElementById('detailScore').textContent='—';return}const st=state(x.score);document.getElementById('detailScore').textContent=x.score.toFixed(1);const sig=document.getElementById('detailSignal');sig.textContent=st[0];sig.className='signal '+st[1];document.getElementById('detailTarget').textContent=st[2];document.getElementById('selectedDate').textContent='最新月份 '+x.date;const p= x.pe?percentile(x.pe):null,b=x.pb?percentile(x.pb):null;document.getElementById('peMeter').style.width=(p??0)+'%';document.getElementById('pbMeter').style.width=(b??0)+'%';document.getElementById('peText').textContent='PE-TTM '+fmt(n(x.pe?.value))+' 倍 · '+(p===null?'分位缺失':windowYears+'年分位 '+p.toFixed(1)+'%');document.getElementById('pbText').textContent='PB '+fmt(n(x.pb?.value))+' 倍 · '+(b===null?'分位缺失':windowYears+'年分位 '+b.toFixed(1)+'%');document.getElementById('detailExplain').textContent='当前采用'+windowYears+'年历史窗口。'+(p===null||b===null?'部分指标分位缺失，综合评分已按可用指标重新归一化。':'PE与PB均已取得有效分位。')+' 估值状态只描述相对历史位置，不代表未来回报，也不能替代盈利质量和资产负债表分析。';}
+function calcCustom(){const pe=+customPE.value,pb=+customPB.value,dy=+customDY.value,q=+quality.value,m=+macro.value;customPEv.textContent=pe+'%';customPBv.textContent=pb+'%';customDYv.textContent=dy+'%';qualityv.textContent=q;macrov.textContent=m;const cheap=(100-pe)*.45+(100-pb)*.35+dy*.20;const total=cheap*.6+q*.25+m*.15;const st=state(total);customScore.textContent=total.toFixed(1);customSignal.textContent=st[0];customSignal.className='signal '+st[1];customAllocation.textContent=st[2];customExplain.textContent='估值便宜度 '+cheap.toFixed(1)+'；盈利质量 '+q+'；宏观环境 '+m+'。'+(q<40?'盈利质量偏弱：即使估值低，也应优先排查盈利下滑、现金流和负债风险。':q>70?'盈利质量较好，但仍需核实财务数据与行业周期。':'盈利质量处于中间区间，建议结合现金流、ROIC和利润趋势判断。');}
+async function load(){const body=document.getElementById('indexRows');body.innerHTML='<tr><td colspan="8">正在读取数据…</td></tr>';try{const res=await fetch(DATA_URL,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);rows=parseCSV(await res.text()).filter(r=>['SSE 50','CSI 300','CSI 500','CSI 1000'].includes(r.asset)&&['PE_TTM','PB'].includes(r.metric));document.getElementById('asof').textContent='数据矩阵 '+(rows.map(r=>r.date).sort().at(-1)||'—');render();}catch(e){body.innerHTML='<tr><td colspan="8">数据读取失败：'+e.message+'。请从“数据来源与复核”下载CSV，或稍后重试。</td></tr>';document.getElementById('asof').textContent='数据读取失败';}}
+document.querySelectorAll('[data-window]').forEach(b=>b.addEventListener('click',()=>{windowYears=+b.dataset.window;document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.getElementById('method').addEventListener('change',e=>{method=e.target.value;render()});document.getElementById('indexSelect').addEventListener('change',renderDetail);document.getElementById('reload').addEventListener('click',load);
+['customPE','customPB','customDY','quality','macro'].forEach(id=>document.getElementById(id).addEventListener('input',calcCustom));calcCustom();load();
+</script></body></html>
