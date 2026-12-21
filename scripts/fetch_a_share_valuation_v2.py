@@ -187,10 +187,63 @@ def collect_sw_industries():
     (OUT/"sw-industry-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
     return audit
 
+
+def collect_sw_current():
+    """Current 1/2/3-level SW industry valuation snapshot from Legulegu."""
+    audit={"source":"Legulegu SW industry overview via AKShare",
+           "snapshot_date":datetime.now().date().isoformat(),"levels":{},"errors":{}}
+    out=[]
+    configs=[(1,"index_first_info_sw"),(2,"index_second_info_sw"),(3,"index_third_info_sw")]
+    for level,fn in configs:
+        try:
+            getter=getattr(ak,fn)
+            df=norm_cols(getter())
+            if df.empty: raise RuntimeError("empty response")
+            raw=RAW/f"sw-industry-current-level{level}.csv"
+            df.to_csv(raw,index=False,encoding="utf-8-sig")
+            code_col=pick_col(df,["行业代码","指数代码","代码"])
+            name_col=pick_col(df,["行业名称","指数名称","名称"])
+            parent_col=pick_col(df,["上级行业","所属一级行业"])
+            count_col=pick_col(df,["成份个数","成分个数","成份股数量"])
+            pe_static=pick_col(df,["静态市盈率"])
+            pe_ttm=pick_col(df,["TTM(滚动)市盈率","滚动市盈率"])
+            pb_col=pick_col(df,["市净率"])
+            dy_col=pick_col(df,["静态股息率","股息率"])
+            if not code_col or not name_col: raise RuntimeError(f"missing code/name columns: {list(df.columns)}")
+            for _,r in df.iterrows():
+                code=str(r.get(code_col,"")).strip()
+                if not code: continue
+                out.append({"snapshot_date":audit["snapshot_date"],"level":level,
+                    "industry_code":code,"industry_name":str(r.get(name_col,"")).strip(),
+                    "parent_industry":str(r.get(parent_col,"")).strip() if parent_col else "",
+                    "member_count":r.get(count_col,"") if count_col else "",
+                    "pe_static":r.get(pe_static,"") if pe_static else "",
+                    "pe_ttm":r.get(pe_ttm,"") if pe_ttm else "",
+                    "pb":r.get(pb_col,"") if pb_col else "",
+                    "dividend_yield":r.get(dy_col,"") if dy_col else "",
+                    "source":"Legulegu via AKShare "+fn,
+                    "source_url":"https://legulegu.com/stockdata/sw-industry-overview",
+                    "raw_file":str(raw.relative_to(ROOT)),"raw_sha256":sha(raw)})
+            audit["levels"][str(level)]={"function":fn,"status":"OK","rows":len(df),
+                "unique_codes":int(df[code_col].nunique()),"raw_file":str(raw.relative_to(ROOT)),
+                "raw_sha256":sha(raw),"fields":{"PE_STATIC":pe_static,"PE_TTM":pe_ttm,"PB":pb_col,"DIVIDEND_YIELD":dy_col}}
+        except Exception as exc:
+            audit["levels"][str(level)]={"function":fn,"status":"ERROR","error":repr(exc)[:500]}
+            audit["errors"][str(level)]=repr(exc)[:500]
+    if out:
+        fields=["snapshot_date","level","industry_code","industry_name","parent_industry","member_count",
+            "pe_static","pe_ttm","pb","dividend_yield","source","source_url","raw_file","raw_sha256"]
+        write_csv(OUT/"sw-industry-current.csv",out,fields)
+    audit["rows"]=len(out)
+    audit["status"]="OK" if len(audit["levels"])==3 and not audit["errors"] else ("PARTIAL" if out else "ERROR")
+    audit["note"]="Current cross-sectional snapshot only. It is not a historical monthly valuation series; no historical percentiles are inferred."
+    audit["generated_at_utc"]=datetime.now(timezone.utc).isoformat()
+    (OUT/"sw-industry-current-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+    return audit
+
 def main():
-    a=collect_funddb()
-    b=collect_sw_industries()
-    print(json.dumps({"extended_index":a,"sw_industry":b},ensure_ascii=False,indent=2),flush=True)
-    if a.get("status")=="ERROR" and b.get("status")=="ERROR": raise SystemExit("All extended valuation collectors failed.")
+    audit=collect_sw_current()
+    print(json.dumps({"sw_industry_current":audit},ensure_ascii=False,indent=2),flush=True)
+    if audit.get("status")=="ERROR": raise SystemExit("All SW current industry collectors failed.")
 
 if __name__=="__main__": main()
