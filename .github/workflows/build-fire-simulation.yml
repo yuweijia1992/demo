@@ -12,11 +12,11 @@ permissions:
   contents: write
 concurrency:
   group: investment-lab-fire-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,9 +25,13 @@ jobs:
       - name: Compile simulation
         run: python -m py_compile scripts/build_portfolio_stress_fire.py
       - name: Rebuild 50-year FIRE scenarios
-        run: python scripts/build_portfolio_stress_fire.py
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u scripts/build_portfolio_stress_fire.py
       - name: Validate coverage, common paths and output metrics
-        run: python scripts/test_fire_simulation.py
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u scripts/test_fire_simulation.py
       - name: Commit reproducible outputs
         run: |
           git config user.name "github-actions[bot]"
