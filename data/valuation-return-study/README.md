@@ -19,6 +19,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - The price manifest reports returns between observations with the observed calendar gap; only intervals of four calendar days or less are counted as near-daily moves, avoiding false alerts across suspensions/long gaps.
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
 - `delisted-price-pilot/delisted-price-pilot.csv` and `delisted-price-pilot-audit.json`: stratified sample of SZSE delisted securities checking HFQ price coverage up to the official termination date; this pilot is not linked into the forward-return panel.
+- `delisted-price-pilot/delisted-event-ledger.csv` and `delisted-event-ledger-audit.json`: source-audited shareholder outcomes (successor share exchanges, conditional cash tenders, OTC continuation) for the 24-sample pilot, with unknown fields left blank.
 - `financial-quality-factor-spec.md`: PIT financial quality factor formulas, industry-specific treatment and data/licensing gates; not yet active in the return panel.
 
 ## Public financial-data license gate
@@ -55,3 +56,7 @@ The two intervals address different dependence dimensions and are not causal tes
 ## Chronological holdout validation
 
 The pipeline now also divides signal dates into three fixed windows: 2006-2012, 2013-2018 and a recent holdout of 2019-2021. The boundaries are fixed in advance and are not optimized against future returns. All three forward horizons can mature by the 2026 data cutoff. This remains a descriptive time-split comparison, not a fitted model; monthly windows overlap and no p-values are reported.
+
+## Delisted shareholder outcomes
+
+The delisted-event ledger records documented outcomes for the 24-name price-coverage sample. It separates successor-share exchanges from conditional cash tenders and post-delisting OTC transfer. It includes source URLs, scope caveats and separate fields for actual board-transfer dates versus expected deadlines. OTC opening quotation bands are never treated as cash recovery amounts. This ledger is a manual source-audited event layer, not yet a daily total-return series; no delisted security is automatically admitted to the main forward-return panel.
