@@ -1,0 +1,39 @@
+name: Refresh extended A-share index and SW industry valuations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 2 5 * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_a_share_valuation_v2.py"
+      - ".github/workflows/refresh-a-share-valuation-v2.yml"
+permissions:
+  contents: write
+concurrency:
+  group: a-share-valuation-v2-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect and audit extended A-share valuations
+        run: |
+          python -m pip install --disable-pip-version-check akshare
+          python -m py_compile scripts/fetch_a_share_valuation_v2.py
+          python scripts/fetch_a_share_valuation_v2.py
+      - name: Commit raw data and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/a-share-valuation-v2
+          if git diff --cached --quiet; then echo "No extended valuation data changes."; else
+            git commit -m "Refresh extended A-share index and industry valuations"
+            git pull --rebase -X theirs origin main
+            git push origin main
+          fi
