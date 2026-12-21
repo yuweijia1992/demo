@@ -1,17 +1,17 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-21T07:58:22.564317+00:00",
+  "generated_at_utc": "2026-12-21T19:57:37.411032+00:00",
   "rows": 5580,
   "unique_codes": 5580,
   "current_spot_universe": 5583,
-  "filtered_not_current_or_non_a_share": 285,
+  "filtered_not_current_or_non_a_share": 291,
   "financial_sector_rows_fcf_not_comparable": 121,
   "summary": {
     "report": "RPT_LICO_FN_CPD",
     "filter_field": "REPORTDATE",
     "date": "2026-09-30",
-    "rows": 5865,
-    "provider_count": 5865,
+    "rows": 5871,
+    "provider_count": 5871,
     "pages": 12,
     "attempts": []
   },
@@ -19,8 +19,8 @@
     "report": "RPT_DMSK_FN_BALANCE",
     "filter_field": "REPORT_DATE",
     "date": "2026-09-30",
-    "rows": 5590,
-    "provider_count": 5590,
+    "rows": 5591,
+    "provider_count": 5591,
     "pages": 12,
     "attempts": []
   },
@@ -28,8 +28,8 @@
     "report": "RPT_DMSK_FN_CASHFLOW",
     "filter_field": "REPORT_DATE",
     "date": "2026-09-30",
-    "rows": 5590,
-    "provider_count": 5590,
+    "rows": 5591,
+    "provider_count": 5591,
     "pages": 12,
     "attempts": []
   },
@@ -40,15 +40,15 @@
   "raw_files": [
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
-      "sha256": "14b3f780a9946cb0672e9c80913cf7ce58cc08e17c8d0fd1c4ac9e087eaac2ec"
+      "sha256": "9422a9e624c6799ace8de6ff368cad2023a06b44a6e887c177d1f5b41f2807f5"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-balance-sheet-2026-09-30.json",
-      "sha256": "e8bfda8b51310837849ec7adeeefd1ac9baf66f2a7d6280dd76926baceccf7bf"
+      "sha256": "cdab93c375e82fe65e2d58ed819e970b9f8b2040b116c2278d4e1854163cdd20"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-cash-flow-2026-09-30.json",
-      "sha256": "619edb6c90b152bc04f432d41a5fcbfbf6cd73a9c0c86aa2c1b83740fd7c2e5d"
+      "sha256": "51f794d038d101fe600afd017b1ce78ab24c920b15c28c14636e2cc1003e912c"
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
