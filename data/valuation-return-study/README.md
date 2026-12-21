@@ -14,6 +14,9 @@ This is the first integrated research panel for the mainland-China primary listi
 - `a-share-valuation-forward-returns-audit.json`: source hashes, collection coverage, failed securities, summary by starting PE percentile, financial coverage and explicit admission gates.
 - `raw/hfq/*.csv`: per-security HFQ adjusted daily price observations used by the output, with SHA256 and provider recorded in the audit.
 
+- `a-share-valuation-bootstrap-audit.json`: issuer-paired cluster bootstrap and calendar moving-block bootstrap for cheap (0-20%) versus expensive (80-100%) PE/PB buckets, by 12/36/60-month horizon.
+- `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
+
 ## Public financial-data license gate
 
 The standardized PIT financial archive explicitly blocks numeric CSV republication until the repository variable `PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED=YES` is deliberately set after the relevant data rights have been confirmed. This research workflow respects that gate:
@@ -35,3 +38,12 @@ The panel is a **descriptive research sample only** until the following gates pa
 - 12/36/60-month windows overlap. Bucket comparisons must not be interpreted as independent observations or causal evidence; later inference should use issuer-clustered/block bootstrap and chronological out-of-sample tests.
 
 The output audit deliberately marks the causal strategy claim as BLOCKED until the gates pass. No missing valuation, financial or return observations are interpolated or forward-filled.
+
+## Dependence-aware inference and historical-universe groundwork
+
+The bootstrap audit reports two distinct uncertainty intervals for the cheap-minus-expensive annualized-return spread:
+
+- Issuer-paired cluster bootstrap: compute each issuer's mean return in both extreme buckets, retain issuers represented in both, and resample paired issuer differences.
+- Calendar moving-block bootstrap: compute equal-weighted cross-sectional issuer returns by month, form the monthly cheap-minus-expensive spread, then resample contiguous calendar blocks whose length equals the forward-return horizon.
+
+The two intervals address different dependence dimensions and are not causal tests. The effective number of long time blocks is small for 36- and 60-month horizons. The initial historical security master is only a source-audited current/delisted/suspended register; it is not yet a point-in-time monthly all-A-share universe and does not supply delisting proceeds or corporate-action-adjusted returns.
