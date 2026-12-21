@@ -12,6 +12,9 @@
 - `data/a-share-valuation-v2/sw-industry-current-audit.json`：行业当前截面采集审计。
 - `scripts/fetch_all_a_share_snapshot.py`：全A股票每日估值横截面采集器，使用东方财富 Data Center `RPT_VALUEANALYSIS_DET` 按交易日批量查询，避开 Push2 行情接口限流。
 - `data/a-share-valuation-v2/all-a-share-current-snapshot.csv`：全A当日PE-TTM/PB/PS-TTM等估值快照（仅在有效证券数通过最低阈值后替换上一版）。
+- `scripts/fetch_all_a_share_financial_snapshot.py`：全A最新报告期财务质量采集器。
+- `data/a-share-valuation-v2/all-a-share-financial-quality-current.csv`：全A最新报告期ROE、收入/利润同比、资产负债率、经营现金流和FCF YTD快照。
+- `data/a-share-valuation-v2/all-a-share-financial-quality-audit.json`：财务数据源、报告期、公告日、样本数和SHA256审计。
 - `data/a-share-valuation-v2/all-a-share-snapshot-audit.json`：快照日期、抓取时间、证券数量、重复代码、来源字段、原始文件与输出SHA256。
 - 对应JSON审计：`extended-index-audit.json`、`sw-industry-audit.json`。
 - 网页：`articles/a-share-valuation-v2.html`。
@@ -25,6 +28,12 @@
 ### 扩展宽基（新增）
 
 由于AKShare自1.15.22起移除了FundDB指数名称/历史估值接口，当前采集器不再依赖该旧接口（见AKShare issue #5508）。本版补充创业板指、科创50、中证A500、中证红利的公开估值截面，来源为股叉叉单指数估值页，数据日期2026-12-17/18。PE-TTM、PB、PS-TTM和股息率按页面展示值录入；A500和中证红利PB由该页面按当日成分股总市值加权自算。页面对同一指标展示了不同窗口分位摘要，存在口径不一致，因此不录入该来源分位，也不参与核心估值评分。该CSV是第三方页面截面，不是机器可复核的原始历史序列。
+
+### 全A股票最新财务质量（新增）
+
+来源：东方财富 Data Center `RPT_LICO_FN_CPD`（财务摘要）、`RPT_DMSK_FN_BALANCE`（资产负债表）、`RPT_DMSK_FN_CASHFLOW`（现金流量表），按最新可得报告期抓取，公告日期与报告期分别保存。输出加权ROE、毛利率、EPS、BPS、营业总收入、归母净利润及同比、资产负债率、经营现金流、资本开支与FCF。
+
+口径：收入、归母净利润、经营现金流和资本开支是报告期年初至今累计值；`FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET`，属于简化自由现金流代理，不等于严格FCFF/FCFE。ROIC没有可靠全市场字段，本版不使用ROE冒充ROIC。历史回测必须按公告日期做点时对齐，不能用当前报告回填过去。
 
 ### 全A股票每日横截面（新增）
 
