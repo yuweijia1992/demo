@@ -5,7 +5,7 @@
 ## 本次新增
 
 - `scripts/fetch_a_share_valuation_v2.py`：扩展宽基指数与申万行业月度估值采集器。
-- `data/a-share-valuation-v2/extended-index-valuations.csv`：FundDB来源的扩展指数月度PE/PB/股息率（仅当采集器成功返回时生成有效数据）。
+- `data/a-share-valuation-v2/extended-index-public-snapshot.csv`：创业板指、科创50、中证A500、中证红利的第三方公开当前估值快照（2026-12-17/18），不作为历史月频序列。
 - `data/a-share-valuation-v2/sw-industry-current.csv`：申万一级/二级/三级行业当前PE-TTM、PB、股息率和成分数量快照。
 - `data/a-share-valuation-v2/sw-industry-current-audit.json`：行业当前截面采集审计。
 - `scripts/fetch_all_a_share_snapshot.py`：全A股票每日估值横截面采集器，使用东方财富 Data Center `RPT_VALUEANALYSIS_DET` 按交易日批量查询，避开 Push2 行情接口限流。
@@ -20,11 +20,9 @@
 
 来源：Legulegu经AKShare采集。PE使用明确字段“滚动市盈率”；PB使用“市净率”。月度值取当月最后一条真实观测，保留来源日、字段、原始CSV及SHA256。当前已验收上证50、沪深300、中证500、中证1000。历史样本覆盖不一致，分位按各自可用窗口计算。
 
-### 扩展宽基（新增尝试）
+### 扩展宽基（新增）
 
-来源：FundDB经AKShare的 `index_value_hist_funddb`。候选包括创业板指、科创50、中证A500、中证红利、红利低波。PE/PB/股息率分别抓取、分别保存；供应商原字段和原始文件哈希保留。
-
-重要：基金数据库页面/接口可访问不等于数据授权已确认。该数据仅作个人研究候选，公开网页不得将原始数据无许可再分发。指数代码只作映射，不表示供应商内部symbol必然同名。若接口未返回，不写入虚构值。新指数样本不足5/10年时不计算相应分位。
+由于AKShare自1.15.22起移除了FundDB指数名称/历史估值接口，当前采集器不再依赖该旧接口（见AKShare issue #5508）。本版补充创业板指、科创50、中证A500、中证红利的公开估值截面，来源为股叉叉单指数估值页，数据日期2026-12-17/18。PE-TTM、PB、PS-TTM和股息率按页面展示值录入；A500和中证红利PB由该页面按当日成分股总市值加权自算。页面对同一指标展示了不同窗口分位摘要，存在口径不一致，因此不录入该来源分位，也不参与核心估值评分。该CSV是第三方页面截面，不是机器可复核的原始历史序列。
 
 ### 全A股票每日横截面（新增）
 
