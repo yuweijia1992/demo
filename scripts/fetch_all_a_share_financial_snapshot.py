@@ -70,6 +70,10 @@ def main():
     balance_date,balance,balance_meta=fetch_report("RPT_DMSK_FN_BALANCE","REPORT_DATE")
     cash_date,cashflow,cash_meta=fetch_report("RPT_DMSK_FN_CASHFLOW","REPORT_DATE")
     if len(summary)<1000:raise RuntimeError(f"summary coverage too small: {len(summary)}")
+    spot_path=OUT/"all-a-share-current-snapshot.csv"
+    if not spot_path.exists():raise RuntimeError("current all-A snapshot is required for universe filtering")
+    import pandas as pd
+    spot_codes=set(str(x).strip() for x in pd.read_csv(spot_path,dtype={"code":str})["code"].dropna())
     raw_summary=write_raw("financial-summary",summary_date,summary)
     raw_balance=write_raw("balance-sheet",balance_date,balance)
     raw_cash=write_raw("cash-flow",cash_date,cashflow)
@@ -81,9 +85,17 @@ def main():
         return out
     bmap=index_rows(balance);cmap=index_rows(cashflow)
     output=[]
+    filtered_not_current=0
+    financial_sector_rows=0
     for r in summary:
         code=str(r.get("SECURITY_CODE","")).strip()
         if not code:continue
+        if code not in spot_codes or str(r.get("SECURITY_TYPE",""))!="A股":
+            filtered_not_current+=1
+            continue
+        industry_board=str(r.get("BOARD_NAME") or r.get("PUBLISHNAME") or "")
+        is_financial=any(k in industry_board for k in ["银行","证券","保险","多元金融","非银金融"])
+        if is_financial:financial_sector_rows+=1
         b=bmap.get(code,{})
         c=cmap.get(code,{})
         assets=num(b.get("TOTAL_ASSETS"));liabilities=num(b.get("TOTAL_LIABILITIES"))
@@ -91,9 +103,9 @@ def main():
         if debt is None and assets and liabilities is not None:debt=liabilities/assets*100
         ocf=num(c.get("NETCASH_OPERATE"))
         capex=num(c.get("CONSTRUCT_LONG_ASSET"))
-        fcf=ocf-capex if ocf is not None and capex is not None else None
+        fcf=ocf-capex if ocf is not None and capex is not None and not is_financial else None
         output.append({
-          "code":code,"name":r.get("SECURITY_NAME_ABBR",""),
+          "code":code,"name":r.get("SECURITY_NAME_ABBR",""),"industry_board":industry_board,"security_type":r.get("SECURITY_TYPE",""),
           "report_date":r.get("REPORTDATE") or r.get("REPORT_DATE") or summary_date,
           "notice_date":r.get("NOTICE_DATE") or r.get("EITIME") or "",
           "roe_weighted_pct":r.get("WEIGHTAVG_ROE",""),
@@ -105,15 +117,15 @@ def main():
           "parent_netprofit_yoy_pct":r.get("SJLTZ",""),
           "operating_cashflow_per_share":r.get("MGJYXJJE",""),
           "total_assets":assets,"total_liabilities":liabilities,"debt_asset_ratio_pct":debt,
-          "operating_cashflow_ytd":ocf,"capex_ytd":capex,"fcf_ytd":fcf,
+          "operating_cashflow_ytd":ocf,"capex_ytd":capex,"fcf_ytd":fcf,"fcf_comparable":not is_financial,
           "balance_report_date":b.get("REPORT_DATE",""),"cashflow_report_date":c.get("REPORT_DATE",""),
           "source":"Eastmoney Data Center RPT_LICO_FN_CPD + RPT_DMSK_FN_BALANCE + RPT_DMSK_FN_CASHFLOW",
           "source_url":"https://data.eastmoney.com/"
         })
     if len(output)<1000:raise RuntimeError(f"joined financial snapshot too small: {len(output)}")
-    fields=["code","name","report_date","notice_date","roe_weighted_pct","gross_margin_pct","eps_basic","book_value_per_share",
+    fields=["code","name","industry_board","security_type","report_date","notice_date","roe_weighted_pct","gross_margin_pct","eps_basic","book_value_per_share",
       "revenue_ytd","revenue_yoy_pct","parent_netprofit_ytd","parent_netprofit_yoy_pct","operating_cashflow_per_share",
-      "total_assets","total_liabilities","debt_asset_ratio_pct","operating_cashflow_ytd","capex_ytd","fcf_ytd",
+      "total_assets","total_liabilities","debt_asset_ratio_pct","operating_cashflow_ytd","capex_ytd","fcf_ytd","fcf_comparable",
       "balance_report_date","cashflow_report_date","source","source_url"]
     target=OUT/"all-a-share-financial-quality-current.csv"
     tmp=OUT/"all-a-share-financial-quality-current.tmp.csv"
@@ -121,13 +133,16 @@ def main():
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(output)
     tmp.replace(target)
     audit={"status":"OK","generated_at_utc":now.isoformat(),"rows":len(output),
-      "unique_codes":len({x["code"] for x in output}),"summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,
+      "unique_codes":len({x["code"] for x in output}),"current_spot_universe":len(spot_codes),
+      "filtered_not_current_or_non_a_share":filtered_not_current,"financial_sector_rows_fcf_not_comparable":financial_sector_rows,
+      "summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,
       "raw_files":[{"path":str(x.relative_to(ROOT)),"sha256":sha(x)} for x in [raw_summary,raw_balance,raw_cash]],
       "output_file":str(target.relative_to(ROOT)),"output_sha256":sha(target),
       "limitations":["Latest-report cross-section only; not historical point-in-time financial data.",
         "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
         "FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET; this is a simplified cash FCF proxy, not enterprise FCFF/FCFE.",
         "ROIC is not supplied in this dataset and is not fabricated; weighted ROE is reported as sourced.",
+        "FCF is blank for banks, securities, insurers and diversified financials because operating cash flow minus capex is not comparable for financial institutions.",
         "Announcement date is kept separately; users must not use a report before its notice date in historical backtests."]}
     (OUT/"all-a-share-financial-quality-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(audit,ensure_ascii=False,indent=2),flush=True)
