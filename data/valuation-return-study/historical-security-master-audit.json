@@ -1,6 +1,7 @@
 {
+  "schema_version": "2.0.0",
   "status": "SNAPSHOT_REGISTER_ONLY",
-  "generated_at_utc": "2026-12-21T09:43:50.938822+00:00",
+  "generated_at_utc": "2026-12-21T09:55:18.823366+00:00",
   "provider": "AKShare exchange listing and delisting interfaces",
   "source_files": {
     "sse_main_a": {
@@ -43,7 +44,7 @@
     "szse_a": "RuntimeError('stock_info_sz_name_code failed for all supported choices: [\"ConnectionError(ProtocolError(\\'Connection aborted.\\', ConnectionResetError(104, \\'Connection reset by peer\\')))\"]')"
   },
   "source_snapshots_reused": [],
-  "source_snapshots_reused_from_audit_generated_at_utc": "2026-12-21T09:28:15.552171+00:00",
+  "source_snapshots_reused_from_audit_generated_at_utc": "2026-12-21T09:43:50.938822+00:00",
   "szse_current_source": "sina_spot_fallback",
   "szse_current_listing_dates_available": false,
   "record_count": 5929,
@@ -55,7 +56,8 @@
     "SZSE:officially_delisted": 191
   },
   "missing_listing_date_rows": 2904,
-  "official_delisted_rows_missing_exit_date": 0,
+  "official_delisted_rows_missing_exit_date": 156,
+  "official_delisted_rows_with_suspension_date_only": 156,
   "historical_coverage_gaps": [
     "This is a current snapshot of official current/delisted/suspended lists, not a complete dated constituent universe for each historical month.",
     "A historical Beijing Stock Exchange delisting source is not included in this initial AKShare source set.",
@@ -66,5 +68,5 @@
   "point_in_time_monthly_universe_ready": false,
   "delisted_security_returns_ready": false,
   "output_file": "data/valuation-return-study/historical-security-master.csv",
-  "output_sha256": "a8db01c98df365849d961f442366556d844bf310470dbab975383a48e16ca1b2"
+  "output_sha256": "1f6fa7a5dba86b945265c7cc0e8636c056d4083b25a8f6d0d7ab143daa04a648"
 }
