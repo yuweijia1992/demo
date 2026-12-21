@@ -11,11 +11,19 @@ import csv
 import hashlib
 import json
 import re
+import requests
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import akshare as ak
+
+# Bound requests to public exchange endpoints so a stalled source cannot hang CI.
+_original_session_request = requests.sessions.Session.request
+def _request_with_timeout(self, method, url, **kwargs):
+    kwargs.setdefault("timeout", 20)
+    return _original_session_request(self, method, url, **kwargs)
+requests.sessions.Session.request = _request_with_timeout
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/valuation-return-study"
@@ -73,6 +81,8 @@ def safe_date(value):
 
 def canonical_code(value):
     text = str(value or "").strip()
+    if re.fullmatch(r"\d+\.0+", text):
+        text = text.split(".", 1)[0]
     digits = re.sub(r"\D", "", text)
     return digits.zfill(6) if digits else ""
 
