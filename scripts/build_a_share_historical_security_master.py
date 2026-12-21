@@ -31,6 +31,7 @@ RAW = OUT / "raw" / "security-register"
 SOURCE_URLS = {
     "sse_current": "https://www.sse.com.cn/assortment/stock/list/share/",
     "szse_current": "https://www.szse.cn/market/product/stock/list/index.html",
+    "eastmoney_spot_fallback": "https://quote.eastmoney.com/center/gridlist.html#hs_a_board",
     "bse_current": "https://www.bse.cn/nq/listedcompany.html",
     "sse_delisted": "https://www.sse.com.cn/assortment/stock/list/delisting/",
     "szse_delisted": "https://www.szse.cn/market/stock/suspend/index.html",
@@ -103,7 +104,7 @@ def normalize_current(df, exchange, source_key):
     if df is None or df.empty:
         raise RuntimeError(f"{source_key} returned an empty current listing table")
     code_col = find_col(df, ("证券代码", "A股代码", "代码", "公司代码", "股票代码"))
-    name_col = find_col(df, ("证券简称", "A股简称", "简称", "公司简称", "股票简称"))
+    name_col = find_col(df, ("证券简称", "A股简称", "简称", "公司简称", "股票简称", "名称"))
     date_col = find_col(df, ("A股上市日期", "上市日期", "上市时间"))
     if not code_col or not name_col:
         raise RuntimeError(f"{source_key} columns not recognized: {list(df.columns)}")
@@ -184,10 +185,24 @@ def main():
         except Exception as exc:
             errors[key] = repr(exc)
 
-    required = ("sse_main_a", "sse_star_a", "szse_a", "sse_delisted", "szse_delisted")
+    # The official SZSE XLSX list endpoint can intermittently return a non-XLSX
+    # response. Fall back to the public Eastmoney A-share spot list, clearly
+    # labelled as a secondary current-list source and without inventing dates.
+    if "szse_a" not in sources:
+        try:
+            fallback = call_noarg(ak.stock_zh_a_spot_em)
+            if fallback is None or fallback.empty:
+                raise RuntimeError("Eastmoney current A-share spot list was empty")
+            sources["szse_a_fallback"] = fallback
+        except Exception as exc:
+            errors["szse_a_fallback"] = repr(exc)
+
+    required = ("sse_main_a", "sse_star_a", "sse_delisted", "szse_delisted")
     missing_required = [key for key in required if key not in sources]
+    if "szse_a" not in sources and "szse_a_fallback" not in sources:
+        missing_required.append("szse_a_or_eastmoney_fallback")
     if missing_required:
-        raise SystemExit("Required official listing sources failed: " + ", ".join(missing_required))
+        raise SystemExit("Required listing sources failed: " + ", ".join(missing_required) + "; details=" + json.dumps(errors, ensure_ascii=False))
 
     raw_manifest = {}
     for key, df in sources.items():
@@ -196,7 +211,10 @@ def main():
     records = []
     records.extend(normalize_current(sources["sse_main_a"], "SSE", "sse_current"))
     records.extend(normalize_current(sources["sse_star_a"], "SSE", "sse_current"))
-    records.extend(normalize_current(sources["szse_a"], "SZSE", "szse_current"))
+    if "szse_a" in sources:
+        records.extend(normalize_current(sources["szse_a"], "SZSE", "szse_current"))
+    elif "szse_a_fallback" in sources:
+        records.extend(normalize_current(sources["szse_a_fallback"], "SZSE", "eastmoney_spot_fallback"))
     if "bse_a" in sources:
         records.extend(normalize_current(sources["bse_a"], "BSE", "bse_current"))
     records.extend(normalize_delisted(sources["sse_delisted"], "SSE", "sse_delisted", "officially_delisted"))
@@ -227,6 +245,8 @@ def main():
         "provider": "AKShare exchange listing and delisting interfaces",
         "source_files": raw_manifest,
         "source_errors": errors,
+        "szse_current_source": "official_szse" if "szse_a" in sources else "eastmoney_spot_fallback",
+        "szse_current_listing_dates_available": "szse_a" in sources,
         "record_count": len(records),
         "counts_by_exchange_and_record_type": {
             f"{exchange}:{kind}": count for (exchange, kind), count in sorted(counts.items())
