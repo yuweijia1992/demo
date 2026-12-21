@@ -53,7 +53,7 @@ KNOWN_SUCCESSOR_EVENTS = {
         "pre_restructuring_total_shares": 2786090601,
         "post_restructuring_total_shares": 5432876672,
         "restructuring_shares_distributed_to_existing_shareholders": 0,
-        "stock_price_ex_right_adjustment": false,
+        "stock_price_ex_right_adjustment": False,
         "pro_rata_2017_shareholder_event": "2017-06-19: every 10 existing shares received 5 additional shares and CNY 0.20 cash dividend; record date 2017-06-16.",
         "restructuring_share_use": "All newly created shares were allocated to creditors for debt settlement and/or disposed of by the administrator; they were not distributed to existing shareholders as a conventional bonus issue.",
         "last_trading_date": "2020-04-29",
