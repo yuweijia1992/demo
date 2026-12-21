@@ -41,9 +41,12 @@ KNOWN_SUCCESSOR_EVENTS = {
         "terms": "10 rights shares for every 10 existing shares at CNY 5.78 per rights share; subscription period 1999-08-16 to 1999-08-18; new shares listed 1999-09-13.",
         "return_treatment": "The HFQ close falls about 30.71% from 1999-08-11 to the 1999-08-12 ex-rights date. Rights entitlement and subscription cash are not separately reconstructed; do not interpret this price-only change as a clean realized shareholder loss.",
         "source_urls": [
+            "https://static.cninfo.com.cn/finalpage/2015-05-08/1200979575.PDF",
+            "https://static.cninfo.com.cn/finalpage/2007-11-29/35626626.PDF",
             "https://vip.stock.finance.sina.com.cn/corp/go.php?vISSUE_ShareBonus/stockid/000931.phtml"
         ],
-        "source_grade": "B_PROVIDER_CORPORATE_ACTION_HISTORY; primary issuer rights-issue notice still to be archived",
+        "source_grade": "A_CNINFO_ISSUER_REPORTS_AND_B_PROVIDER_EX_RIGHTS_DATE",
+        "source_scope": "The 1:1 old-Qiongminyuan social-public-share exchange is confirmed by the issuer report; the later 1:1 rights issue is limited to holders on the 1999-08-11 record date and requires valid subscription at CNY 5.78/share; the ex-right date is cross-checked using the corporate-action schedule.",
     },
     "000792": {
         "event_type": "RESTRUCTURING_SHARE_ISSUANCE_AND_SUSPENSION",
@@ -61,8 +64,8 @@ KNOWN_SUCCESSOR_EVENTS = {
         "resumption_date": "2021-08-10",
         "return_treatment": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. The issuer stated that this restructuring issue would not be ex-right adjusted, so it did not add shares to the existing holder's quantity. The old holder's return still requires checking the HFQ factor against the 2017 pro-rata 10-for-5 stock distribution and CNY 0.20 per 10-share cash dividend. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
         "source_urls": [
-            "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=5962218&stockid=000792",
-            "https://notice.10jqka.com.cn/api/pdf/d7971c54296c6c94.pdf",
+            "https://static.cninfo.com.cn/finalpage/2020-03-25/1207399015.PDF",
+            "https://static.cninfo.com.cn/finalpage/2020-03-25/1207399016.PDF",
             "https://static.cninfo.com.cn/finalpage/2020-01-14/1207246209.PDF",
             "https://static.cninfo.com.cn/finalpage/2017-06-13/1203610904.PDF",
             "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
@@ -266,9 +269,9 @@ def main():
                 "post_conversion_cumulative_wealth_growth_proxy": cumulative,
                 "post_conversion_annualized_wealth_growth_proxy": annualized,
                 "post_conversion_years": years,
-                "successor_value_proxy_per_one_old_share_at_first_observation_cny": start_value,
-                "successor_value_proxy_per_one_old_share_latest_cny": end_value,
-                "value_proxy_treatment": "constant documented conversion ratio multiplied by successor HFQ adjusted close; later stock dividends, rights issues, non-pro-rata restructurings, cancellations and cash distributions are not individually bridged unless explicitly noted",
+                "successor_hfq_index_points_per_one_old_share_at_first_observation": start_value,
+                "successor_hfq_index_points_per_one_old_share_latest": end_value,
+                "value_proxy_treatment": "documented conversion ratio multiplied by successor HFQ adjusted-close index points; these are not actual CNY market values or cash recoveries. Later stock dividends, rights issues, non-pro-rata restructurings, cancellations and cash distributions are not individually bridged unless explicitly noted",
                 "successor_nonpositive_hfq_rows": nonpositive_rows,
                 "quality_status": quality_status,
                 "known_successor_event_type": special_event.get("event_type", ""),
