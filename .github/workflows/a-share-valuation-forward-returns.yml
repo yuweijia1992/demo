@@ -8,6 +8,7 @@ on:
       - "scripts/analyze_a_share_chronological_splits.py"
       - "scripts/build_a_share_historical_security_master.py"
       - "scripts/build_a_share_delisted_price_pilot.py"
+      - "scripts/build_a_share_delisted_event_ledger.py"
       - ".github/workflows/a-share-valuation-forward-returns.yml"
   workflow_dispatch:
   schedule:
@@ -37,6 +38,8 @@ jobs:
         run: python scripts/build_a_share_historical_security_master.py
       - name: Audit stratified delisted A-share HFQ price coverage
         run: python scripts/build_a_share_delisted_price_pilot.py
+      - name: Build source-audited post-delisting shareholder outcome ledger
+        run: python scripts/build_a_share_delisted_event_ledger.py
       - name: Build HFQ valuation and forward-return panel
         env:
           PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED: ${{ vars.PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED }}
