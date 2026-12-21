@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:45:05+00:00",
+  "generated_at": "2026-12-21T07:55:24+00:00",
   "source": "Hang Seng Indexes Monthly Roundup official PDF",
   "source_page": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
   "status": "PARTIAL_GAPS",
@@ -8784,34 +8784,34 @@
       "status": "OK",
       "parse_note": null
     },
-    "2020-12": {
+    "2024-08": {
       "status": "NO_REPORT_FOUND",
-      "report_month": "2020-12",
+      "report_month": "2024-08",
       "errors": [
         {
-          "date": "20201201",
+          "date": "20240801",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
-          "date": "20201202",
+          "date": "20240802",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
-          "date": "20201203",
+          "date": "20240803",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
-          "date": "20201204",
+          "date": "20240804",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
-          "date": "20201205",
+          "date": "20240805",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         }
       ]
     },
@@ -8822,120 +8822,27 @@
         {
           "date": "20210101",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20210102",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20210103",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20210104",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20210105",
           "reason": "response is not PDF",
-          "bytes": 6843
-        }
-      ]
-    },
-    "2025-04": {
-      "status": "NO_REPORT_FOUND",
-      "report_month": "2025-04",
-      "errors": [
-        {
-          "date": "20250401",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250402",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250403",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250404",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20250405",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        }
-      ]
-    },
-    "2024-08": {
-      "status": "NO_REPORT_FOUND",
-      "report_month": "2024-08",
-      "errors": [
-        {
-          "date": "20240801",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20240802",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20240803",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20240804",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20240805",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        }
-      ]
-    },
-    "2024-11": {
-      "status": "NO_REPORT_FOUND",
-      "report_month": "2024-11",
-      "errors": [
-        {
-          "date": "20241101",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20241102",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20241103",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20241104",
-          "reason": "response is not PDF",
-          "bytes": 6843
-        },
-        {
-          "date": "20241105",
-          "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         }
       ]
     },
@@ -8946,27 +8853,120 @@
         {
           "date": "20250201",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250202",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250203",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250204",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250205",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
+        }
+      ]
+    },
+    "2025-04": {
+      "status": "NO_REPORT_FOUND",
+      "report_month": "2025-04",
+      "errors": [
+        {
+          "date": "20250401",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20250402",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20250403",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20250404",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20250405",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        }
+      ]
+    },
+    "2024-11": {
+      "status": "NO_REPORT_FOUND",
+      "report_month": "2024-11",
+      "errors": [
+        {
+          "date": "20241101",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20241102",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20241103",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20241104",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20241105",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        }
+      ]
+    },
+    "2020-12": {
+      "status": "NO_REPORT_FOUND",
+      "report_month": "2020-12",
+      "errors": [
+        {
+          "date": "20201201",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20201202",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20201203",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20201204",
+          "reason": "response is not PDF",
+          "bytes": 6921
+        },
+        {
+          "date": "20201205",
+          "reason": "response is not PDF",
+          "bytes": 6921
         }
       ]
     },
@@ -8977,27 +8977,27 @@
         {
           "date": "20250501",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250502",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250503",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250504",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         },
         {
           "date": "20250505",
           "reason": "response is not PDF",
-          "bytes": 6843
+          "bytes": 6921
         }
       ]
     }

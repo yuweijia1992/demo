@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:42:57+00:00",
+  "generated_at": "2026-12-21T07:53:57+00:00",
   "cutoff_month": "2026-11",
   "a_share": {
     "000016": {
@@ -18,7 +18,7 @@
           "source_value_column": "滚动市盈率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000016_pe_daily.csv",
-          "raw_file_sha256": "bcd860737990bcfdd5161110d538ea0bf0d7a03e0e4d93806fa7f09d6105f69f",
+          "raw_file_sha256": "20bc0061666b363130504550f1f48ee8e2a63cf8110330775fabab735955d282",
           "status": "OK"
         },
         "PB": {
@@ -33,7 +33,7 @@
           "source_value_column": "市净率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000016_pb_daily.csv",
-          "raw_file_sha256": "13f4d12d6e3da6d1cd79695e96ce7bb2c17381f1c632471dc543bc30ce487c09",
+          "raw_file_sha256": "56e11c05f5734ed15376747d1cd5c629973bec25bb5045863717ce247171cd6a",
           "status": "OK"
         }
       }
@@ -54,7 +54,7 @@
           "source_value_column": "滚动市盈率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000300_pe_daily.csv",
-          "raw_file_sha256": "c87075321130102ecb57d61327ac873915928cfacb8a633d856cc4018def6df4",
+          "raw_file_sha256": "83f96584d64ae624b6320b4ab72323693a2246f7bb39cf659dbe0c64b1556a8f",
           "status": "OK"
         },
         "PB": {
@@ -69,7 +69,7 @@
           "source_value_column": "市净率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000300_pb_daily.csv",
-          "raw_file_sha256": "cf43e93d4f00e983ce1f5be57ed8a99016912d4be8a44cb0d8852ea540b3c93d",
+          "raw_file_sha256": "fabca2d7baa65f195fd5c8569c3d1ff060d7075e4bbbcaa5869d2d7ac5e2a405",
           "status": "OK"
         }
       }
@@ -90,7 +90,7 @@
           "source_value_column": "滚动市盈率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000905_pe_daily.csv",
-          "raw_file_sha256": "b3eaf5ab451aa68b83e8770bb502f8d91e59d9b8189d085071952beeae82af52",
+          "raw_file_sha256": "f0c689eb012c9b78f7bb8cd97a93ec2d33d699fe8ec37d04c5abf120bc9ae505",
           "status": "OK"
         },
         "PB": {
@@ -105,7 +105,7 @@
           "source_value_column": "市净率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000905_pb_daily.csv",
-          "raw_file_sha256": "c3c9c1ce11b5935fc3c55fa7900a4ecd2cabac9a58003e875664511643725c96",
+          "raw_file_sha256": "d7073c3d9782b400a8632f56344f563bc13587c6a5380c063862682099876a4a",
           "status": "OK"
         }
       }
@@ -126,7 +126,7 @@
           "source_value_column": "滚动市盈率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000852_pe_daily.csv",
-          "raw_file_sha256": "37ec70debe6cb4c2d36094bd9e6851fa28ba2931260cbb2d49b56869ff233dae",
+          "raw_file_sha256": "e405999f098c11f3990573f34e48ccb70228c780e36ac404136f401f6605e927",
           "status": "OK"
         },
         "PB": {
@@ -141,7 +141,7 @@
           "source_value_column": "市净率",
           "duplicate_month_rows_removed": 0,
           "raw_file": "data/index-valuation/raw/a_share_000852_pb_daily.csv",
-          "raw_file_sha256": "d66ed905514cf2f21d1e5fae3537bfeb991b20c1ad57b723785e71401976a0fc",
+          "raw_file_sha256": "656e1c6d7da454af6a283a2e01300ed2a4fe5f9a10ae382eb1ec42ad55f8b60c",
           "status": "OK"
         }
       }
@@ -155,17 +155,17 @@
     "metrics": {
       "PE_TTM": {
         "status": "ERROR",
-        "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+        "error": "RuntimeError: Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
       },
       "PB": {
         "status": "ERROR",
-        "error": "Timeout: Failed to perform, curl: (28) Connection timeout after 30000 ms. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+        "error": "RuntimeError: Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
       }
     }
   },
   "errors": {
-    "HSI_PE_TTM": "Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-    "HSI_PB": "Failed to perform, curl: (28) Connection timeout after 30000 ms. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+    "HSI_PE_TTM": "Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')",
+    "HSI_PB": "Eniu chart still did not return JSON (status=200, content-type=text/html; charset=utf-8, preview='')"
   },
   "methodology": "Each month takes the final real observation dated in that month; no interpolation or forward fill. PE uses the explicit rolling-TTM field; PB uses the explicit index PB field."
 }
