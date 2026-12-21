@@ -302,7 +302,7 @@ def main():
       "financial_pit_audit":fin_audit,
       "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
       "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only","pe_5y_percentile_36m_bucket_summary":summary,
-      "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
+      "return_convention":"Daily qfq adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback); dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
         "financial_announcement_date":"PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
