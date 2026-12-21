@@ -17,6 +17,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - `a-share-valuation-bootstrap-audit.json`: issuer-paired cluster bootstrap and calendar moving-block bootstrap for cheap (0-20%) versus expensive (80-100%) PE/PB buckets, by 12/36/60-month horizon.
 - The price manifest reports returns between observations with the observed calendar gap; only intervals of four calendar days or less are counted as near-daily moves, avoiding false alerts across suspensions/long gaps.
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
+- `delisted-price-pilot/delisted-price-pilot.csv` and `delisted-price-pilot-audit.json`: stratified sample of SZSE delisted securities checking HFQ price coverage up to the official termination date; this pilot is not linked into the forward-return panel.
 - `financial-quality-factor-spec.md`: PIT financial quality factor formulas, industry-specific treatment and data/licensing gates; not yet active in the return panel.
 
 ## Public financial-data license gate
