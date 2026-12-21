@@ -276,7 +276,7 @@ for rel in pages:
     require("../assets/investment-data-core.js" in html,f"{rel} does not load the shared monthly data layer")
     if rel=="articles/financial-independence-simulator.html":
         require('id="fireResearchStatus"' in html and 'id="fireResearchRows"' in html,"FIRE simulator is missing the high-precision research result tables")
-        require('id="fireDrawdownRows"' in html and "wilson=p=>" in html,"FIRE simulator is missing the drawdown-budget or depletion confidence-interval display")
+        require('id="fireDrawdownRows"' in html and 'id="fireStabilityRows"' in html and "wilson=p=>" in html,"FIRE simulator is missing the drawdown-budget, stability or depletion confidence-interval display")
         require('blocks=["12","24","36"]' in html and 'labels={"35_equity":"35%（防守参照）","40_equity":"40%"' in html,"FIRE simulator must display all block lengths and all drawdown allocation labels")
         require("investment-portfolio-stress-fire.json" in html,"FIRE simulator does not link/load the audited high-precision output")
         require("Math.random" not in html and "20261220>>>0" in html,"browser bootstrap must be deterministic, not Math.random")
