@@ -1,0 +1,56 @@
+{
+  "status": "OK",
+  "generated_at_utc": "2026-12-21T07:48:06.299250+00:00",
+  "rows": 5865,
+  "unique_codes": 5865,
+  "summary": {
+    "report": "RPT_LICO_FN_CPD",
+    "filter_field": "REPORTDATE",
+    "date": "2026-09-30",
+    "rows": 5865,
+    "provider_count": 5865,
+    "pages": 12,
+    "attempts": []
+  },
+  "balance": {
+    "report": "RPT_DMSK_FN_BALANCE",
+    "filter_field": "REPORT_DATE",
+    "date": "2026-09-30",
+    "rows": 5590,
+    "provider_count": 5590,
+    "pages": 12,
+    "attempts": []
+  },
+  "cashflow": {
+    "report": "RPT_DMSK_FN_CASHFLOW",
+    "filter_field": "REPORT_DATE",
+    "date": "2026-09-30",
+    "rows": 5590,
+    "provider_count": 5590,
+    "pages": 12,
+    "attempts": []
+  },
+  "raw_files": [
+    {
+      "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
+      "sha256": "14b3f780a9946cb0672e9c80913cf7ce58cc08e17c8d0fd1c4ac9e087eaac2ec"
+    },
+    {
+      "path": "data/a-share-valuation-v2/raw/all-a-share-balance-sheet-2026-09-30.json",
+      "sha256": "e8bfda8b51310837849ec7adeeefd1ac9baf66f2a7d6280dd76926baceccf7bf"
+    },
+    {
+      "path": "data/a-share-valuation-v2/raw/all-a-share-cash-flow-2026-09-30.json",
+      "sha256": "619edb6c90b152bc04f432d41a5fcbfbf6cd73a9c0c86aa2c1b83740fd7c2e5d"
+    }
+  ],
+  "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
+  "output_sha256": "5d2b2f15c3a1d43d04934315b605f3e17bc51980ed851058e7a68d5737f0d9e3",
+  "limitations": [
+    "Latest-report cross-section only; not historical point-in-time financial data.",
+    "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
+    "FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET; this is a simplified cash FCF proxy, not enterprise FCFF/FCFE.",
+    "ROIC is not supplied in this dataset and is not fabricated; weighted ROE is reported as sourced.",
+    "Announcement date is kept separately; users must not use a report before its notice date in historical backtests."
+  ]
+}
