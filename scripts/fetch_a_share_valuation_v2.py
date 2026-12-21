@@ -126,6 +126,8 @@ def collect_sw_industries():
         if not date_col: raise RuntimeError(f"date list schema changed: {list(dates.columns)}")
         month_dates=pd.to_datetime(dates[date_col],errors="coerce").dropna().sort_values()
         month_dates=[d for d in month_dates if d.strftime("%Y-%m")<=CUTOFF]
+        # Fifteen years cover the 10Y rolling percentile plus a stability buffer.
+        month_dates=month_dates[-180:]
     except Exception as exc:
         audit["status"]="ERROR"; audit["error"]=repr(exc)
         (OUT/"sw-industry-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
