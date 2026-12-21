@@ -6,7 +6,7 @@
     "rows": 31,
     "unique_codes": 31,
     "raw_file": "data/a-share-valuation-v2/raw/sw-industry-current-level1.csv",
-    "raw_sha256": "90effe603b04a0a6ee6e2533b914a7f7491d4316699a4113a38515ab9be79f34"
+    "raw_sha256": "6ea9e2472b3e76ad62de1abbbe96395c3f4e9ea5fc93f1317e5bba5bea7bfdf8"
   },
   "sws_aggregation": {
     "classification_source": "SWSResearch official SW2021 XLS",
@@ -14,8 +14,8 @@
     "classification_stock_url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/StockClassifyUse_stock.xls",
     "classification_code_file": "data/a-share-valuation-v2/raw/SwClassCode_2021.xls",
     "classification_stock_file": "data/a-share-valuation-v2/raw/StockClassifyUse_stock.xls",
-    "classification_code_sha256": "39c7bb0cc398e3dcaaa4a61ea7ed64fd76caffb4d794b92e5818f8d5794e5f42",
-    "classification_stock_sha256": "cc2f4a24e60cc6fb623bf3d5eda41a01da97a508d2a80a7e86bf14ced4d0f84d",
+    "classification_code_sha256": "560b32adec2276d6b88c661fdfa5c114ae42a7343d9679cbccacba1f766782f0",
+    "classification_stock_sha256": "1b193d77db84cc584facd2643cf2c596db7d44637e8f01564482d730c6fad8bf",
     "download_tls_mode": {
       "classification_code": "unverified_tls_fallback",
       "stock_assignment": "unverified_tls_fallback"
@@ -32,7 +32,7 @@
     "method": "Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."
   },
   "aggregated_output": "data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
-  "aggregated_output_sha256": "65ad41ec77a14916dd8cad17933c304cd6369b2924e675f7b3904cfef55469ea",
-  "legulegu_output_sha256": "ba13d776a413ff064a323f9acdc766479e21bc660df73e6318e638a7b0e8ecf9",
-  "generated_at_utc": "2026-12-21T07:52:03.107612+00:00"
+  "aggregated_output_sha256": "984de149deb346241ff7c4400660e334d0ce0c433795919cff5236d57f05a832",
+  "legulegu_output_sha256": "521b8bf689495679d1bf1090cf0b915b149a436b26783942c3ac9dd563525d28",
+  "generated_at_utc": "2026-12-21T18:57:01.570467+00:00"
 }
