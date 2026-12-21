@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:47:31.380400Z",
+  "generated_at_utc": "2026-12-21T10:54:33.643017Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -838,15 +838,17 @@
         "calendar_days_for_max_abs_return": 468,
         "max_abs_return_gap_le_4_calendar_days": 0.08927231807951985,
         "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-        "known_special_event_type": "SUSPENSION_AND_RELISTING",
-        "known_special_event_date": "2020-05-22",
-        "known_special_event_details": "A 468-calendar-day no-trading interval spans the last pre-suspension observation and the first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
+        "known_special_event_type": "RESTRUCTURING_SHARE_ISSUANCE_AND_SUSPENSION",
+        "known_special_event_date": "2020-03-31",
+        "known_special_event_details": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. This is not a conventional pro-rata bonus issue and requires a shareholder-quantity, capital-structure and restructuring-value bridge. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
         "known_special_event_source_urls": [
+          "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=5962218&stockid=000792",
+          "https://static.cninfo.com.cn/finalpage/2020-01-14/1207246209.PDF",
           "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
           "https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF",
           "https://www.nbd.com.cn/articles/2021-08-02/1862003.html"
         ],
-        "known_special_event_source_grade": "A_SZSE_AND_CNINFO_NOTICES_WITH_LAST_TRADE_DATE_CROSS_CHECK"
+        "known_special_event_source_grade": "A_CNINFO_SZSE_RESTRUCTURING_AND_SUSPENSION_NOTICES_WITH_LAST_TRADE_DATE_CROSS_CHECK"
       },
       {
         "successor_code": "300498",
@@ -897,7 +899,7 @@
         "known_special_event_source_grade": ""
       }
     ],
-    "output_csv_sha256": "0d0fb039dbcf1b3f862283dcc36d1b92d9b0f74f02da2e6b8825489bafffc10d"
+    "output_csv_sha256": "36c16d504bf9acf82dccc7a0bcc2fb692f50d35e5cfe2a0434396fbf3b604554"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
