@@ -98,11 +98,21 @@ def mean(values):
     return sum(values) / len(values) if values else None
 
 
+MIN_ISSUER_CLUSTERS_FOR_INTERVAL = 10
+MIN_EFFECTIVE_CALENDAR_BLOCKS_FOR_INTERVAL = 5
+
+
 def cluster_bootstrap(paired_issuer_differences, reps, seed):
     n = len(paired_issuer_differences)
-    if n < 2:
-        return {"method": "issuer_paired_cluster_bootstrap", "n_clusters": n,
-                **interval_summary([])}
+    point = mean(paired_issuer_differences)
+    if n < MIN_ISSUER_CLUSTERS_FOR_INTERVAL:
+        return {
+            "method": "issuer_paired_cluster_bootstrap",
+            "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
+            "n_clusters": n,
+            "point_estimate_equal_weighted_issuer_spread": point,
+            **interval_summary([]),
+        }
     rng = random.Random(seed)
     draws = []
     for _ in range(reps):
@@ -110,8 +120,9 @@ def cluster_bootstrap(paired_issuer_differences, reps, seed):
         draws.append(mean(sample))
     return {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": n,
-        "point_estimate_equal_weighted_issuer_spread": mean(paired_issuer_differences),
+        "point_estimate_equal_weighted_issuer_spread": point,
         **interval_summary(draws),
     }
 
@@ -119,13 +130,29 @@ def cluster_bootstrap(paired_issuer_differences, reps, seed):
 def moving_block_bootstrap(monthly_spreads, block_length, reps, seed):
     n = len(monthly_spreads)
     valid_months = sum(x is not None for x in monthly_spreads)
+    point = mean([x for x in monthly_spreads if x is not None])
     if n == 0 or valid_months < 2:
         return {"method": "calendar_moving_block_bootstrap",
+                "inference_status": "INSUFFICIENT_VALID_MONTHS",
                 "block_length_months": block_length,
                 "calendar_months": n,
                 "months_with_both_buckets": valid_months,
+                "effective_nonoverlapping_blocks": 0,
+                "point_estimate_mean_monthly_spread": point,
                 **interval_summary([])}
     block = max(1, min(block_length, n))
+    effective_blocks = valid_months / block
+    if effective_blocks < MIN_EFFECTIVE_CALENDAR_BLOCKS_FOR_INTERVAL:
+        return {
+            "method": "calendar_moving_block_bootstrap",
+            "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
+            "block_length_months": block,
+            "calendar_months": n,
+            "months_with_both_buckets": valid_months,
+            "effective_nonoverlapping_blocks": effective_blocks,
+            "point_estimate_mean_monthly_spread": point,
+            **interval_summary([]),
+        }
     rng = random.Random(seed)
     draws = []
     max_start = max(0, n - block)
@@ -137,12 +164,13 @@ def moving_block_bootstrap(monthly_spreads, block_length, reps, seed):
         usable = [x for x in sampled[:n] if x is not None]
         if usable:
             draws.append(mean(usable))
-    point = mean([x for x in monthly_spreads if x is not None])
     return {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "block_length_months": block,
         "calendar_months": n,
         "months_with_both_buckets": valid_months,
+        "effective_nonoverlapping_blocks": effective_blocks,
         "point_estimate_mean_monthly_spread": point,
         **interval_summary(draws),
     }
@@ -261,6 +289,8 @@ def main():
             "Longer horizons imply fewer effectively independent calendar blocks; interpret 36- and 60-month block intervals cautiously.",
             "The current curated 44-issuer universe has survivorship and selection bias; historical valuation vintage remains unverified.",
             "The input return series must pass HFQ price integrity checks; QFQ series with negative adjusted prices are not admissible.",
+            "95% issuer-cluster intervals are suppressed when fewer than 10 paired issuers are available; calendar block intervals are suppressed when fewer than five effective valid blocks remain.",
+            "The bootstrap share of positive resamples is not a conventional p-value and must not be presented as one.",
             "No multiple-testing adjustment across the 12 metric/lookback/horizon combinations is applied in this exploratory stage.",
         ],
         "results": results,
