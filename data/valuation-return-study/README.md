@@ -6,7 +6,7 @@ This is the first integrated research panel for the mainland-China primary listi
 
 1. Predictor: monthly PE-TTM / PB / PS and historical percentiles from `data/valuation-history/generated/valuation-monthly.csv`.
 2. Fundamentals: latest annual facts whose announcement date is no later than the valuation observation date. Fiscal period-end is never used as the availability date. Official issuer report dates override provider dates when present.
-3. Outcomes: daily HFQ adjusted close collected through AKShare from Eastmoney, with Tencent history as fallback; forward 12/36/60-month cumulative and annualized HFQ wealth-growth proxy returns, negative-return indicator and holding-period maximum drawdown.
+3. Outcomes: daily HFQ adjusted close collected through AKShare from Tencent, with Eastmoney as fallback; forward 12/36/60-month cumulative and annualized HFQ wealth-growth proxy returns, negative-return indicator and holding-period maximum drawdown.
 
 ## Output files
 
