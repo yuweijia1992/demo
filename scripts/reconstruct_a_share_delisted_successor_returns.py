@@ -53,14 +53,18 @@ KNOWN_SUCCESSOR_EVENTS = {
         "pre_restructuring_total_shares": 2786090601,
         "post_restructuring_total_shares": 5432876672,
         "restructuring_shares_distributed_to_existing_shareholders": 0,
+        "stock_price_ex_right_adjustment": false,
+        "pro_rata_2017_shareholder_event": "2017-06-19: every 10 existing shares received 5 additional shares and CNY 0.20 cash dividend; record date 2017-06-16.",
         "restructuring_share_use": "All newly created shares were allocated to creditors for debt settlement and/or disposed of by the administrator; they were not distributed to existing shareholders as a conventional bonus issue.",
         "last_trading_date": "2020-04-29",
         "suspension_start_date": "2020-05-22",
         "resumption_date": "2021-08-10",
-        "return_treatment": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. This is not a conventional pro-rata bonus issue and requires a shareholder-quantity, capital-structure and restructuring-value bridge. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
+        "return_treatment": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. The issuer stated that this restructuring issue would not be ex-right adjusted, so it did not add shares to the existing holder's quantity. The old holder's return still requires checking the HFQ factor against the 2017 pro-rata 10-for-5 stock distribution and CNY 0.20 per 10-share cash dividend. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
         "source_urls": [
             "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=5962218&stockid=000792",
+            "https://notice.10jqka.com.cn/api/pdf/d7971c54296c6c94.pdf",
             "https://static.cninfo.com.cn/finalpage/2020-01-14/1207246209.PDF",
+            "https://static.cninfo.com.cn/finalpage/2017-06-13/1203610904.PDF",
             "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
             "https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF",
             "https://www.nbd.com.cn/articles/2021-08-02/1862003.html"
@@ -230,7 +234,7 @@ def main():
                 if special_event.get("event_type") == "RIGHTS_ISSUE":
                     quality_status = "CORPORATE_ACTION_RIGHTS_ISSUE_REQUIRES_CASH_FLOW_RECONCILIATION"
                 elif special_event.get("event_type") == "RESTRUCTURING_SHARE_ISSUANCE_AND_SUSPENSION":
-                    quality_status = "RESTRUCTURING_SHARE_ISSUANCE_AND_SUSPENSION_GAP_REQUIRES_SHARE_COUNT_BRIDGE"
+                    quality_status = "RESTRUCTURING_AND_SUSPENSION_GAP_REQUIRES_PRICE_AND_CORPORATE_ACTION_RECONCILIATION"
 
             old_vendor_last = event.get("vendor_last_price_date", "")
             try:
@@ -355,7 +359,7 @@ def main():
         "known_special_events": KNOWN_SUCCESSOR_EVENTS,
         "critical_limitations": [
             "The 000931 successor series crosses a 1-for-1 rights issue ex-date in August 1999; rights entitlement and subscription cash are not separately modeled, so its HFQ price-only return is not a clean shareholder total return.",
-            "The 000792 successor series includes a 2020 restructuring capital-reserve increase of 9.5 shares per 10 existing shares, but new shares went to creditors/administrator rather than existing holders; the shareholder share-count/value bridge is unresolved.",
+            "The 000792 successor series includes a 2020 restructuring capital-reserve increase of 9.5 shares per 10 existing shares, but new shares went to creditors/administrator rather than existing holders and the issuer said no ex-right adjustment should be made; verify the HFQ adjustment against this event and the 2017 pro-rata 10-for-5 plus cash dividend.",
             "The 000792 successor series also includes a 468-calendar-day suspension/relisting gap from 2020-04-29 to 2021-08-10; the large cross-observation change is not a one-day continuously tradable return.",
             "Only five documented share-exchange cases are included; the sample is not the full delisted universe.",
             "The return series starts at the first observed successor price on/after the legal conversion date and excludes the old share's final tradable price to conversion-price bridge.",
