@@ -1,6 +1,6 @@
 {
   "status": "SNAPSHOT_REGISTER_ONLY",
-  "generated_at_utc": "2026-12-21T09:28:15.552171+00:00",
+  "generated_at_utc": "2026-12-21T09:43:50.938822+00:00",
   "provider": "AKShare exchange listing and delisting interfaces",
   "source_files": {
     "sse_main_a": {
@@ -42,6 +42,8 @@
   "source_errors": {
     "szse_a": "RuntimeError('stock_info_sz_name_code failed for all supported choices: [\"ConnectionError(ProtocolError(\\'Connection aborted.\\', ConnectionResetError(104, \\'Connection reset by peer\\')))\"]')"
   },
+  "source_snapshots_reused": [],
+  "source_snapshots_reused_from_audit_generated_at_utc": "2026-12-21T09:28:15.552171+00:00",
   "szse_current_source": "sina_spot_fallback",
   "szse_current_listing_dates_available": false,
   "record_count": 5929,

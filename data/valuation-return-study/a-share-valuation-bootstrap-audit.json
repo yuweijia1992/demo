@@ -1,7 +1,7 @@
 {
   "status": "EXPLORATORY_DEPENDENCE_AWARE_BOOTSTRAP",
-  "generated_at_utc": "2026-12-21T09:34:32.822672Z",
-  "input_panel_sha256": "b54aaea5496bf9cb7aca8a40fbc38f2e1016fbe1ec8dedeedfdb4f1258a5e828",
+  "generated_at_utc": "2026-12-21T09:44:42.680700Z",
+  "input_panel_sha256": "010d10fb3de0c72a17f4a499e067a8ff7ae24b2cc696ba22e485e7dfd9d50c94",
   "input_panel_rows": 8131,
   "bootstrap_replicates_per_method": 3000,
   "random_seed_base": 20261221,
@@ -15,6 +15,8 @@
     "Longer horizons imply fewer effectively independent calendar blocks; interpret 36- and 60-month block intervals cautiously.",
     "The current curated 44-issuer universe has survivorship and selection bias; historical valuation vintage remains unverified.",
     "The input return series must pass HFQ price integrity checks; QFQ series with negative adjusted prices are not admissible.",
+    "95% issuer-cluster intervals are suppressed when fewer than 10 paired issuers are available; calendar block intervals are suppressed when fewer than five effective valid blocks remain.",
+    "The bootstrap share of positive resamples is not a conventional p-value and must not be presented as one.",
     "No multiple-testing adjustment across the 12 metric/lookback/horizon combinations is applied in this exploratory stage."
   ],
   "results": [
@@ -34,6 +36,7 @@
       "months_with_both_buckets": 131,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 23,
         "point_estimate_equal_weighted_issuer_spread": 0.06292101335072198,
         "valid_replicates": 3000,
@@ -43,9 +46,11 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "block_length_months": 12,
         "calendar_months": 180,
         "months_with_both_buckets": 131,
+        "effective_nonoverlapping_blocks": 10.916666666666666,
         "point_estimate_mean_monthly_spread": 0.0200294398404709,
         "valid_replicates": 3000,
         "ci_95_lower": -0.12713339659891992,
@@ -69,6 +74,7 @@
       "months_with_both_buckets": 107,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 20,
         "point_estimate_equal_weighted_issuer_spread": 0.0591710919421816,
         "valid_replicates": 3000,
@@ -78,14 +84,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 36,
         "calendar_months": 156,
         "months_with_both_buckets": 107,
+        "effective_nonoverlapping_blocks": 2.9722222222222223,
         "point_estimate_mean_monthly_spread": 0.03499756261938521,
-        "valid_replicates": 3000,
-        "ci_95_lower": -0.07226166318812759,
-        "ci_95_upper": 0.12875525265744572,
-        "bootstrap_probability_spread_positive": 0.8153333333333334
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -104,6 +112,7 @@
       "months_with_both_buckets": 86,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 15,
         "point_estimate_equal_weighted_issuer_spread": 0.08695560356162015,
         "valid_replicates": 3000,
@@ -113,14 +122,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 60,
         "calendar_months": 132,
         "months_with_both_buckets": 86,
+        "effective_nonoverlapping_blocks": 1.4333333333333333,
         "point_estimate_mean_monthly_spread": 0.08240476959012305,
-        "valid_replicates": 3000,
-        "ci_95_lower": -0.08834701646162958,
-        "ci_95_upper": 0.13534378500071212,
-        "bootstrap_probability_spread_positive": 0.793
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -139,6 +150,7 @@
       "months_with_both_buckets": 53,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 11,
         "point_estimate_equal_weighted_issuer_spread": 0.23285035046443167,
         "valid_replicates": 3000,
@@ -148,14 +160,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 12,
         "calendar_months": 119,
         "months_with_both_buckets": 53,
+        "effective_nonoverlapping_blocks": 4.416666666666667,
         "point_estimate_mean_monthly_spread": 0.18170014727716804,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.07608273158509947,
-        "ci_95_upper": 0.3422321786443556,
-        "bootstrap_probability_spread_positive": 0.9993333333333333
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -174,23 +188,26 @@
       "months_with_both_buckets": 43,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
         "n_clusters": 9,
         "point_estimate_equal_weighted_issuer_spread": 0.0926605323865819,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.02881645746575596,
-        "ci_95_upper": 0.1660540188442451,
-        "bootstrap_probability_spread_positive": 0.9993333333333333
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 36,
         "calendar_months": 95,
         "months_with_both_buckets": 43,
+        "effective_nonoverlapping_blocks": 1.1944444444444444,
         "point_estimate_mean_monthly_spread": 0.15573032180152008,
-        "valid_replicates": 2999,
-        "ci_95_lower": 0.06553517680479697,
-        "ci_95_upper": 0.18716506181233916,
-        "bootstrap_probability_spread_positive": 1.0
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -209,23 +226,26 @@
       "months_with_both_buckets": 28,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
         "n_clusters": 4,
         "point_estimate_equal_weighted_issuer_spread": 0.11837107691186327,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.08802772917393673,
-        "ci_95_upper": 0.16336415887320221,
-        "bootstrap_probability_spread_positive": 1.0
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 60,
         "calendar_months": 71,
         "months_with_both_buckets": 28,
+        "effective_nonoverlapping_blocks": 0.4666666666666667,
         "point_estimate_mean_monthly_spread": 0.05458083190102402,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.023330541432475132,
-        "ci_95_upper": 0.05458083190102402,
-        "bootstrap_probability_spread_positive": 1.0
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -244,6 +264,7 @@
       "months_with_both_buckets": 129,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 30,
         "point_estimate_equal_weighted_issuer_spread": 0.14005281957213542,
         "valid_replicates": 3000,
@@ -253,9 +274,11 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "block_length_months": 12,
         "calendar_months": 180,
         "months_with_both_buckets": 129,
+        "effective_nonoverlapping_blocks": 10.75,
         "point_estimate_mean_monthly_spread": -0.02283880323802947,
         "valid_replicates": 3000,
         "ci_95_lower": -0.1529847723815271,
@@ -279,6 +302,7 @@
       "months_with_both_buckets": 108,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 22,
         "point_estimate_equal_weighted_issuer_spread": 0.2096548086639282,
         "valid_replicates": 3000,
@@ -288,14 +312,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 36,
         "calendar_months": 156,
         "months_with_both_buckets": 108,
+        "effective_nonoverlapping_blocks": 3.0,
         "point_estimate_mean_monthly_spread": 0.08068745388304459,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.033923156092913444,
-        "ci_95_upper": 0.17286255129183467,
-        "bootstrap_probability_spread_positive": 0.998
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -314,6 +340,7 @@
       "months_with_both_buckets": 86,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INTERVAL_CALCULATED",
         "n_clusters": 16,
         "point_estimate_equal_weighted_issuer_spread": 0.21710204007293268,
         "valid_replicates": 3000,
@@ -323,14 +350,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 60,
         "calendar_months": 132,
         "months_with_both_buckets": 86,
+        "effective_nonoverlapping_blocks": 1.4333333333333333,
         "point_estimate_mean_monthly_spread": 0.10410989322019656,
-        "valid_replicates": 3000,
-        "ci_95_lower": -0.06307387546441653,
-        "ci_95_upper": 0.13747326676045477,
-        "bootstrap_probability_spread_positive": 0.8673333333333333
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -349,23 +378,26 @@
       "months_with_both_buckets": 57,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
         "n_clusters": 7,
         "point_estimate_equal_weighted_issuer_spread": 0.41198788716084417,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.07199768807363627,
-        "ci_95_upper": 0.9635991524956173,
-        "bootstrap_probability_spread_positive": 0.999
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 12,
         "calendar_months": 120,
         "months_with_both_buckets": 57,
+        "effective_nonoverlapping_blocks": 4.75,
         "point_estimate_mean_monthly_spread": 0.005853465991233325,
-        "valid_replicates": 3000,
-        "ci_95_lower": -0.2947606283725869,
-        "ci_95_upper": 0.3934688152989142,
-        "bootstrap_probability_spread_positive": 0.698
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -384,23 +416,26 @@
       "months_with_both_buckets": 42,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
         "n_clusters": 6,
         "point_estimate_equal_weighted_issuer_spread": 0.147765420151171,
-        "valid_replicates": 3000,
-        "ci_95_lower": 0.07675712237325173,
-        "ci_95_upper": 0.20048142913630426,
-        "bootstrap_probability_spread_positive": 1.0
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 36,
         "calendar_months": 96,
         "months_with_both_buckets": 42,
+        "effective_nonoverlapping_blocks": 1.1666666666666667,
         "point_estimate_mean_monthly_spread": 0.04778342337496822,
-        "valid_replicates": 2929,
-        "ci_95_lower": -0.03316289235931334,
-        "ci_95_upper": 0.20767418965873619,
-        "bootstrap_probability_spread_positive": 0.9638101741208603
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     },
     {
@@ -419,7 +454,9 @@
       "months_with_both_buckets": 22,
       "issuer_cluster_bootstrap": {
         "method": "issuer_paired_cluster_bootstrap",
+        "inference_status": "INSUFFICIENT_ISSUER_CLUSTERS_FOR_95PCT_INTERVAL",
         "n_clusters": 1,
+        "point_estimate_equal_weighted_issuer_spread": 0.058793747178293096,
         "valid_replicates": 0,
         "ci_95_lower": null,
         "ci_95_upper": null,
@@ -427,14 +464,16 @@
       },
       "calendar_block_bootstrap": {
         "method": "calendar_moving_block_bootstrap",
+        "inference_status": "INSUFFICIENT_EFFECTIVE_CALENDAR_BLOCKS_FOR_95PCT_INTERVAL",
         "block_length_months": 60,
         "calendar_months": 72,
         "months_with_both_buckets": 22,
+        "effective_nonoverlapping_blocks": 0.36666666666666664,
         "point_estimate_mean_monthly_spread": 0.028435962809266045,
-        "valid_replicates": 3000,
-        "ci_95_lower": -0.012925166611185196,
-        "ci_95_upper": 0.028435962809266045,
-        "bootstrap_probability_spread_positive": 0.8476666666666667
+        "valid_replicates": 0,
+        "ci_95_lower": null,
+        "ci_95_upper": null,
+        "bootstrap_probability_spread_positive": null
       }
     }
   ]
