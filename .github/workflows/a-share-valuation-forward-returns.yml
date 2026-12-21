@@ -30,6 +30,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install akshare pandas
       - name: Build valuation, announcement-date and forward-return panel
+        env:
+          PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED: ${{ vars.PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED }}
         run: python scripts/build_a_share_valuation_return_study.py
       - name: Commit audited data
         run: |
