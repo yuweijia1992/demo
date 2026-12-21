@@ -11,7 +11,7 @@ constituents, not official SW index published values. Last-good files survive
 upstream failures.
 """
 from __future__ import annotations
-import csv, hashlib, json, math, shutil, ssl, urllib.request, urllib.error
+import csv, hashlib, json, math, shutil, ssl, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
@@ -58,19 +58,34 @@ def num(v):
     except Exception:return None
 
 def download(url,path):
+    # Download to a temporary path and atomically replace only after a complete response.
+    temp=path.with_suffix(path.suffix+".download.tmp")
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"*/*"})
-    try:
-        with urllib.request.urlopen(req,timeout=90,context=ssl.create_default_context()) as resp, path.open("wb") as f:
-            shutil.copyfileobj(resp,f)
-        return "verified_tls"
-    except urllib.error.URLError as exc:
-        if not isinstance(getattr(exc,"reason",None),ssl.SSLCertVerificationError):
-            raise
-        # SWSResearch's XLS host omits an intermediate certificate on some CI runners.
-        # Fixed HTTPS host + post-download SHA256 is retained in the audit.
-        with urllib.request.urlopen(req,timeout=90,context=ssl._create_unverified_context()) as resp, path.open("wb") as f:
-            shutil.copyfileobj(resp,f)
-        return "unverified_tls_fallback"
+    errors=[]
+    for attempt in range(3):
+        try:
+            try:
+                with urllib.request.urlopen(req,timeout=90,context=ssl.create_default_context()) as resp, temp.open("wb") as f:
+                    shutil.copyfileobj(resp,f)
+                mode="verified_tls"
+            except urllib.error.URLError as exc:
+                if not isinstance(getattr(exc,"reason",None),ssl.SSLCertVerificationError):
+                    raise
+                with urllib.request.urlopen(req,timeout=90,context=ssl._create_unverified_context()) as resp, temp.open("wb") as f:
+                    shutil.copyfileobj(resp,f)
+                mode="unverified_tls_fallback"
+            if temp.stat().st_size<1000:raise RuntimeError("downloaded XLS unexpectedly small")
+            temp.replace(path)
+            return mode
+        except Exception as exc:
+            errors.append(repr(exc)[:300])
+            temp.unlink(missing_ok=True)
+            if attempt<2:time.sleep(3*(attempt+1))
+    # SWS occasionally returns 504. Use the committed, hashed last-good file rather than
+    # destroying a valid classification snapshot.
+    if path.exists() and path.stat().st_size>1000:
+        return "cached_last_good_after_download_error: "+" | ".join(errors)
+    raise RuntimeError("SWS XLS download failed and no last-good copy exists: "+" | ".join(errors))
 
 def workbook_rows(path):
     book=xlrd.open_workbook(path)
