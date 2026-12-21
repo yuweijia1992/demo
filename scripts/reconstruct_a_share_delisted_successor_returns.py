@@ -231,7 +231,17 @@ def main():
                 "notes": "Post-conversion successor segment only. Original-share last-trade price/date, pre-conversion suspension gap, shareholder-specific cash options and official total-return index are not included."
             })
 
-            all_returns = frame["close"].pct_change().dropna()
+            observation_dates = pd.to_datetime(frame["date"], errors="coerce")
+            interval_days = observation_dates.diff().dt.days
+            interval_returns = frame["close"].pct_change()
+            valid_interval = interval_returns.notna() & interval_days.notna()
+            short_gap_returns = interval_returns[valid_interval & (interval_days <= 4)]
+            if valid_interval.any():
+                max_interval_index = interval_returns[valid_interval].abs().idxmax()
+                max_abs_interval_return = float(abs(interval_returns.loc[max_interval_index]))
+                max_abs_interval_days = int(interval_days.loc[max_interval_index])
+            else:
+                max_abs_interval_return, max_abs_interval_days = None, None
             price_files.append({
                 "successor_code": successor_code,
                 "successor_name": event.get("successor_name", ""),
@@ -241,7 +251,14 @@ def main():
                 "min_close": float(frame["close"].min()),
                 "max_close": float(frame["close"].max()),
                 "nonpositive_rows": int((frame["close"] <= 0).sum()),
-                "max_abs_return_between_observations": float(all_returns.abs().max()) if len(all_returns) else None,
+                "max_abs_return_between_observations": max_abs_interval_return,
+                "calendar_days_for_max_abs_return": max_abs_interval_days,
+                "max_abs_return_gap_le_4_calendar_days": (
+                    float(short_gap_returns.abs().max()) if len(short_gap_returns) else None
+                ),
+                "return_gt_30pct_gap_le_4_calendar_days_count": int(
+                    (short_gap_returns.abs() > 0.30).sum()
+                ),
                 "file": str(raw_path.relative_to(ROOT)),
                 "sha256": sha(raw_path),
                 "source": source,
