@@ -112,6 +112,9 @@ require("china_bond_wealth_return_cny_pct" in headers,"ChinaBond wealth field mi
 stress_path=ROOT/"data/investment-portfolio-stress-fire.json"
 stress=json.loads(stress_path.read_text(encoding="utf-8"))
 matrix_sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest()
+builder_path=ROOT/"scripts/build_portfolio_stress_fire.py"
+builder_sha256=hashlib.sha256(builder_path.read_bytes()).hexdigest()
+require(stress.get("builder_sha256")==builder_sha256,"FIRE output builder SHA256 does not match the current simulation source")
 backtest_path=ROOT/"data/investment-portfolio-backtest.json"
 portfolio_monthly_path=ROOT/"data/investment-portfolio-monthly.csv"
 backtest=json.loads(backtest_path.read_text(encoding="utf-8"))
@@ -237,7 +240,25 @@ finally:
     repeat_output.unlink(missing_ok=True)
 reference_result.pop("generated_at",None)
 repeated_result.pop("generated_at",None)
-require(reference_result==repeated_result,"full fixed-seed rerun differs from committed FIRE output")
+if reference_result!=repeated_result:
+    differences=[]
+    def collect_differences(a,b,path="$"):
+        if len(differences)>=30:return
+        if isinstance(a,dict) and isinstance(b,dict):
+            for key in sorted(set(a)|set(b)):
+                if key not in a or key not in b:
+                    differences.append(f"{path}.{key}: key missing")
+                else:collect_differences(a[key],b[key],f"{path}.{key}")
+        elif isinstance(a,list) and isinstance(b,list):
+            if len(a)!=len(b):differences.append(f"{path}: length {len(a)} != {len(b)}")
+            for i,(x,y) in enumerate(zip(a,b)):
+                if len(differences)>=30:break
+                collect_differences(x,y,f"{path}[{i}]")
+        elif a!=b:
+            differences.append(f"{path}: {a!r} != {b!r}")
+    collect_differences(reference_result,repeated_result)
+    print("FIRE_REPRODUCIBILITY_DIFFS:",json.dumps(differences,ensure_ascii=False))
+    require(False,"full fixed-seed rerun differs from committed FIRE output; see FIRE_REPRODUCIBILITY_DIFFS above")
 
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
