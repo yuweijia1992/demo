@@ -601,7 +601,7 @@ def main():
             "security_name": row.get("security_name", ""),
             "listing_date": row.get("listing_date", ""),
             "official_exit_date": row.get("official_exit_date", ""),
-            "vendor_last_price_date": row.get("last_price_date", ""),
+            "vendor_last_price_date": row.get("last_price_date_on_or_before_exit") or row.get("price_last_date", ""),
             "vendor_last_price_lag_days": row.get("calendar_days_from_last_price_to_exit", ""),
             "vendor_nonpositive_price_rows": row.get("nonpositive_price_rows", ""),
             "vendor_price_status": row.get("status", ""),
