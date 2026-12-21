@@ -68,7 +68,7 @@ expected_labels={
     "pre_and_post_fixed","pre_and_post_dynamic"
 }
 assert set(sequence)==expected_equities
-assert sum(len(by_block) for by_block in sequence.values())==12
+assert sum(len(cells) for by_block in sequence.values() for cells in by_block.values())==96
 for equity,by_block in sequence.items():
     assert set(by_block)=={"12","24","36"}
     for block,scenarios in by_block.items():
@@ -100,4 +100,5 @@ for block in ("12","24","36"):
     for seed in ("20261209","20261210","20261211"):
         hashes={stability[equity][block][seed]["bootstrap_path_sha256"] for equity in stability}
         assert len(hashes)==1, f"Stability common-path mismatch at {block}m/{seed}"
-print("FIRE QA PASS: stability 45 cells + sequence 96 cells + common-path 42/45/52, 10,000 paths, 12/24/36-month blocks, fixed/dynamic spending, common path hashes and consumption/wealth metrics.")
+assert sum(m["paths"] for by_block in sequence.values() for cells in by_block.values() for m in cells.values())==960000
+print("FIRE QA PASS: stability 45 cells / 45,000 paths + sequence 96 cells / 960,000 paths + common-path 18 cells / 180,000 paths; all fixed/dynamic and common-path checks passed.")
