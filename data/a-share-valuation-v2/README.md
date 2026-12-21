@@ -31,9 +31,9 @@
 
 ### 全A股票最新财务质量（新增）
 
-来源：东方财富 Data Center `RPT_LICO_FN_CPD`（财务摘要）、`RPT_DMSK_FN_BALANCE`（资产负债表）、`RPT_DMSK_FN_CASHFLOW`（现金流量表），按最新可得报告期抓取，公告日期与报告期分别保存。输出加权ROE、毛利率、EPS、BPS、营业总收入、归母净利润及同比、资产负债率、经营现金流、资本开支与FCF。
+来源：东方财富 Data Center `RPT_LICO_FN_CPD`（公告日与行业标签）、`RPT_DMSK_FN_BALANCE`、`RPT_DMSK_FN_CASHFLOW`，并尝试接入 `RPT_F10_FINANCE_MAINFINADATA`（ROEJQ、ROIC、利息保障、金融机构专项指标等）。按最新可得报告期抓取，公告日期与报告期分别保存。输出ROE、ROIC（仅直接字段返回时）、毛利率、EPS、BPS、营业总收入、归母净利润及同比、资产负债率、经营现金流、资本开支与FCF。
 
-口径：收入、归母净利润、经营现金流和资本开支是报告期年初至今累计值；`FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET`，属于简化自由现金流代理，不等于严格FCFF/FCFE。ROIC没有可靠全市场字段，本版不使用ROE冒充ROIC。历史回测必须按公告日期做点时对齐，不能用当前报告回填过去。
+口径：收入、归母净利润、经营现金流和资本开支是报告期年初至今累计值；`FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET`，属于简化自由现金流代理，不等于严格FCFF/FCFE。ROIC优先取F10主财务指标直接字段ROIC；若该接口没有返回，则保持缺失，不使用ROE推算。历史回测必须按公告日期做点时对齐，不能用当前报告回填过去。
 
 ### 全A股票每日横截面（新增）
 
