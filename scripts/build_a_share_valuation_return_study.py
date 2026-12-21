@@ -459,6 +459,16 @@ def main():
                 "known_special_event_details": item.get("known_special_event_details"),
                 "known_special_event_source_urls": item.get("known_special_event_source_urls"),
                 "known_special_event_source_grade": item.get("known_special_event_source_grade"),
+                "known_special_event_metadata": {
+                    "restructuring_date": item.get("known_special_event_restructuring_date"),
+                    "capital_reserve_shares_per_10_old_shares": item.get("known_special_event_capital_reserve_shares_per_10_old_shares"),
+                    "new_shares_issued": item.get("known_special_event_new_shares_issued"),
+                    "pre_restructuring_total_shares": item.get("known_special_event_pre_restructuring_total_shares"),
+                    "post_restructuring_total_shares": item.get("known_special_event_post_restructuring_total_shares"),
+                    "restructuring_shares_distributed_to_existing_shareholders": item.get("known_special_event_restructuring_shares_distributed_to_existing_shareholders"),
+                    "stock_price_ex_right_adjustment": item.get("known_special_event_stock_price_ex_right_adjustment"),
+                    "pro_rata_2017_shareholder_event": item.get("known_special_event_pro_rata_2017_shareholder_event"),
+                },
             }
             for item in successor_return_audit.get("price_files", [])
         ],
