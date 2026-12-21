@@ -298,7 +298,8 @@ def main():
       "valuation_observations_input":len(valuation_rows),"outcome_rows":len(outcomes),
       "rows_without_entry_price":no_price_start,"price_files":manifests,
       "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
-      "financial_pit_audit":fin_audit,\n      "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
+      "financial_pit_audit":fin_audit,
+      "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
       "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only","pe_5y_percentile_36m_bucket_summary":summary,
       "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
