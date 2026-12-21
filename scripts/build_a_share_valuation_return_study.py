@@ -3,7 +3,7 @@
 and subsequent adjusted-price outcomes for the curated 49-issuer research universe.
 
 Important: historical valuation vendor vintage is not yet independently verified.
-Adjusted (qfq) prices are an adjusted-price return proxy, not an official index TRI.
+Adjusted (hfq) prices are a wealth-growth proxy, not an official index TRI.
 This study is exploratory and is not an admissible causal trading backtest until
 all admission gates in the audit pass.
 """
@@ -31,7 +31,7 @@ FINANCIAL = ROOT / "data/financial-standardized/company-financials-2021-2025.jso
 REPORTS = ROOT / "data/valuation-model/issuer-report-index-49.json"
 RAW = ROOT / "data/valuation-return-study/raw"
 OUT = ROOT / "data/valuation-return-study"
-PRICE_DIR = RAW / "qfq"
+PRICE_DIR = RAW / "hfq"
 HORIZONS = (12, 36, 60)
 PUBLIC_FINANCIAL_EXPORT = os.getenv("PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED", "").strip().upper() == "YES"
 METRICS = {
@@ -129,6 +129,9 @@ def _normalize_price_frame(df):
     df = df.dropna(subset=["date", "close"]).sort_values("date").drop_duplicates("date")
     if len(df) < 30:
         raise RuntimeError(f"too few price rows: {len(df)}")
+    nonpositive = int((df["close"] <= 0).sum())
+    if nonpositive:
+        raise RuntimeError(f"HFQ series contains {nonpositive} non-positive close values")
     return df
 
 def fetch_prices(securities, start_date, end_date):
@@ -142,7 +145,7 @@ def fetch_prices(securities, start_date, end_date):
         path = PRICE_DIR / f"{symbol}.csv"
         df = None
         source = None
-        # Reuse an audited local cache if it already reaches the requested end date.
+        # Reuse an audited HFQ cache if it already reaches the requested end date.
         if path.exists():
             try:
                 cached = _normalize_price_frame(pd.read_csv(path, dtype={"date":str}))
@@ -154,14 +157,14 @@ def fetch_prices(securities, start_date, end_date):
         if df is None:
             # Primary: Eastmoney. Fallback: Tencent daily history. Keep provider in manifest.
             providers = [
-                ("Eastmoney via AKShare stock_zh_a_hist_em",
+                ("Eastmoney via AKShare stock_zh_a_hist_em (hfq)",
                  lambda: ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
                                               start_date=start_date, end_date=end_date,
-                                              adjust="qfq")),
-                ("Tencent via AKShare stock_zh_a_hist_tx",
+                                              adjust="hfq")),
+                ("Tencent via AKShare stock_zh_a_hist_tx (hfq)",
                  lambda: ak.stock_zh_a_hist_tx(symbol=("sh" if symbol.startswith(("6","9")) else "sz")+symbol,
                                                start_date=start_date, end_date=end_date,
-                                               adjust="qfq")),
+                                               adjust="hfq")),
             ]
             for label, getter in providers:
                 try:
@@ -178,8 +181,12 @@ def fetch_prices(securities, start_date, end_date):
                 failures.append({"code":code,"error":" | ".join(errors)[:1000]})
                 continue
             df.to_csv(path, index=False, encoding="utf-8-sig")
+        daily_returns = df["close"].pct_change().dropna()
         manifests.append({"code":code,"rows":len(df),"first_date":df.date.iloc[0],
                           "last_date":df.date.iloc[-1],"file":str(path.relative_to(ROOT)),
+                          "min_close":float(df["close"].min()),"max_close":float(df["close"].max()),
+                          "max_abs_daily_return":float(daily_returns.abs().max()) if len(daily_returns) else None,
+                          "daily_return_abs_gt_30pct_count":int((daily_returns.abs()>0.30).sum()),
                           "sha256":sha(path),"source":source})
         # Conservative pacing to reduce the chance of upstream throttling.
         if i % 2 == 0: time.sleep(2)
@@ -230,8 +237,8 @@ def build_outcomes(valuation_rows, prices, financials):
             "pb_pct_5y":val.get("pbPct5Y"),"pb_pct_10y":val.get("pbPct10Y"),
             "valuation_source":val.get("source"),"valuation_source_url":val.get("sourceUrl"),
             "valuation_vintage_status":"NOT_VERIFIED_HISTORICAL_VENDOR_VINTAGE",
-            "price_source":"per-security provider recorded in price manifest",
-            "return_type":"adjusted_price_return_proxy_not_official_total_return_index"
+            "price_source":"per-security HFQ provider recorded in price manifest",
+            "return_type":"hfq_wealth_growth_proxy_not_official_total_return_index"
         }
         for metric in METRICS:
             eligible=[x for x in financials.get(code,{}).get(metric,[]) if x["available_at"]<=observed.isoformat()]
@@ -380,7 +387,7 @@ def main():
       "horizon_coverage":horizon_coverage,
       "valuation_percentile_bucket_summaries":bucket_summaries,
       "pe_5y_percentile_36m_bucket_summary":legacy_pe_36m,
-      "return_convention":"Daily qfq adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback); dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
+      "return_convention":"Daily HFQ adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback). HFQ is used as a long-run wealth-growth proxy; it is not an official exchange total-return index. Provider adjustment conventions and corporate actions still require reconciliation.",
       "critical_gates":{
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
         "financial_announcement_date":"PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
