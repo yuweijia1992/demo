@@ -306,5 +306,10 @@ print(json.dumps({
     "monthly_start":dates[0],"monthly_end":dates[-1],
     "china_cpi_index_months":cpi_index_n,"china_cpi_mom_months":cpi_mom_n,"china_cpi_yoy_months":cpi_yoy_n,
     "csi300_full_month_return_observations":sum(bool(r.get("csi300_price_return_pct")) for r in rows),
-    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","Python syntax including real-return engine","shared JS syntax","inline JS syntax","module wiring"]
+    "fire_builder_sha256":builder_sha256,
+    "fire_stability_cells":len(stability_cells),
+    "fire_sequence_cells":len(sequence_cells),
+    "fire_sequence_paths":sum(x["paths"] for x in sequence_cells),
+    "fire_common_path_blocks":sorted(comparison.get("blocks",{})),
+    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","FIRE builder SHA256 provenance","45 stability cells x 1,000 paths","96 sequence cells x 10,000 paths","cross-allocation common bootstrap hashes","synthetic fixed-seed replay","full production fixed-seed replay","Python syntax including real-return engine","shared JS syntax","inline JS syntax","module wiring"]
 },ensure_ascii=False,indent=2))
