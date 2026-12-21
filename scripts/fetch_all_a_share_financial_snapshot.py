@@ -112,7 +112,7 @@ def main():
     def index_rows(rows):
         out={}
         for r in rows:
-            code=str(r.get("SECURITY_CODE","")).strip()
+            code=str(r.get("SECURITY_CODE") or r.get("SECUCODE") or "").strip().split(".")[0]
             if code:out[code]=r
         return out
     bmap=index_rows(balance);cmap=index_rows(cashflow);f10map=index_rows(f10_rows)
