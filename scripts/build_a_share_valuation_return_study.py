@@ -286,19 +286,86 @@ def main():
     fields=list(dict.fromkeys(k for r in outcomes for k in r))
     with output.open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(outcomes)
-    # Group signal buckets using PE 5Y percentile; require valid forward outcome.
-    buckets=defaultdict(list)
-    for r in outcomes:
-        p=num(r.get("pe_pct_5y"))
-        ret=num(r.get("future_36m_annualized_return"))
-        if p is not None and ret is not None:
-            bucket="cheap_0_20" if p<=20 else "below_median_20_50" if p<=50 else "above_median_50_80" if p<=80 else "expensive_80_100"
-            buckets[bucket].append(ret)
-    summary=[]
-    for bucket,vals in sorted(buckets.items()):
-        summary.append({"bucket":bucket,"n":len(vals),"mean_36m_annualized_return":sum(vals)/len(vals),
-                        "median_36m_annualized_return":median(vals),
-                        "negative_return_share":sum(x<0 for x in vals)/len(vals)})
+    # Four valuation-percentile definitions x three horizons. Exclude non-positive
+    # PE/PB observations from their respective valuation buckets.
+    bucket_labels = ("0_20", "20_50", "50_80", "80_100")
+    def percentile_bucket(value):
+        p = num(value)
+        if p is None or p < 0 or p > 100:
+            return None
+        if p <= 20: return "0_20"
+        if p <= 50: return "20_50"
+        if p <= 80: return "50_80"
+        return "80_100"
+
+    valuation_specs = (
+        ("PE", "5Y", "pe_pct_5y", "pe_ttm"),
+        ("PE", "10Y", "pe_pct_10y", "pe_ttm"),
+        ("PB", "5Y", "pb_pct_5y", "pb"),
+        ("PB", "10Y", "pb_pct_10y", "pb"),
+    )
+    bucket_summaries = []
+    horizon_coverage = {}
+    for months in HORIZONS:
+        suffix = f"{months}m"
+        valid = [r for r in outcomes if num(r.get(f"future_{suffix}_annualized_return")) is not None]
+        horizon_coverage[suffix] = {
+            "rows_with_forward_outcome": len(valid),
+            "unique_issuers": len({canonical(r.get("code")) for r in valid}),
+            "rows_with_max_drawdown": sum(num(r.get(f"future_{suffix}_max_drawdown")) is not None for r in valid),
+        }
+        for metric_name, lookback, percentile_field, raw_multiple_field in valuation_specs:
+            groups = {label: [] for label in bucket_labels}
+            for r in valid:
+                multiple = num(r.get(raw_multiple_field))
+                # A negative/zero PE can occur when earnings are negative; it is
+                # not economically interpretable as a cheap positive earnings multiple.
+                if multiple is None or multiple <= 0:
+                    continue
+                bucket = percentile_bucket(r.get(percentile_field))
+                if bucket:
+                    groups[bucket].append(r)
+            for bucket in bucket_labels:
+                items = groups[bucket]
+                if not items:
+                    bucket_summaries.append({
+                        "valuation_metric": metric_name, "percentile_lookback": lookback,
+                        "bucket": bucket, "horizon_months": months, "n": 0,
+                        "unique_issuers": 0, "mean_annualized_return": None,
+                        "median_annualized_return": None, "mean_cumulative_return": None,
+                        "median_cumulative_return": None, "negative_return_probability": None,
+                        "mean_max_drawdown": None, "median_max_drawdown": None,
+                    })
+                    continue
+                annualized = [num(r[f"future_{suffix}_annualized_return"]) for r in items]
+                cumulative = [num(r[f"future_{suffix}_cumulative_return"]) for r in items]
+                drawdowns = [num(r[f"future_{suffix}_max_drawdown"]) for r in items]
+                annualized = [x for x in annualized if x is not None]
+                cumulative = [x for x in cumulative if x is not None]
+                drawdowns = [x for x in drawdowns if x is not None]
+                bucket_summaries.append({
+                    "valuation_metric": metric_name, "percentile_lookback": lookback,
+                    "bucket": bucket, "horizon_months": months, "n": len(items),
+                    "unique_issuers": len({canonical(r.get("code")) for r in items}),
+                    "mean_annualized_return": sum(annualized) / len(annualized),
+                    "median_annualized_return": median(annualized),
+                    "mean_cumulative_return": sum(cumulative) / len(cumulative) if cumulative else None,
+                    "median_cumulative_return": median(cumulative) if cumulative else None,
+                    "negative_return_probability": sum(x < 0 for x in cumulative) / len(cumulative) if cumulative else None,
+                    "mean_max_drawdown": sum(drawdowns) / len(drawdowns) if drawdowns else None,
+                    "median_max_drawdown": median(drawdowns) if drawdowns else None,
+                })
+    # Backward-compatible key retained for existing consumers of the first pilot audit.
+    legacy_pe_36m = [
+        {"bucket": ("cheap_0_20" if x["bucket"] == "0_20" else
+                    "below_median_20_50" if x["bucket"] == "20_50" else
+                    "above_median_50_80" if x["bucket"] == "50_80" else "expensive_80_100"),
+         "n": x["n"], "mean_36m_annualized_return": x["mean_annualized_return"],
+         "median_36m_annualized_return": x["median_annualized_return"],
+         "negative_return_share": x["negative_return_probability"]}
+        for x in bucket_summaries
+        if x["valuation_metric"] == "PE" and x["percentile_lookback"] == "5Y" and x["horizon_months"] == 36
+    ]
     audit={
       "status":"PARTIAL_RESEARCH_OUTPUT" if failures or no_price_start else "RESEARCH_OUTPUT_GENERATED",
       "generated_at_utc":datetime.utcnow().isoformat()+"Z",
@@ -309,7 +376,10 @@ def main():
       "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
       "financial_pit_audit":fin_audit,
       "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
-      "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only","pe_5y_percentile_36m_bucket_summary":summary,
+      "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only",
+      "horizon_coverage":horizon_coverage,
+      "valuation_percentile_bucket_summaries":bucket_summaries,
+      "pe_5y_percentile_36m_bucket_summary":legacy_pe_36m,
       "return_convention":"Daily qfq adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback); dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
