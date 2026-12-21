@@ -443,6 +443,20 @@ def main():
         "pre_conversion_price_bridge_reconstructed": successor_return_audit.get("pre_conversion_price_bridge_reconstructed"),
         "full_old_security_lifetime_returns_reconstructed": successor_return_audit.get("full_old_security_lifetime_returns_reconstructed"),
         "cash_tenders_and_dissenting_shareholder_cash_options_excluded": successor_return_audit.get("cash_tenders_and_dissenting_shareholder_cash_options_excluded"),
+        "price_files": [
+            {
+                "successor_code": item.get("successor_code"),
+                "successor_name": item.get("successor_name"),
+                "first_date": item.get("first_date"),
+                "last_date": item.get("last_date"),
+                "nonpositive_rows": item.get("nonpositive_rows"),
+                "max_abs_return_between_observations": item.get("max_abs_return_between_observations"),
+                "calendar_days_for_max_abs_return": item.get("calendar_days_for_max_abs_return"),
+                "max_abs_return_gap_le_4_calendar_days": item.get("max_abs_return_gap_le_4_calendar_days"),
+                "return_gt_30pct_gap_le_4_calendar_days_count": item.get("return_gt_30pct_gap_le_4_calendar_days_count"),
+            }
+            for item in successor_return_audit.get("price_files", [])
+        ],
         "output_csv_sha256": successor_return_audit.get("output_csv_sha256"),
     }
 
