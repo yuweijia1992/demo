@@ -159,6 +159,13 @@ def collect_sws_aggregates(legu_rows,snapshot):
         book_equity=sum(mv/pb for mv,pb in pbobs) if pbobs else 0
         pe_mcw=pe_mv/net_income if net_income and abs(net_income)>1e-12 else None
         pb_mcw=pb_mv/book_equity if book_equity and abs(book_equity)>1e-12 else None
+        pe_cov=len(peobs)/len(members) if members else 0
+        pb_cov=len(pbobs)/len(members) if members else 0
+        pe_flag=("无有效PE" if not peobs else "行业整体亏损/PE不可比" if net_income<=0 else
+                 "利润基数薄/PE失真" if pe_mcw is not None and pe_mcw>200 else
+                 "PE覆盖率偏低" if pe_cov<0.7 else "可参考")
+        pb_flag=("无有效PB" if not pbobs else "PB覆盖率偏低" if pb_cov<0.7 else
+                 "PB异常偏高" if pb_mcw is not None and pb_mcw>10 else "可参考")
         pos_pe=[pe for _,pe in peobs if pe>0]
         all_pb=[pb for _,pb in pbobs]
         legu=legu_by_code.get(name,{}) if level==1 else {}
@@ -170,7 +177,7 @@ def collect_sws_aggregates(legu_rows,snapshot):
           "pe_coverage_count":len(peobs),"pb_coverage_count":len(pbobs),
           "pe_market_cap_coverage_ratio":pe_mv/total_mv if total_mv else None,
           "pb_market_cap_coverage_ratio":pb_mv/total_mv if total_mv else None,
-          "pe_ttm_mcw":pe_mcw,"pb_mrq_mcw":pb_mcw,
+          "pe_ttm_mcw":pe_mcw,"pb_mrq_mcw":pb_mcw,"pe_quality_flag":pe_flag,"pb_quality_flag":pb_flag,
           "pe_positive_median":float(pd.Series(pos_pe).median()) if pos_pe else None,
           "pb_positive_median":float(pd.Series(all_pb).median()) if all_pb else None,
           "legulegu_pe_ttm":num(legu.get("pe_ttm")),"legulegu_pb":num(legu.get("pb")),
@@ -204,7 +211,7 @@ def main():
         legu_rows,legu_audit=collect_legulegu_l1(snapshot_date)
         aggregate_rows,sw_audit=collect_sws_aggregates(legu_rows,snapshot)
         fields=["snapshot_date","level","industry_code","industry_name","parent_industry","member_count","matched_count",
-          "coverage_ratio","pe_coverage_count","pb_coverage_count","pe_market_cap_coverage_ratio","pb_market_cap_coverage_ratio","pe_ttm_mcw","pb_mrq_mcw","pe_positive_median",
+          "coverage_ratio","pe_coverage_count","pb_coverage_count","pe_market_cap_coverage_ratio","pb_market_cap_coverage_ratio","pe_ttm_mcw","pb_mrq_mcw","pe_quality_flag","pb_quality_flag","pe_positive_median",
           "pb_positive_median","legulegu_pe_ttm","legulegu_pb","legulegu_dividend_yield",
           "total_market_cap_source_unit","method","source","classification_code_sha256","classification_stock_sha256","spot_date"]
         if len(aggregate_rows)<150:raise RuntimeError(f"too few SW hierarchy aggregates: {len(aggregate_rows)}")
