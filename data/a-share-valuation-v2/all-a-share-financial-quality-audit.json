@@ -1,6 +1,6 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-21T07:56:29.064070+00:00",
+  "generated_at_utc": "2026-12-21T07:58:22.564317+00:00",
   "rows": 5580,
   "unique_codes": 5580,
   "current_spot_universe": 5583,
@@ -52,7 +52,7 @@
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
-  "output_sha256": "d82b5b48f93cbadd761818487437651126164c79433460aa234c7a1c88f1bfc3",
+  "output_sha256": "1f4eb0890b9b3021a60de325a714ac509f30b97ec2037400de9bf8614b2136d9",
   "limitations": [
     "Latest-report cross-section only; not historical point-in-time financial data.",
     "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
