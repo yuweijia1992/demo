@@ -378,6 +378,42 @@ def main():
                     "mean_max_drawdown": sum(drawdowns) / len(drawdowns) if drawdowns else None,
                     "median_max_drawdown": median(drawdowns) if drawdowns else None,
                 })
+    # Attach the current source-audited historical-register and delisted-price
+    # pilot status to the main audit. These are not included in the investable panel.
+    security_master_audit_path = OUT / "historical-security-master-audit.json"
+    delisted_pilot_audit_path = OUT / "delisted-price-pilot" / "delisted-price-pilot-audit.json"
+    security_master_audit = (
+        json.loads(security_master_audit_path.read_text(encoding="utf-8"))
+        if security_master_audit_path.exists() else {}
+    )
+    delisted_pilot_audit = (
+        json.loads(delisted_pilot_audit_path.read_text(encoding="utf-8"))
+        if delisted_pilot_audit_path.exists() else {}
+    )
+    security_master_summary = {
+        "status": security_master_audit.get("status"),
+        "schema_version": security_master_audit.get("schema_version"),
+        "record_count": security_master_audit.get("record_count"),
+        "counts_by_exchange_and_record_type": security_master_audit.get("counts_by_exchange_and_record_type"),
+        "missing_listing_date_rows": security_master_audit.get("missing_listing_date_rows"),
+        "official_delisted_rows_missing_exit_date": security_master_audit.get("official_delisted_rows_missing_exit_date"),
+        "official_delisted_rows_with_suspension_date_only": security_master_audit.get("official_delisted_rows_with_suspension_date_only"),
+        "szse_current_source": security_master_audit.get("szse_current_source"),
+        "point_in_time_monthly_universe_ready": security_master_audit.get("point_in_time_monthly_universe_ready"),
+    }
+    delisted_pilot_summary = {
+        "status": delisted_pilot_audit.get("status"),
+        "candidate_count": delisted_pilot_audit.get("candidate_count"),
+        "sample_size": delisted_pilot_audit.get("sample_size"),
+        "successful_price_series": delisted_pilot_audit.get("successful_price_series"),
+        "failed_price_series": delisted_pilot_audit.get("failed_price_series"),
+        "cached_price_series_reused": delisted_pilot_audit.get("cached_price_series_reused"),
+        "price_series_refetched": delisted_pilot_audit.get("price_series_refetched"),
+        "coverage_status_counts": delisted_pilot_audit.get("coverage_status_counts"),
+        "admissible_for_full_historical_strategy_backtest": delisted_pilot_audit.get("admissible_for_full_historical_strategy_backtest"),
+        "output_sha256": delisted_pilot_audit.get("output_sha256"),
+    }
+
     # Backward-compatible key retained for existing consumers of the first pilot audit.
     legacy_pe_36m = [
         {"bucket": ("cheap_0_20" if x["bucket"] == "0_20" else
@@ -398,6 +434,8 @@ def main():
       "rows_without_entry_price":no_price_start,"price_files":manifests,
       "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
       "financial_pit_audit":fin_audit,
+      "historical_security_master_audit":security_master_summary,
+      "delisted_price_pilot_audit":delisted_pilot_summary,
       "pit_join_policy":"Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
       "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
       "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only",
@@ -409,12 +447,13 @@ def main():
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
         "financial_announcement_date":"PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
         "security_universe":"FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
-        "delisted_securities":"MISSING",
+        "historical_security_master":"PARTIAL_CURRENT_AND_DELISTED_SNAPSHOT; NOT_A_POINT_IN_TIME_MONTHLY_UNIVERSE",
+        "delisted_securities":"PRICE_COVERAGE_PILOT_ONLY; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; POST_DELISTING_RECOVERY_NOT_RESEARCHED",
         "official_total_return":"MISSING",
         "hfq_adjustment_methodology":"WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
         "causal_strategy_claim":"BLOCKED_UNTIL_ALL_GATES_PASS"
       },
-      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index.",
+      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities checks price coverage only and is not included in this forward-return panel; post-delisting recoveries and delisted-security valuations remain unverified.",
       "output_file":str(output.relative_to(ROOT)),"output_sha256":sha(output)
     }
     (OUT/"a-share-valuation-forward-returns-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
