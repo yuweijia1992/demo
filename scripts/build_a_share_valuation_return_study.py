@@ -295,7 +295,8 @@ def main():
       "universe":"Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
       "universe_securities":len(cn_codes),"price_series_success":len(manifests),"price_series_failures":failures,
       "valuation_observations_input":len(valuation_rows),"outcome_rows":len(outcomes),
-      "rows_without_entry_price":no_price_start,"price_files":manifests,\n      "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
+      "rows_without_entry_price":no_price_start,"price_files":manifests,
+      "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
       "financial_pit_audit":fin_audit,"pe_5y_percentile_36m_bucket_summary":summary,
       "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
