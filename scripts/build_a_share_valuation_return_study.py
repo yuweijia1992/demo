@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Link historical A-share valuation observations, announcement-date-aware fundamentals,
+and subsequent adjusted-price outcomes for the curated 49-issuer research universe.
+
+Important: historical valuation vendor vintage is not yet independently verified.
+Adjusted (qfq) prices are an adjusted-price return proxy, not an official index TRI.
+This study is exploratory and is not an admissible causal trading backtest until
+all admission gates in the audit pass.
+"""
+from __future__ import annotations
+import csv, hashlib, json, math, time
+from collections import defaultdict
+from datetime import date, datetime
+from pathlib import Path
+import pandas as pd
+import akshare as ak
+
+ROOT = Path(__file__).resolve().parents[1]
+UNIVERSE = ROOT / "data/valuation-history/universe.json"
+VALUATION = ROOT / "data/valuation-history/generated/valuation-monthly.csv"
+FINANCIAL = ROOT / "data/financial-standardized/company-financials-2021-2025.json"
+REPORTS = ROOT / "data/valuation-model/issuer-report-index-49.json"
+RAW = ROOT / "data/valuation-return-study/raw"
+OUT = ROOT / "data/valuation-return-study"
+PRICE_DIR = RAW / "qfq"
+HORIZONS = (12, 36, 60)
+METRICS = {
+    "revenue": ("income", "revenue"),
+    "net_profit_parent": ("income", "netProfitParent"),
+    "basic_eps": ("income", "basicEps"),
+    "total_assets": ("balance", "totalAssets"),
+    "parent_equity": ("balance", "parentEquity"),
+    "operating_cash_flow": ("cashflow", "operatingCashFlow"),
+    "capex": ("cashflow", "capex"),
+}
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def iso(v):
+    if v in (None, "", "null"): return None
+    try: return date.fromisoformat(str(v)[:10]).isoformat()
+    except Exception: return None
+
+def num(v):
+    try:
+        x = float(str(v).replace(",", "").strip())
+        return x if math.isfinite(x) else None
+    except Exception: return None
+
+def canonical(code):
+    s = str(code or "").strip().upper()
+    return s.split(".")[0]
+
+def code_to_symbol(code):
+    return canonical(code)
+
+def load_financial_pit():
+    if not FINANCIAL.exists(): return {}, {"status": "MISSING"}
+    payload = json.loads(FINANCIAL.read_text(encoding="utf-8"))
+    reports = {}
+    if REPORTS.exists():
+        rp = json.loads(REPORTS.read_text(encoding="utf-8"))
+        reports = {r.get("code"): r for r in rp.get("records", []) if r.get("code")}
+    out = defaultdict(lambda: defaultdict(list))
+    audit = {"companies": len(payload.get("companies", [])), "metric_observations": 0,
+             "missing_announcement_dates": 0, "official_report_dates": 0}
+    for co in payload.get("companies", []):
+        code = canonical(co.get("primaryListingCode") or co.get("code", "").split("/")[0])
+        issuer = co.get("issuerName") or co.get("name") or ""
+        rep = reports.get(code, {})
+        for annual in co.get("annual", []):
+            year = str(annual.get("year") or "")
+            for metric, (section, field) in METRICS.items():
+                sec = annual.get(section) or {}
+                rec = ((sec.get("fields") or {}).get(field) or {})
+                value = num(rec.get("value"))
+                if value is None: continue
+                known = iso(sec.get("announcementDate"))
+                official = (rep.get("annualReports") or {}).get(year)
+                if official and iso(official.get("announcementDate")):
+                    known = iso(official.get("announcementDate"))
+                    audit["official_report_dates"] += 1
+                if not known:
+                    audit["missing_announcement_dates"] += 1
+                    continue
+                out[code][metric].append({
+                    "value": value, "available_at": known,
+                    "report_period": iso(sec.get("reportDate")),
+                    "fiscal_year": year, "issuer": issuer,
+                    "provider": sec.get("provider"), "source_url": sec.get("sourceUrl"),
+                    "source_verification": rec.get("sourceVerification", "pending"),
+                    "announcement_date_source": "official_issuer_report_index" if official and iso(official.get("announcementDate")) == known else "provider_announcement_field"
+                })
+                audit["metric_observations"] += 1
+    for code in out:
+        for metric in out[code]:
+            out[code][metric].sort(key=lambda x: (x["available_at"], x["report_period"] or ""))
+    audit["status"] = "PARTIAL" if audit["missing_announcement_dates"] else "OK"
+    return out, audit
+
+def fetch_prices(securities, start_date, end_date):
+    PRICE_DIR.mkdir(parents=True, exist_ok=True)
+    manifests, failures = [], []
+    for i, sec in enumerate(securities, 1):
+        code = sec["securityCode"]
+        if sec.get("market") != "CN":
+            continue
+        symbol = code_to_symbol(code)
+        path = PRICE_DIR / f"{symbol}.csv"
+        try:
+            # Re-fetch to keep all instruments on one common adjustment vintage.
+            df = ak.stock_zh_a_hist(symbol=symbol, period="daily",
+                                    start_date=start_date, end_date=end_date,
+                                    adjust="qfq")
+            if df is None or df.empty:
+                raise RuntimeError("empty qfq history")
+            df = df.rename(columns={"日期":"date", "收盘":"close"})
+            if "date" not in df or "close" not in df:
+                raise RuntimeError(f"unexpected columns: {list(df.columns)}")
+            df = df[["date", "close"]].copy()
+            df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+            df["close"] = pd.to_numeric(df["close"], errors="coerce")
+            df = df.dropna(subset=["date", "close"]).sort_values("date").drop_duplicates("date")
+            if len(df) < 30: raise RuntimeError(f"too few price rows: {len(df)}")
+            df.to_csv(path, index=False, encoding="utf-8-sig")
+            manifests.append({"code":code,"rows":len(df),"first_date":df.date.iloc[0],
+                              "last_date":df.date.iloc[-1],"file":str(path.relative_to(ROOT)),
+                              "sha256":sha(path),"source":"Eastmoney via AKShare stock_zh_a_hist adjust=qfq"})
+        except Exception as exc:
+            failures.append({"code":code,"error":repr(exc)[:500]})
+        if i % 5 == 0: time.sleep(1)
+    return manifests, failures
+
+def read_prices(manifests):
+    out = {}
+    for item in manifests:
+        df = pd.read_csv(ROOT/item["file"], dtype={"date":str})
+        df["date"] = pd.to_datetime(df["date"]).dt.date
+        df["close"] = pd.to_numeric(df["close"], errors="coerce")
+        out[item["code"]] = [(d, float(p)) for d,p in zip(df["date"],df["close"]) if pd.notna(p) and p>0]
+    return out
+
+def find_price(series, target, max_lag_days=7):
+    for d,p in series:
+        if d >= target:
+            if (d-target).days <= max_lag_days: return d,p
+            return None
+    return None
+
+def max_drawdown(window):
+    peak = -float("inf"); worst = 0.0
+    for _,p in window:
+        peak = max(peak,p)
+        if peak > 0: worst = min(worst,p/peak-1)
+    return worst
+
+def build_outcomes(valuation_rows, prices, financials):
+    rows=[]; no_price_start=0
+    for val in valuation_rows:
+        code=canonical(val.get("code"))
+        if code not in prices: continue
+        try: observed=date.fromisoformat(val["date"][:10])
+        except Exception: continue
+        series=prices[code]
+        start=find_price(series, observed, max_lag_days=3)
+        if not start:
+            no_price_start+=1
+            continue
+        start_day,start_px=start
+        row={
+            "code":val.get("code"),"issuerName":val.get("issuerName"),
+            "valuation_observation_date":observed.isoformat(),
+            "price_entry_date":start_day.isoformat(),"adjusted_close_entry":start_px,
+            "pe_ttm":val.get("peTtm"),"pb":val.get("pb"),"ps_ttm":val.get("psTtm"),
+            "pe_pct_5y":val.get("peTtmPct5Y"),"pe_pct_10y":val.get("peTtmPct10Y"),
+            "pb_pct_5y":val.get("pbPct5Y"),"pb_pct_10y":val.get("pbPct10Y"),
+            "valuation_source":val.get("source"),"valuation_source_url":val.get("sourceUrl"),
+            "valuation_vintage_status":"NOT_VERIFIED_HISTORICAL_VENDOR_VINTAGE",
+            "price_source":"Eastmoney via AKShare stock_zh_a_hist adjust=qfq",
+            "return_type":"adjusted_price_return_proxy_not_official_total_return_index"
+        }
+        for metric in METRICS:
+            eligible=[x for x in financials.get(code,{}).get(metric,[]) if x["available_at"]<=observed.isoformat()]
+            item=eligible[-1] if eligible else None
+            row[metric+"_pit_value"]=item["value"] if item else ""
+            row[metric+"_report_period"]=item["report_period"] if item else ""
+            row[metric+"_available_at"]=item["available_at"] if item else ""
+            row[metric+"_announcement_date_source"]=item["announcement_date_source"] if item else ""
+            row[metric+"_source_verification"]=item["source_verification"] if item else ""
+        for months in HORIZONS:
+            target=date(observed.year+(observed.month-1+months)//12,
+                        (observed.month-1+months)%12+1,1)
+            # Preserve day-of-month where possible; clamp month end.
+            import calendar
+            day=min(observed.day,calendar.monthrange(target.year,target.month)[1])
+            target=date(target.year,target.month,day)
+            end=find_price(series,target,max_lag_days=7)
+            suffix=f"{months}m"
+            if not end:
+                row[f"future_{suffix}_end_date"]=""
+                row[f"future_{suffix}_cumulative_return"]=""
+                row[f"future_{suffix}_annualized_return"]=""
+                row[f"future_{suffix}_max_drawdown"]=""
+                row[f"future_{suffix}_negative"]=""; continue
+            end_day,end_px=end
+            window=[(d,p) for d,p in series if start_day<=d<=end_day]
+            ret=end_px/start_px-1
+            row[f"future_{suffix}_end_date"]=end_day.isoformat()
+            row[f"future_{suffix}_cumulative_return"]=ret
+            row[f"future_{suffix}_annualized_return"]=(end_px/start_px)**(12/months)-1
+            row[f"future_{suffix}_max_drawdown"]=max_drawdown(window)
+            row[f"future_{suffix}_negative"]=ret<0
+        rows.append(row)
+    return rows,no_price_start
+
+def main():
+    if not UNIVERSE.exists() or not VALUATION.exists():
+        raise SystemExit("Missing curated universe or monthly valuation data")
+    universe=json.loads(UNIVERSE.read_text(encoding="utf-8"))
+    securities=universe.get("securities",[])
+    valuation_rows=list(csv.DictReader(VALUATION.open(encoding="utf-8-sig",newline="")))
+    # Only include rows for mainland A-share primary listings.
+    cn_codes={canonical(s["securityCode"]) for s in securities if s.get("market")=="CN"}
+    valuation_rows=[r for r in valuation_rows if canonical(r.get("code")) in cn_codes]
+    start_date="20060101"; end_date=datetime.now().strftime("%Y%m%d")
+    manifests,failures=fetch_prices(securities,start_date,end_date)
+    prices=read_prices(manifests)
+    financials,fin_audit=load_financial_pit()
+    outcomes,no_price_start=build_outcomes(valuation_rows,prices,financials)
+    OUT.mkdir(parents=True,exist_ok=True)
+    output=OUT/"a-share-valuation-forward-returns.csv"
+    fields=list(dict.fromkeys(k for r in outcomes for k in r))
+    with output.open("w",encoding="utf-8-sig",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(outcomes)
+    # Group signal buckets using PE 5Y percentile; require valid forward outcome.
+    buckets=defaultdict(list)
+    for r in outcomes:
+        p=num(r.get("pe_pct_5y"))
+        ret=num(r.get("future_36m_annualized_return"))
+        if p is not None and ret is not None:
+            bucket="cheap_0_20" if p<=20 else "below_median_20_50" if p<=50 else "above_median_50_80" if p<=80 else "expensive_80_100"
+            buckets[bucket].append(ret)
+    summary=[]
+    for bucket,vals in sorted(buckets.items()):
+        summary.append({"bucket":bucket,"n":len(vals),"mean_36m_annualized_return":sum(vals)/len(vals),
+                        "median_36m_annualized_return":sorted(vals)[len(vals)//2],
+                        "negative_return_share":sum(x<0 for x in vals)/len(vals)})
+    audit={
+      "status":"PARTIAL_RESEARCH_OUTPUT" if failures or no_price_start else "RESEARCH_OUTPUT_GENERATED",
+      "generated_at_utc":datetime.utcnow().isoformat()+"Z",
+      "universe":"Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
+      "universe_securities":len(cn_codes),"price_series_success":len(manifests),"price_series_failures":failures,
+      "valuation_observations_input":len(valuation_rows),"outcome_rows":len(outcomes),
+      "rows_without_entry_price":no_price_start,"price_files":manifests,
+      "financial_pit_audit":fin_audit,"pe_5y_percentile_36m_bucket_summary":summary,
+      "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
+      "critical_gates":{
+        "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
+        "financial_announcement_date":"PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
+        "security_universe":"FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
+        "delisted_securities":"MISSING",
+        "official_total_return":"MISSING",
+        "qfq_adjustment_methodology":"PROXY_NOT_OFFICIALLY_RECONCILED",
+        "causal_strategy_claim":"BLOCKED_UNTIL_ALL_GATES_PASS"
+      },
+      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and qfq adjusted prices are a proxy rather than an official total-return index.",
+      "output_file":str(output.relative_to(ROOT)),"output_sha256":sha(output)
+    }
+    (OUT/"a-share-valuation-forward-returns-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps(audit,ensure_ascii=False,indent=2))
+
+if __name__=="__main__": main()
