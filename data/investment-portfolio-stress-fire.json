@@ -1,7 +1,8 @@
 {
-  "generated_at": "2026-12-20T10:51:09Z",
+  "generated_at": "2026-12-21T09:49:54Z",
   "status": "PASS_COMMON_SAMPLE_PROXY",
   "matrix_sha256": "3b1ba79964cba70f02c27201e6cdbb3697ef805a14d6142def4f97895c51b069",
+  "builder_sha256": "88f7254967ef38bf378c6a4b68e0f91caf9b90795a70e3db1744d044650cde1d",
   "sample": {
     "rows": 215,
     "segments": 2,
@@ -7649,7 +7650,7 @@
         "post_retirement_fixed": {
           "paths": 10000,
           "seed": 20261209,
-          "block_months": 12,
+          "block_months": 36,
           "stress_sequence": "post_retirement",
           "dynamic_spending": false,
           "initial_capital_rmb": 4000000,
