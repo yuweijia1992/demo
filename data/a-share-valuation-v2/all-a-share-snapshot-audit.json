@@ -1,0 +1,30 @@
+{
+  "status": "OK",
+  "source": "Eastmoney Data Center RPT_VALUEANALYSIS_DET",
+  "source_url": "https://data.eastmoney.com/gzfx/detail/",
+  "retrieved_at_utc": "2026-12-21T07:36:35.755619+00:00",
+  "as_of_date": "2026-12-21",
+  "rows": 5583,
+  "unique_codes": 5583,
+  "duplicate_codes": 0,
+  "provider_rows": 5583,
+  "date_attempts": [
+    {
+      "date": "2026-12-21",
+      "status": "OK",
+      "reported_count": 5583,
+      "pages": 2,
+      "rows": 5583
+    }
+  ],
+  "raw_file": "data/a-share-valuation-v2/raw/all-a-share-eastmoney-datacenter-raw.json",
+  "raw_sha256": "5d598ab6f80bf193b49c7d5f0cd172093c42837a5c2aa05fdf9500fd79e428ed",
+  "output_file": "data/a-share-valuation-v2/all-a-share-current-snapshot.csv",
+  "output_sha256": "39b0719c693dfd9492de84c94fce1064c9727b155315f90427efde309b570856",
+  "limitations": [
+    "这是当日横截面快照，不是历史估值序列或公告时点(PIT)数据库。",
+    "PE_TTM/PB_MRQ/PS_TTM严格沿用数据源字段；亏损/无效值保持空或来源原值。",
+    "市值单位及个别辅助字段沿用数据源原始单位；未确认单位的字段只作展示前需复核。",
+    "仅当有效证券数不少于1000时才替换最后成功快照；抓取失败或结果异常不会覆盖旧文件。"
+  ]
+}
