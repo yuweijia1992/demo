@@ -65,7 +65,7 @@ def collect_funddb():
         available=[str(x).strip() for x in names[name_col].dropna().tolist()]
     except Exception as exc:
         audit["status"]="ERROR"; audit["error"]=repr(exc)
-        write_csv(OUT/"extended-index-valuations.csv",[],["date","asset","index_code","metric","value","observed_date","source","source_url","source_field","raw_file","raw_sha256"])
+        # Preserve the last-good CSV when the upstream index-name request fails.
         (OUT/"extended-index-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
         return audit
     for target,meta in TARGET_INDEXES.items():
@@ -109,7 +109,8 @@ def collect_funddb():
                 audit["errors"][f"{meta['code']}_{metric}"]=repr(exc)
             time.sleep(.35)
     fields=["date","asset","index_code","metric","value","observed_date","source","source_url","source_field","raw_file","raw_sha256"]
-    write_csv(OUT/"extended-index-valuations.csv",out,fields)
+    if out:
+        write_csv(OUT/"extended-index-valuations.csv",out,fields)
     audit["rows"]=len(out); audit["status"]="OK" if out and not audit["errors"] else ("PARTIAL" if out else "ERROR")
     audit["generated_at_utc"]=datetime.now(timezone.utc).isoformat()
     (OUT/"extended-index-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -167,7 +168,8 @@ def collect_sw_industries():
         level_rows.sort(key=lambda x:(x["industry_code"],x["metric"],x["date"]))
         filename=f"sw-industry-level{level}-monthly.csv"
         fields=["date","observed_date","level","industry_code","industry_name","parent_industry","metric","value","source","source_url","source_field","raw_file","raw_sha256"]
-        write_csv(OUT/filename,level_rows,fields)
+        if level_rows:
+            write_csv(OUT/filename,level_rows,fields)
         groups={}
         for r in level_rows: groups.setdefault((r["industry_code"],r["metric"]),[]).append(r)
         audit["levels"][str(level)]={"label":symbol,"rows":len(level_rows),"series":len(groups),
