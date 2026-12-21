@@ -7,7 +7,8 @@
 - `scripts/fetch_a_share_valuation_v2.py`：扩展宽基指数与申万行业月度估值采集器。
 - `data/a-share-valuation-v2/extended-index-public-snapshot.csv`：创业板指、科创50、中证A500、中证红利的第三方公开当前估值快照（2026-12-17/18），不作为历史月频序列。
 - `data/a-share-valuation-v2/extended-index-public-snapshot-audit.json`：快照来源、字段、日期、SHA256和口径限制。
-- `data/a-share-valuation-v2/sw-industry-current.csv`：申万一级/二级/三级行业当前PE-TTM、PB、股息率和成分数量快照。
+- `data/a-share-valuation-v2/sw-industry-current.csv`：Legulegu直采的申万一级行业当前PE-TTM、PB、股息率和成分数量（31个）。
+- `data/a-share-valuation-v2/sw-industry-aggregated-current.csv`：SWS官方SW2021分类与最新成分归属，结合全A估值快照计算的一级/二级/三级行业当前市值加权PE/PB估算及覆盖率。
 - `data/a-share-valuation-v2/sw-industry-current-audit.json`：行业当前截面采集审计。
 - `scripts/fetch_all_a_share_snapshot.py`：全A股票每日估值横截面采集器，使用东方财富 Data Center `RPT_VALUEANALYSIS_DET` 按交易日批量查询，避开 Push2 行情接口限流。
 - `data/a-share-valuation-v2/all-a-share-current-snapshot.csv`：全A当日PE-TTM/PB/PS-TTM等估值快照（仅在有效证券数通过最低阈值后替换上一版）。
@@ -31,7 +32,14 @@
 
 ### 申万行业（新增）
 
-当前可稳定接入的数据：Legulegu行业总览经AKShare `index_first_info_sw`、`index_second_info_sw`、`index_third_info_sw`，覆盖一级、二级、三级行业的当前PE-TTM、PB、静态股息率和成分数量，保留原始字段、代码和SHA256。
+当前可稳定接入的数据：Legulegu经AKShare `index_first_info_sw` 直采31个一级行业PE-TTM、PB、静态股息率和成分数量；二级/三级Legulegu接口实测返回空表，不宣称已取得供应商官方二/三级估值。
+
+为补齐二/三级当前截面，系统另下载申万宏源研究官网SW2021分类字典与股票行业归属历史XLS（`SwClassCode_2021.xls`、`StockClassifyUse_stock.xls`），对每只证券按最新`计入日期`确定当前行业，再与当日全A估值快照匹配，计算市值加权整体PE/PB估算：
+- PE = Σ市值 ÷ Σ(市值/个股PE-TTM)，保留负PE对应的亏损贡献；零值/缺失不参与。
+- PB = Σ市值 ÷ Σ(市值/个股PB-MRQ)，仅正PB参与。
+- 同时输出正PE中位数、PB中位数、行业成分数、匹配数及覆盖率。
+- 二级/三级数值是本系统按当前成分归属计算的估算，不是申万官方指数发布值；覆盖率和方法字段必须随数据展示。
+- 分类字典与股票归属文件保留原始文件及SHA256；最新归属是当前分类，不回填历史成分。
 
 历史数据候选：申万宏源研究 `index_analysis_monthly_sw`。2026-12-21 GitHub Actions 实测该源请求超时（60秒），因此本轮没有把它作为已取得的月度历史数据，也没有输出虚假的行业历史分位。后续仅在接口稳定后恢复历史采集。
 
