@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "status": "SOURCE_AUDITED_EVENT_LEDGER_WITH_UNVERIFIED_FIELDS_PRESERVED",
-  "generated_at_utc": "2026-12-21T10:30:06.061895+00:00",
+  "generated_at_utc": "2026-12-21T10:34:06.458640+00:00",
   "as_of_date": "2026-12-21",
   "input_pilot_csv": "data/valuation-return-study/delisted-price-pilot/delisted-price-pilot.csv",
   "input_pilot_csv_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf",
@@ -100,5 +100,5 @@
     "No row in this event ledger is automatically admitted to the main return panel; complete daily total-return and corporate-action linkage is still required."
   ],
   "output_file": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
-  "output_sha256": "a47761dba49e06ea2f39c7f8eebb533639cc03cc40b9fb0305237d1afef10392"
+  "output_sha256": "a9290a78331534939bfdb5c7d81e804070e2259b11fcb8bc0a5489e886259537"
 }

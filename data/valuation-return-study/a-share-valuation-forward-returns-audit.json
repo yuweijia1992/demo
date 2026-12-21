@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:30:58.317095Z",
+  "generated_at_utc": "2026-12-21T10:35:26.606715Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -799,7 +799,17 @@
         "otc_code": "400293"
       }
     ],
-    "output_sha256": "a47761dba49e06ea2f39c7f8eebb533639cc03cc40b9fb0305237d1afef10392"
+    "output_sha256": "a9290a78331534939bfdb5c7d81e804070e2259b11fcb8bc0a5489e886259537"
+  },
+  "delisted_successor_return_audit": {
+    "status": "POST_CONVERSION_SUCCESSOR_HFQ_WEALTH_GROWTH_PROXY",
+    "documented_share_conversion_events": 5,
+    "successor_price_series_success": 5,
+    "successor_price_series_failures": [],
+    "pre_conversion_price_bridge_reconstructed": false,
+    "full_old_security_lifetime_returns_reconstructed": false,
+    "cash_tenders_and_dissenting_shareholder_cash_options_excluded": true,
+    "output_csv_sha256": "d70389967fdf2dacc9049112e2f2a26556fbbab91dfd049ea8703c03f99255c4"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
@@ -1580,12 +1590,13 @@
     "security_universe": "FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
     "historical_security_master": "PARTIAL_CURRENT_AND_DELISTED_SNAPSHOT; NOT_A_POINT_IN_TIME_MONTHLY_UNIVERSE",
     "delisted_event_ledger": "SOURCE_AUDITED_24_NAME_PILOT; SHARE_EXCHANGE_AND_OTC_EVENTS_PARTIALLY_VERIFIED; NOT_A_COMPLETE_ALL_DELISTED_RETURN_SERIES",
+    "delisted_successor_returns": "POST_CONVERSION_HFQ_PROXY_FOR_DOCUMENTED_SHARE_EXCHANGES_ONLY; PRE_CONVERSION_BRIDGE_AND_CASH_OPTIONS_NOT_RECONSTRUCTED",
     "delisted_securities": "PARTIAL_24_NAME_EVENT_LEDGER_AND_PRICE_PILOT; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; DAILY_POST_EXIT_TOTAL_RETURN_AND_REALIZED_RECOVERY_NOT_RECONSTRUCTED",
     "official_total_return": "MISSING",
     "hfq_adjustment_methodology": "WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
     "causal_strategy_claim": "BLOCKED_UNTIL_ALL_GATES_PASS"
   },
-  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities has a source-audited event ledger for some share exchanges, conditional tenders and OTC transfers, but remains outside this forward-return panel; daily successor returns and realized post-delisting recoveries are not yet reconstructed.",
+  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities has a source-audited event ledger for some share exchanges, conditional tenders and OTC transfers, plus a separate post-conversion successor HFQ wealth-growth proxy for five documented conversions; these remain outside this forward-return panel, and the old-share-to-conversion bridge, dissenting-shareholder cash options and realized recoveries are not fully reconstructed.",
   "output_file": "data/valuation-return-study/a-share-valuation-forward-returns.csv",
   "output_sha256": "010d10fb3de0c72a17f4a499e067a8ff7ae24b2cc696ba22e485e7dfd9d50c94"
 }
