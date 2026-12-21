@@ -1,6 +1,6 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-21T07:54:47.248593+00:00",
+  "generated_at_utc": "2026-12-21T07:56:29.064070+00:00",
   "rows": 5580,
   "unique_codes": 5580,
   "current_spot_universe": 5583,
@@ -33,6 +33,10 @@
     "pages": 12,
     "attempts": []
   },
+  "f10_mainfinadata": {
+    "status": "UNAVAILABLE",
+    "error": "RuntimeError('F10 mainfinadata returned no data for 2026-09-30')"
+  },
   "raw_files": [
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
@@ -48,12 +52,12 @@
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
-  "output_sha256": "2eda95455705655a84e9338e76de17a2a27a41fb2fc08308dbfabb477fbb6d88",
+  "output_sha256": "d82b5b48f93cbadd761818487437651126164c79433460aa234c7a1c88f1bfc3",
   "limitations": [
     "Latest-report cross-section only; not historical point-in-time financial data.",
     "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
     "FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET; this is a simplified cash FCF proxy, not enterprise FCFF/FCFE.",
-    "ROIC is not supplied in this dataset and is not fabricated; weighted ROE is reported as sourced.",
+    "ROIC is taken directly from F10 main-financial-indicator field ROIC when available; if the field is absent it remains blank and is never inferred from ROE.",
     "FCF is blank for banks, securities, insurers and diversified financials because operating cash flow minus capex is not comparable for financial institutions.",
     "Announcement date is kept separately; users must not use a report before its notice date in historical backtests."
   ]
