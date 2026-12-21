@@ -114,7 +114,7 @@ def fetch_prices(securities, start_date, end_date):
         path = PRICE_DIR / f"{symbol}.csv"
         try:
             # Re-fetch to keep all instruments on one common adjustment vintage.
-            df = ak.stock_zh_a_hist(symbol=symbol, period="daily",
+            df = ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
                                     start_date=start_date, end_date=end_date,
                                     adjust="qfq")
             if df is None or df.empty:
