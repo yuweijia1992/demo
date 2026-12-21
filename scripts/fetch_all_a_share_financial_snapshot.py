@@ -64,6 +64,32 @@ def write_raw(name,date,rows):
     path.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
     return path
 
+def fetch_f10_main(date):
+    """Optional direct F10 main financial indicators, including ROIC when exposed."""
+    params={"type":"RPT_F10_FINANCE_MAINFINADATA","sty":"APP_F10_MAINFINADATA","quoteColumns":"",
+      "filter":f"(REPORT_DATE='{date}')","p":"1","ps":"5000","sr":"-1",
+      "st":"REPORT_DATE","source":"HSF10","client":"PC"}
+    url="https://datacenter.eastmoney.com/securities/api/data/v1/get?"+urllib.parse.urlencode(params)
+    req=urllib.request.Request(url,headers={**BASE_HEADERS,"Origin":"https://emweb.securities.eastmoney.com",
+      "Referer":"https://emweb.securities.eastmoney.com/"})
+    with urllib.request.urlopen(req,timeout=35) as resp: payload=json.loads(resp.read().decode("utf-8"))
+    result=payload.get("result") or {}
+    data=result.get("data") if isinstance(result,dict) else None
+    if not isinstance(data,list):raise RuntimeError(f"F10 mainfinadata returned no data for {date}")
+    pages=int(result.get("pages") or 1)
+    rows=list(data)
+    for page in range(2,pages+1):
+        params["p"]=str(page)
+        url="https://datacenter.eastmoney.com/securities/api/data/v1/get?"+urllib.parse.urlencode(params)
+        req=urllib.request.Request(url,headers={**BASE_HEADERS,"Origin":"https://emweb.securities.eastmoney.com",
+          "Referer":"https://emweb.securities.eastmoney.com/"})
+        with urllib.request.urlopen(req,timeout=35) as resp: payload=json.loads(resp.read().decode("utf-8"))
+        rows.extend((payload.get("result") or {}).get("data") or [])
+        time.sleep(.15)
+    if len(rows)<1000:raise RuntimeError(f"F10 mainfinadata coverage too small: {len(rows)}")
+    return rows,{"report":"RPT_F10_FINANCE_MAINFINADATA","report_date":date,"rows":len(rows),
+      "pages":pages,"has_roic":any("ROIC" in x or "ROIC_TTM" in x for x in rows)}
+
 def main():
     now=datetime.now(timezone.utc)
     summary_date,summary,summary_meta=fetch_report("RPT_LICO_FN_CPD","REPORTDATE")
