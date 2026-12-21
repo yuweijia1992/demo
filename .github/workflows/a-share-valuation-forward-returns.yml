@@ -1,6 +1,10 @@
 name: A-share valuation to forward-return research
 
 on:
+  push:
+    paths:
+      - "scripts/build_a_share_valuation_return_study.py"
+      - ".github/workflows/a-share-valuation-forward-returns.yml"
   workflow_dispatch:
   schedule:
     - cron: "30 18 2 * *"
