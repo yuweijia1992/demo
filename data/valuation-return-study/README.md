@@ -20,6 +20,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
 - `delisted-price-pilot/delisted-price-pilot.csv` and `delisted-price-pilot-audit.json`: stratified sample of SZSE delisted securities checking HFQ price coverage up to the official termination date; this pilot is not linked into the forward-return panel.
 - `delisted-price-pilot/delisted-event-ledger.csv` and `delisted-event-ledger-audit.json`: source-audited shareholder outcomes (successor share exchanges, conditional cash tenders, OTC continuation) for the 24-sample pilot, with unknown fields left blank.
+- `delisted-price-pilot/successor-share-returns/successor-share-post-conversion-returns.csv` and audit JSON: post-conversion HFQ wealth-growth proxy for the five confirmed successor-share exchange cases; this excludes the pre-conversion bridge and is not official total return.
 - `financial-quality-factor-spec.md`: PIT financial quality factor formulas, industry-specific treatment and data/licensing gates; not yet active in the return panel.
 
 ## Public financial-data license gate
@@ -60,3 +61,7 @@ The pipeline now also divides signal dates into three fixed windows: 2006-2012, 
 ## Delisted shareholder outcomes
 
 The delisted-event ledger records documented outcomes for the 24-name price-coverage sample. It separates successor-share exchanges from conditional cash tenders and post-delisting OTC transfer. It includes source URLs, scope caveats and separate fields for actual board-transfer dates versus expected deadlines. OTC opening quotation bands are never treated as cash recovery amounts. This ledger is a manual source-audited event layer, not yet a daily total-return series; no delisted security is automatically admitted to the main forward-return panel.
+
+## Successor-share continuation returns
+
+For the five documented share-exchange events in the 24-name pilot, the workflow retrieves the successor security's daily HFQ history from the first observed successor trading day on/after the conversion date through the 2026-12-21 data cutoff. It reports the contractual share ratio and successor wealth-growth proxy separately. It does not bridge the old security's final trading price to the conversion date, assume that the vendor's last old-stock bar is the official last trade, or include individual dissenting-shareholder cash-option proceeds. Therefore it is a post-conversion segment, not a complete old-share lifetime total return.
