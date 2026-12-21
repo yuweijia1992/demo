@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Sync default branch before generating outputs
+        run: git pull --rebase origin main
       - name: Install research dependencies
         run: |
           python -m pip install --upgrade pip
@@ -37,7 +39,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add data/valuation-return-study
           if ! git diff --cached --quiet; then
             git commit -m "Refresh A-share valuation forward-return research panel"
