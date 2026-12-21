@@ -164,9 +164,38 @@ def save_raw(df, key):
     return {"file": str(path.relative_to(ROOT)), "rows": int(len(df)), "sha256": sha(path)}
 
 
+def load_recent_source_snapshots(max_age_days=7):
+    """Reuse a recent, hash-verified source snapshot to avoid repeated spot/API calls."""
+    audit_path = OUT / "historical-security-master-audit.json"
+    if not audit_path.exists():
+        return {}, {}, None, {}
+    try:
+        previous = json.loads(audit_path.read_text(encoding="utf-8"))
+        generated = datetime.fromisoformat(previous["generated_at_utc"].replace("Z", "+00:00"))
+        age_days = (datetime.now(timezone.utc) - generated).total_seconds() / 86400
+        if age_days < 0 or age_days > max_age_days:
+            return {}, {}, None, {}
+        snapshots, manifests = {}, {}
+        for key, meta in (previous.get("source_files") or {}).items():
+            path = ROOT / meta.get("file", "")
+            if not path.is_file() or sha(path) != meta.get("sha256"):
+                continue
+            try:
+                frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+                if frame.empty:
+                    continue
+                snapshots[key] = frame
+                manifests[key] = meta
+            except Exception:
+                continue
+        return snapshots, manifests, previous.get("generated_at_utc"), previous.get("source_errors", {})
+    except Exception:
+        return {}, {}, None, {}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sources = {}
+    sources, cached_manifests, cached_generated_at, previous_errors = load_recent_source_snapshots()
     errors = {}
     calls = [
         ("sse_main_a", lambda: call_choice(ak.stock_info_sh_name_code, ("主板A股",))),
@@ -178,6 +207,13 @@ def main():
         ("szse_suspended", lambda: call_choice(ak.stock_info_sz_delist, ("暂停上市公司",))),
     ]
     for key, getter in calls:
+        # If a fresh hash-verified all-SZSE fallback is cached, do not immediately
+        # re-hit a recently unavailable official XLSX endpoint.
+        if key in sources:
+            continue
+        if key == "szse_a" and "szse_a_fallback" in sources:
+            errors[key] = "not retried: reusing recent verified SZSE fallback snapshot"
+            continue
         try:
             sources[key] = getter()
             if sources[key] is None:
@@ -190,14 +226,17 @@ def main():
     # poll spot interfaces: Sina documents temporary IP blocking on repeated calls.
     szse_spot_fallback_key = ""
     if "szse_a" not in sources:
-        try:
-            fallback = call_noarg(ak.stock_zh_a_spot_sina)
-            if fallback is None or fallback.empty:
-                raise RuntimeError("Sina current A-share spot list was empty")
-            sources["szse_a_fallback"] = fallback
+        if "szse_a_fallback" in sources:
             szse_spot_fallback_key = "sina_spot_fallback"
-        except Exception as exc:
-            errors["szse_a_fallback"] = repr(exc)
+        else:
+            try:
+                fallback = call_noarg(ak.stock_zh_a_spot_sina)
+                if fallback is None or fallback.empty:
+                    raise RuntimeError("Sina current A-share spot list was empty")
+                sources["szse_a_fallback"] = fallback
+                szse_spot_fallback_key = "sina_spot_fallback"
+            except Exception as exc:
+                errors["szse_a_fallback"] = repr(exc)
 
     required = ("sse_main_a", "sse_star_a", "sse_delisted", "szse_delisted")
     missing_required = [key for key in required if key not in sources]
@@ -208,7 +247,10 @@ def main():
 
     raw_manifest = {}
     for key, df in sources.items():
-        raw_manifest[key] = save_raw(df, key)
+        if key in cached_manifests:
+            raw_manifest[key] = cached_manifests[key]
+        else:
+            raw_manifest[key] = save_raw(df, key)
 
     records = []
     records.extend(normalize_current(sources["sse_main_a"], "SSE", "sse_current"))
@@ -247,6 +289,8 @@ def main():
         "provider": "AKShare exchange listing and delisting interfaces",
         "source_files": raw_manifest,
         "source_errors": errors,
+        "source_snapshots_reused": sorted(set(sources) & set(cached_manifests)),
+        "source_snapshots_reused_from_audit_generated_at_utc": cached_generated_at,
         "szse_current_source": "official_szse" if "szse_a" in sources else szse_spot_fallback_key,
         "szse_current_listing_dates_available": "szse_a" in sources,
         "record_count": len(records),
