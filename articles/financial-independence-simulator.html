@@ -162,7 +162,7 @@ try{
  const response=await fetch("../data/investment-portfolio-stress-fire.json",{cache:"no-store"});
  if(!response.ok)throw new Error("研究结果文件暂不可用（HTTP "+response.status+"）");
  const data=await response.json(),seq=data.sequence_risk_and_dynamic_spending||{},risk=data.risk_scenarios||{};
- const order=["35_equity","42_equity","45_equity","52_equity"],labels={"35_equity":"35%（防守参照）","42_equity":"42%","45_equity":"45%","52_equity":"52%"};
+ const order=["35_equity","42_equity","45_equity","52_equity"],labels={"35_equity":"35%（防守参照）","40_equity":"40%","42_equity":"42%","45_equity":"45%","52_equity":"52%"};
  const scenarios=["none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic","post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"];
  drawdownRows.innerHTML=["35_equity","40_equity","42_equity","45_equity","52_equity"].map(e=>{const x=risk[e],dd=x?.annual_rebalance_10bp?.worst_segment_max_drawdown,bond=x?.allocation?.china_bonds;if(typeof dd!=="number")throw new Error("历史回撤结果缺失："+e);const excess=Math.max(0,Math.abs(dd)-.20);return "<tr><td>"+labels[e]+"</td><td>"+pct(bond)+"</td><td>"+pct(dd)+"</td><td>"+(excess>0?"超出 "+(excess*100).toFixed(2)+" 个百分点":"在20%预算内")+"</td></tr>"}).join("");
  for(const e of order)for(const b of ["12","24","36"])for(const sc of scenarios)if(seq[e]?.[b]?.[sc]?.paths!==10000)throw new Error("后台10,000路径结果不完整；未使用旧版或估算数据填表。");
