@@ -30,7 +30,7 @@ jobs:
       - name: Install research dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install akshare pandas
+          pip install akshare==1.20.82 pandas
       - name: Build official-exchange historical security register
         run: python scripts/build_a_share_historical_security_master.py
       - name: Build HFQ valuation and forward-return panel
