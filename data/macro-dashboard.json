@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-20T07:49:31+00:00",
+  "generated_at": "2026-12-21T05:56:55+00:00",
   "timezone": "UTC",
-  "status": "ok",
+  "status": "partial",
   "source": "Federal Reserve Bank of St. Louis FRED public CSV graph endpoint",
   "source_url": "https://fred.stlouisfed.org/",
   "series": {
@@ -68,8 +68,8 @@
       "series_id": "DCOILBRENTEU",
       "label": "Brent crude",
       "unit": "USD/barrel",
-      "date": "2026-12-15",
-      "value": 83.33
+      "value": null,
+      "date": null
     },
     "fed_funds": {
       "series_id": "FEDFUNDS",
@@ -82,8 +82,8 @@
       "series_id": "CPIAUCSL",
       "label": "US CPI index (level)",
       "unit": "index",
-      "date": "2026-11-01",
-      "value": 337.196
+      "value": null,
+      "date": null
     },
     "financial_conditions_nfci": {
       "series_id": "NFCI",
@@ -137,7 +137,10 @@
       "message": "Chicago Fed信用条件子指数转正：信用条件较长期均值偏紧（不是信用利差）。"
     }
   ],
-  "errors": {},
+  "errors": {
+    "brent": "HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden",
+    "us_cpi_index": "HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden | HTTPError: HTTP Error 403: Forbidden"
+  },
   "limitations": [
     "FRED series update frequencies differ; latest observation dates are shown per series.",
     "The snapshot fetches recent observations only; use separately archived history files for backtests.",
