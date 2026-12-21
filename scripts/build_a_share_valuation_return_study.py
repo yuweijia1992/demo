@@ -103,6 +103,24 @@ def load_financial_pit():
     audit["status"] = "PARTIAL" if audit["missing_announcement_dates"] else "OK"
     return out, audit
 
+def _normalize_price_frame(df):
+    if df is None or df.empty:
+        raise RuntimeError("empty price history")
+    aliases = {
+        "日期":"date", "date":"date", "trade_date":"date",
+        "收盘":"close", "close":"close", "收盘价":"close",
+    }
+    df = df.rename(columns={k:v for k,v in aliases.items() if k in df.columns})
+    if "date" not in df.columns or "close" not in df.columns:
+        raise RuntimeError(f"unexpected price columns: {list(df.columns)}")
+    df = df[["date", "close"]].copy()
+    df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    df["close"] = pd.to_numeric(df["close"], errors="coerce")
+    df = df.dropna(subset=["date", "close"]).sort_values("date").drop_duplicates("date")
+    if len(df) < 30:
+        raise RuntimeError(f"too few price rows: {len(df)}")
+    return df
+
 def fetch_prices(securities, start_date, end_date):
     PRICE_DIR.mkdir(parents=True, exist_ok=True)
     manifests, failures = [], []
@@ -112,28 +130,49 @@ def fetch_prices(securities, start_date, end_date):
             continue
         symbol = code_to_symbol(code)
         path = PRICE_DIR / f"{symbol}.csv"
-        try:
-            # Re-fetch to keep all instruments on one common adjustment vintage.
-            df = ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
-                                    start_date=start_date, end_date=end_date,
-                                    adjust="qfq")
-            if df is None or df.empty:
-                raise RuntimeError("empty qfq history")
-            df = df.rename(columns={"日期":"date", "收盘":"close"})
-            if "date" not in df or "close" not in df:
-                raise RuntimeError(f"unexpected columns: {list(df.columns)}")
-            df = df[["date", "close"]].copy()
-            df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
-            df["close"] = pd.to_numeric(df["close"], errors="coerce")
-            df = df.dropna(subset=["date", "close"]).sort_values("date").drop_duplicates("date")
-            if len(df) < 30: raise RuntimeError(f"too few price rows: {len(df)}")
+        df = None
+        source = None
+        # Reuse an audited local cache if it already reaches the requested end date.
+        if path.exists():
+            try:
+                cached = _normalize_price_frame(pd.read_csv(path, dtype={"date":str}))
+                if cached["date"].iloc[-1] >= (datetime.strptime(end_date,"%Y%m%d").date().isoformat()):
+                    df, source = cached, "cached prior audited qfq series"
+            except Exception:
+                df = None
+        errors = []
+        if df is None:
+            # Primary: Eastmoney. Fallback: Tencent daily history. Keep provider in manifest.
+            providers = [
+                ("Eastmoney via AKShare stock_zh_a_hist_em",
+                 lambda: ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
+                                              start_date=start_date, end_date=end_date,
+                                              adjust="qfq")),
+                ("Tencent via AKShare stock_zh_a_hist_tx",
+                 lambda: ak.stock_zh_a_hist_tx(symbol=("sh" if symbol.startswith(("6","9")) else "sz")+symbol,
+                                               start_date=start_date, end_date=end_date,
+                                               adjust="qfq")),
+            ]
+            for label, getter in providers:
+                try:
+                    df = _normalize_price_frame(getter())
+                    source = label
+                    break
+                except Exception as exc:
+                    errors.append(label + ": " + repr(exc)[:350])
+                    df = None
+                    # Do not hammer the same provider after a rate-limit response.
+                    if "RateLimit" in repr(exc) or "断开了连接" in repr(exc):
+                        continue
+            if df is None:
+                failures.append({"code":code,"error":" | ".join(errors)[:1000]})
+                continue
             df.to_csv(path, index=False, encoding="utf-8-sig")
-            manifests.append({"code":code,"rows":len(df),"first_date":df.date.iloc[0],
-                              "last_date":df.date.iloc[-1],"file":str(path.relative_to(ROOT)),
-                              "sha256":sha(path),"source":"Eastmoney via AKShare stock_zh_a_hist adjust=qfq"})
-        except Exception as exc:
-            failures.append({"code":code,"error":repr(exc)[:500]})
-        if i % 5 == 0: time.sleep(1)
+        manifests.append({"code":code,"rows":len(df),"first_date":df.date.iloc[0],
+                          "last_date":df.date.iloc[-1],"file":str(path.relative_to(ROOT)),
+                          "sha256":sha(path),"source":source})
+        # Conservative pacing to reduce the chance of upstream throttling.
+        if i % 2 == 0: time.sleep(2)
     return manifests, failures
 
 def read_prices(manifests):
@@ -142,7 +181,7 @@ def read_prices(manifests):
         df = pd.read_csv(ROOT/item["file"], dtype={"date":str})
         df["date"] = pd.to_datetime(df["date"]).dt.date
         df["close"] = pd.to_numeric(df["close"], errors="coerce")
-        out[item["code"]] = [(d, float(p)) for d,p in zip(df["date"],df["close"]) if pd.notna(p) and p>0]
+        out[canonical(item["code"])] = [(d, float(p)) for d,p in zip(df["date"],df["close"]) if pd.notna(p) and p>0]
     return out
 
 def find_price(series, target, max_lag_days=7):
@@ -181,7 +220,7 @@ def build_outcomes(valuation_rows, prices, financials):
             "pb_pct_5y":val.get("pbPct5Y"),"pb_pct_10y":val.get("pbPct10Y"),
             "valuation_source":val.get("source"),"valuation_source_url":val.get("sourceUrl"),
             "valuation_vintage_status":"NOT_VERIFIED_HISTORICAL_VENDOR_VINTAGE",
-            "price_source":"Eastmoney via AKShare stock_zh_a_hist adjust=qfq",
+            "price_source":"per-security provider recorded in price manifest",
             "return_type":"adjusted_price_return_proxy_not_official_total_return_index"
         }
         for metric in METRICS:
@@ -256,7 +295,7 @@ def main():
       "universe":"Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
       "universe_securities":len(cn_codes),"price_series_success":len(manifests),"price_series_failures":failures,
       "valuation_observations_input":len(valuation_rows),"outcome_rows":len(outcomes),
-      "rows_without_entry_price":no_price_start,"price_files":manifests,
+      "rows_without_entry_price":no_price_start,"price_files":manifests,\n      "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
       "financial_pit_audit":fin_audit,"pe_5y_percentile_36m_bucket_summary":summary,
       "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
