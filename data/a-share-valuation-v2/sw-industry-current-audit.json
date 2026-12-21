@@ -18,7 +18,7 @@
     "classification_stock_sha256": "cc2f4a24e60cc6fb623bf3d5eda41a01da97a508d2a80a7e86bf14ced4d0f84d",
     "download_tls_mode": {
       "classification_code": "unverified_tls_fallback",
-      "stock_assignment": "verified_tls"
+      "stock_assignment": "unverified_tls_fallback"
     },
     "official_current_assignments": 5864,
     "matched_to_spot_snapshot": 5582,
@@ -32,7 +32,7 @@
     "method": "Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."
   },
   "aggregated_output": "data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
-  "aggregated_output_sha256": "26a1231997c205c0751039bcfb8f652d904cd25cc4cf7778af93a789a835c74a",
+  "aggregated_output_sha256": "7bb19f145f2e8289b11c0e6273eaacaad96e84a573522b94965182c32c7c1763",
   "legulegu_output_sha256": "ba13d776a413ff064a323f9acdc766479e21bc660df73e6318e638a7b0e8ecf9",
-  "generated_at_utc": "2026-12-21T07:47:26.283923+00:00"
+  "generated_at_utc": "2026-12-21T07:48:06.051788+00:00"
 }
