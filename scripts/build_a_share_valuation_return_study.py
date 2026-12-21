@@ -157,14 +157,14 @@ def fetch_prices(securities, start_date, end_date):
         if df is None:
             # Primary: Eastmoney. Fallback: Tencent daily history. Keep provider in manifest.
             providers = [
-                ("Eastmoney via AKShare stock_zh_a_hist_em (hfq)",
-                 lambda: ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
-                                              start_date=start_date, end_date=end_date,
-                                              adjust="hfq")),
                 ("Tencent via AKShare stock_zh_a_hist_tx (hfq)",
                  lambda: ak.stock_zh_a_hist_tx(symbol=("sh" if symbol.startswith(("6","9")) else "sz")+symbol,
                                                start_date=start_date, end_date=end_date,
                                                adjust="hfq")),
+                ("Eastmoney via AKShare stock_zh_a_hist_em (hfq fallback)",
+                 lambda: ak.stock_zh_a_hist_em(symbol=symbol, period="daily",
+                                              start_date=start_date, end_date=end_date,
+                                              adjust="hfq")),
             ]
             for label, getter in providers:
                 try:
@@ -387,7 +387,7 @@ def main():
       "horizon_coverage":horizon_coverage,
       "valuation_percentile_bucket_summaries":bucket_summaries,
       "pe_5y_percentile_36m_bucket_summary":legacy_pe_36m,
-      "return_convention":"Daily HFQ adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback). HFQ is used as a long-run wealth-growth proxy; it is not an official exchange total-return index. Provider adjustment conventions and corporate actions still require reconciliation.",
+      "return_convention":"Daily HFQ adjusted-close ratios from the provider recorded per security in the manifest (Tencent primary; Eastmoney fallback). HFQ is used as a long-run wealth-growth proxy; it is not an official exchange total-return index. Provider adjustment conventions and corporate actions still require reconciliation.",
       "critical_gates":{
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
         "financial_announcement_date":"PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
