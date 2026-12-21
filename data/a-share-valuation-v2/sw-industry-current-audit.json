@@ -32,7 +32,8 @@
     "3": "RuntimeError('empty response')"
   },
   "rows": 31,
+  "level1_unique_codes": 31,
   "status": "PARTIAL",
-  "note": "Current cross-sectional snapshot only. It is not a historical monthly valuation series; no historical percentiles are inferred.",
-  "generated_at_utc": "2026-12-21T07:41:13.355132+00:00"
+  "note": "Current cross-sectional snapshot only; not a historical monthly valuation series. Failed levels do not overwrite last-good snapshot.",
+  "generated_at_utc": "2026-12-21T07:42:48.526583+00:00"
 }
