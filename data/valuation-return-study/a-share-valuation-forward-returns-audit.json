@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:54:33.643017Z",
+  "generated_at_utc": "2026-12-21T10:59:37.151701Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -840,10 +840,12 @@
         "return_gt_30pct_gap_le_4_calendar_days_count": 0,
         "known_special_event_type": "RESTRUCTURING_SHARE_ISSUANCE_AND_SUSPENSION",
         "known_special_event_date": "2020-03-31",
-        "known_special_event_details": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. This is not a conventional pro-rata bonus issue and requires a shareholder-quantity, capital-structure and restructuring-value bridge. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
+        "known_special_event_details": "The 2020-03-31 capital-reserve increase created 2,646,786,071 shares (9.5 per 10 existing shares), but none were distributed to existing shareholders; they were used for debt settlement/administrator disposal. The issuer stated that this restructuring issue would not be ex-right adjusted, so it did not add shares to the existing holder's quantity. The old holder's return still requires checking the HFQ factor against the 2017 pro-rata 10-for-5 stock distribution and CNY 0.20 per 10-share cash dividend. A 468-calendar-day no-trading interval also spans the last pre-suspension observation and first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
         "known_special_event_source_urls": [
           "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=5962218&stockid=000792",
+          "https://notice.10jqka.com.cn/api/pdf/d7971c54296c6c94.pdf",
           "https://static.cninfo.com.cn/finalpage/2020-01-14/1207246209.PDF",
+          "https://static.cninfo.com.cn/finalpage/2017-06-13/1203610904.PDF",
           "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
           "https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF",
           "https://www.nbd.com.cn/articles/2021-08-02/1862003.html"
@@ -899,7 +901,7 @@
         "known_special_event_source_grade": ""
       }
     ],
-    "output_csv_sha256": "36c16d504bf9acf82dccc7a0bcc2fb692f50d35e5cfe2a0434396fbf3b604554"
+    "output_csv_sha256": "a0d88b3474a280d77178263443263afc32cdacf0f22acb82a4415430fae407de"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
