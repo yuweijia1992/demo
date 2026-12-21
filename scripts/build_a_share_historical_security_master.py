@@ -125,6 +125,7 @@ def normalize_current(df, exchange, source_key):
             "security_id": f"{code}.{ {'SSE':'SH','SZSE':'SZ','BSE':'BJ'}[exchange] }",
             "security_name": str(row.get(name_col, "")).strip(),
             "listing_date": safe_date(row.get(date_col)) if date_col else "",
+            "suspension_date": "",
             "exit_date": "",
             "record_type": "current_listed",
             "source_key": source_key,
@@ -139,7 +140,10 @@ def normalize_delisted(df, exchange, source_key, status):
     code_col = find_col(df, ("原公司代码", "证券代码", "公司代码", "股票代码", "代码"))
     name_col = find_col(df, ("原公司简称", "证券简称", "公司简称", "股票简称", "简称"))
     list_col = find_col(df, ("上市日期", "A股上市日期"))
-    exit_col = find_col(df, ("终止上市日期", "暂停上市日期", "摘牌日期", "退市日期"))
+    # "暂停上市日期" is not the legal delisting/termination date.
+    # Keep it separately and never promote it to an exit date.
+    exit_col = find_col(df, ("终止上市日期", "摘牌日期", "退市日期"))
+    suspension_col = find_col(df, ("暂停上市日期", "停牌日期"))
     if not code_col or not name_col:
         raise RuntimeError(f"{source_key} columns not recognized: {list(df.columns)}")
     # Shanghai's official all-market list can contain B shares with '-' in the
@@ -155,6 +159,7 @@ def normalize_delisted(df, exchange, source_key, status):
             "security_id": f"{code}.{ {'SSE':'SH','SZSE':'SZ','BSE':'BJ'}[exchange] }",
             "security_name": str(row.get(name_col, "")).strip(),
             "listing_date": safe_date(row.get(list_col)) if list_col else "",
+            "suspension_date": safe_date(row.get(suspension_col)) if suspension_col else "",
             "exit_date": safe_date(row.get(exit_col)) if exit_col and status == "officially_delisted" else "",
             "record_type": status,
             "source_key": source_key,
@@ -180,7 +185,7 @@ def load_recent_complete_register(max_age_days=7):
         previous = json.loads(audit_path.read_text(encoding="utf-8"))
         generated = datetime.fromisoformat(previous["generated_at_utc"].replace("Z", "+00:00"))
         age_days = (datetime.now(timezone.utc) - generated).total_seconds() / 86400
-        if age_days < 0 or age_days > max_age_days:
+        if age_days < 0 or age_days > max_age_days or previous.get("schema_version") != "2.0.0":
             return None
         if sha(csv_path) != previous.get("output_sha256"):
             return None
@@ -313,13 +318,13 @@ def main():
     # official list. De-duplicate only exact exchange/code/list-date/status rows.
     dedup = {}
     for r in records:
-        key = (r["exchange"], r["security_code"], r["listing_date"], r["record_type"], r["exit_date"])
+        key = (r["exchange"], r["security_code"], r["listing_date"], r["record_type"], r.get("suspension_date", ""), r["exit_date"])
         dedup[key] = r
     records = sorted(dedup.values(), key=lambda r: (r["exchange"], r["security_code"], r["listing_date"], r["record_type"]))
 
     out_csv = OUT / "historical-security-master.csv"
     fields = ["exchange", "security_code", "security_id", "security_name", "listing_date",
-              "exit_date", "record_type", "source_key", "source_url"]
+              "suspension_date", "exit_date", "record_type", "source_key", "source_url"]
     with out_csv.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
@@ -327,6 +332,7 @@ def main():
 
     counts = Counter((r["exchange"], r["record_type"]) for r in records)
     audit = {
+        "schema_version": "2.0.0",
         "status": "SNAPSHOT_REGISTER_ONLY",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "provider": "AKShare exchange listing and delisting interfaces",
@@ -343,6 +349,9 @@ def main():
         "missing_listing_date_rows": sum(not r["listing_date"] for r in records),
         "official_delisted_rows_missing_exit_date": sum(
             r["record_type"] == "officially_delisted" and not r["exit_date"] for r in records
+        ),
+        "official_delisted_rows_with_suspension_date_only": sum(
+            r["record_type"] == "officially_delisted" and bool(r.get("suspension_date")) and not r["exit_date"] for r in records
         ),
         "historical_coverage_gaps": [
             "This is a current snapshot of official current/delisted/suspended lists, not a complete dated constituent universe for each historical month.",
