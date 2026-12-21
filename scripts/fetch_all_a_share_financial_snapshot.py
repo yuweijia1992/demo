@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Fetch latest all-A-share financial quality snapshot from Eastmoney Data Center.
+
+The result is a latest-report cross-section, not a historical point-in-time
+database. Report date and announcement date are kept separately. FCF is
+computed from year-to-date operating cash flow less cash capex.
+"""
+from __future__ import annotations
+import csv, hashlib, json, math, time, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"data/a-share-valuation-v2"
+RAW=OUT/"raw"
+RAW.mkdir(parents=True,exist_ok=True)
+ENDPOINT="https://datacenter-web.eastmoney.com/api/data/v1/get"
+BASE_HEADERS={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/132.0 Safari/537.36",
+ "Accept":"application/json, text/plain, */*","Referer":"https://data.eastmoney.com/","Accept-Language":"zh-CN,zh;q=0.9"}
+REPORT_DATES=["2026-09-30","2026-06-30","2026-03-31","2025-12-31"]
+
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+    return h.hexdigest()
+
+def num(v):
+    try:
+        x=float(str(v).replace(",","").strip())
+        return x if math.isfinite(x) else None
+    except Exception:return None
+
+def fetch_page(report,field,date,page):
+    params={"reportName":report,"columns":"ALL","quoteColumns":"","pageSize":"5000","pageNumber":str(page),
+      "sortColumns":"SECURITY_CODE","sortTypes":"1","source":"WEB","client":"WEB",
+      "filter":f"({field}='{date}')"}
+    url=ENDPOINT+"?"+urllib.parse.urlencode(params)
+    req=urllib.request.Request(url,headers=BASE_HEADERS)
+    with urllib.request.urlopen(req,timeout=35) as resp: payload=json.loads(resp.read().decode("utf-8"))
+    result=payload.get("result")
+    if not isinstance(result,dict):raise RuntimeError(f"{report} {date}: missing result")
+    data=result.get("data")
+    if not isinstance(data,list):raise RuntimeError(f"{report} {date}: missing data")
+    return data,int(result.get("pages") or 1),int(result.get("count") or len(data))
+
+def fetch_report(report,field):
+    attempts=[]
+    for date in REPORT_DATES:
+        try:
+            data,pages,count=fetch_page(report,field,date,1)
+            if not data:
+                attempts.append({"date":date,"rows":0,"count":count});continue
+            all_rows=list(data)
+            for page in range(2,pages+1):
+                more,_,_=fetch_page(report,field,date,page);all_rows.extend(more);time.sleep(.15)
+            return date,all_rows,{"report":report,"filter_field":field,"date":date,"rows":len(all_rows),"provider_count":count,"pages":pages,"attempts":attempts}
+        except Exception as exc:
+            attempts.append({"date":date,"error":repr(exc)[:400]})
+    raise RuntimeError(f"{report} no report date returned data: {attempts}")
+
+def write_raw(name,date,rows):
+    path=RAW/f"all-a-share-{name}-{date}.json"
+    path.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+    return path
+
+def main():
+    now=datetime.now(timezone.utc)
+    summary_date,summary,summary_meta=fetch_report("RPT_LICO_FN_CPD","REPORTDATE")
+    balance_date,balance,balance_meta=fetch_report("RPT_DMSK_FN_BALANCE","REPORT_DATE")
+    cash_date,cashflow,cash_meta=fetch_report("RPT_DMSK_FN_CASHFLOW","REPORT_DATE")
+    if len(summary)<1000:raise RuntimeError(f"summary coverage too small: {len(summary)}")
+    raw_summary=write_raw("financial-summary",summary_date,summary)
+    raw_balance=write_raw("balance-sheet",balance_date,balance)
+    raw_cash=write_raw("cash-flow",cash_date,cashflow)
+    def index_rows(rows):
+        out={}
+        for r in rows:
+            code=str(r.get("SECURITY_CODE","")).strip()
+            if code:out[code]=r
+        return out
+    bmap=index_rows(balance);cmap=index_rows(cashflow)
+    output=[]
+    for r in summary:
+        code=str(r.get("SECURITY_CODE","")).strip()
+        if not code:continue
+        b=bmap.get(code,{})
+        c=cmap.get(code,{})
+        assets=num(b.get("TOTAL_ASSETS"));liabilities=num(b.get("TOTAL_LIABILITIES"))
+        debt=num(b.get("DEBT_ASSET_RATIO"))
+        if debt is None and assets and liabilities is not None:debt=liabilities/assets*100
+        ocf=num(c.get("NETCASH_OPERATE"))
+        capex=num(c.get("CONSTRUCT_LONG_ASSET"))
+        fcf=ocf-capex if ocf is not None and capex is not None else None
+        output.append({
+          "code":code,"name":r.get("SECURITY_NAME_ABBR",""),
+          "report_date":r.get("REPORTDATE") or r.get("REPORT_DATE") or summary_date,
+          "notice_date":r.get("NOTICE_DATE") or r.get("EITIME") or "",
+          "roe_weighted_pct":r.get("WEIGHTAVG_ROE",""),
+          "gross_margin_pct":r.get("XSMLL",""),
+          "eps_basic":r.get("BASIC_EPS",""),"book_value_per_share":r.get("BPS",""),
+          "revenue_ytd":r.get("TOTAL_OPERATE_INCOME",""),
+          "revenue_yoy_pct":r.get("YSTZ",""),
+          "parent_netprofit_ytd":r.get("PARENT_NETPROFIT",""),
+          "parent_netprofit_yoy_pct":r.get("SJLTZ",""),
+          "operating_cashflow_per_share":r.get("MGJYXJJE",""),
+          "total_assets":assets,"total_liabilities":liabilities,"debt_asset_ratio_pct":debt,
+          "operating_cashflow_ytd":ocf,"capex_ytd":capex,"fcf_ytd":fcf,
+          "balance_report_date":b.get("REPORT_DATE",""),"cashflow_report_date":c.get("REPORT_DATE",""),
+          "source":"Eastmoney Data Center RPT_LICO_FN_CPD + RPT_DMSK_FN_BALANCE + RPT_DMSK_FN_CASHFLOW",
+          "source_url":"https://data.eastmoney.com/"
+        })
+    if len(output)<1000:raise RuntimeError(f"joined financial snapshot too small: {len(output)}")
+    fields=["code","name","report_date","notice_date","roe_weighted_pct","gross_margin_pct","eps_basic","book_value_per_share",
+      "revenue_ytd","revenue_yoy_pct","parent_netprofit_ytd","parent_netprofit_yoy_pct","operating_cashflow_per_share",
+      "total_assets","total_liabilities","debt_asset_ratio_pct","operating_cashflow_ytd","capex_ytd","fcf_ytd",
+      "balance_report_date","cashflow_report_date","source","source_url"]
+    target=OUT/"all-a-share-financial-quality-current.csv"
+    tmp=OUT/"all-a-share-financial-quality-current.tmp.csv"
+    with tmp.open("w",encoding="utf-8-sig",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(output)
+    tmp.replace(target)
+    audit={"status":"OK","generated_at_utc":now.isoformat(),"rows":len(output),
+      "unique_codes":len({x["code"] for x in output}),"summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,
+      "raw_files":[{"path":str(x.relative_to(ROOT)),"sha256":sha(x)} for x in [raw_summary,raw_balance,raw_cash]],
+      "output_file":str(target.relative_to(ROOT)),"output_sha256":sha(target),
+      "limitations":["Latest-report cross-section only; not historical point-in-time financial data.",
+        "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
+        "FCF_YTD = NETCASH_OPERATE - CONSTRUCT_LONG_ASSET; this is a simplified cash FCF proxy, not enterprise FCFF/FCFE.",
+        "ROIC is not supplied in this dataset and is not fabricated; weighted ROE is reported as sourced.",
+        "Announcement date is kept separately; users must not use a report before its notice date in historical backtests."]}
+    (OUT/"all-a-share-financial-quality-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps(audit,ensure_ascii=False,indent=2),flush=True)
+
+if __name__=="__main__":main()
