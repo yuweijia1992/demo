@@ -181,12 +181,24 @@ def fetch_prices(securities, start_date, end_date):
                 failures.append({"code":code,"error":" | ".join(errors)[:1000]})
                 continue
             df.to_csv(path, index=False, encoding="utf-8-sig")
-        daily_returns = df["close"].pct_change().dropna()
+        dates = pd.to_datetime(df["date"], errors="coerce")
+        interval_days = dates.diff().dt.days
+        interval_returns = df["close"].pct_change()
+        valid_interval = interval_returns.notna() & interval_days.notna()
+        short_gap_returns = interval_returns[valid_interval & (interval_days <= 4)]
+        if valid_interval.any():
+            max_interval_index = interval_returns[valid_interval].abs().idxmax()
+            max_interval_return = float(abs(interval_returns.loc[max_interval_index]))
+            max_interval_days = int(interval_days.loc[max_interval_index])
+        else:
+            max_interval_return, max_interval_days = None, None
         manifests.append({"code":code,"rows":len(df),"first_date":df.date.iloc[0],
                           "last_date":df.date.iloc[-1],"file":str(path.relative_to(ROOT)),
                           "min_close":float(df["close"].min()),"max_close":float(df["close"].max()),
-                          "max_abs_daily_return":float(daily_returns.abs().max()) if len(daily_returns) else None,
-                          "daily_return_abs_gt_30pct_count":int((daily_returns.abs()>0.30).sum()),
+                          "max_abs_return_between_observations":max_interval_return,
+                          "calendar_days_for_max_abs_return":max_interval_days,
+                          "max_abs_return_gap_le_4_calendar_days":float(short_gap_returns.abs().max()) if len(short_gap_returns) else None,
+                          "return_gt_30pct_gap_le_4_calendar_days_count":int((short_gap_returns.abs()>0.30).sum()),
                           "sha256":sha(path),"source":source})
         # Conservative pacing to reduce the chance of upstream throttling.
         if i % 2 == 0: time.sleep(2)
@@ -238,10 +250,14 @@ def build_outcomes(valuation_rows, prices, financials):
             "valuation_source":val.get("source"),"valuation_source_url":val.get("sourceUrl"),
             "valuation_vintage_status":"NOT_VERIFIED_HISTORICAL_VENDOR_VINTAGE",
             "price_source":"per-security HFQ provider recorded in price manifest",
-            "return_type":"hfq_wealth_growth_proxy_not_official_total_return_index"
+            "return_type":"hfq_wealth_growth_proxy_not_official_total_return_index",
+            "pit_announcement_date_policy":"strictly_before_observation_date; same-day disclosure excluded when publication time is unavailable"
         }
         for metric in METRICS:
-            eligible=[x for x in financials.get(code,{}).get(metric,[]) if x["available_at"]<=observed.isoformat()]
+            # Announcement timestamps are not consistently available. If the
+            # filing date equals the valuation observation date, conservatively
+            # exclude it rather than assume it was public before that day's close.
+            eligible=[x for x in financials.get(code,{}).get(metric,[]) if x["available_at"]<observed.isoformat()]
             item=eligible[-1] if eligible else None
             row[metric+"_pit_value"]=item["value"] if item and PUBLIC_FINANCIAL_EXPORT else ""
             row[metric+"_report_period"]=item["report_period"] if item else ""
@@ -382,6 +398,7 @@ def main():
       "rows_without_entry_price":no_price_start,"price_files":manifests,
       "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
       "financial_pit_audit":fin_audit,
+      "pit_join_policy":"Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
       "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,
       "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only",
       "horizon_coverage":horizon_coverage,
@@ -394,7 +411,7 @@ def main():
         "security_universe":"FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
         "delisted_securities":"MISSING",
         "official_total_return":"MISSING",
-        "qfq_adjustment_methodology":"PROXY_NOT_OFFICIALLY_RECONCILED",
+        "hfq_adjustment_methodology":"WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
         "causal_strategy_claim":"BLOCKED_UNTIL_ALL_GATES_PASS"
       },
       "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and qfq adjusted prices are a proxy rather than an official total-return index.",
