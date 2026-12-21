@@ -1,39 +1,8 @@
 {
-  "source": "Legulegu SW industry overview via AKShare",
   "snapshot_date": "2026-12-21",
-  "levels": {
-    "1": {
-      "function": "index_first_info_sw",
-      "status": "OK",
-      "rows": 31,
-      "unique_codes": 31,
-      "raw_file": "data/a-share-valuation-v2/raw/sw-industry-current-level1.csv",
-      "raw_sha256": "90effe603b04a0a6ee6e2533b914a7f7491d4316699a4113a38515ab9be79f34",
-      "fields": {
-        "PE_STATIC": "静态市盈率",
-        "PE_TTM": "TTM(滚动)市盈率",
-        "PB": "市净率",
-        "DIVIDEND_YIELD": "静态股息率"
-      }
-    },
-    "2": {
-      "function": "index_second_info_sw",
-      "status": "ERROR",
-      "error": "RuntimeError('empty response')"
-    },
-    "3": {
-      "function": "index_third_info_sw",
-      "status": "ERROR",
-      "error": "RuntimeError('empty response')"
-    }
-  },
-  "errors": {
-    "2": "RuntimeError('empty response')",
-    "3": "RuntimeError('empty response')"
-  },
-  "rows": 31,
-  "level1_unique_codes": 31,
   "status": "PARTIAL",
-  "note": "Current cross-sectional snapshot only; not a historical monthly valuation series. Failed levels do not overwrite last-good snapshot.",
-  "generated_at_utc": "2026-12-21T07:43:25.838426+00:00"
+  "errors": {
+    "collection": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))"
+  },
+  "generated_at_utc": "2026-12-21T07:44:47.868476+00:00"
 }
