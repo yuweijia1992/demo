@@ -8,8 +8,8 @@ This study is exploratory and is not an admissible causal trading backtest until
 all admission gates in the audit pass.
 """
 from __future__ import annotations
-import csv, hashlib, json, math, time
-from collections import defaultdict
+import csv, hashlib, json, math, os, time
+from collections import defaultdict\nfrom statistics import median
 from datetime import date, datetime
 from pathlib import Path
 import pandas as pd
@@ -24,7 +24,7 @@ RAW = ROOT / "data/valuation-return-study/raw"
 OUT = ROOT / "data/valuation-return-study"
 PRICE_DIR = RAW / "qfq"
 HORIZONS = (12, 36, 60)
-METRICS = {
+PUBLIC_FINANCIAL_EXPORT = os.getenv("PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED", "").strip().upper() == "YES"\nMETRICS = {
     "revenue": ("income", "revenue"),
     "net_profit_parent": ("income", "netProfitParent"),
     "basic_eps": ("income", "basicEps"),
@@ -226,7 +226,7 @@ def build_outcomes(valuation_rows, prices, financials):
         for metric in METRICS:
             eligible=[x for x in financials.get(code,{}).get(metric,[]) if x["available_at"]<=observed.isoformat()]
             item=eligible[-1] if eligible else None
-            row[metric+"_pit_value"]=item["value"] if item else ""
+            row[metric+"_pit_value"]=item["value"] if item and PUBLIC_FINANCIAL_EXPORT else ""
             row[metric+"_report_period"]=item["report_period"] if item else ""
             row[metric+"_available_at"]=item["available_at"] if item else ""
             row[metric+"_announcement_date_source"]=item["announcement_date_source"] if item else ""
@@ -287,7 +287,7 @@ def main():
     summary=[]
     for bucket,vals in sorted(buckets.items()):
         summary.append({"bucket":bucket,"n":len(vals),"mean_36m_annualized_return":sum(vals)/len(vals),
-                        "median_36m_annualized_return":sorted(vals)[len(vals)//2],
+                        "median_36m_annualized_return":median(vals),
                         "negative_return_share":sum(x<0 for x in vals)/len(vals)})
     audit={
       "status":"PARTIAL_RESEARCH_OUTPUT" if failures or no_price_start else "RESEARCH_OUTPUT_GENERATED",
@@ -297,7 +297,7 @@ def main():
       "valuation_observations_input":len(valuation_rows),"outcome_rows":len(outcomes),
       "rows_without_entry_price":no_price_start,"price_files":manifests,
       "price_provider_coverage":{p:sum(1 for x in manifests if p in x.get("source","")) for p in sorted(set(x.get("source","") for x in manifests))},
-      "financial_pit_audit":fin_audit,"pe_5y_percentile_36m_bucket_summary":summary,
+      "financial_pit_audit":fin_audit,\n      "public_financial_value_export_approved":PUBLIC_FINANCIAL_EXPORT,\n      "financial_values_export_status":"PUBLISHED_WITH_APPROVED_REPUBLISH_LICENSE" if PUBLIC_FINANCIAL_EXPORT else "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only","pe_5y_percentile_36m_bucket_summary":summary,
       "return_convention":"Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
       "critical_gates":{
         "historical_valuation_vintage":"FAIL_NOT_INDEPENDENTLY_VERIFIED",
