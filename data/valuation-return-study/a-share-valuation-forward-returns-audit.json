@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:07:15.217867Z",
+  "generated_at_utc": "2026-12-21T10:11:10.363019Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -679,6 +679,39 @@
     "missing_announcement_dates": 174,
     "official_report_dates": 1470,
     "status": "PARTIAL"
+  },
+  "historical_security_master_audit": {
+    "status": "SNAPSHOT_REGISTER_ONLY",
+    "schema_version": "2.0.0",
+    "record_count": 5929,
+    "counts_by_exchange_and_record_type": {
+      "BSE:current_listed": 360,
+      "SSE:current_listed": 2318,
+      "SSE:officially_delisted": 156,
+      "SZSE:current_listed": 2904,
+      "SZSE:officially_delisted": 191
+    },
+    "missing_listing_date_rows": 2904,
+    "official_delisted_rows_missing_exit_date": 156,
+    "official_delisted_rows_with_suspension_date_only": 156,
+    "szse_current_source": "sina_spot_fallback",
+    "point_in_time_monthly_universe_ready": false
+  },
+  "delisted_price_pilot_audit": {
+    "status": "PILOT_PRICE_COVERAGE_ONLY_NOT_INCLUDED_IN_FORWARD_RETURN_PANEL",
+    "candidate_count": 191,
+    "sample_size": 24,
+    "successful_price_series": 24,
+    "failed_price_series": 0,
+    "cached_price_series_reused": 24,
+    "price_series_refetched": 0,
+    "coverage_status_counts": {
+      "INVALID_NONPOSITIVE_HFQ_PRICE": 2,
+      "PRICE_COVERAGE_WITHIN_10_DAYS": 8,
+      "PRICE_ENDS_MORE_THAN_10_DAYS_BEFORE_EXIT": 14
+    },
+    "admissible_for_full_historical_strategy_backtest": false,
+    "output_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
@@ -1457,12 +1490,13 @@
     "historical_valuation_vintage": "FAIL_NOT_INDEPENDENTLY_VERIFIED",
     "financial_announcement_date": "PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
     "security_universe": "FAIL_CURATED_CURRENT_ISSUERS_ONLY_SURVIVORSHIP_BIAS",
-    "delisted_securities": "MISSING",
+    "historical_security_master": "PARTIAL_CURRENT_AND_DELISTED_SNAPSHOT; NOT_A_POINT_IN_TIME_MONTHLY_UNIVERSE",
+    "delisted_securities": "PRICE_COVERAGE_PILOT_ONLY; NOT_INCLUDED_IN_FORWARD_RETURN_PANEL; POST_DELISTING_RECOVERY_NOT_RESEARCHED",
     "official_total_return": "MISSING",
     "hfq_adjustment_methodology": "WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
     "causal_strategy_claim": "BLOCKED_UNTIL_ALL_GATES_PASS"
   },
-  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index.",
+  "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index. A separate stratified sample of officially delisted SZSE securities checks price coverage only and is not included in this forward-return panel; post-delisting recoveries and delisted-security valuations remain unverified.",
   "output_file": "data/valuation-return-study/a-share-valuation-forward-returns.csv",
   "output_sha256": "010d10fb3de0c72a17f4a499e067a8ff7ae24b2cc696ba22e485e7dfd9d50c94"
 }
