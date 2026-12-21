@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T10:40:29.669542Z",
+  "generated_at_utc": "2026-12-21T10:47:31.380400Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -819,7 +819,14 @@
         "max_abs_return_between_observations": 0.3301343570057582,
         "calendar_days_for_max_abs_return": 47,
         "max_abs_return_gap_le_4_calendar_days": 0.30710059171597626,
-        "return_gt_30pct_gap_le_4_calendar_days_count": 1
+        "return_gt_30pct_gap_le_4_calendar_days_count": 1,
+        "known_special_event_type": "RIGHTS_ISSUE",
+        "known_special_event_date": "1999-08-12",
+        "known_special_event_details": "10 rights shares for every 10 existing shares at CNY 5.78 per rights share; subscription period 1999-08-16 to 1999-08-18; new shares listed 1999-09-13.",
+        "known_special_event_source_urls": [
+          "https://vip.stock.finance.sina.com.cn/corp/go.php?vISSUE_ShareBonus/stockid/000931.phtml"
+        ],
+        "known_special_event_source_grade": "B_PROVIDER_CORPORATE_ACTION_HISTORY; primary issuer rights-issue notice still to be archived"
       },
       {
         "successor_code": "000792",
@@ -830,7 +837,16 @@
         "max_abs_return_between_observations": 2.008267769035872,
         "calendar_days_for_max_abs_return": 468,
         "max_abs_return_gap_le_4_calendar_days": 0.08927231807951985,
-        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0,
+        "known_special_event_type": "SUSPENSION_AND_RELISTING",
+        "known_special_event_date": "2020-05-22",
+        "known_special_event_details": "A 468-calendar-day no-trading interval spans the last pre-suspension observation and the first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
+        "known_special_event_source_urls": [
+          "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
+          "https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF",
+          "https://www.nbd.com.cn/articles/2021-08-02/1862003.html"
+        ],
+        "known_special_event_source_grade": "A_SZSE_AND_CNINFO_NOTICES_WITH_LAST_TRADE_DATE_CROSS_CHECK"
       },
       {
         "successor_code": "300498",
@@ -841,7 +857,12 @@
         "max_abs_return_between_observations": 0.11073369565217372,
         "calendar_days_for_max_abs_return": 1,
         "max_abs_return_gap_le_4_calendar_days": 0.11073369565217372,
-        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0,
+        "known_special_event_type": "",
+        "known_special_event_date": "",
+        "known_special_event_details": "",
+        "known_special_event_source_urls": [],
+        "known_special_event_source_grade": ""
       },
       {
         "successor_code": "001289",
@@ -852,7 +873,12 @@
         "max_abs_return_between_observations": 0.10004185851820857,
         "calendar_days_for_max_abs_return": 1,
         "max_abs_return_gap_le_4_calendar_days": 0.10004185851820857,
-        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0,
+        "known_special_event_type": "",
+        "known_special_event_date": "",
+        "known_special_event_details": "",
+        "known_special_event_source_urls": [],
+        "known_special_event_source_grade": ""
       },
       {
         "successor_code": "600372",
@@ -863,10 +889,15 @@
         "max_abs_return_between_observations": 0.0928735632183908,
         "calendar_days_for_max_abs_return": 3,
         "max_abs_return_gap_le_4_calendar_days": 0.0928735632183908,
-        "return_gt_30pct_gap_le_4_calendar_days_count": 0
+        "return_gt_30pct_gap_le_4_calendar_days_count": 0,
+        "known_special_event_type": "",
+        "known_special_event_date": "",
+        "known_special_event_details": "",
+        "known_special_event_source_urls": [],
+        "known_special_event_source_grade": ""
       }
     ],
-    "output_csv_sha256": "d70389967fdf2dacc9049112e2f2a26556fbbab91dfd049ea8703c03f99255c4"
+    "output_csv_sha256": "0d0fb039dbcf1b3f862283dcc36d1b92d9b0f74f02da2e6b8825489bafffc10d"
   },
   "pit_join_policy": "Use financial facts only when official/provider announcement date is strictly earlier than the valuation observation date. Same-day announcements are excluded because publication time is not consistently available; missing dates are excluded.",
   "public_financial_value_export_approved": false,
