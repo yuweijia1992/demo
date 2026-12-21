@@ -12,7 +12,7 @@ permissions:
   contents: write
 concurrency:
   group: investment-lab-fire-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,6 +41,6 @@ jobs:
             echo "No FIRE output changes."
           else
             git commit -m "Rebuild audited 50-year FIRE comparison"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push origin main
           fi
