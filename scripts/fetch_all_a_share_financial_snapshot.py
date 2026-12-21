@@ -110,6 +110,10 @@ def main():
     raw_summary=write_raw("financial-summary",summary_date,summary)
     raw_balance=write_raw("balance-sheet",balance_date,balance)
     raw_cash=write_raw("cash-flow",cash_date,cashflow)
+    raw_f10=write_raw("f10-mainfinadata",summary_date,f10_rows) if f10_rows else None
+    if raw_f10:
+        f10_meta["raw_file"]=str(raw_f10.relative_to(ROOT))
+        f10_meta["raw_sha256"]=sha(raw_f10)
     def index_rows(rows):
         out={}
         for r in rows:
@@ -179,7 +183,7 @@ def main():
       "unique_codes":len({x["code"] for x in output}),"current_spot_universe":len(spot_codes),
       "filtered_not_current_or_non_a_share":filtered_not_current,"financial_sector_rows_fcf_not_comparable":financial_sector_rows,
       "summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,"f10_mainfinadata":f10_meta,
-      "raw_files":[{"path":str(x.relative_to(ROOT)),"sha256":sha(x)} for x in [raw_summary,raw_balance,raw_cash]],
+      "raw_files":[{"path":str(x.relative_to(ROOT)),"sha256":sha(x)} for x in [raw_summary,raw_balance,raw_cash]+([raw_f10] if raw_f10 else [])],
       "output_file":str(target.relative_to(ROOT)),"output_sha256":sha(target),
       "limitations":["Latest-report cross-section only; not historical point-in-time financial data.",
         "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
