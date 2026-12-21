@@ -1,8 +1,38 @@
 {
   "snapshot_date": "2026-12-21",
-  "status": "PARTIAL",
-  "errors": {
-    "collection": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))"
+  "status": "OK",
+  "errors": {},
+  "legulegu_l1": {
+    "rows": 31,
+    "unique_codes": 31,
+    "raw_file": "data/a-share-valuation-v2/raw/sw-industry-current-level1.csv",
+    "raw_sha256": "90effe603b04a0a6ee6e2533b914a7f7491d4316699a4113a38515ab9be79f34"
   },
-  "generated_at_utc": "2026-12-21T07:46:11.978380+00:00"
+  "sws_aggregation": {
+    "classification_source": "SWSResearch official SW2021 XLS",
+    "classification_code_url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/SwClassCode_2021.xls",
+    "classification_stock_url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/StockClassifyUse_stock.xls",
+    "classification_code_file": "data/a-share-valuation-v2/raw/SwClassCode_2021.xls",
+    "classification_stock_file": "data/a-share-valuation-v2/raw/StockClassifyUse_stock.xls",
+    "classification_code_sha256": "39c7bb0cc398e3dcaaa4a61ea7ed64fd76caffb4d794b92e5818f8d5794e5f42",
+    "classification_stock_sha256": "cc2f4a24e60cc6fb623bf3d5eda41a01da97a508d2a80a7e86bf14ced4d0f84d",
+    "download_tls_mode": {
+      "classification_code": "unverified_tls_fallback",
+      "stock_assignment": "verified_tls"
+    },
+    "official_current_assignments": 5864,
+    "matched_to_spot_snapshot": 5582,
+    "spot_snapshot_securities": 5583,
+    "level_unique_codes": {
+      "1": 31,
+      "2": 131,
+      "3": 337
+    },
+    "rows": 499,
+    "method": "Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."
+  },
+  "aggregated_output": "data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
+  "aggregated_output_sha256": "26a1231997c205c0751039bcfb8f652d904cd25cc4cf7778af93a789a835c74a",
+  "legulegu_output_sha256": "ba13d776a413ff064a323f9acdc766479e21bc660df73e6318e638a7b0e8ecf9",
+  "generated_at_utc": "2026-12-21T07:47:26.283923+00:00"
 }
