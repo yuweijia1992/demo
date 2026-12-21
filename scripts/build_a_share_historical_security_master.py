@@ -191,7 +191,7 @@ def main():
     szse_spot_fallback_key = ""
     if "szse_a" not in sources:
         try:
-            fallback = call_noarg(ak.stock_zh_a_spot)
+            fallback = call_noarg(ak.stock_zh_a_spot_sina)
             if fallback is None or fallback.empty:
                 raise RuntimeError("Sina current A-share spot list was empty")
             sources["szse_a_fallback"] = fallback
