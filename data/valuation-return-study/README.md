@@ -15,6 +15,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - `raw/hfq/*.csv`: per-security HFQ adjusted daily price observations used by the output, with SHA256 and provider recorded in the audit.
 
 - `a-share-valuation-bootstrap-audit.json`: issuer-paired cluster bootstrap and calendar moving-block bootstrap for cheap (0-20%) versus expensive (80-100%) PE/PB buckets, by 12/36/60-month horizon.
+- The price manifest reports returns between observations with the observed calendar gap; only intervals of four calendar days or less are counted as near-daily moves, avoiding false alerts across suspensions/long gaps.
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
 - `financial-quality-factor-spec.md`: PIT financial quality factor formulas, industry-specific treatment and data/licensing gates; not yet active in the return panel.
 
@@ -33,7 +34,7 @@ The panel is a **descriptive research sample only** until the following gates pa
 
 - Historical vendor valuation observations have dates, but their original calculation vintage has not been independently verified. A later vendor restatement/backfill could make a historical value differ from what investors saw then.
 - The 49-company universe is curated and based on current primary listings; it is not a point-in-time all-A-share universe and has survivorship/selection bias. Delisted and removed securities are not yet represented.
-- Financial values are announcement-date filtered, but provider mappings and individual facts still require source-level verification. Missing announcement dates are excluded rather than backdated.
+- Financial values are announcement-date filtered, but provider mappings and individual facts still require source-level verification. Missing announcement dates are excluded rather than backdated. When a publication date has no verified time-of-day, same-day valuation observations are conservatively excluded; facts are usable only from a strictly later observation date.
 - HFQ adjusted close is used as a long-run wealth-growth proxy. It is not an official CSI total-return index. AKShare documents that QFQ can become negative for companies with sustained dividends; accordingly, QFQ is excluded from return calculations. HFQ adjustment conventions, reinvestment conventions and provider histories must still be reconciled before the series is treated as an official total-return measure.
 - Five Hong Kong primary listings are excluded from this first A-share panel.
 - 12/36/60-month windows overlap. Bucket comparisons must not be interpreted as independent observations or causal evidence; later inference should use issuer-clustered/block bootstrap and chronological out-of-sample tests.
@@ -47,4 +48,4 @@ The bootstrap audit reports two distinct uncertainty intervals for the cheap-min
 - Issuer-paired cluster bootstrap: compute each issuer's mean return in both extreme buckets, retain issuers represented in both, and resample paired issuer differences.
 - Calendar moving-block bootstrap: compute equal-weighted cross-sectional issuer returns by month, form the monthly cheap-minus-expensive spread, then resample contiguous calendar blocks whose length equals the forward-return horizon.
 
-The two intervals address different dependence dimensions and are not causal tests. The effective number of long time blocks is small for 36- and 60-month horizons. The initial historical security master is only a source-audited current/delisted/suspended register; it is not yet a point-in-time monthly all-A-share universe and does not supply delisting proceeds or corporate-action-adjusted returns.
+The two intervals address different dependence dimensions and are not causal tests. Issuer-cluster 95% intervals are suppressed below 10 paired issuers; calendar block intervals are suppressed below five effective valid blocks. The proportion of positive bootstrap draws is not a p-value. The effective number of long time blocks is small for 36- and 60-month horizons. The initial historical security master is only a source-audited current/delisted/suspended register; it is not yet a point-in-time monthly all-A-share universe and does not supply delisting proceeds or corporate-action-adjusted returns.
