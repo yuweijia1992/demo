@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "status": "PILOT_PRICE_COVERAGE_ONLY_NOT_INCLUDED_IN_FORWARD_RETURN_PANEL",
-  "generated_at_utc": "2026-12-21T09:57:44.334685+00:00",
+  "generated_at_utc": "2026-12-21T10:06:21.162415+00:00",
   "source_register": "data/valuation-return-study/historical-security-master.csv",
   "source_register_sha256": "1f6fa7a5dba86b945265c7cc0e8636c056d4083b25a8f6d0d7ab143daa04a648",
   "source_scope": "SZSE officially delisted securities with an explicit termination date; SSE suspension dates are not treated as exit dates.",
@@ -10,8 +10,16 @@
   "sample_size": 24,
   "successful_price_series": 24,
   "failed_price_series": 0,
+  "cached_price_series_reused": 24,
+  "price_series_refetched": 0,
+  "coverage_status_counts": {
+    "INVALID_NONPOSITIVE_HFQ_PRICE": 2,
+    "PRICE_COVERAGE_WITHIN_10_DAYS": 8,
+    "PRICE_ENDS_MORE_THAN_10_DAYS_BEFORE_EXIT": 14
+  },
   "covered_within_10_calendar_days": 8,
   "rows_with_nonpositive_prices": 12,
+  "security_series_with_nonpositive_prices": 2,
   "rows_with_observations_after_exit": 0,
   "median_last_price_lag_days": 35.0,
   "failures": [],
@@ -19,6 +27,6 @@
   "valuation_history_for_delisted_securities": "NOT_LINKED",
   "admissible_for_full_historical_strategy_backtest": false,
   "output_file": "data/valuation-return-study/delisted-price-pilot/delisted-price-pilot.csv",
-  "output_sha256": "0e9f77f3c9cd8edb6c560967c504afcb6d5e9b6c2453d654d14f3dfb5c85c64e",
+  "output_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf",
   "interpretation": "This pilot only checks whether a vendor HFQ price series reaches near the official termination date. It does not establish total shareholder return, recoveries, merger consideration, bankruptcy proceeds, or PIT valuation availability."
 }
