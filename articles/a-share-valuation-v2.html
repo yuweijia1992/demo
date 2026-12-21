@@ -33,7 +33,7 @@ const base='../data/index-valuation/valuation-monthly-partial.csv',financialUrl=
 let core=[],extras=[],publicIndexes=[],sectors1=[],sectors2=[],stocks=[],sectorsCurrent=[],financials=[],years=10;
 function csv(t){let a=[],r=[],v='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'){if(q&&t[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){r.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&t[i+1]==='\n')i++;r.push(v);if(r.some(x=>x!==''))a.push(r);r=[];v=''}else v+=c}if(v||r.length){r.push(v);a.push(r)}let h=a.shift().map(x=>x.replace(/^\uFEFF/,''));return a.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])));}
 async function get(url){let r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(r.status);return csv(await r.text())}
-function num(x){let n=Number(x);return Number.isFinite(n)?n:null}
+function num(x){if(x===null||x===undefined||String(x).trim()==='')return null;let n=Number(x);return Number.isFinite(n)?n:null}
 function pctl(vals,x){return vals.length?100*(vals.filter(v=>v<x).length+.5*vals.filter(v=>v===x).length)/vals.length:null}
 function state(x){return x>=80?['极度低估','cheap']:x>=65?['低估','cheap']:x>=45?['合理','fair']:x>=30?['偏贵','exp']:['高估','rich']}
 function f(x,d=2){return x==null?'—':Number(x).toFixed(d)}
