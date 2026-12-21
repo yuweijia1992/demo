@@ -484,7 +484,7 @@ def main():
      label=stress+("_dynamic" if dynamic else "_fixed")
      sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,80000,b,10000,20261209,stress,dynamic,path_plans=plans)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
-  "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),
+  "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),"builder_sha256":sha(Path(__file__)),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
    "missing_policy":"strict complete-case common months; no interpolation, zero-fill or gap crossing"},
   "methodology":{"rebalancing":"annual calendar-year reset; monthly drift between rebalances",
@@ -496,5 +496,5 @@ def main():
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":sum(len(v)*3 for v in stability.values()),"sequence_cells_10000":sum(len(v) for v in sequence.values())},ensure_ascii=False))
+ print(json.dumps({"status":result["status"],"sample":result["sample"],"scenarios":list(scenarios),"fire_scenarios":len(fire),"stability_cells_1000":sum(len(seeds) for blocks in stability.values() for seeds in blocks.values()),"stability_paths_total":sum(cell["paths"] for blocks in stability.values() for seeds in blocks.values() for cell in seeds.values()),"sequence_cells_10000":sum(len(cells) for blocks in sequence.values() for cells in blocks.values()),"sequence_paths_total":sum(cell["paths"] for blocks in sequence.values() for cells in blocks.values()),"common_comparison_cells":sum(len(alloc)*2 for alloc in (block["allocations"] for block in result["fire_comparison_42_45_52_common_paths"]["blocks"].values()))},ensure_ascii=False))
 if __name__=="__main__":main()
