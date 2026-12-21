@@ -131,8 +131,8 @@ PIT 连接已采取保守规则：只有公告日期严格早于估值观察日�
 
 继任行情全部取得到 2026-12-21，5 条序列均无非正价格。但跨观察变动必须连同日历间隔解释：
 
-- 盐湖钾肥（000792）最大跨观察变动约 +200.83%，发生于 2020-04-29 至 2021-08-10，两条记录相隔 468 个日历日；它不是单日收益，必须先核对停牌、重组和复牌区间。
-- 中关村（000931）出现一条相邻日约 -30.71% 的 HFQ 变化（1999-08-11 至 1999-08-12）。这条变化已标记为异常待核验，不能在没有公司行动与供应商调整记录前直接当作真实可实现跌幅。
+- 盐湖钾肥（000792）最大跨观察变动约 +200.83%，发生于 2020-04-29 至 2021-08-10，两条记录相隔 468 个日历日。深交所公告明确其自 2020-05-22 起暂停上市，2021-08-10 恢复上市；所以该变动是停牌期间到复牌首日的跨期市值变化，不是连续可交易的单日收益。[暂停上市公告](https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF)；[恢复上市首日公告](https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF)。
+- 中关村（000931）出现一条相邻日约 -30.71% 的 HFQ 变化（1999-08-11 至 1999-08-12）。历史配股记录显示 1999-08-12 为除权日，按每 10 股配 10 股、配股价 5.78 元，登记日为 1999-08-11；因此这条价格变化不能直接等同于普通市场跌幅。现有收益代理没有单独还原配股权价值、实际认购数量及认购现金流，必须补做公司行动财富桥接后才能得到可解释的股东总回报。[中关村历史配股记录](https://vip.stock.finance.sina.com.cn/corp/go.php?vISSUE_ShareBonus/stockid/000931.phtml)。
 - 其余继任序列的最大相邻/短间隔变动明显小于上述异常，但仍需在公司行动和官方总回报数据核对后才能纳入完整退市收益模型。
 
 因此，这个阶段的成果是把退市事件和换股后的继任股票财富路径接起来了一段，而不是已经完成退市投资的全生命周期回报。完整回报仍需恢复旧股最后实际成交价、停牌期间处理、换股登记数量、现金选择权执行、继任股现金分红及后续确权/出售记录。
@@ -155,6 +155,9 @@ PIT 连接已采取保守规则：只有公告日期严格早于估值观察日�
 - Bootstrap 审计：`a-share-valuation-bootstrap-audit.json`
 - 历史证券登记：`historical-security-master.csv`
 - 历史证券登记审计：`historical-security-master-audit.json`
+- 退市股东事件台账：`delisted-price-pilot/delisted-event-ledger.csv`
+- 继任股票换股后收益：`delisted-price-pilot/successor-share-returns/successor-share-post-conversion-returns.csv`
+- 继任股票异常区间审计：`delisted-price-pilot/successor-share-returns/successor-share-post-conversion-audit.json`
 - PIT 质量因子定义：`financial-quality-factor-spec.md`
 
 未来收益 CSV SHA256：`010d10fb3de0c72a17f4a499e067a8ff7ae24b2cc696ba22e485e7dfd9d50c94`
