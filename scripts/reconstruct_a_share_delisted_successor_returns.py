@@ -31,6 +31,35 @@ OUT_CSV = OUT_DIR / "successor-share-post-conversion-returns.csv"
 OUT_JSON = OUT_DIR / "successor-share-post-conversion-audit.json"
 END_DATE = date(2026, 12, 21)
 
+# Independently observed corporate-action/suspension events that materially
+# affect interpretation of two unusual successor-series price intervals.
+KNOWN_SUCCESSOR_EVENTS = {
+    "000931": {
+        "event_type": "RIGHTS_ISSUE",
+        "event_date": "1999-08-12",
+        "record_date": "1999-08-11",
+        "terms": "10 rights shares for every 10 existing shares at CNY 5.78 per rights share; subscription period 1999-08-16 to 1999-08-18; new shares listed 1999-09-13.",
+        "return_treatment": "The HFQ close falls about 30.71% from 1999-08-11 to the 1999-08-12 ex-rights date. Rights entitlement and subscription cash are not separately reconstructed; do not interpret this price-only change as a clean realized shareholder loss.",
+        "source_urls": [
+            "https://vip.stock.finance.sina.com.cn/corp/go.php?vISSUE_ShareBonus/stockid/000931.phtml"
+        ],
+        "source_grade": "B_PROVIDER_CORPORATE_ACTION_HISTORY; primary issuer rights-issue notice still to be archived",
+    },
+    "000792": {
+        "event_type": "SUSPENSION_AND_RELISTING",
+        "last_trading_date": "2020-04-29",
+        "suspension_start_date": "2020-05-22",
+        "resumption_date": "2021-08-10",
+        "return_treatment": "A 468-calendar-day no-trading interval spans the last pre-suspension observation and the first post-resumption observation. The approximately +200.83% HFQ change is a resumption-gap mark-to-market change, not a continuously tradable one-day return.",
+        "source_urls": [
+            "https://disc.static.szse.cn/download/disc/disk02/finalpage/2020-05-21/8fba7650-41c1-477d-8eda-7e92be248039.PDF",
+            "https://static.cninfo.com.cn/finalpage/2021-08-10/1210709225.PDF",
+            "https://www.nbd.com.cn/articles/2021-08-02/1862003.html"
+        ],
+        "source_grade": "A_SZSE_AND_CNINFO_NOTICES_WITH_LAST_TRADE_DATE_CROSS_CHECK",
+    },
+}
+
 _original_session_request = requests.sessions.Session.request
 def _request_with_timeout(self, method, url, **kwargs):
     timeout = kwargs.get("timeout")
@@ -160,6 +189,7 @@ def main():
             valid_dates = pd.to_datetime(valid["date"]).dt.date
             positive_mask = valid["close"] > 0
             nonpositive_rows = int((~positive_mask).sum())
+            special_event = KNOWN_SUCCESSOR_EVENTS.get(successor_code, {})
             start_row = valid.loc[positive_mask].iloc[0] if positive_mask.any() else None
             end_row = valid.loc[positive_mask].iloc[-1] if positive_mask.any() else None
             if start_row is None or end_row is None:
@@ -188,6 +218,10 @@ def main():
                 start_value = ratio * start_close
                 end_value = ratio * end_close
                 quality_status = "VALID_SUCCESSOR_HFQ_PROXY" if nonpositive_rows == 0 else "NONPOSITIVE_ROWS_PRESENT_RETURN_WINDOW_FILTERED"
+                if special_event.get("event_type") == "RIGHTS_ISSUE":
+                    quality_status = "CORPORATE_ACTION_RIGHTS_ISSUE_REQUIRES_CASH_FLOW_RECONCILIATION"
+                elif special_event.get("event_type") == "SUSPENSION_AND_RELISTING":
+                    quality_status = "LONG_SUSPENSION_REOPENING_GAP_REQUIRES_SEPARATE_INTERPRETATION"
 
             old_vendor_last = event.get("vendor_last_price_date", "")
             try:
@@ -223,12 +257,20 @@ def main():
                 "successor_value_proxy_per_one_old_share_latest_cny": end_value,
                 "successor_nonpositive_hfq_rows": nonpositive_rows,
                 "quality_status": quality_status,
+                "known_successor_event_type": special_event.get("event_type", ""),
+                "known_successor_event_date": special_event.get("event_date") or special_event.get("suspension_start_date", ""),
+                "known_successor_event_details": special_event.get("terms") or special_event.get("return_treatment", ""),
+                "known_successor_event_source_urls": "|".join(special_event.get("source_urls", [])),
+                "known_successor_event_source_grade": special_event.get("source_grade", ""),
                 "source": source,
                 "raw_file": str(raw_path.relative_to(ROOT)),
                 "raw_sha256": sha(raw_path),
                 "full_old_to_successor_lifetime_return_reconstructed": False,
                 "cash_option_or_tender_excluded": True,
-                "notes": "Post-conversion successor segment only. Original-share last-trade price/date, pre-conversion suspension gap, shareholder-specific cash options and official total-return index are not included."
+                "notes": (
+                    "Post-conversion successor segment only. Original-share last-trade price/date, pre-conversion suspension gap, shareholder-specific cash options and official total-return index are not included. "
+                    + special_event.get("return_treatment", "")
+                )
             })
 
             observation_dates = pd.to_datetime(frame["date"], errors="coerce")
@@ -259,6 +301,11 @@ def main():
                 "return_gt_30pct_gap_le_4_calendar_days_count": int(
                     (short_gap_returns.abs() > 0.30).sum()
                 ),
+                "known_special_event_type": special_event.get("event_type", ""),
+                "known_special_event_date": special_event.get("event_date") or special_event.get("suspension_start_date", ""),
+                "known_special_event_details": special_event.get("terms") or special_event.get("return_treatment", ""),
+                "known_special_event_source_urls": special_event.get("source_urls", []),
+                "known_special_event_source_grade": special_event.get("source_grade", ""),
                 "file": str(raw_path.relative_to(ROOT)),
                 "sha256": sha(raw_path),
                 "source": source,
@@ -295,7 +342,10 @@ def main():
         "return_method": "HFQ adjusted-close ratio from first observed successor trading price on/after conversion through latest available observation; wealth-growth proxy only, not an official exchange total-return index.",
         "results": outcomes,
         "price_files": price_files,
+        "known_special_events": KNOWN_SUCCESSOR_EVENTS,
         "critical_limitations": [
+            "The 000931 successor series crosses a 1-for-1 rights issue ex-date in August 1999; rights entitlement and subscription cash are not separately modeled, so its HFQ price-only return is not a clean shareholder total return.",
+            "The 000792 successor series includes a 468-calendar-day suspension/relisting gap from 2020-04-29 to 2021-08-10; the large cross-observation change is not a one-day continuously tradable return.",
             "Only five documented share-exchange cases are included; the sample is not the full delisted universe.",
             "The return series starts at the first observed successor price on/after the legal conversion date and excludes the old share's final tradable price to conversion-price bridge.",
             "Vendor last-price date is not automatically the official last trading date; stale or incomplete old-security prices are not bridged.",
