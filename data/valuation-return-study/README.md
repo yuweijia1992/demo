@@ -41,7 +41,7 @@ The panel is a **descriptive research sample only** until the following gates pa
 
 The output audit deliberately marks the causal strategy claim as BLOCKED until the gates pass. No missing valuation, financial or return observations are interpolated or forward-filled.
 
-## Dependence-aware inference and historical-universe groundwork
+## Latest results\n\n- `RESULTS_SUMMARY.md`: current HFQ return results, PE/PB percentile comparisons and bootstrap inference limits (generated 2026-12-21).\n\n## Dependence-aware inference and historical-universe groundwork
 
 The bootstrap audit reports two distinct uncertainty intervals for the cheap-minus-expensive annualized-return spread:
 
