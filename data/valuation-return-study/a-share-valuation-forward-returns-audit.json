@@ -1,191 +1,414 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-21T08:13:33.140905Z",
+  "generated_at_utc": "2026-12-21T09:02:12.203386Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
-  "price_series_success": 0,
-  "price_series_failures": [
+  "price_series_success": 44,
+  "price_series_failures": [],
+  "valuation_observations_input": 8257,
+  "outcome_rows": 6889,
+  "rows_without_entry_price": 1368,
+  "price_files": [
     {
       "code": "600887.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5002,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600887.csv",
+      "sha256": "b48573fcfad9473634847fe325d42cc7daedc7141a7397a06ab39bf79e28afb6",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002714.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3109,
+      "first_date": "2014-01-28",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/002714.csv",
+      "sha256": "c047a754124c8a6185f3564e86abf0fa64e0ea58cfa255ddad4b9374c00c3b76",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "603288.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3129,
+      "first_date": "2014-02-11",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/603288.csv",
+      "sha256": "1e31c2b22b68adf18662f06648da5c21c19f7020661c7dc65f80f2ea771c16c6",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600398.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5001,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600398.csv",
+      "sha256": "53a6b80e98c4a0a2a9db3e048e13e353921060f13c23255a3f3b9164a5d2f8c5",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600690.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4939,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600690.csv",
+      "sha256": "39058c6d68905c1cbff6ae6bfc43e55043e888d5a018082fc307bf7df26bbb7b",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "000333.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3159,
+      "first_date": "2013-09-18",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/000333.csv",
+      "sha256": "ae4ff550bb0b0ce8aea09d97a9897c1a1eab83bbb607b308fd7070f5187d23e9",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "000651.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4898,
+      "first_date": "2006-01-05",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/000651.csv",
+      "sha256": "fb07521952bd301d180741fb6035e39bafef5256c60f16a9d39fc0fa5601d337",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002594.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3747,
+      "first_date": "2011-06-30",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/002594.csv",
+      "sha256": "47c31beefe41eb89a710b7a745070b0168fa94cd91b8b5e0762355460cf2dc48",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600066.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5011,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600066.csv",
+      "sha256": "5c051ec824b9ac614348a9ad74591198b6ffa3ae24618e588ba4a8f9ee1df941",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601816.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1678,
+      "first_date": "2020-01-16",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601816.csv",
+      "sha256": "daa1f1540798651a35b16ec6281b80a860262e5f52c0bddcb1ef7fb576b594d3",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002352.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4038,
+      "first_date": "2010-02-05",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/002352.csv",
+      "sha256": "d00eec4ecb30324680b8a116091af1930bac8e37889d747582b86af81368a090",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601919.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4551,
+      "first_date": "2007-06-26",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/601919.csv",
+      "sha256": "188c0e84930ce5807f0095584668b06a52fbfd627fe139490b0ec3a0a7d570eb",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300760.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1986,
+      "first_date": "2018-10-16",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/300760.csv",
+      "sha256": "883a50b52f8d1fd12d151f11e52ac56788132f2cda258abf1f1a931440a0e94a",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600276.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5054,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600276.csv",
+      "sha256": "78727ee02963103473d06eb20c53efea5a94bd670b10e20a91a1f70a443f72bd",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "603259.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 2094,
+      "first_date": "2018-05-08",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/603259.csv",
+      "sha256": "ca427d6f7b134759e11f92259aff9e45089901314201900b3f60a50d6f34d965",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300015.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4141,
+      "first_date": "2009-10-30",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/300015.csv",
+      "sha256": "899d02a80417f04ff6ee2c22dfec3b437efd20c82225105d11f106755bd8392a",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600511.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4878,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600511.csv",
+      "sha256": "866199eb3189bf8e9288c2cc8ab061517c7d9a031cf3c68816032d3571367803",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600900.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4700,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600900.csv",
+      "sha256": "267022da396d4e404df635f74e2fbc4ec549e6ed30164beccfc49175974dbc3f",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600674.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4954,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600674.csv",
+      "sha256": "d1e3c86dd8ef967fbc6148a16b34a55daec1596ec597eb48bd976f99d059cff9",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601985.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 2802,
+      "first_date": "2015-06-10",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601985.csv",
+      "sha256": "50b9ee9002ced7be56ebb3f061fbc5a89ef88eaf7c7b2d073b950152430f194d",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601088.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4589,
+      "first_date": "2007-10-09",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601088.csv",
+      "sha256": "4d69534e7dc74d1f4cb63fba1c27e24da061e8899cdca1836932018c435e371d",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600406.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4887,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600406.csv",
+      "sha256": "a1d34149c93560bbab9451cc2079e51c29f7bc2ed3b46f34fb6d7b26350cbdc0",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600941.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1202,
+      "first_date": "2022-01-05",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600941.csv",
+      "sha256": "4f05ff9c30bbe7a0be4ef5bef38f0c02815801511d9a1622194e4795c79c5ea7",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601728.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1291,
+      "first_date": "2021-08-20",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601728.csv",
+      "sha256": "b33d84ccb5738edb73f5dc5c2d339f5f68ab4661ed6aaf0482b5cf5e88d203f2",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601668.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4218,
+      "first_date": "2009-07-29",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601668.csv",
+      "sha256": "32fc54f6b55e7a5f49135764f84a81acbf3ec8f98326f64ac9eb36235f95e851",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "688981.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1555,
+      "first_date": "2020-07-16",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/688981.csv",
+      "sha256": "05eb8e706f0ad78303b05685945b5a62dc92eb515291ef86294c871b7fab64bc",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002371.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3991,
+      "first_date": "2010-03-16",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/002371.csv",
+      "sha256": "f17f22bd2fe430b191be6edd36763fdd1530cd8abc00b8d8097646fd9a18c10c",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "688041.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 1046,
+      "first_date": "2022-08-12",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/688041.csv",
+      "sha256": "bf6fd93af9044f05a54eae7fca62b4fe3b086d1efb5dc7639bb0e5b64f5c4e76",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300308.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3404,
+      "first_date": "2012-04-10",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/300308.csv",
+      "sha256": "e8cd4d8a4df2d087bc2fb1b6e915f39084ede6c5f15747dafbd6cb30feba20be",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300750.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 2070,
+      "first_date": "2018-06-11",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/300750.csv",
+      "sha256": "78c7440feac264e667585795f60e3978eef9295e5759c7aec0510677078f2f83",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300274.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3648,
+      "first_date": "2011-11-02",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/300274.csv",
+      "sha256": "3304904ed58ca0d9088193e9d5df5517e27e96699267120400a9fe8da693f604",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300124.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3921,
+      "first_date": "2010-09-28",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/300124.csv",
+      "sha256": "481a0f0cbc20c7b115f5bf14f61e462f4b4c5fb30989a40f093359d9457ddc9b",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600036.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5036,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600036.csv",
+      "sha256": "3488e7af071b75f22791cf403da25029c2a46b63f13c12b9dd610716b6beaf4c",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601398.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4875,
+      "first_date": "2006-10-27",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/601398.csv",
+      "sha256": "65a50725eaac39afe72c69c134b4278e3814b45cf17ad903ca4ebcda52c78001",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601318.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4750,
+      "first_date": "2007-03-01",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/601318.csv",
+      "sha256": "3ae51e6f23acedc1ac05e9e69fefaa928ddb2d89930165d959c34de0eac443f2",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601601.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4606,
+      "first_date": "2007-12-25",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/601601.csv",
+      "sha256": "6499757e7ca34491e17f43e34a4f3858676ef0c07e9b26bf3ca40508cfb89de7",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600030.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5026,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/600030.csv",
+      "sha256": "daa15f98453eae491f8d133df18d3a55396aa4d18846208e6072e07ceaa6e9ee",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "300059.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4005,
+      "first_date": "2010-03-19",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/300059.csv",
+      "sha256": "630427058c357fa77da72c270bccb4db9272551eb8945885749eefc8d3b7b1bb",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "601888.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4110,
+      "first_date": "2009-10-15",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/601888.csv",
+      "sha256": "04ee306eebdd7638a796eb7dc8cd2ec3ed3ec44126fb6e1d3aac70735d0d54f5",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600754.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4920,
+      "first_date": "2006-01-23",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600754.csv",
+      "sha256": "96e31185a8a6296faef6beb3ad6e9cbfcf8accc70d13977c447dccb31298579f",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002027.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4976,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/002027.csv",
+      "sha256": "9a4986dc6f2c525d1af325494d723c6b9d8b393d0f3c516cf94a45ec685fa68b",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "002607.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 3555,
+      "first_date": "2011-08-10",
+      "last_date": "2026-12-21",
+      "file": "data/valuation-return-study/raw/qfq/002607.csv",
+      "sha256": "1bd29242f8c6c53776d91c9d3e9561583a4eb8be049462e69f680d6733206be3",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "000598.SZ",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 5012,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/000598.csv",
+      "sha256": "e6ee892ab7ef9f776b14667c56b75fc1edf3a8436f6477854e4f53f52bc94058",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     },
     {
       "code": "600323.SH",
-      "error": "AttributeError('stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_zh_a_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
+      "rows": 4970,
+      "first_date": "2006-01-04",
+      "last_date": "2026-12-18",
+      "file": "data/valuation-return-study/raw/qfq/600323.csv",
+      "sha256": "9438836175dda7c307cd7c8f0c44acbf4e69875e545a7bb708adcc7f51b08346",
+      "source": "Tencent via AKShare stock_zh_a_hist_tx"
     }
   ],
-  "valuation_observations_input": 8257,
-  "outcome_rows": 0,
-  "rows_without_entry_price": 0,
-  "price_files": [],
+  "price_provider_coverage": {
+    "Tencent via AKShare stock_zh_a_hist_tx": 44
+  },
   "financial_pit_audit": {
     "companies": 49,
     "metric_observations": 1540,
@@ -193,8 +416,778 @@
     "official_report_dates": 1470,
     "status": "PARTIAL"
   },
-  "pe_5y_percentile_36m_bucket_summary": [],
-  "return_convention": "Daily Eastmoney qfq adjusted-close ratios; dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
+  "public_financial_value_export_approved": false,
+  "financial_values_export_status": "BLOCKED_PENDING_EXPLICIT_REPUBLISH_LICENSE_APPROVAL; PIT availability metadata only",
+  "horizon_coverage": {
+    "12m": {
+      "rows_with_forward_outcome": 6049,
+      "unique_issuers": 44,
+      "rows_with_max_drawdown": 6049
+    },
+    "36m": {
+      "rows_with_forward_outcome": 5060,
+      "unique_issuers": 44,
+      "rows_with_max_drawdown": 5060
+    },
+    "60m": {
+      "rows_with_forward_outcome": 4155,
+      "unique_issuers": 42,
+      "rows_with_max_drawdown": 4155
+    }
+  },
+  "valuation_percentile_bucket_summaries": [
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 12,
+      "n": 954,
+      "unique_issuers": 37,
+      "mean_annualized_return": 0.48532976370952036,
+      "median_annualized_return": 0.1463295493401584,
+      "mean_cumulative_return": 0.48532976370952036,
+      "median_cumulative_return": 0.1463295493401584,
+      "negative_return_probability": 0.34591194968553457,
+      "mean_max_drawdown": -0.31320261279022593,
+      "median_max_drawdown": -0.28539985326485695
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 12,
+      "n": 754,
+      "unique_issuers": 37,
+      "mean_annualized_return": 0.3617456341003606,
+      "median_annualized_return": 0.11701029418224951,
+      "mean_cumulative_return": 0.3617456341003606,
+      "median_cumulative_return": 0.11701029418224951,
+      "negative_return_probability": 0.37002652519893897,
+      "mean_max_drawdown": -0.30275982774007376,
+      "median_max_drawdown": -0.28123217341699946
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 12,
+      "n": 550,
+      "unique_issuers": 34,
+      "mean_annualized_return": 0.2704883614744197,
+      "median_annualized_return": 0.02613657850602724,
+      "mean_cumulative_return": 0.2704883614744197,
+      "median_cumulative_return": 0.02613657850602724,
+      "negative_return_probability": 0.45454545454545453,
+      "mean_max_drawdown": -0.33520130782385105,
+      "median_max_drawdown": -0.3135015206571083
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 12,
+      "n": 463,
+      "unique_issuers": 26,
+      "mean_annualized_return": 0.3292554883294422,
+      "median_annualized_return": 0.07119828049435784,
+      "mean_cumulative_return": 0.3292554883294422,
+      "median_cumulative_return": 0.07119828049435784,
+      "negative_return_probability": 0.4168466522678186,
+      "mean_max_drawdown": -0.35731390160885085,
+      "median_max_drawdown": -0.34503675158781133
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 12,
+      "n": 365,
+      "unique_issuers": 15,
+      "mean_annualized_return": 0.20985750302694983,
+      "median_annualized_return": 0.12363304981774004,
+      "mean_cumulative_return": 0.20985750302694983,
+      "median_cumulative_return": 0.12363304981774004,
+      "negative_return_probability": 0.3561643835616438,
+      "mean_max_drawdown": -0.28038496494935716,
+      "median_max_drawdown": -0.26462395543175476
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 12,
+      "n": 258,
+      "unique_issuers": 15,
+      "mean_annualized_return": 0.050176795230605135,
+      "median_annualized_return": -0.023545783004150667,
+      "mean_cumulative_return": 0.050176795230605135,
+      "median_cumulative_return": -0.023545783004150667,
+      "negative_return_probability": 0.5310077519379846,
+      "mean_max_drawdown": -0.29838918063128955,
+      "median_max_drawdown": -0.29092609915809164
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 12,
+      "n": 176,
+      "unique_issuers": 14,
+      "mean_annualized_return": 0.026743566546768214,
+      "median_annualized_return": 0.0101118864615235,
+      "mean_cumulative_return": 0.026743566546768214,
+      "median_cumulative_return": 0.0101118864615235,
+      "negative_return_probability": 0.4772727272727273,
+      "mean_max_drawdown": -0.30513536319002593,
+      "median_max_drawdown": -0.2965648854961832
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 12,
+      "n": 131,
+      "unique_issuers": 11,
+      "mean_annualized_return": -0.04403648181348822,
+      "median_annualized_return": -0.10829036096786981,
+      "mean_cumulative_return": -0.04403648181348822,
+      "median_cumulative_return": -0.10829036096786981,
+      "negative_return_probability": 0.6412213740458015,
+      "mean_max_drawdown": -0.41562623517475583,
+      "median_max_drawdown": -0.42546861053257967
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 12,
+      "n": 1147,
+      "unique_issuers": 40,
+      "mean_annualized_return": 0.45723985294846176,
+      "median_annualized_return": 0.1396761133603237,
+      "mean_cumulative_return": 0.45723985294846176,
+      "median_cumulative_return": 0.1396761133603237,
+      "negative_return_probability": 0.35745422842197033,
+      "mean_max_drawdown": -0.3081640432303419,
+      "median_max_drawdown": -0.28647568287808123
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 12,
+      "n": 753,
+      "unique_issuers": 39,
+      "mean_annualized_return": 0.30183688889149024,
+      "median_annualized_return": 0.07676630434782594,
+      "mean_cumulative_return": 0.30183688889149024,
+      "median_cumulative_return": 0.07676630434782594,
+      "negative_return_probability": 0.4063745019920319,
+      "mean_max_drawdown": -0.3289838671191596,
+      "median_max_drawdown": -0.3042651357729018
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 12,
+      "n": 581,
+      "unique_issuers": 37,
+      "mean_annualized_return": 0.2535025163775987,
+      "median_annualized_return": -0.006442166910688107,
+      "mean_cumulative_return": 0.2535025163775987,
+      "median_cumulative_return": -0.006442166910688107,
+      "negative_return_probability": 0.5060240963855421,
+      "mean_max_drawdown": -0.3505535377842973,
+      "median_max_drawdown": -0.3290992038643886
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 12,
+      "n": 574,
+      "unique_issuers": 31,
+      "mean_annualized_return": 0.3562157287666716,
+      "median_annualized_return": 0.10509923653418773,
+      "mean_cumulative_return": 0.3562157287666716,
+      "median_cumulative_return": 0.10509923653418773,
+      "negative_return_probability": 0.397212543554007,
+      "mean_max_drawdown": -0.37388623057220544,
+      "median_max_drawdown": -0.34642219178301653
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 12,
+      "n": 451,
+      "unique_issuers": 14,
+      "mean_annualized_return": 0.1992575181238343,
+      "median_annualized_return": 0.08810572687224671,
+      "mean_cumulative_return": 0.1992575181238343,
+      "median_cumulative_return": 0.08810572687224671,
+      "negative_return_probability": 0.4035476718403548,
+      "mean_max_drawdown": -0.27901979563948937,
+      "median_max_drawdown": -0.26462395543175476
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 12,
+      "n": 235,
+      "unique_issuers": 18,
+      "mean_annualized_return": 0.2279700014351705,
+      "median_annualized_return": 0.04460093896713602,
+      "mean_cumulative_return": 0.2279700014351705,
+      "median_cumulative_return": 0.04460093896713602,
+      "negative_return_probability": 0.4425531914893617,
+      "mean_max_drawdown": -0.2918006402358471,
+      "median_max_drawdown": -0.28665785997357995
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 12,
+      "n": 243,
+      "unique_issuers": 14,
+      "mean_annualized_return": 0.16018714696156747,
+      "median_annualized_return": -0.041450777202072464,
+      "mean_cumulative_return": 0.16018714696156747,
+      "median_cumulative_return": -0.041450777202072464,
+      "negative_return_probability": 0.551440329218107,
+      "mean_max_drawdown": -0.3668499874914722,
+      "median_max_drawdown": -0.34858655573414
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 12,
+      "n": 165,
+      "unique_issuers": 11,
+      "mean_annualized_return": 0.06098085492279314,
+      "median_annualized_return": -0.08547430830039526,
+      "mean_cumulative_return": 0.06098085492279314,
+      "median_cumulative_return": -0.08547430830039526,
+      "negative_return_probability": 0.6121212121212121,
+      "mean_max_drawdown": -0.4390873282950289,
+      "median_max_drawdown": -0.43356971224286467
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 36,
+      "n": 613,
+      "unique_issuers": 32,
+      "mean_annualized_return": 0.31746839829897644,
+      "median_annualized_return": 0.16656598146912205,
+      "mean_cumulative_return": 9.071605548549341,
+      "median_cumulative_return": 0.5875518672199169,
+      "negative_return_probability": 0.11745513866231648,
+      "mean_max_drawdown": -0.4586233405040388,
+      "median_max_drawdown": -0.4223521767381416
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 36,
+      "n": 460,
+      "unique_issuers": 31,
+      "mean_annualized_return": 0.24701731545079475,
+      "median_annualized_return": 0.14873787931221027,
+      "mean_cumulative_return": 1.4883129671924642,
+      "median_cumulative_return": 0.5158815506240761,
+      "negative_return_probability": 0.2108695652173913,
+      "mean_max_drawdown": -0.45839165449721264,
+      "median_max_drawdown": -0.443323780976421
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 36,
+      "n": 414,
+      "unique_issuers": 29,
+      "mean_annualized_return": 0.15458136184506227,
+      "median_annualized_return": 0.08624332474271423,
+      "mean_cumulative_return": 0.9731541207503979,
+      "median_cumulative_return": 0.28170697151955304,
+      "negative_return_probability": 0.3309178743961353,
+      "mean_max_drawdown": -0.4953159583600194,
+      "median_max_drawdown": -0.4796677413500967
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 36,
+      "n": 366,
+      "unique_issuers": 24,
+      "mean_annualized_return": 0.15228169497548566,
+      "median_annualized_return": 0.08284604521929373,
+      "mean_cumulative_return": 0.9488139922989574,
+      "median_cumulative_return": 0.2696992887595725,
+      "negative_return_probability": 0.3907103825136612,
+      "mean_max_drawdown": -0.5421020689505324,
+      "median_max_drawdown": -0.5383609415867481
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 36,
+      "n": 182,
+      "unique_issuers": 12,
+      "mean_annualized_return": 0.1479339401365313,
+      "median_annualized_return": 0.10894556681951939,
+      "mean_cumulative_return": 0.601205190560689,
+      "median_cumulative_return": 0.36373721976963236,
+      "negative_return_probability": 0.0989010989010989,
+      "mean_max_drawdown": -0.41259895530440727,
+      "median_max_drawdown": -0.3836978131212724
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 36,
+      "n": 145,
+      "unique_issuers": 13,
+      "mean_annualized_return": 0.0565426078418435,
+      "median_annualized_return": 0.05616988424716518,
+      "mean_cumulative_return": 0.23869603478266657,
+      "median_cumulative_return": 0.17815203955500625,
+      "negative_return_probability": 0.4068965517241379,
+      "mean_max_drawdown": -0.4314803463765202,
+      "median_max_drawdown": -0.41614161416141604
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 36,
+      "n": 130,
+      "unique_issuers": 10,
+      "mean_annualized_return": 0.006278788633032307,
+      "median_annualized_return": 0.018918183049929538,
+      "mean_cumulative_return": 0.09883764402783683,
+      "median_cumulative_return": 0.05784827746943244,
+      "negative_return_probability": 0.4230769230769231,
+      "mean_max_drawdown": -0.47390471993591177,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 36,
+      "n": 119,
+      "unique_issuers": 10,
+      "mean_annualized_return": -0.08824648711259436,
+      "median_annualized_return": -0.0643789372114395,
+      "mean_cumulative_return": -0.1560414788162542,
+      "median_cumulative_return": -0.180969696969697,
+      "negative_return_probability": 0.680672268907563,
+      "mean_max_drawdown": -0.5942711296903372,
+      "median_max_drawdown": -0.5479889521836699
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 36,
+      "n": 764,
+      "unique_issuers": 37,
+      "mean_annualized_return": 0.3246022475633912,
+      "median_annualized_return": 0.1747886379438759,
+      "mean_cumulative_return": 7.717098856300781,
+      "median_cumulative_return": 0.6213590989600835,
+      "negative_return_probability": 0.13481675392670156,
+      "mean_max_drawdown": -0.4350031921725323,
+      "median_max_drawdown": -0.4007936507936507
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 36,
+      "n": 458,
+      "unique_issuers": 33,
+      "mean_annualized_return": 0.2088259106376183,
+      "median_annualized_return": 0.12620995708567462,
+      "mean_cumulative_return": 1.3580397719235922,
+      "median_cumulative_return": 0.4284271284271285,
+      "negative_return_probability": 0.27074235807860264,
+      "mean_max_drawdown": -0.5218874467046495,
+      "median_max_drawdown": -0.4889775119087182
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 36,
+      "n": 437,
+      "unique_issuers": 29,
+      "mean_annualized_return": 0.13306504475072808,
+      "median_annualized_return": 0.07189296425873914,
+      "mean_cumulative_return": 0.8366892594059678,
+      "median_cumulative_return": 0.2315562735595047,
+      "negative_return_probability": 0.34096109839816935,
+      "mean_max_drawdown": -0.5287689431561667,
+      "median_max_drawdown": -0.52854996243426
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 36,
+      "n": 461,
+      "unique_issuers": 24,
+      "mean_annualized_return": 0.13420043482801752,
+      "median_annualized_return": 0.06341169386361156,
+      "mean_cumulative_return": 0.8902341479693407,
+      "median_cumulative_return": 0.20255319148936168,
+      "negative_return_probability": 0.4121475054229935,
+      "mean_max_drawdown": -0.5608939858080305,
+      "median_max_drawdown": -0.5668878798463151
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 36,
+      "n": 241,
+      "unique_issuers": 11,
+      "mean_annualized_return": 0.2000578181447304,
+      "median_annualized_return": 0.127809946079938,
+      "mean_cumulative_return": 1.4191911453200243,
+      "median_cumulative_return": 0.43452380952380976,
+      "negative_return_probability": 0.12033195020746888,
+      "mean_max_drawdown": -0.417973133856703,
+      "median_max_drawdown": -0.3836978131212724
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 36,
+      "n": 117,
+      "unique_issuers": 14,
+      "mean_annualized_return": 0.03823473189479786,
+      "median_annualized_return": 0.02153614883598709,
+      "mean_cumulative_return": 0.26655845311030724,
+      "median_cumulative_return": 0.06600985221674871,
+      "negative_return_probability": 0.4444444444444444,
+      "mean_max_drawdown": -0.4359287232683316,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 36,
+      "n": 161,
+      "unique_issuers": 13,
+      "mean_annualized_return": 0.014714495096504462,
+      "median_annualized_return": 0.0014008072943556549,
+      "mean_cumulative_return": 0.25521901343482223,
+      "median_cumulative_return": 0.00420831141504463,
+      "negative_return_probability": 0.4968944099378882,
+      "mean_max_drawdown": -0.5321960262335295,
+      "median_max_drawdown": -0.52854996243426
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 36,
+      "n": 149,
+      "unique_issuers": 11,
+      "mean_annualized_return": -0.031838406967504576,
+      "median_annualized_return": -0.04662452443542642,
+      "mean_cumulative_return": 0.24516161504296313,
+      "median_cumulative_return": -0.13345338901873638,
+      "negative_return_probability": 0.6174496644295302,
+      "mean_max_drawdown": -0.6035163441359076,
+      "median_max_drawdown": -0.5479889521836699
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 60,
+      "n": 321,
+      "unique_issuers": 19,
+      "mean_annualized_return": 0.2680959209882797,
+      "median_annualized_return": 0.1596991092941864,
+      "mean_cumulative_return": 11.008973949970152,
+      "median_cumulative_return": 1.0976190476190477,
+      "negative_return_probability": 0.059190031152647975,
+      "mean_max_drawdown": -0.5830166885521136,
+      "median_max_drawdown": -0.6229615847652402
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 60,
+      "n": 290,
+      "unique_issuers": 20,
+      "mean_annualized_return": 0.2667178961079523,
+      "median_annualized_return": 0.18803870260593358,
+      "mean_cumulative_return": 4.012191765153937,
+      "median_cumulative_return": 1.366835241376755,
+      "negative_return_probability": 0.08275862068965517,
+      "mean_max_drawdown": -0.541900490996323,
+      "median_max_drawdown": -0.5351678214609776
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 60,
+      "n": 293,
+      "unique_issuers": 20,
+      "mean_annualized_return": 0.15356710786881522,
+      "median_annualized_return": 0.10995469844929096,
+      "mean_cumulative_return": 2.028017615763211,
+      "median_cumulative_return": 0.6847143284475024,
+      "negative_return_probability": 0.23208191126279865,
+      "mean_max_drawdown": -0.5797537770495848,
+      "median_max_drawdown": -0.5529676934635612
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 60,
+      "n": 318,
+      "unique_issuers": 18,
+      "mean_annualized_return": 0.11629527174199591,
+      "median_annualized_return": 0.05496988796744684,
+      "mean_cumulative_return": 1.6196390824465223,
+      "median_cumulative_return": 0.3068497993407622,
+      "negative_return_probability": 0.37735849056603776,
+      "mean_max_drawdown": -0.6288110881215183,
+      "median_max_drawdown": -0.6333694139477346
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 60,
+      "n": 90,
+      "unique_issuers": 5,
+      "mean_annualized_return": 0.13320290659258935,
+      "median_annualized_return": 0.09908460738434122,
+      "mean_cumulative_return": 1.0175431377212902,
+      "median_cumulative_return": 0.6038467329117737,
+      "negative_return_probability": 0.011111111111111112,
+      "mean_max_drawdown": -0.48539020026514457,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 60,
+      "n": 75,
+      "unique_issuers": 4,
+      "mean_annualized_return": 0.08730489333092066,
+      "median_annualized_return": 0.0904307661344419,
+      "mean_cumulative_return": 0.673736987781036,
+      "median_cumulative_return": 0.5416666666666665,
+      "negative_return_probability": 0.28,
+      "mean_max_drawdown": -0.4844674966557758,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 60,
+      "n": 71,
+      "unique_issuers": 7,
+      "mean_annualized_return": 0.041321687840640796,
+      "median_annualized_return": 0.046137775553859894,
+      "mean_cumulative_return": 0.41575351042669645,
+      "median_cumulative_return": 0.25298081907724224,
+      "negative_return_probability": 0.29577464788732394,
+      "mean_max_drawdown": -0.5194931850192585,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PE",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 60,
+      "n": 90,
+      "unique_issuers": 10,
+      "mean_annualized_return": -0.03504431412022235,
+      "median_annualized_return": -0.024536451146172644,
+      "mean_cumulative_return": 0.12360524422012031,
+      "median_cumulative_return": -0.11680252953589337,
+      "negative_return_probability": 0.6,
+      "mean_max_drawdown": -0.6315166154020708,
+      "median_max_drawdown": -0.5458489681050658
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "0_20",
+      "horizon_months": 60,
+      "n": 402,
+      "unique_issuers": 19,
+      "mean_annualized_return": 0.3008199082626147,
+      "median_annualized_return": 0.19832105740445105,
+      "mean_cumulative_return": 10.003128639527104,
+      "median_cumulative_return": 1.4709663398139077,
+      "negative_return_probability": 0.012437810945273632,
+      "mean_max_drawdown": -0.5349130815440811,
+      "median_max_drawdown": -0.5312905317769131
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "20_50",
+      "horizon_months": 60,
+      "n": 314,
+      "unique_issuers": 22,
+      "mean_annualized_return": 0.2307065033046606,
+      "median_annualized_return": 0.1531832161654375,
+      "mean_cumulative_return": 4.851724199574562,
+      "median_cumulative_return": 1.039351034796955,
+      "negative_return_probability": 0.12101910828025478,
+      "mean_max_drawdown": -0.6014665832423133,
+      "median_max_drawdown": -0.5798965469033972
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "50_80",
+      "horizon_months": 60,
+      "n": 302,
+      "unique_issuers": 23,
+      "mean_annualized_return": 0.15113859340259214,
+      "median_annualized_return": 0.10498064805684892,
+      "mean_cumulative_return": 1.9264032131987143,
+      "median_cumulative_return": 0.6473025570732166,
+      "negative_return_probability": 0.26490066225165565,
+      "mean_max_drawdown": -0.6174708313370183,
+      "median_max_drawdown": -0.6317055568919894
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "5Y",
+      "bucket": "80_100",
+      "horizon_months": 60,
+      "n": 411,
+      "unique_issuers": 19,
+      "mean_annualized_return": 0.09251578135607405,
+      "median_annualized_return": 0.038298405790647694,
+      "mean_cumulative_return": 1.4636824935937818,
+      "median_cumulative_return": 0.20673229596697373,
+      "negative_return_probability": 0.41119221411192214,
+      "mean_max_drawdown": -0.6547723462484163,
+      "median_max_drawdown": -0.6511786038077969
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "0_20",
+      "horizon_months": 60,
+      "n": 137,
+      "unique_issuers": 4,
+      "mean_annualized_return": 0.1388142043133631,
+      "median_annualized_return": 0.10900969998642585,
+      "mean_cumulative_return": 1.060607901871469,
+      "median_cumulative_return": 0.6775548296780216,
+      "negative_return_probability": 0.043795620437956206,
+      "mean_max_drawdown": -0.47234539111521856,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "20_50",
+      "horizon_months": 60,
+      "n": 45,
+      "unique_issuers": 3,
+      "mean_annualized_return": 0.038972627149931396,
+      "median_annualized_return": 0.034799396203325506,
+      "mean_cumulative_return": 0.26959663854802896,
+      "median_cumulative_return": 0.1865357643758767,
+      "negative_return_probability": 0.28888888888888886,
+      "mean_max_drawdown": -0.5023048534849858,
+      "median_max_drawdown": -0.46795313576843556
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "50_80",
+      "horizon_months": 60,
+      "n": 68,
+      "unique_issuers": 6,
+      "mean_annualized_return": -0.00079971883995064,
+      "median_annualized_return": 0.008540804301886307,
+      "mean_cumulative_return": 0.1253193777129568,
+      "median_cumulative_return": 0.0434411291330824,
+      "negative_return_probability": 0.45588235294117646,
+      "mean_max_drawdown": -0.5631308662774884,
+      "median_max_drawdown": -0.5529604284439155
+    },
+    {
+      "valuation_metric": "PB",
+      "percentile_lookback": "10Y",
+      "bucket": "80_100",
+      "horizon_months": 60,
+      "n": 103,
+      "unique_issuers": 9,
+      "mean_annualized_return": -0.02201357970816996,
+      "median_annualized_return": -0.027159190660393184,
+      "mean_cumulative_return": 0.23893269270936815,
+      "median_cumulative_return": -0.1286173633440515,
+      "negative_return_probability": 0.5728155339805825,
+      "mean_max_drawdown": -0.6452224811188001,
+      "median_max_drawdown": -0.6318557475582269
+    }
+  ],
+  "pe_5y_percentile_36m_bucket_summary": [
+    {
+      "bucket": "cheap_0_20",
+      "n": 613,
+      "mean_36m_annualized_return": 0.31746839829897644,
+      "median_36m_annualized_return": 0.16656598146912205,
+      "negative_return_share": 0.11745513866231648
+    },
+    {
+      "bucket": "below_median_20_50",
+      "n": 460,
+      "mean_36m_annualized_return": 0.24701731545079475,
+      "median_36m_annualized_return": 0.14873787931221027,
+      "negative_return_share": 0.2108695652173913
+    },
+    {
+      "bucket": "above_median_50_80",
+      "n": 414,
+      "mean_36m_annualized_return": 0.15458136184506227,
+      "median_36m_annualized_return": 0.08624332474271423,
+      "negative_return_share": 0.3309178743961353
+    },
+    {
+      "bucket": "expensive_80_100",
+      "n": 366,
+      "mean_36m_annualized_return": 0.15228169497548566,
+      "median_36m_annualized_return": 0.08284604521929373,
+      "negative_return_share": 0.3907103825136612
+    }
+  ],
+  "return_convention": "Daily qfq adjusted-close ratios from the provider recorded per security in the manifest (Eastmoney primary; Tencent fallback); dividend/corporate-action adjusted price proxy. Not an official total-return index; qfq source adjustment vintage and reinvestment convention must be separately documented.",
   "critical_gates": {
     "historical_valuation_vintage": "FAIL_NOT_INDEPENDENTLY_VERIFIED",
     "financial_announcement_date": "PARTIAL_PROVIDER_FIELDS_AND_ISSUER_REPORT_INDEX; per-row source verification retained",
@@ -206,5 +1199,5 @@
   },
   "interpretation": "This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and qfq adjusted prices are a proxy rather than an official total-return index.",
   "output_file": "data/valuation-return-study/a-share-valuation-forward-returns.csv",
-  "output_sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+  "output_sha256": "bb9a35ec5e744395f7084ee4280b6adec44662be48bbd5f69a19d6508017e4e5"
 }
