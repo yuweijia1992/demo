@@ -150,7 +150,7 @@ def fetch_prices(securities, start_date, end_date):
             try:
                 cached = _normalize_price_frame(pd.read_csv(path, dtype={"date":str}))
                 if cached["date"].iloc[-1] >= (datetime.strptime(end_date,"%Y%m%d").date().isoformat()):
-                    df, source = cached, "cached prior audited qfq series"
+                    df, source = cached, "cached prior audited HFQ series"
             except Exception:
                 df = None
         errors = []
@@ -414,7 +414,7 @@ def main():
         "hfq_adjustment_methodology":"WEALTH_GROWTH_PROXY_NOT_OFFICIALLY_RECONCILED",
         "causal_strategy_claim":"BLOCKED_UNTIL_ALL_GATES_PASS"
       },
-      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and qfq adjusted prices are a proxy rather than an official total-return index.",
+      "interpretation":"This is a descriptive historical association sample only. It must not be described as a point-in-time investable backtest or evidence of a tradable strategy. The valuation vendor's historical calculation vintage is not independently verified, the universe is curated/current, and HFQ adjusted prices are a proxy rather than an official total-return index.",
       "output_file":str(output.relative_to(ROOT)),"output_sha256":sha(output)
     }
     (OUT/"a-share-valuation-forward-returns-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
