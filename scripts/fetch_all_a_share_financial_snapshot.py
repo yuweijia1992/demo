@@ -165,8 +165,8 @@ def main():
           "total_assets":assets,"total_liabilities":liabilities,"debt_asset_ratio_pct":debt,
           "operating_cashflow_ytd":ocf,"capex_ytd":capex,"fcf_ytd":fcf,"fcf_comparable":not is_financial,
           "balance_report_date":b.get("REPORT_DATE",""),"cashflow_report_date":c.get("REPORT_DATE",""),
-          "source":"Eastmoney Data Center RPT_LICO_FN_CPD + RPT_DMSK_FN_BALANCE + RPT_DMSK_FN_CASHFLOW",
-          "source_url":"https://data.eastmoney.com/"
+          "source":"Eastmoney Data Center RPT_LICO_FN_CPD + RPT_DMSK_FN_BALANCE/CASHFLOW + optional RPT_F10_FINANCE_MAINFINADATA",
+          "source_url":"https://datacenter.eastmoney.com/"
         })
     if len(output)<1000:raise RuntimeError(f"joined financial snapshot too small: {len(output)}")
     fields=["code","name","industry_board","security_type","report_date","notice_date","roe_weighted_pct","roic_pct","gross_margin_pct","eps_basic","book_value_per_share",
