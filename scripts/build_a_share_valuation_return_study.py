@@ -454,6 +454,11 @@ def main():
                 "calendar_days_for_max_abs_return": item.get("calendar_days_for_max_abs_return"),
                 "max_abs_return_gap_le_4_calendar_days": item.get("max_abs_return_gap_le_4_calendar_days"),
                 "return_gt_30pct_gap_le_4_calendar_days_count": item.get("return_gt_30pct_gap_le_4_calendar_days_count"),
+                "known_special_event_type": item.get("known_special_event_type"),
+                "known_special_event_date": item.get("known_special_event_date"),
+                "known_special_event_details": item.get("known_special_event_details"),
+                "known_special_event_source_urls": item.get("known_special_event_source_urls"),
+                "known_special_event_source_grade": item.get("known_special_event_source_grade"),
             }
             for item in successor_return_audit.get("price_files", [])
         ],
