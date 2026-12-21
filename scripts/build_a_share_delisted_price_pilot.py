@@ -123,6 +123,14 @@ def main():
             last_date = date.fromisoformat(eligible["date"].iloc[-1])
             lag_days = (exit_date - last_date).days
             frame.to_csv(raw_path, index=False, encoding="utf-8-sig")
+            if nonpositive > 0:
+                coverage_status = "INVALID_NONPOSITIVE_HFQ_PRICE"
+            elif after_exit > 0:
+                coverage_status = "OBSERVATIONS_AFTER_EXIT_DATE"
+            elif lag_days > 10:
+                coverage_status = "PRICE_ENDS_MORE_THAN_10_DAYS_BEFORE_EXIT"
+            else:
+                coverage_status = "PRICE_COVERAGE_WITHIN_10_DAYS"
             results.append({
                 "exchange": security["exchange"],
                 "security_code": code,
@@ -136,7 +144,7 @@ def main():
                 "rows": int(len(frame)),
                 "nonpositive_price_rows": nonpositive,
                 "observations_after_exit_date": after_exit,
-                "status": "PRICE_COVERAGE_WITHIN_10_DAYS" if lag_days <= 10 and nonpositive == 0 and after_exit == 0 else "PRICE_COVERAGE_GAP_OR_DATA_ISSUE",
+                "status": coverage_status,
                 "raw_file": str(raw_path.relative_to(ROOT)),
                 "raw_sha256": sha(raw_path),
                 "price_source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)",
@@ -178,8 +186,10 @@ def main():
         "sample_size": len(candidates),
         "successful_price_series": len(results),
         "failed_price_series": len(failures),
+        "coverage_status_counts": {status: sum(x["status"] == status for x in results) for status in sorted({x["status"] for x in results})},
         "covered_within_10_calendar_days": sum(x["status"] == "PRICE_COVERAGE_WITHIN_10_DAYS" for x in results),
         "rows_with_nonpositive_prices": sum(x["nonpositive_price_rows"] for x in results),
+        "security_series_with_nonpositive_prices": sum(x["nonpositive_price_rows"] > 0 for x in results),
         "rows_with_observations_after_exit": sum(x["observations_after_exit_date"] for x in results),
         "median_last_price_lag_days": (
             float(pd.Series([x["calendar_days_from_last_price_to_exit"] for x in results]).median())
