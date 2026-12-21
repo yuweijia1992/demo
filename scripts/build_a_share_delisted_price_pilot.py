@@ -101,8 +101,19 @@ def main():
     ]
     candidates = choose_stratified_sample(candidates, SAMPLE_SIZE)
 
+    previous_rows = {}
+    previous_csv = OUT_DIR / "delisted-price-pilot.csv"
+    if previous_csv.is_file():
+        try:
+            with previous_csv.open("r", encoding="utf-8-sig", newline="") as handle:
+                previous_rows = {row.get("security_code"): row for row in csv.DictReader(handle)}
+        except Exception:
+            previous_rows = {}
+
     results = []
     failures = []
+    reused_series = 0
+    fetched_series = 0
     for i, security in enumerate(candidates, 1):
         code = security["security_code"]
         exit_date = date.fromisoformat(security["exit_date"][:10])
@@ -112,9 +123,22 @@ def main():
         symbol = "sz" + code
         raw_path = RAW_DIR / f"{code}.csv"
         try:
-            frame = normalize_history(ak.stock_zh_a_hist_tx(
-                symbol=symbol, start_date=start_date, end_date=end_date, adjust="hfq"
-            ))
+            cached = previous_rows.get(code, {})
+            cached_ok = False
+            if raw_path.is_file() and cached.get("official_exit_date") == exit_date.isoformat():
+                current_hash = sha(raw_path)
+                if current_hash == cached.get("raw_sha256"):
+                    cached_frame = normalize_history(pd.read_csv(raw_path, dtype={"date": str}))
+                    cached_dates = pd.to_datetime(cached_frame["date"]).dt.date
+                    if not cached_dates.empty and max(cached_dates) <= exit_date:
+                        frame = cached_frame
+                        cached_ok = True
+                        reused_series += 1
+            if not cached_ok:
+                frame = normalize_history(ak.stock_zh_a_hist_tx(
+                    symbol=symbol, start_date=start_date, end_date=end_date, adjust="hfq"
+                ))
+                fetched_series += 1
             nonpositive = int((frame["close"] <= 0).sum())
             after_exit = int((pd.to_datetime(frame["date"]).dt.date > exit_date).sum())
             eligible = frame[pd.to_datetime(frame["date"]).dt.date <= exit_date]
@@ -186,6 +210,8 @@ def main():
         "sample_size": len(candidates),
         "successful_price_series": len(results),
         "failed_price_series": len(failures),
+        "cached_price_series_reused": reused_series,
+        "price_series_refetched": fetched_series,
         "coverage_status_counts": {status: sum(x["status"] == status for x in results) for status in sorted({x["status"] for x in results})},
         "covered_within_10_calendar_days": sum(x["status"] == "PRICE_COVERAGE_WITHIN_10_DAYS" for x in results),
         "rows_with_nonpositive_prices": sum(x["nonpositive_price_rows"] for x in results),
