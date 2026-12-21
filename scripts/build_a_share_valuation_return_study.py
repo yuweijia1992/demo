@@ -65,7 +65,7 @@ def load_financial_pit():
     reports = {}
     if REPORTS.exists():
         rp = json.loads(REPORTS.read_text(encoding="utf-8"))
-        reports = {r.get("code"): r for r in rp.get("records", []) if r.get("code")}
+        reports = {canonical(r.get("code")): r for r in rp.get("records", []) if r.get("code")}
     out = defaultdict(lambda: defaultdict(list))
     audit = {"companies": len(payload.get("companies", [])), "metric_observations": 0,
              "missing_announcement_dates": 0, "official_report_dates": 0}
