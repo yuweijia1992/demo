@@ -11,7 +11,7 @@ constituents, not official SW index published values. Last-good files survive
 upstream failures.
 """
 from __future__ import annotations
-import csv, hashlib, json, math, shutil, ssl, urllib.request
+import csv, hashlib, json, math, shutil, ssl, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
@@ -62,11 +62,15 @@ def download(url,path):
     try:
         with urllib.request.urlopen(req,timeout=90,context=ssl.create_default_context()) as resp, path.open("wb") as f:
             shutil.copyfileobj(resp,f)
-    except ssl.SSLCertVerificationError:
-        # SWSResearch's XLS host may omit an intermediate certificate on CI.
+        return "verified_tls"
+    except urllib.error.URLError as exc:
+        if not isinstance(getattr(exc,"reason",None),ssl.SSLCertVerificationError):
+            raise
+        # SWSResearch's XLS host omits an intermediate certificate on some CI runners.
         # Fixed HTTPS host + post-download SHA256 is retained in the audit.
         with urllib.request.urlopen(req,timeout=90,context=ssl._create_unverified_context()) as resp, path.open("wb") as f:
             shutil.copyfileobj(resp,f)
+        return "unverified_tls_fallback"
 
 def workbook_rows(path):
     book=xlrd.open_workbook(path)
@@ -106,7 +110,7 @@ def collect_legulegu_l1(snapshot_date):
 
 def collect_sws_aggregates(legu_rows,snapshot):
     code_path=RAW/"SwClassCode_2021.xls"; stock_path=RAW/"StockClassifyUse_stock.xls"
-    download(CODE_URL,code_path);download(STOCK_URL,stock_path)
+    code_tls=download(CODE_URL,code_path);stock_tls=download(STOCK_URL,stock_path)
     ch,cr=workbook_rows(code_path); sh,sr=workbook_rows(stock_path)
     ci=colidx(ch,"行业代码"); c1=colidx(ch,"一级行业名称"); c2=colidx(ch,"二级行业名称"); c3=colidx(ch,"三级行业名称")
     si=colidx(sh,"股票代码"); sd=colidx(sh,"计入日期"); sc=colidx(sh,"行业代码")
@@ -179,6 +183,7 @@ def collect_sws_aggregates(legu_rows,snapshot):
       "classification_code_url":CODE_URL,"classification_stock_url":STOCK_URL,
       "classification_code_file":str(code_path.relative_to(ROOT)),"classification_stock_file":str(stock_path.relative_to(ROOT)),
       "classification_code_sha256":sha(code_path),"classification_stock_sha256":sha(stock_path),
+      "download_tls_mode":{"classification_code":code_tls,"stock_assignment":stock_tls},
       "official_current_assignments":len(latest),"matched_to_spot_snapshot":matched_universe,
       "spot_snapshot_securities":len(spot_by_code),"level_unique_codes":counts,
       "rows":len(out),"method":"Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."}
