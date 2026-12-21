@@ -38,6 +38,7 @@ jobs:
           git add data/valuation-return-study
           if ! git diff --cached --quiet; then
             git commit -m "Refresh A-share valuation forward-return research panel"
+            git pull --rebase origin main
             git push
           else
             echo "No research data changes."
