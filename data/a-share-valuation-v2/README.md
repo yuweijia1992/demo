@@ -6,8 +6,8 @@
 
 - `scripts/fetch_a_share_valuation_v2.py`：扩展宽基指数与申万行业月度估值采集器。
 - `data/a-share-valuation-v2/extended-index-valuations.csv`：FundDB来源的扩展指数月度PE/PB/股息率（仅当采集器成功返回时生成有效数据）。
-- `data/a-share-valuation-v2/sw-industry-level1-monthly.csv`：申万一级行业月度PE/PB。
-- `data/a-share-valuation-v2/sw-industry-level2-monthly.csv`：申万二级行业月度PE/PB。
+- `data/a-share-valuation-v2/sw-industry-current.csv`：申万一级/二级/三级行业当前PE-TTM、PB、股息率和成分数量快照。
+- `data/a-share-valuation-v2/sw-industry-current-audit.json`：行业当前截面采集审计。
 - `scripts/fetch_all_a_share_snapshot.py`：全A股票每日估值横截面采集器，使用东方财富 Data Center `RPT_VALUEANALYSIS_DET` 按交易日批量查询，避开 Push2 行情接口限流。
 - `data/a-share-valuation-v2/all-a-share-current-snapshot.csv`：全A当日PE-TTM/PB/PS-TTM等估值快照（仅在有效证券数通过最低阈值后替换上一版）。
 - `data/a-share-valuation-v2/all-a-share-snapshot-audit.json`：快照日期、抓取时间、证券数量、重复代码、来源字段、原始文件与输出SHA256。
@@ -32,15 +32,17 @@
 
 ### 申万行业（新增）
 
-来源：申万宏源研究指数月报表，经AKShare `index_analysis_monthly_sw`。月份列表取 `index_analysis_week_month_sw` 的实际可查询日期；按一级、二级分类分别抓取，保留每月原始CSV、行业代码、当月名称、父行业、原始PE/PB字段、观测日期及SHA256。
+当前可稳定接入的数据：Legulegu行业总览经AKShare `index_first_info_sw`、`index_second_info_sw`、`index_third_info_sw`，覆盖一级、二级、三级行业的当前PE-TTM、PB、静态股息率和成分数量，保留原始字段、代码和SHA256。
+
+历史数据候选：申万宏源研究 `index_analysis_monthly_sw`。2026-12-21 GitHub Actions 实测该源请求超时（60秒），因此本轮没有把它作为已取得的月度历史数据，也没有输出虚假的行业历史分位。后续仅在接口稳定后恢复历史采集。
 
 口径约束：
 - 源字段“市盈率”记为 `PE_REPORTED`，不擅自重命名为PE-TTM。
 - PB记为 `PB`。
-- 行业代码作为系列主键；名称和父行业按每个月原样保存。
-- 申万分类调整可能导致代码或行业名称变化，不跨代码拼接，也不把当前行业分类回填到过去。
-- 历史分位由页面基于真实月度观测计算；必须连续覆盖完整60/120个月，否则分位显示缺失。
-- 月报历史样本存在缺月时，不用插值、前值填充或模型外推。
+- 当前行业代码作为唯一标识；一级、二级、三级层级分开。
+- PE-TTM、PB、股息率保留供应商字段，不重算、不互相替代。
+- 当前快照不计算历史分位；申万分类调整和历史成分变化不回填。
+- 后续若取得月度历史，必须连续覆盖完整60/120个月才计算滚动分位；不插值、不前值填充。
 
 ### 全A快照首轮实测（2026-12-21）
 
