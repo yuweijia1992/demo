@@ -6,6 +6,7 @@
 
 - `scripts/fetch_a_share_valuation_v2.py`：扩展宽基指数与申万行业月度估值采集器。
 - `data/a-share-valuation-v2/extended-index-public-snapshot.csv`：创业板指、科创50、中证A500、中证红利的第三方公开当前估值快照（2026-12-17/18），不作为历史月频序列。
+- `data/a-share-valuation-v2/extended-index-public-snapshot-audit.json`：快照来源、字段、日期、SHA256和口径限制。
 - `data/a-share-valuation-v2/sw-industry-current.csv`：申万一级/二级/三级行业当前PE-TTM、PB、股息率和成分数量快照。
 - `data/a-share-valuation-v2/sw-industry-current-audit.json`：行业当前截面采集审计。
 - `scripts/fetch_all_a_share_snapshot.py`：全A股票每日估值横截面采集器，使用东方财富 Data Center `RPT_VALUEANALYSIS_DET` 按交易日批量查询，避开 Push2 行情接口限流。
