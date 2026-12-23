@@ -2,6 +2,18 @@ name: Validate Investment Lab
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "articles/financial-independence-simulator.html"
+      - "scripts/validate_investment_lab.py"
+      - "scripts/build_portfolio_stress_fire.py"
+      - "assets/investment-config.js"
+      - "data/investment-portfolio-stress-fire.json"
+      - "data/investment-portfolio-backtest.json"
+      - "data/investment-monthly.csv"
+      - "data/investment-monthly-manifest.json"
+      - ".github/workflows/validate-investment-lab.yml"
   workflow_run:
     workflows: ["Refresh Investment Lab monthly data", "Build audited 50-year FIRE comparison"]
     types: [completed]
