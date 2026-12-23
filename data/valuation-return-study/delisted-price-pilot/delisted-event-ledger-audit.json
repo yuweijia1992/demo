@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "status": "SOURCE_AUDITED_EVENT_LEDGER_WITH_UNVERIFIED_FIELDS_PRESERVED",
-  "generated_at_utc": "2026-12-21T11:02:04.456131+00:00",
+  "generated_at_utc": "2026-12-23T08:16:41.602452+00:00",
   "as_of_date": "2026-12-21",
   "input_pilot_csv": "data/valuation-return-study/delisted-price-pilot/delisted-price-pilot.csv",
   "input_pilot_csv_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf",
@@ -17,6 +17,11 @@
     "TRADE_BASED_DELISTING_POST_EXIT_TRANSFER_PENDING": 1
   },
   "records_with_primary_source_urls": 24,
+  "official_last_trade_date_rows": 5,
+  "expected_last_trade_date_only_rows": 1,
+  "suspension_start_date_rows": 6,
+  "conditional_cash_option_rows": 3,
+  "cash_options_with_no_exercise_confirmed": 2,
   "unclassified_codes": [],
   "known_share_exchange_events": [
     "000508",
@@ -100,5 +105,5 @@
     "No row in this event ledger is automatically admitted to the main return panel; complete daily total-return and corporate-action linkage is still required."
   ],
   "output_file": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
-  "output_sha256": "a9290a78331534939bfdb5c7d81e804070e2259b11fcb8bc0a5489e886259537"
+  "output_sha256": "56c24eed2968c5c0fdacab8856324a07d17a4aba2d2ed3c42e20212ff94b60f3"
 }
