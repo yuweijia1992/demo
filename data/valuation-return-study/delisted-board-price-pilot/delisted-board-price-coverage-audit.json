@@ -1,0 +1,592 @@
+{
+  "schema_version": "1.0.0",
+  "status": "POST_DELISTING_BOARD_PRICE_COVERAGE_PILOT_ONLY",
+  "generated_at_utc": "2026-12-23T08:53:55.689957+00:00",
+  "as_of_date": "2026-12-23",
+  "source_ledger": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
+  "source_ledger_sha256": "6e9447b2c9e1c99b6d28d00d47924c0683273e5596e8881b478edb36f0c5447f",
+  "source": "Eastmoney push2his daily K-line; unadjusted raw prices (fqt=0)",
+  "price_semantics": "Raw OTC board trading-price coverage only. No HFQ/QFQ adjustment, dividends, actual holder sale prices, cash recovery or corporate-action-adjusted wealth.",
+  "confirmed_otc_codes_with_board_start_date": 14,
+  "price_series_success": 0,
+  "price_series_failed": 14,
+  "cached_series_reused": 0,
+  "series_refetched": 14,
+  "status_counts": {},
+  "failures": [
+    {
+      "security_code": "000658",
+      "security_name": "ST 海 洋",
+      "otc_code": "400022",
+      "otc_name": "海洋3",
+      "board_start_date": "2004-05-21",
+      "event_type": "POST_DELISTING_AGENCY_TRANSFER",
+      "evidence_status": "SZSE_SUSPENSION_EFFECTIVE_DATE_AND_ISSUER_REPORTED_BOARD_ENTRY_DATE_CONFIRMED; LAST_TRADE_ONLY_INFERRED",
+      "source_grade": "A_SZSE_CHRONOLOGY_AND_ISSUER_REPORT",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400022",
+        "90.400022",
+        "1.400022",
+        "47.400022",
+        "2.400022"
+      ],
+      "errors": [
+        {
+          "secid": "0.400022",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400022",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400022",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400022",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400022",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000765",
+      "security_name": "*ST 华信",
+      "otc_code": "400038",
+      "otc_name": "汇绿5",
+      "board_start_date": "2005-09-05",
+      "event_type": "OTC_TRANSFER_THEN_RELISTING_SAME_ISSUER",
+      "evidence_status": "OFFICIAL_SUSPENSION_AND_TERMINATION_DATES; HISTORICAL_OTC_TRANSFER_DATE_CONFIRMED; RELISTING_CUSTODY_CONTINUITY",
+      "source_grade": "A_SZSE_OFFICIAL_SUSPENSION_DELISTING_AND_RELISTING_HISTORY",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400038",
+        "90.400038",
+        "1.400038",
+        "47.400038",
+        "2.400038"
+      ],
+      "errors": [
+        {
+          "secid": "0.400038",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400038",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400038",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400038",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400038",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000939",
+      "security_name": "凯迪退",
+      "otc_code": "400096",
+      "otc_name": "凯迪1",
+      "board_start_date": "2021-10-29",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_START_DATE_AND_INITIAL_QUOTE_BAND",
+      "source_grade": "A_ISSUER_TRANSFER_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400096",
+        "90.400096",
+        "1.400096",
+        "47.400096",
+        "2.400096"
+      ],
+      "errors": [
+        {
+          "secid": "0.400096",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400096",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400096",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400096",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400096",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000693",
+      "security_name": "华泽退",
+      "otc_code": "400075",
+      "otc_name": "R华泽1",
+      "board_start_date": "2021-11-19",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_AND_START_DATE",
+      "source_grade": "A_ISSUER_BOARD_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400075",
+        "90.400075",
+        "1.400075",
+        "47.400075",
+        "2.400075"
+      ],
+      "errors": [
+        {
+          "secid": "0.400075",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400075",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400075",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400075",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400075",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "002147",
+      "security_name": "新光退",
+      "otc_code": "400130",
+      "otc_name": "新光3",
+      "board_start_date": "2022-08-24",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_AND_START_DATE",
+      "source_grade": "A_ISSUER_REPORT_AND_BROKER_CONFIRMATION",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400130",
+        "90.400130",
+        "1.400130",
+        "47.400130",
+        "2.400130"
+      ],
+      "errors": [
+        {
+          "secid": "0.400130",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400130",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400130",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400130",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400130",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "300325",
+      "security_name": "德威退",
+      "otc_code": "400143",
+      "otc_name": "",
+      "board_start_date": "2022-08-29",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "OFFICIAL_DELISTING_PERIOD_LAST_TRADING_DAY_AND_ACTUAL_BOARD_ENTRY_DATE_CONFIRMED",
+      "source_grade": "A_SZSE_NOTICE_AND_ISSUER_ANNUAL_REPORT",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400143",
+        "90.400143",
+        "1.400143",
+        "47.400143",
+        "2.400143"
+      ],
+      "errors": [
+        {
+          "secid": "0.400143",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400143",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400143",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400143",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400143",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "300336",
+      "security_name": "新文退",
+      "otc_code": "400180",
+      "otc_name": "R新文化1",
+      "board_start_date": "2023-09-06",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_START_DATE_AND_INITIAL_QUOTE_BAND",
+      "source_grade": "A_ISSUER_TRANSFER_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400180",
+        "90.400180",
+        "1.400180",
+        "47.400180",
+        "2.400180"
+      ],
+      "errors": [
+        {
+          "secid": "0.400180",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400180",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400180",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400180",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400180",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "002751",
+      "security_name": "易尚退",
+      "otc_code": "400188",
+      "otc_name": "易尚3",
+      "board_start_date": "2023-09-13",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_START_DATE_AND_INITIAL_QUOTE_BAND",
+      "source_grade": "A_ISSUER_TRANSFER_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400188",
+        "90.400188",
+        "1.400188",
+        "47.400188",
+        "2.400188"
+      ],
+      "errors": [
+        {
+          "secid": "0.400188",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400188",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400188",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400188",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400188",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "002113",
+      "security_name": "*ST天润",
+      "otc_code": "400197",
+      "otc_name": "",
+      "board_start_date": "2023-10-11",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_AND_ACTUAL_BOARD_ENTRY_DATE",
+      "source_grade": "A_ISSUER_ANNUAL_REPORT",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400197",
+        "90.400197",
+        "1.400197",
+        "47.400197",
+        "2.400197"
+      ],
+      "errors": [
+        {
+          "secid": "0.400197",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400197",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400197",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400197",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400197",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "002740",
+      "security_name": "*ST爱迪",
+      "otc_code": "400206",
+      "otc_name": "R爱迪1",
+      "board_start_date": "2024-05-13",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "BROKER_CONFIRMED_CONFIRMATION_CODE; THIRD_PARTY_QUOTE_PROFILE_CONFIRMS_BOARD_LISTING_AND_FIRST_TRADE_DATE",
+      "source_grade": "B_BROKER_CUSTODIAN_AND_EASTMONEY_OTC_QUOTE_PROFILE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400206",
+        "90.400206",
+        "1.400206",
+        "47.400206",
+        "2.400206"
+      ],
+      "errors": [
+        {
+          "secid": "0.400206",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400206",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400206",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400206",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400206",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000982",
+      "security_name": "中银绒业",
+      "otc_code": "400236",
+      "otc_name": "中银5",
+      "board_start_date": "2024-10-11",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_START_DATE_AND_INITIAL_QUOTE_BAND",
+      "source_grade": "A_CNINFO_ISSUER_SUSPENSION_NOTICE_AND_SZSE_TERMINATION_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400236",
+        "90.400236",
+        "1.400236",
+        "47.400236",
+        "2.400236"
+      ],
+      "errors": [
+        {
+          "secid": "0.400236",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400236",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400236",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400236",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400236",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "002665",
+      "security_name": "ST航高",
+      "otc_code": "400247",
+      "otc_name": "",
+      "board_start_date": "2024-11-01",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_BOARD_CODE_AND_ACTUAL_BOARD_ENTRY_DATE",
+      "source_grade": "A_ISSUER_ANNUAL_REPORT",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400247",
+        "90.400247",
+        "1.400247",
+        "47.400247",
+        "2.400247"
+      ],
+      "errors": [
+        {
+          "secid": "0.400247",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400247",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400247",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400247",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400247",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000413",
+      "security_name": "ST旭电",
+      "otc_code": "400254",
+      "otc_name": "",
+      "board_start_date": "2024-12-06",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "THIRD_PARTY_QUOTE_PROFILE_CONFIRMS_BOARD_LISTING_AND_FIRST_TRADE_DATE",
+      "source_grade": "B_EASTMONEY_OTC_QUOTE_PROFILE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400254",
+        "90.400254",
+        "1.400254",
+        "47.400254",
+        "2.400254"
+      ],
+      "errors": [
+        {
+          "secid": "0.400254",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400254",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400254",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400254",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400254",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    },
+    {
+      "security_code": "000638",
+      "security_name": "*ST万方",
+      "otc_code": "400293",
+      "otc_name": "万方3",
+      "board_start_date": "2026-07-31",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_START_DATE_AND_INITIAL_QUOTE_BAND",
+      "source_grade": "A_ISSUER_SUSPENSION_NOTICE_AND_SZSE_TERMINATION_NOTICE",
+      "status": "NO_HISTORY_RETURNED",
+      "attempted_secids": [
+        "0.400293",
+        "90.400293",
+        "1.400293",
+        "47.400293",
+        "2.400293"
+      ],
+      "errors": [
+        {
+          "secid": "0.400293",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "90.400293",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "1.400293",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "47.400293",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "secid": "2.400293",
+          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        }
+      ]
+    }
+  ],
+  "series": [],
+  "previous_cache_generated_at_utc": null,
+  "output_csv": "data/valuation-return-study/delisted-board-price-pilot/delisted-board-price-coverage.csv",
+  "output_csv_sha256": "aab4dfe5e50897c0b562818f50b19781e04f15c6f1643ec15dd2bfcebb9d5a79",
+  "admissible_as_lifetime_total_return": false,
+  "admissible_for_main_forward_return_panel": false,
+  "caveats": [
+    "Only ledger rows with an actual board_start_date are included; expected-only board dates are excluded.",
+    "The quote provider is third-party market data, not a NEEQ official execution file.",
+    "The price series is unadjusted and is not a shareholder total-return series.",
+    "A quoted close or first trading date does not prove that a particular shareholder could sell at that price.",
+    "No-trade days, transfer-frequency changes, custody restrictions and corporate actions require a separate event-level review.",
+    "No unsupported code, missing bar or cash amount is imputed."
+  ]
+}
