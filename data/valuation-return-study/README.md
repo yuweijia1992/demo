@@ -60,6 +60,16 @@ The pipeline now also divides signal dates into three fixed windows: 2006-2012, 
 
 ## Delisted shareholder outcomes
 
+The 24-name pilot ledger keeps four separate clocks: last trading date (or an explicitly labelled expected date), continuous suspension start, legal delisting/termination date and actual entry date on the delisted-company board. The final vendor price bar is never promoted to the official last trading day without separate evidence.
+
+The current ledger documents:
+- historical cases: 000508's 1997 suspension/1999 1:1 public-float exchange into 000931, 000658's 2002 suspension and 2004-05-21 board entry, and 000765's 2004 suspension, 2005 delisting-board entry and 2021 same-issuer relisting;
+- official final-trading/suspension cases: 000866, 000578, 300186, 000780, 002013, 002740, 000982, 002665, 000413, 000638, and 300325's last day in the formal delisting-trading period;
+- confirmed board dates: 400022 (2004-05-21), 400038 (2005-09-05), 400143 (2022-08-29), 400197 (2023-10-11), 400206 (2024-05-13, third-party quote profile), 400247 (2024-11-01), and 400254 (2024-12-06, third-party quote profile). 400277 remains expected-only or requires further verification.
+
+Cash-option fields separate the price and entitlement count from actual exercised shares and settlement dates. An offered cash price is not a blanket recovery amount; for 000780 and 002013 the official result records zero exercises, while 000578 has a positive exercised share count. No actual shareholder OTC sale price or recovery is imputed.
+
+
 The delisted-event ledger records documented outcomes for the 24-name price-coverage sample. It separates successor-share exchanges from conditional cash tenders and post-delisting OTC transfer. It includes source URLs, scope caveats and separate fields for actual board-transfer dates versus expected deadlines. OTC opening quotation bands are never treated as cash recovery amounts. This ledger is a manual source-audited event layer, not yet a daily total-return series; no delisted security is automatically admitted to the main forward-return panel.
 
 ## Successor-share continuation returns
