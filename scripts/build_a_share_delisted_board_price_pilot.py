@@ -10,8 +10,10 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import time
 from datetime import date, datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 import requests
@@ -71,6 +73,107 @@ def parse_klines(payload):
     return output or None
 
 
+class HtmlTableRows(HTMLParser):
+    """Extract simple table rows without assuming the page has a JS runtime."""
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self._in_row = False
+        self._in_cell = False
+        self._cell = ""
+        self._row = []
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag == "tr":
+            self._in_row = True
+            self._row = []
+        elif self._in_row and tag in ("td", "th"):
+            self._in_cell = True
+            self._cell = ""
+
+    def handle_data(self, data):
+        if self._in_row and self._in_cell:
+            self._cell += data
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if self._in_row and tag in ("td", "th") and self._in_cell:
+            self._row.append(" ".join(self._cell.split()))
+            self._in_cell = False
+            self._cell = ""
+        elif tag == "tr" and self._in_row:
+            if self._row:
+                self.rows.append(self._row)
+            self._row = []
+            self._in_row = False
+
+
+def _number(value):
+    value = str(value or "").strip().replace(",", "").replace("%", "")
+    if value in ("", "-", "--", "—", "暂无", "None", "nan"):
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+
+def parse_f10_trade_statistics(html):
+    """Parse only actual dated daily rows in the Eastmoney F10 daily-statistics table."""
+    parser = HtmlTableRows()
+    parser.feed(html)
+    rows = parser.rows
+    header_index = None
+    for i, row in enumerate(rows):
+        cells = " ".join(row)
+        if "日期" in cells and "收盘价" in cells and "成交量" in cells:
+            header_index = i
+            break
+    if header_index is None:
+        return None
+    output = []
+    for row in rows[header_index + 1:]:
+        if len(row) < 10 or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", row[0].strip()):
+            continue
+        volume_10k_shares = _number(row[5])
+        amount_10k_cny = _number(row[6])
+        output.append({
+            "date": row[0].strip(),
+            "open": _number(row[7]),
+            "close": _number(row[1]),
+            "high": _number(row[8]),
+            "low": _number(row[9]),
+            "volume_provider_native": volume_10k_shares,
+            "volume_unit": "10k_shares",
+            "volume_10k_shares": volume_10k_shares,
+            "volume_shares": volume_10k_shares * 10000 if volume_10k_shares is not None else None,
+            "amount_cny": amount_10k_cny * 10000 if amount_10k_cny is not None else None,
+            "amount_10k_cny": amount_10k_cny,
+            "amplitude_pct": None,
+            "change_pct": _number(row[4]),
+            "change_cny": _number(row[3]),
+            "turnover_pct": None,
+        })
+    output.sort(key=lambda x: x["date"])
+    return output or None
+
+
+def fetch_f10_statistics_page(code: str):
+    url = f"https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/{code}.html"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+        "Referer": f"https://xinsanban.eastmoney.com/QuoteCenter/{code}.html",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    response = requests.get(url, headers=headers, timeout=TIMEOUT_SECONDS)
+    response.raise_for_status()
+    rows = parse_f10_trade_statistics(response.text)
+    if rows:
+        return rows, url, None
+    raise RuntimeError("F10TradeStatistics page returned no parseable dated daily rows")
+
+
 def fetch_board_history(code: str, start_date: str, end_date: str):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
@@ -102,6 +205,19 @@ def fetch_board_history(code: str, start_date: str, end_date: str):
         except Exception as exc:
             errors.append({"secid": secid, "error": repr(exc)[:500]})
         time.sleep(0.25)
+
+    # Fallback: Eastmoney's Xinsanban F10 daily-statistics page. This may only
+    # expose a recent page window; the audit preserves exact first/last dates
+    # instead of claiming the history starts on the original board-entry date.
+    page_url = f"https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/{code}.html"
+    try:
+        page_rows, page_url, _ = fetch_f10_statistics_page(code)
+        page_rows = [row for row in page_rows if start_date <= row["date"] <= end_date]
+        if page_rows:
+            errors.append({"fallback": "F10TradeStatistics HTML page used after push2his failures"})
+            return page_rows, f"F10TradeStatistics:{code}", errors
+    except Exception as exc:
+        errors.append({"fallback": page_url, "error": repr(exc)[:500]})
     return None, "", errors
 
 
@@ -171,7 +287,9 @@ def save_raw(code, rows):
     path = RAW_DIR / f"{code}.csv"
     columns = [
         "date", "open", "close", "high", "low", "volume_provider_native",
-        "amount_cny", "amplitude_pct", "change_pct", "change_cny", "turnover_pct",
+        "volume_unit", "volume_10k_shares", "volume_shares",
+        "amount_cny", "amount_10k_cny", "amplitude_pct", "change_pct",
+        "change_cny", "turnover_pct",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
@@ -234,11 +352,16 @@ def main():
         last_date = rows[-1]["date"]
         first_gap = (date.fromisoformat(first_date) - date.fromisoformat(board_start)).days
         last_lag = (today - date.fromisoformat(last_date)).days
-        status = "RAW_BOARD_PRICES_AVAILABLE"
+        source_label = (
+            "Eastmoney F10TradeStatistics HTML daily table; page-window only"
+            if str(source_secid).startswith("F10TradeStatistics:")
+            else "Eastmoney push2his daily K-line; fqt=0 unadjusted"
+        )
+        status = "RAW_BOARD_HISTORY_FROM_ENTRY"
         if nonpositive:
             status = "INVALID_NONPOSITIVE_RAW_PRICE"
         elif first_gap > 10:
-            status = "RAW_HISTORY_START_GAP"
+            status = "RAW_RECENT_WINDOW_ONLY"
         series.append({
             **candidate,
             "source_sec_id": source_secid,
@@ -254,17 +377,19 @@ def main():
             "raw_file": str(raw_path.relative_to(ROOT)),
             "raw_sha256": sha256_file(raw_path),
             "cache_reused": cached_rows is not None,
-            "source": "Eastmoney push2his daily K-line; fqt=0 unadjusted board price",
+            "source": source_label,
+            "source_page_url": source_secid if str(source_secid).startswith("https://") else "",
+            "coverage_window_calendar_days": (date.fromisoformat(last_date) - date.fromisoformat(first_date)).days,
         })
         time.sleep(0.3)
 
     output_csv = OUT_DIR / "delisted-board-price-coverage.csv"
     fields = [
         "security_code", "security_name", "otc_code", "otc_name", "board_start_date",
-        "source_sec_id", "first_price_date", "last_price_date", "rows",
+        "source_sec_id", "source_page_url", "first_price_date", "last_price_date", "rows",
         "board_start_to_first_price_calendar_days", "as_of_to_last_price_calendar_days",
-        "min_close_cny", "max_close_cny", "nonpositive_close_rows", "status",
-        "raw_file", "raw_sha256", "cache_reused", "source",
+        "coverage_window_calendar_days", "min_close_cny", "max_close_cny",
+        "nonpositive_close_rows", "status", "raw_file", "raw_sha256", "cache_reused", "source",
     ]
     with output_csv.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -279,7 +404,8 @@ def main():
         "as_of_date": today.isoformat(),
         "source_ledger": str(LEDGER.relative_to(ROOT)),
         "source_ledger_sha256": sha256_file(LEDGER),
-        "source": "Eastmoney push2his daily K-line; unadjusted raw prices (fqt=0)",
+        "source": "Eastmoney push2his daily K-line (primary) and Xinsanban F10 daily-statistics HTML table (fallback); all unadjusted raw prices",
+        "source_fallback_policy": "If all secid variants of push2his fail, parse only dated daily rows present in the F10TradeStatistics page. The F10 table may be a recent window and is never promoted to full listing history without matching first-date coverage.",
         "price_semantics": "Raw OTC board trading-price coverage only. No HFQ/QFQ adjustment, dividends, actual holder sale prices, cash recovery or corporate-action-adjusted wealth.",
         "confirmed_otc_codes_with_board_start_date": len(candidates),
         "price_series_success": len(series),
@@ -301,6 +427,8 @@ def main():
             "Only ledger rows with an actual board_start_date are included; expected-only board dates are excluded.",
             "The quote provider is third-party market data, not a NEEQ official execution file.",
             "The price series is unadjusted and is not a shareholder total-return series.",
+            "F10TradeStatistics fallback rows may only cover a recent display window; start-date gap and exact row count are retained in the audit.",
+            "F10 fallback volume is parsed in 10k shares and normalized to shares; turnover amount in 10k CNY is normalized to CNY, while raw source units are retained.",
             "A quoted close or first trading date does not prove that a particular shareholder could sell at that price.",
             "No-trade days, transfer-frequency changes, custody restrictions and corporate actions require a separate event-level review.",
             "No unsupported code, missing bar or cash amount is imputed.",

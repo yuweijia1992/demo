@@ -19,7 +19,7 @@ This is the first integrated research panel for the mainland-China primary listi
 - The price manifest reports returns between observations with the observed calendar gap; only intervals of four calendar days or less are counted as near-daily moves, avoiding false alerts across suspensions/long gaps.
 - `historical-security-master.csv` and `historical-security-master-audit.json`: current and exchange-reported delisted/suspended A-share register, plus raw source snapshots under `raw/security-register/`.
 - `delisted-price-pilot/delisted-price-pilot.csv` and `delisted-price-pilot-audit.json`: stratified sample of SZSE delisted securities checking HFQ price coverage up to the official termination date; this pilot is not linked into the forward-return panel.
-- `delisted-board-price-pilot/delisted-board-price-coverage.csv` and audit JSON: unadjusted daily price coverage from confirmed 400xxx board-entry dates, kept separate from lifetime shareholder returns.
+- `delisted-board-price-pilot/delisted-board-price-coverage.csv` and audit JSON: unadjusted daily-price coverage from confirmed 400xxx board-entry dates. The collector tries Eastmoney push2his first, then the Xinsanban F10 daily-statistics HTML table; if only a recent table window is available, the audit marks it as incomplete since board entry.
 - `delisted-price-pilot/delisted-event-ledger.csv` and `delisted-event-ledger-audit.json`: source-audited shareholder outcomes (successor share exchanges, conditional cash tenders, OTC continuation) for the 24-sample pilot, with unknown fields left blank.
 - `delisted-price-pilot/successor-share-returns/successor-share-post-conversion-returns.csv` and audit JSON: post-conversion HFQ wealth-growth proxy for the five confirmed successor-share exchange cases; this excludes the pre-conversion bridge and is not official total return.
 - `financial-quality-factor-spec.md`: PIT financial quality factor formulas, industry-specific treatment and data/licensing gates; not yet active in the return panel.
@@ -60,6 +60,11 @@ The two intervals address different dependence dimensions and are not causal tes
 The pipeline now also divides signal dates into three fixed windows: 2006-2012, 2013-2018 and a recent holdout of 2019-2021. The boundaries are fixed in advance and are not optimized against future returns. All three forward horizons can mature by the 2026 data cutoff. This remains a descriptive time-split comparison, not a fitted model; monthly windows overlap and no p-values are reported.
 
 ## OTC board price coverage pilot
+
+The collector first tries Eastmoney's push2his daily K-line endpoint with unadjusted prices. If the endpoint rejects or closes the connection, it falls back to the Eastmoney Xinsanban F10 "每日交易统计" HTML page and parses only actual dated rows present in that page. F10 fallback daily volume is provided in 10,000 shares and amount in 10,000 CNY; the raw source units are retained and normalized values are written separately.
+
+The page may expose only a recent display window rather than the full history since board entry. Such rows are tagged as recent-window coverage and are not presented as full-lifetime history. The collector records the exact page URL, first/last row date, row count, and per-file SHA256. If neither source returns actual dated rows, the code remains in the failure audit with all attempted market IDs; no price is imputed.
+
 
 A separate workflow tests Eastmoney's historical daily K-line endpoint for 400xxx delisted-board codes that have a confirmed actual board-entry date in the event ledger. It stores unadjusted daily bars, the market secid attempted, source hashes, first/last price dates and any nonpositive closes. Expected-only board dates are excluded.
 
