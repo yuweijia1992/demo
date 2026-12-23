@@ -45,16 +45,15 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <div class="grid" style="margin-top:18px"><div class="kpi"><small>实际录入总额</small><strong id="actualTotal">¥0</strong></div><div class="kpi"><small>未分配 / 差额</small><strong id="unallocated">¥4,000,000</strong></div><div class="kpi"><small>现金可覆盖支出</small><strong id="cashYears">0.0年</strong></div><div class="kpi"><small>目标权重合计</small><strong id="targetSum">100%</strong></div></div>
 <div class="panel" style="margin-top:16px"><h3 style="margin:0 0 8px">目标金额与偏离</h3><div class="tablewrap"><table><thead><tr><th>资产类别</th><th>目标权重</th><th>目标金额</th><th>实际金额</th><th>实际权重</th><th>偏离</th><th>交易参考</th><th>状态</th></tr></thead><tbody id="allocationRows"></tbody></table></div><p class="note">交易参考 = 目标金额 − 实际金额。正数表示需要增加，负数表示需要减少；未考虑税费、产品最小交易单位、账户限制和资金到账时间。只有在目标权重合计100%且实际持仓录入完整时才适合参考。</p></div>
 </section>
-<section class="section" id="allocation"><h2>02 / 全球股票地区配置</h2><p class="sub">地区目标采用研究基准袖套：A股8%、港股2%、美国25%、其他发达市场11%、新兴市场6%，合计股票52%。当股票总目标改变时，地区比例按原结构缩放。地区实际持仓可选填，填入后会核对是否与股票总额一致。</p>
-<div class="grid3"><div class="panel"><h3>全球股票目标</h3><strong id="regionalTargetTotal">—</strong><p class="note">股票资产内部的地区分布</p></div><div class="panel"><h3>地区持仓核对</h3><strong id="regionalActualTotal">未录入</strong><p class="note">需与上方实际股票市值核对</p></div><div class="panel"><h3>地区目标完整性</h3><strong id="regionalCheck">—</strong><p class="note">地区目标占股票目标100%</p></div></div>
-<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 12px">地区目标结构</h3><div id="regionalBar" class="bar" style="height:18px;display:flex"></div><div class="tablewrap"><table><thead><tr><th>地区</th><th>股票内部权重</th><th>组合目标权重</th><th>目标金额</th><th>实际地区金额（选填）</th></tr></thead><tbody id="regionalRows"></tbody></table></div></div>
+<section class="section" id="allocation"><h2>02 / 股票内部配置</h2><p class="sub">股票总仓位内部沿用已确定的四个投资袖套：A股宽基20%、A股红利14%、港股8%、美国股票10%（合计52%）。调整股票总目标时，四个袖套按原比例缩放。当前没有为其他发达市场或新兴市场另设权重，不擅自填入未经确认的配置。</p>
+<div class="grid3"><div class="panel"><h3>股票目标总额</h3><strong id="regionalTargetTotal">—</strong><p class="note">按股票战略目标换算</p></div><div class="panel"><h3>四个袖套实际合计</h3><strong id="regionalActualTotal">未录入</strong><p class="note">需与上方实际股票市值核对</p></div><div class="panel"><h3>袖套权重合计</h3><strong id="regionalCheck">—</strong><p class="note">四个袖套应占股票目标100%</p></div></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 12px">股票内部目标结构</h3><div id="regionalBar" class="bar" style="height:18px;display:flex"></div><div class="tablewrap"><table><thead><tr><th>投资袖套</th><th>股票内部权重</th><th>组合目标权重</th><th>目标金额</th><th>实际金额（选填）</th></tr></thead><tbody id="regionalRows"></tbody></table></div></div>
 <div class="fields" style="margin-top:14px">
-<div><label for="regionCN">A股实际金额（元）</label><input id="regionCN" type="number" min="0" step="1000" placeholder="可选填"></div>
-<div><label for="regionHK">港股实际金额（元）</label><input id="regionHK" type="number" min="0" step="1000" placeholder="可选填"></div>
-<div><label for="regionUS">美国股票实际金额（元）</label><input id="regionUS" type="number" min="0" step="1000" placeholder="可选填"></div>
-<div><label for="regionDev">其他发达市场实际金额（元）</label><input id="regionDev" type="number" min="0" step="1000" placeholder="可选填"></div>
-<div><label for="regionEM">新兴市场实际金额（元）</label><input id="regionEM" type="number" min="0" step="1000" placeholder="可选填"></div>
-</div><p class="note">“新兴市场”代理可能包含中国与台湾市场，不能直接理解为完全剔除中国的海外新兴市场；实际地区划分应按持有产品的指数成分核验。</p></section>
+<div><label for="sleeveCnBroad">A股宽基实际金额（元）</label><input id="sleeveCnBroad" type="number" min="0" step="1000" placeholder="可选填"></div>
+<div><label for="sleeveCnDividend">A股红利实际金额（元）</label><input id="sleeveCnDividend" type="number" min="0" step="1000" placeholder="可选填"></div>
+<div><label for="sleeveHK">港股实际金额（元）</label><input id="sleeveHK" type="number" min="0" step="1000" placeholder="可选填"></div>
+<div><label for="sleeveUS">美国股票实际金额（元）</label><input id="sleeveUS" type="number" min="0" step="1000" placeholder="可选填"></div>
+</div><p class="note">四个袖套目标比例为20:14:8:10。这里是既定股票内部配置，不代表这些市场当前估值合理；目标权重与实际持仓必须分开记录。地区与指数成分可能交叉，尤其新兴市场ETF可能重复包含中国资产，因此不额外假设海外新兴市场权重。</p></section>
 <section class="section" id="rebalance"><h2>03 / 年度再平衡记录</h2><p class="sub">每次年度检查后，记录当时的组合资产、偏离与处理结论。记录保存在本机浏览器，不会自动同步到云端。</p>
 <div class="fields"><div><label for="rebDate">记录日期</label><input id="rebDate" type="date"></div><div><label for="rebAction">本次结论</label><select id="rebAction"><option>不操作</option><option>使用新增资金调整</option><option>执行再平衡</option><option>仅风险复核</option><option>暂缓并说明原因</option></select></div><div style="grid-column:span 2"><label for="rebNote">理由 / 交易摘要</label><input id="rebNote" type="text" placeholder="例如：股票偏离目标+6个百分点，使用现金流修正"></div></div>
 <div class="actions"><button id="addRebBtn">保存本次年度记录</button><button class="secondary" id="exportRebBtn">导出再平衡记录CSV</button></div>
@@ -116,14 +115,17 @@ function calculate(){
  $('targetSum').className=sum>0.999&&sum<1.001?'good':'bad';
  $('allocationRows').innerHTML=ids.map((k,i)=>{let target=cap*ts[i], w=actual?hs[i]/actual:0, drift=w-ts[i], trade=target-hs[i], threshold=i<2?.05:.02, status=actual===0?'待录入':Math.abs(drift)>threshold?'触发复核':'阈值内', tradeText=!validTargets?'先修正目标权重':!complete?'持仓未完整':(trade>=0?'增加 ':'减少 ')+money(Math.abs(trade));return '<tr><td>'+names[i]+'</td><td>'+pct(ts[i])+'</td><td>'+money(target)+'</td><td>'+money(hs[i])+'</td><td>'+pct(w)+'</td><td>'+(actual?((drift>=0?'+':'')+pct(drift)):'—')+'</td><td>'+tradeText+'</td><td>'+status+'</td></tr>'}).join('');
  const stress=[[-.20,-.03,-.05,0],[-.40,-.05,-.10,0],[-.50,-.10,-.15,0]], riskWeights=complete?hs.map(x=>x/actual):ts;
- stress.forEach((s,i)=>{$('stress'+(i+1)).textContent=pct(s.reduce((a,r,j)=>a+r*riskWeights[j],0))});
- $('riskStatus').textContent=!validTargets?'目标权重合计 '+pct(sum)+'，请先修正至100%。':complete?'已按完整实际持仓权重计算静态压力测试。':'实际持仓尚未完整覆盖组合总资产；当前按目标权重计算压力测试，不代表真实持仓风险。';
+ const stressLosses=stress.map((shock,i)=>shock.reduce((a,r,j)=>a+r*riskWeights[j],0));
+ stressLosses.forEach((loss,i)=>{$('stress'+(i+1)).textContent=pct(loss)});
+ const breach=stressLosses.some(loss=>loss<-.20);
+ const basis=complete?'已按完整实际持仓权重':'实际持仓未完整覆盖组合总资产，当前按目标权重';
+ $('riskStatus').textContent=(!validTargets?'目标权重合计 '+pct(sum)+'，请先修正至100%。':basis+'计算静态压力测试。')+' 20%风险预算检查：'+(breach?'至少一个预设静态压力情景超过20%损失阈值，需复核配置与消费缓冲。':'预设静态压力情景未超过20%损失阈值；这不代表未来最大回撤受20%封顶。');
   
 }
 function persist(){let obj={};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>obj[id]=$(id).value);localStorage.setItem('ym-investment-control-v1',JSON.stringify(obj));}
 function load(){try{let o=JSON.parse(localStorage.getItem('ym-investment-control-v1')||'{}');Object.entries(o).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}}
 $('calcBtn').onclick=calculate;$('saveBtn').onclick=()=>{persist();alert('已保存到当前浏览器。')};['capital','annualSpend','equityTarget','bondTarget','goldTarget','cashTarget','equityNow','bondNow','goldNow','cashNow'].forEach(id=>$(id).addEventListener('input',calculate));
-$('resetBtn').onclick=()=>{ids.forEach(k=>$(k+'Now').value=0);['regionCN','regionHK','regionUS','regionDev','regionEM'].forEach(k=>$(k).value='');localStorage.removeItem('ym-investment-control-v1');calculate();renderRegions()};
+$('resetBtn').onclick=()=>{ids.forEach(k=>$(k+'Now').value=0);['sleeveCnBroad','sleeveCnDividend','sleeveHK','sleeveUS'].forEach(k=>$(k).value='');localStorage.removeItem('ym-investment-control-v1');calculate();renderRegions()};
 $('exportBtn').onclick=()=>{let rows=[['资产','目标权重','目标金额','实际金额'],...ids.map((k,i)=>[names[i],targets()[i],val('capital')*targets()[i],val(k+'Now')])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='投资持仓与目标配置.csv';a.click();URL.revokeObjectURL(a.href)};
 function simulate(){
  let balance=val('simCapital')*(1-val('simCrash')/100), spend=val('simSpend'), inf=val('simInflation')/100, ret=val('simReturn')/100, years=Math.max(1,Math.min(80,Math.floor(val('simYears'))||50)), depletion=null, data=[];
@@ -134,7 +136,7 @@ function simulate(){
  $('simChart').innerHTML='<line x1="35" y1="220" x2="865" y2="220" stroke="currentColor" opacity=".25"/><line x1="35" y1="25" x2="35" y2="220" stroke="currentColor" opacity=".25"/><polyline points="'+line+'" fill="none" stroke="currentColor" stroke-width="3"/><text x="40" y="18" fill="currentColor" font-size="12">资产余额（相对起始峰值）</text><text x="40" y="245" fill="currentColor" font-size="11">第1年</text><text x="820" y="245" fill="currentColor" font-size="11">第'+years+'年</text>';
 }
 
-const regionDefs=[['A股','regionCN',8/52],['港股','regionHK',2/52],['美国','regionUS',25/52],['其他发达市场','regionDev',11/52],['新兴市场','regionEM',6/52]];
+const regionDefs=[['A股宽基','sleeveCnBroad',20/52],['A股红利','sleeveCnDividend',14/52],['港股','sleeveHK',8/52],['美国股票','sleeveUS',10/52]];
 function renderRegions(){
  const eq=val('equityTarget')/100, cap=val('capital'), total=regionDefs.reduce((s,x)=>s+x[2],0);
  $('regionalTargetTotal').textContent=money(cap*eq);
@@ -167,7 +169,7 @@ async function loadMacro(){
  }catch(e){$('macroUpdateStatus').textContent='读取失败：'+e.message;$('macroCards').innerHTML='<div class="status warn">宏观数据文件尚未生成或暂时不可用。自动更新任务首次成功后会显示指标。</div>'}
 }
 $('macroRefreshBtn').onclick=loadMacro;
-['equityTarget','capital','regionCN','regionHK','regionUS','regionDev','regionEM','equityNow'].forEach(id=>$(id).addEventListener('input',renderRegions));
+['equityTarget','capital','sleeveCnBroad','sleeveCnDividend','sleeveHK','sleeveUS','equityNow'].forEach(id=>$(id).addEventListener('input',renderRegions));
 $('rebDate').value=new Date().toISOString().slice(0,10);renderRegions();renderRebalances();loadMacro();setInterval(loadMacro,15*60*1000);
 let fireComparisonData=null;
 const fmtRmb=n=>'¥'+Math.round(Number(n)||0).toLocaleString('zh-CN');
