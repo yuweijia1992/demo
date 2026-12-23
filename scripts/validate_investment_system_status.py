@@ -32,6 +32,8 @@ need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
 for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate"]:
+    need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
 for i,script in enumerate(parser.items):
@@ -57,10 +59,19 @@ need(sample.get("rows",0)>0 and sample.get("segments",0)>=1,"FIRE sample metadat
 common=fire.get("fire_comparison_42_45_52_common_paths",{})
 need(common.get("paths_per_cell")==10000,"high-precision comparison must retain 10,000 paths per cell")
 need(all(k in common.get("blocks",{}) for k in ("12","24","36")),"12/24/36-month common blocks missing")
+common_blocks=common.get("blocks",{})
+common_cells=sum(sum(len(modes) for modes in block.get("allocations",{}).values()) for block in common_blocks.values())
+need(common_cells==18,"common-path comparison must contain 18 allocation/spending/block cells")
+need(all(block.get("same_paths_verified") is True for block in common_blocks.values()),"common bootstrap paths are not verified across allocations")
 stability=fire.get("fire_stability_1000",{})
 need(set(stability)=={"35_equity","40_equity","42_equity","45_equity","52_equity"},"FIRE stability allocation coverage changed")
+stability_cells=[cell for by_equity in stability.values() for by_block in by_equity.values() for cell in by_block.values()]
+need(len(stability_cells)==45 and sum(x.get("paths",0) for x in stability_cells)==45000,"FIRE stability results must contain 45 cells / 45,000 paths")
 sequence=fire.get("sequence_risk_and_dynamic_spending",{})
 need(set(sequence)=={"35_equity","42_equity","45_equity","52_equity"},"sequence-risk allocation coverage changed")
+sequence_cells=[cell for by_equity in sequence.values() for by_block in by_equity.values() for cell in by_block.values()]
+need(len(sequence_cells)==96 and sum(x.get("paths",0) for x in sequence_cells)==960000,"FIRE sequence results must contain 96 cells / 960,000 paths")
+need(all(set(by_block)=={"none_fixed","none_dynamic","pre_retirement_fixed","pre_retirement_dynamic","post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"} for by_equity in sequence.values() for by_block in by_equity.values()),"FIRE sequence scenarios are incomplete")
 builder=ROOT/"scripts/build_portfolio_stress_fire.py"
 need(builder.exists(),"FIRE builder source missing")
 builder_sha=hashlib.sha256(builder.read_bytes()).hexdigest()
@@ -68,14 +79,26 @@ need(fire.get("builder_sha256")==builder_sha,"FIRE builder SHA256 provenance mis
 
 macro=read_json("data/macro-dashboard.json")
 need(isinstance(macro.get("series"),dict) and len(macro["series"])>=8,"macro series snapshot unexpectedly incomplete")
+need(len(macro["series"])==15,"dashboard macro series count changed; review dynamic card rendering")
+need("alerts" in macro and "limitations" in macro,"macro alert/limitations fields missing")
+need("Object.entries(series)" in html and "macroAlerts" in html,"dashboard must render every available macro series and threshold alerts")
+coverage=manifest["coverage_audit"]
+need(coverage["csi300_total_return_pct"]["count"]>0,"CSI300 total-return coverage unexpectedly empty")
+need(coverage["portfolio_return_cny_pct"]["count"]==0,"full portfolio return must remain explicitly empty until approved complete inputs exist")
+need(coverage["hang_seng_total_return_pct"]["count"]==0,"official Hang Seng TRI must remain separate from ETF proxy")
+need("coverage_audit?.portfolio_return_cny_pct?.count" in html,"dashboard portfolio coverage must read the manifest coverage_audit object")
+need("coverage?.portfolio_return_cny_pct" not in html,"dashboard still references the obsolete coverage object")
 hsi=read_json("data/index-pit/hk/hsi-monthly-roundup-audit.json")
 ndx=read_json("data/index-pit/ndx/forward-pe-audit.json")
 pit=read_json("data/financial-standardized/pit-panel-coverage-audit.json")
 sec=read_json("data/index-pit/us/financial-facts-pit-audit.json")
 fsds=read_json("data/index-pit/us/sec-fsds-pilot-audit.json")
 need(hsi.get("status") in {"PARTIAL_GAPS","PASS"},"unexpected HSI evidence status")
+need(hsi.get("reports_found",0)<=hsi.get("reports_expected",0),"HSI report count exceeds expected reports")
 need(ndx.get("metric")=="PE_NTM","Nasdaq valuation metric must remain PE_NTM")
+need(ndx.get("last_month")<ndx.get("cutoff_month"),"Nasdaq PE_NTM cutoff/last-observation lag should be surfaced")
 need(pit.get("companyCount",0)>0,"PIT company panel audit missing")
+need(pit.get("annualFinancialValuesMissingAnnouncementDate",0)+pit.get("annualFinancialValuesWithAnnouncementDate",0)==pit.get("annualFinancialMetricValues",0),"PIT announcement-date coverage does not reconcile")
 need(sec.get("issuers_requested",0)>=0 and "facts_rows" in sec,"SEC facts status must be explicit")
 need(fsds.get("archives_expected",0)>=1 and "archives_passed" in fsds,"SEC FSDS pilot status must be explicit")
 
