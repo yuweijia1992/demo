@@ -8,6 +8,10 @@
 
 **个人主页：** https://yuweijia1992.github.io/demo/
 
+**投资系统状态与证据审计：** https://yuweijia1992.github.io/demo/articles/investment-system-status.html
+
+**投资实验室：** https://yuweijia1992.github.io/demo/articles/investment-lab.html
+
 点击上面的链接即可直接访问网站。
 
 ## 主要文章
