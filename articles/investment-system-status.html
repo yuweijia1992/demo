@@ -28,7 +28,7 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 <h1>系统状态与证据审计</h1>
 <p class="lead">把“页面能打开”“任务运行成功”和“研究结论有充分证据”分开检查。本页直接读取仓库中的数据清单与审计文件；缺失数据不会被当作零、正常或已完成，也不把代理序列伪装成官方指数。</p>
 <div class="navlinks"><a href="investment-lab.html">投资实验室总入口</a><a href="investment-control-center.html">实际持仓与风险</a><a href="global-index-valuation.html">全球指数估值</a><a href="global-macro-model.html">宏观模型</a><a href="financial-independence-simulator.html">50年FIRE</a><a href="portfolio-execution.html">组合数据库</a></div>
-<div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill" id="overallStatus">正在读取审计数据</span><span class="muted" id="updatedAt">—</span><button id="refresh">重新读取</button></div>
+<div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill" id="overallStatus" role="status" aria-live="polite">正在读取审计数据</span><span class="muted" id="updatedAt">—</span><button id="refresh">重新读取</button></div>
 </section>
 <section class="section">
 <h2>01 / 系统运行概览</h2><p class="sub">这些指标描述数据与模型的可用状态，不是投资表现排名。</p>
@@ -52,6 +52,7 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 <section class="section">
 <h2>03 / 宏观数据监控</h2><p class="sub">每条序列展示自身最新观测日期。监控数据不是实时行情，也不是直接交易信号。</p>
 <div class="grid" id="macroCards"><div class="card">读取宏观快照…</div></div>
+<div id="macroAlerts" class="card" aria-live="polite" style="margin-top:12px"><h3>宏观阈值提醒</h3><p>读取中…</p></div>
 <p class="muted" id="macroLimitations" style="line-height:1.8"></p>
 </section>
 <section class="section">
@@ -102,7 +103,7 @@ async function load(){
  if(m){
   $('matrixRows').textContent=fmt(m.row_count)+'个月';$('matrixDates').textContent=(m.date_start||'—')+' 至 '+(m.date_end||'—');
   pill('matrixStatus','已读取 · V'+(m.dataset_version||'—'),'ok');
-  $('matrixNote').textContent='组合收益字段 '+fmt(m.coverage?.portfolio_return_cny_pct?.count)+' 个月；沪深300全收益 '+fmt(m.coverage?.csi300_total_return_pct?.count)+' 个月。';
+  $('matrixNote').textContent='组合收益字段 '+fmt(m.coverage_audit?.portfolio_return_cny_pct?.count)+' 个月；沪深300全收益 '+fmt(m.coverage_audit?.csi300_total_return_pct?.count)+' 个月。清单生成：'+(m.generated_at||'—')+'；矩阵SHA256：'+(m.matrix_sha256||'见原始manifest')+'.';
   const cov=m.coverage_audit||m.coverage||{};
   const defs=[
    ['沪深300全收益','csi300_total_return_pct','指数总回报','历史价格与分红口径需遵循数据清单'],
@@ -119,17 +120,23 @@ async function load(){
   $('coverageRows').innerHTML=defs.map(([name,key,type,note])=>{const x=cov[key]||{};return '<tr><td>'+esc(name)+'</td><td>'+fmt(x.count)+'</td><td>'+esc(x.start||'—')+'—'+esc(x.end||'—')+'</td><td>'+esc(type)+'</td><td>'+esc(note)+'</td></tr>';}).join('');
  }else{pill('matrixStatus','读取失败','bad');$('matrixNote').textContent='月度数据manifest不可读取。'}
  if(f){
-  const s=f.sample||{},c=f.fire_comparison_42_45_52_common_paths||{};
+  const s=f.sample||{},c=f.fire_comparison_42_45_52_common_paths||{},seq=f.sequence_risk_and_dynamic_spending||{},stab=f.fire_stability_1000||{};
+  const seqCells=Object.values(seq).flatMap(byEquity=>Object.values(byEquity).flatMap(byBlock=>Object.values(byBlock)));
+  const stabilityCells=Object.values(stab).flatMap(byEquity=>Object.values(byEquity).flatMap(byBlock=>Object.values(byBlock)));
+  const seqPaths=seqCells.reduce((n,x)=>n+(Number(x.paths)||0),0),stabilityPaths=stabilityCells.reduce((n,x)=>n+(Number(x.paths)||0),0);
+  const commonBlocks=Object.values(c.blocks||{}),commonCells=commonBlocks.reduce((n,b)=>n+Object.values(b.allocations||{}).reduce((m,modes)=>m+Object.keys(modes).length,0),0);
+  const commonVerified=commonBlocks.length===3&&commonBlocks.every(b=>b.same_paths_verified===true);
   $('fireSample').textContent=fmt(s.rows)+'个月 / '+fmt(s.segments)+'段';$('firePeriod').textContent=(s.start||'—')+' 至 '+(s.end||'—');
-  $('firePaths').textContent=fmt((c.paths_per_cell||0)*96);
-  pill('fireStatus',f.status||'未知',f.status==='PASS_COMMON_SAMPLE_PROXY'?'ok':'warn');
-  $('fireNote').textContent='共同样本 '+fmt(s.rows)+'个月，分'+fmt(s.segments)+'段；每单元'+fmt(c.paths_per_cell)+'路径。';
+  $('firePaths').textContent=fmt(seqPaths);
+  pill('fireStatus',f.status||'未知',f.status==='PASS_COMMON_SAMPLE_PROXY'&&seqCells.length===96&&seqPaths===960000&&commonVerified?'ok':'warn');
+  $('fireNote').textContent='共同样本 '+fmt(s.rows)+'个月，分'+fmt(s.segments)+'段；序列风险 '+fmt(seqCells.length)+'单元 / '+fmt(seqPaths)+'路径；共同抽样计划 '+(commonVerified?'跨配置复核通过':'需复核')+'。';
   const fireRows=[
    ['数据样本',fmt(s.rows)+'个月 / '+fmt(s.segments)+'段',s.missing_policy||'缺失规则未记录'],
    ['样本区间',(s.start||'—')+' 至 '+(s.end||'—'),'样本少于20年且有缺口，长期推断不确定性较高'],
-   ['高精度序列风险', '96单元 × 10,000路径','35/42/45/52%股票；固定/动态消费；四类序列情景'],
-   ['稳定性检验','45单元 × 1,000路径','五种股票比例、三组固定随机种子'],
-   ['抽样计划','共同抽样块SHA256','各配置共享抽样计划，不意味着组合收益路径相同'],
+   ['高精度序列风险',fmt(seqCells.length)+'单元 × '+fmt(c.paths_per_cell)+'路径',fmt(seqPaths)+'条路径；四种股票比例、三种区块长度、八类冲击/消费组合'],
+   ['稳定性检验',fmt(stabilityCells.length)+'单元',fmt(stabilityPaths)+'条路径；五种股票比例、三组固定随机种子'],
+   ['共同抽样计划',fmt(commonCells)+'单元；'+(commonVerified?'相同路径校验通过':'相同路径校验未通过'), '三种区块长度；相同的是抽样区块计划，不意味着不同配置的组合收益路径相同'],
+   ['数据与代码指纹','矩阵 SHA256：'+(f.matrix_sha256||'未提供'),'Builder SHA256：'+(f.builder_sha256||'未提供')],
    ['动态消费规则','提款率护栏','超过3.5%次年削减10%；低于2.5%提高5%，有上下限'],
    ['主要限制','历史代理样本Bootstrap','模拟路径频率不是未来客观概率；熊市窗口是样本内最差窗口']
   ];
@@ -141,13 +148,14 @@ async function load(){
   $('macroFreshness').textContent=gen?'生成 '+gen.toLocaleString('zh-CN'):'无生成时间';
   pill('macroStatus',macro.status==='ok'&&age<72?'已更新':'需检查',macro.status==='ok'&&age<72?'ok':'warn');
   $('macroNote').textContent='快照状态 '+(macro.status||'未知')+'；'+Object.keys(macro.errors||{}).length+'项错误。';
-  const important=['us10y_nominal','us10y_real','yield_curve_10y2y','vix','dxy_broad','usdcny','brent','fed_funds','financial_stress_stl'];
-  $('macroCards').innerHTML=important.map(k=>{const x=series[k];return '<div class="card"><h3>'+esc(x?.label||k)+'</h3><strong style="font-size:22px">'+(x?.value==null?'无数据':esc(x.value)+' '+esc(x.unit||''))+'</strong><p>观测日：'+esc(x?.date||'—')+' · '+esc(x?.series_id||'—')+'</p></div>';}).join('');
-  $('macroLimitations').textContent=(macro.limitations||[]).slice(0,5).join('；');
+  const entries=Object.entries(series);
+  $('macroCards').innerHTML=entries.map(([k,x])=>{const value=x?.value==null?'无数据':(typeof x.value==='number'?x.value.toLocaleString('en-US',{maximumFractionDigits:4}):esc(x.value))+' '+esc(x.unit||'');return '<div class="card"><h3>'+esc(x?.label||k)+'</h3><strong style="font-size:22px">'+value+'</strong><p>观测日：'+esc(x?.date||'—')+' · '+esc(x?.series_id||'—')+'</p></div>';}).join('');
+  const alerts=macro.alerts||[];$('macroAlerts').innerHTML='<h3>宏观阈值提醒</h3>'+(alerts.length?alerts.map(a=>'<p class="'+(a.level==='high'?'bad':'warn')+'">'+esc(a.message)+'（当前 '+esc(a.value)+'；阈值 '+esc(a.threshold)+'）</p>').join(''):'<p class="muted">当前已发布数据未触发预设阈值。缺失指标不视为正常。</p>');
+  $('macroLimitations').textContent=(macro.limitations||[]).join('；');
  }else{pill('macroStatus','读取失败','bad');$('macroNote').textContent='宏观快照不可读取。'}
- if(hsi){pill('hsiStatus',hsi.status||'未知','warn');$('hsiNote').textContent='官方月报 '+fmt(hsi.reports_found)+' / '+fmt(hsi.reports_expected)+'；HSI PE '+fmt(hsi.coverage?.['Hang Seng']?.pe_observations)+'条，恒科 '+fmt(hsi.coverage?.['Hang Seng TECH']?.pe_observations)+'条，有缺月；PE_REPORTED不是PE-TTM。';}
- if(ndx){pill('ndxStatus',ndx.status||'未知','warn');$('ndxNote').textContent='PE_NTM '+fmt(ndx.monthly_observations)+'个月，'+(ndx.first_month||'—')+' 至 '+(ndx.last_month||'—')+'；缺月 '+fmt(ndx.missing_months_count)+'，不是PE-TTM/PB。';}
- if(pit){pill('pitStatus','部分可用','warn');$('pitNote').textContent=fmt(pit.companyCount)+'家公司；估值 '+fmt(pit.valuationMonthlyObservations)+'行；带公告日期财务值 '+fmt(pit.annualFinancialValuesWithAnnouncementDate)+' / '+fmt(pit.annualFinancialMetricValues)+'；公开导出 '+fmt(pit.exportedRows)+'行，授权待确认。';}
+ if(hsi){pill('hsiStatus',hsi.status||'未知',hsi.status==='PASS'?'ok':'warn');$('hsiNote').textContent='官方月报 '+fmt(hsi.reports_found)+' / '+fmt(hsi.reports_expected)+'；HSI PE '+fmt(hsi.coverage?.['Hang Seng']?.pe_observations)+'条（缺 '+fmt(hsi.coverage?.['Hang Seng']?.missing_months_count)+'月），恒科 '+fmt(hsi.coverage?.['Hang Seng TECH']?.pe_observations)+'条（缺 '+fmt(hsi.coverage?.['Hang Seng TECH']?.missing_months_count)+'月）；区间 '+(hsi.report_start_month||'—')+'—'+(hsi.report_end_month||'—')+'。PE_REPORTED不是PE-TTM。';}
+ if(ndx){const diff=(a,b)=>{if(!a||!b)return null;const [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+bm-am;};const trailing=diff(ndx.last_month,ndx.cutoff_month);pill('ndxStatus',ndx.status||'未知',ndx.status==='PASS'?'ok':'warn');$('ndxNote').textContent='PE_NTM '+fmt(ndx.monthly_observations)+'个月，'+(ndx.first_month||'—')+' 至 '+(ndx.last_month||'—')+'；内部缺月 '+fmt(ndx.missing_months_count)+'；距审计截止月 '+(trailing===null?'—':fmt(trailing)+'个月')+'。不是PE-TTM/PB。';}
+ if(pit){pill('pitStatus','部分可用','warn');$('pitNote').textContent=fmt(pit.companyCount)+'家公司；估值 '+fmt(pit.valuationMonthlyObservations)+'行；带公告日期财务值 '+fmt(pit.annualFinancialValuesWithAnnouncementDate)+' / '+fmt(pit.annualFinancialMetricValues)+'；有点时面板行 '+fmt(pit.companiesWithAnyPointInTimePanelRows)+'家，缺点时行 '+fmt(pit.companiesWithNoPointInTimePanelRows)+'家；公开导出 '+fmt(pit.exportedRows)+'行，授权待确认。';}
  if(sec){pill('secStatus',sec.status||'未知',sec.facts_rows?'warn':'bad');$('secNote').textContent='请求 '+fmt(sec.issuers_requested)+'家，已导入 '+fmt(sec.issuers_fetched)+'家，事实行 '+fmt(sec.facts_rows)+'；需配置项目联系邮箱后再运行。';}
  if(fsds){pill('fsdsStatus',fsds.status||'未知','warn');$('fsdsNote').textContent='已通过 '+fmt(fsds.archives_passed)+' / '+fmt(fsds.archives_expected)+'个季度档案；抽取 '+fmt(fsds.rows)+'条事实，含镜像来源且不是完整历史。';}
  if(ash){
