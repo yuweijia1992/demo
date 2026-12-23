@@ -79,6 +79,9 @@ need(pit.get("companyCount",0)>0,"PIT company panel audit missing")
 need(sec.get("issuers_requested",0)>=0 and "facts_rows" in sec,"SEC facts status must be explicit")
 need(fsds.get("archives_expected",0)>=1 and "archives_passed" in fsds,"SEC FSDS pilot status must be explicit")
 
+smoke = subprocess.run(["python", "scripts/test_investment_control_center.py"], cwd=ROOT, capture_output=True, text=True)
+need(smoke.returncode==0,"investment control center smoke test failed: "+smoke.stderr+smoke.stdout)
+
 for p in ["articles/investment-lab.html","articles/investment-control-center.html","index.html"]:
     s=(ROOT/p).read_text(encoding="utf-8")
     need("investment-system-status.html" in s,f"{p} does not link to system status page")
