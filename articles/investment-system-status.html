@@ -103,7 +103,7 @@ async function load(){
  if(m){
   $('matrixRows').textContent=fmt(m.row_count)+'个月';$('matrixDates').textContent=(m.date_start||'—')+' 至 '+(m.date_end||'—');
   pill('matrixStatus','已读取 · V'+(m.dataset_version||'—'),'ok');
-  $('matrixNote').textContent='组合收益字段 '+fmt(m.coverage_audit?.portfolio_return_cny_pct?.count)+' 个月；沪深300全收益 '+fmt(m.coverage_audit?.csi300_total_return_pct?.count)+' 个月。清单生成：'+(m.generated_at||'—')+'；矩阵SHA256：'+(m.matrix_sha256||'见原始manifest')+'.';
+  $('matrixNote').textContent='组合收益字段 '+fmt(m.coverage_audit?.portfolio_return_cny_pct?.count)+' 个月；沪深300全收益 '+fmt(m.coverage_audit?.csi300_total_return_pct?.count)+' 个月。清单生成：'+(m.generated_at||'—')+'；文件：'+(m.dataset_file||'—')+'.';
   const cov=m.coverage_audit||m.coverage||{};
   const defs=[
    ['沪深300全收益','csi300_total_return_pct','指数总回报','历史价格与分红口径需遵循数据清单'],
@@ -155,7 +155,7 @@ async function load(){
  }else{pill('macroStatus','读取失败','bad');$('macroNote').textContent='宏观快照不可读取。'}
  if(hsi){pill('hsiStatus',hsi.status||'未知',hsi.status==='PASS'?'ok':'warn');$('hsiNote').textContent='官方月报 '+fmt(hsi.reports_found)+' / '+fmt(hsi.reports_expected)+'；HSI PE '+fmt(hsi.coverage?.['Hang Seng']?.pe_observations)+'条（缺 '+fmt(hsi.coverage?.['Hang Seng']?.missing_months_count)+'月），恒科 '+fmt(hsi.coverage?.['Hang Seng TECH']?.pe_observations)+'条（缺 '+fmt(hsi.coverage?.['Hang Seng TECH']?.missing_months_count)+'月）；区间 '+(hsi.report_start_month||'—')+'—'+(hsi.report_end_month||'—')+'。PE_REPORTED不是PE-TTM。';}
  if(ndx){const diff=(a,b)=>{if(!a||!b)return null;const [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+bm-am;};const trailing=diff(ndx.last_month,ndx.cutoff_month);pill('ndxStatus',ndx.status||'未知',ndx.status==='PASS'?'ok':'warn');$('ndxNote').textContent='PE_NTM '+fmt(ndx.monthly_observations)+'个月，'+(ndx.first_month||'—')+' 至 '+(ndx.last_month||'—')+'；内部缺月 '+fmt(ndx.missing_months_count)+'；距审计截止月 '+(trailing===null?'—':fmt(trailing)+'个月')+'。不是PE-TTM/PB。';}
- if(pit){pill('pitStatus','部分可用','warn');$('pitNote').textContent=fmt(pit.companyCount)+'家公司；估值 '+fmt(pit.valuationMonthlyObservations)+'行；带公告日期财务值 '+fmt(pit.annualFinancialValuesWithAnnouncementDate)+' / '+fmt(pit.annualFinancialMetricValues)+'；有点时面板行 '+fmt(pit.companiesWithAnyPointInTimePanelRows)+'家，缺点时行 '+fmt(pit.companiesWithNoPointInTimePanelRows)+'家；公开导出 '+fmt(pit.exportedRows)+'行，授权待确认。';}
+ if(pit){pill('pitStatus','部分可用','warn');$('pitNote').textContent=fmt(pit.companyCount)+'家公司；估值 '+fmt(pit.valuationMonthlyObservations)+'行；带公告日期财务值 '+fmt(pit.annualFinancialValuesWithAnnouncementDate)+' / '+fmt(pit.annualFinancialMetricValues)+'，缺公告日期 '+fmt(pit.annualFinancialValuesMissingAnnouncementDate)+'；有点时面板行 '+fmt(pit.companiesWithAnyPointInTimePanelRows)+'家，缺点时行 '+fmt(pit.companiesWithNoPointInTimePanelRows)+'家；公开导出 '+fmt(pit.exportedRows)+'行，授权待确认。';}
  if(sec){pill('secStatus',sec.status||'未知',sec.facts_rows?'warn':'bad');$('secNote').textContent='请求 '+fmt(sec.issuers_requested)+'家，已导入 '+fmt(sec.issuers_fetched)+'家，事实行 '+fmt(sec.facts_rows)+'；需配置项目联系邮箱后再运行。';}
  if(fsds){pill('fsdsStatus',fsds.status||'未知','warn');$('fsdsNote').textContent='已通过 '+fmt(fsds.archives_passed)+' / '+fmt(fsds.archives_expected)+'个季度档案；抽取 '+fmt(fsds.rows)+'条事实，含镜像来源且不是完整历史。';}
  if(ash){
