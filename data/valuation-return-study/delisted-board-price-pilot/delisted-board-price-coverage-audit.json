@@ -1,59 +1,23 @@
 {
   "schema_version": "1.0.0",
   "status": "POST_DELISTING_BOARD_PRICE_COVERAGE_PILOT_ONLY",
-  "generated_at_utc": "2026-12-23T08:53:55.689957+00:00",
+  "generated_at_utc": "2026-12-23T09:01:02.683944+00:00",
   "as_of_date": "2026-12-23",
   "source_ledger": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
   "source_ledger_sha256": "6e9447b2c9e1c99b6d28d00d47924c0683273e5596e8881b478edb36f0c5447f",
-  "source": "Eastmoney push2his daily K-line; unadjusted raw prices (fqt=0)",
+  "source": "Eastmoney push2his daily K-line (primary) and Xinsanban F10 daily-statistics HTML table (fallback); all unadjusted raw prices",
+  "source_fallback_policy": "If all secid variants of push2his fail, parse only dated daily rows present in the F10TradeStatistics page. The F10 table may be a recent window and is never promoted to full listing history without matching first-date coverage.",
   "price_semantics": "Raw OTC board trading-price coverage only. No HFQ/QFQ adjustment, dividends, actual holder sale prices, cash recovery or corporate-action-adjusted wealth.",
   "confirmed_otc_codes_with_board_start_date": 14,
-  "price_series_success": 0,
-  "price_series_failed": 14,
+  "price_series_success": 2,
+  "price_series_failed": 12,
   "cached_series_reused": 0,
   "series_refetched": 14,
-  "status_counts": {},
+  "status_counts": {
+    "RAW_BOARD_HISTORY_FROM_ENTRY": 1,
+    "RAW_RECENT_WINDOW_ONLY": 1
+  },
   "failures": [
-    {
-      "security_code": "000658",
-      "security_name": "ST 海 洋",
-      "otc_code": "400022",
-      "otc_name": "海洋3",
-      "board_start_date": "2004-05-21",
-      "event_type": "POST_DELISTING_AGENCY_TRANSFER",
-      "evidence_status": "SZSE_SUSPENSION_EFFECTIVE_DATE_AND_ISSUER_REPORTED_BOARD_ENTRY_DATE_CONFIRMED; LAST_TRADE_ONLY_INFERRED",
-      "source_grade": "A_SZSE_CHRONOLOGY_AND_ISSUER_REPORT",
-      "status": "NO_HISTORY_RETURNED",
-      "attempted_secids": [
-        "0.400022",
-        "90.400022",
-        "1.400022",
-        "47.400022",
-        "2.400022"
-      ],
-      "errors": [
-        {
-          "secid": "0.400022",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "90.400022",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "1.400022",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "47.400022",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "2.400022",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        }
-      ]
-    },
     {
       "security_code": "000765",
       "security_name": "*ST 华信",
@@ -74,15 +38,15 @@
       "errors": [
         {
           "secid": "0.400038",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "error": "no daily k-lines in response"
         },
         {
           "secid": "90.400038",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "error": "no daily k-lines in response"
         },
         {
           "secid": "1.400038",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "error": "no daily k-lines in response"
         },
         {
           "secid": "47.400038",
@@ -91,6 +55,10 @@
         {
           "secid": "2.400038",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400038.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -118,11 +86,11 @@
         },
         {
           "secid": "90.400096",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "error": "no daily k-lines in response"
         },
         {
           "secid": "1.400096",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "error": "no daily k-lines in response"
         },
         {
           "secid": "47.400096",
@@ -131,46 +99,10 @@
         {
           "secid": "2.400096",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        }
-      ]
-    },
-    {
-      "security_code": "000693",
-      "security_name": "华泽退",
-      "otc_code": "400075",
-      "otc_name": "R华泽1",
-      "board_start_date": "2021-11-19",
-      "event_type": "POST_DELISTING_OTC_TRANSFER",
-      "evidence_status": "CONFIRMED_OTC_CODE_AND_START_DATE",
-      "source_grade": "A_ISSUER_BOARD_NOTICE",
-      "status": "NO_HISTORY_RETURNED",
-      "attempted_secids": [
-        "0.400075",
-        "90.400075",
-        "1.400075",
-        "47.400075",
-        "2.400075"
-      ],
-      "errors": [
-        {
-          "secid": "0.400075",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
         },
         {
-          "secid": "90.400075",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "1.400075",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "47.400075",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
-        },
-        {
-          "secid": "2.400075",
-          "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400096.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -211,6 +143,10 @@
         {
           "secid": "2.400130",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400130.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -251,6 +187,10 @@
         {
           "secid": "2.400143",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400143.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -291,6 +231,10 @@
         {
           "secid": "2.400180",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400180.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -331,6 +275,10 @@
         {
           "secid": "2.400188",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400188.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -371,6 +319,10 @@
         {
           "secid": "2.400197",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400197.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -411,6 +363,10 @@
         {
           "secid": "2.400206",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400206.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -451,6 +407,10 @@
         {
           "secid": "2.400236",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400236.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -491,6 +451,10 @@
         {
           "secid": "2.400247",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400247.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -531,6 +495,10 @@
         {
           "secid": "2.400254",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400254.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     },
@@ -571,20 +539,79 @@
         {
           "secid": "2.400293",
           "error": "ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+        },
+        {
+          "fallback": "https://xinsanban.eastmoney.com/F10/MarketQuotation/F10TradeStatistics/400293.html",
+          "error": "RuntimeError('F10TradeStatistics page returned no parseable dated daily rows')"
         }
       ]
     }
   ],
-  "series": [],
-  "previous_cache_generated_at_utc": null,
+  "series": [
+    {
+      "security_code": "000658",
+      "security_name": "ST 海 洋",
+      "otc_code": "400022",
+      "otc_name": "海洋3",
+      "board_start_date": "2004-05-21",
+      "event_type": "POST_DELISTING_AGENCY_TRANSFER",
+      "evidence_status": "SZSE_SUSPENSION_EFFECTIVE_DATE_AND_ISSUER_REPORTED_BOARD_ENTRY_DATE_CONFIRMED; LAST_TRADE_ONLY_INFERRED",
+      "source_grade": "A_SZSE_CHRONOLOGY_AND_ISSUER_REPORT",
+      "source_sec_id": "0.400022",
+      "first_price_date": "2006-07-05",
+      "last_price_date": "2025-06-04",
+      "rows": 460,
+      "board_start_to_first_price_calendar_days": 775,
+      "as_of_to_last_price_calendar_days": 567,
+      "min_close_cny": 0.43,
+      "max_close_cny": 9.2,
+      "nonpositive_close_rows": 0,
+      "status": "RAW_RECENT_WINDOW_ONLY",
+      "raw_file": "data/valuation-return-study/delisted-board-price-pilot/raw/400022.csv",
+      "raw_sha256": "be0c11342fb554b278d478be9ab51e5788b48b0843f41c810cfd258050fa522f",
+      "cache_reused": false,
+      "source": "Eastmoney push2his daily K-line; fqt=0 unadjusted",
+      "source_page_url": "",
+      "coverage_window_calendar_days": 6909
+    },
+    {
+      "security_code": "000693",
+      "security_name": "华泽退",
+      "otc_code": "400075",
+      "otc_name": "R华泽1",
+      "board_start_date": "2021-11-19",
+      "event_type": "POST_DELISTING_OTC_TRANSFER",
+      "evidence_status": "CONFIRMED_OTC_CODE_AND_START_DATE",
+      "source_grade": "A_ISSUER_BOARD_NOTICE",
+      "source_sec_id": "0.400075",
+      "first_price_date": "2021-11-19",
+      "last_price_date": "2026-12-18",
+      "rows": 245,
+      "board_start_to_first_price_calendar_days": 0,
+      "as_of_to_last_price_calendar_days": 5,
+      "min_close_cny": 0.23,
+      "max_close_cny": 1.27,
+      "nonpositive_close_rows": 0,
+      "status": "RAW_BOARD_HISTORY_FROM_ENTRY",
+      "raw_file": "data/valuation-return-study/delisted-board-price-pilot/raw/400075.csv",
+      "raw_sha256": "853bc734c269553794aa482d0edca40bacc3000117d8ec8af42f7daa9995cd01",
+      "cache_reused": false,
+      "source": "Eastmoney push2his daily K-line; fqt=0 unadjusted",
+      "source_page_url": "",
+      "coverage_window_calendar_days": 1855
+    }
+  ],
+  "previous_cache_generated_at_utc": "2026-12-23T08:53:55.689957+00:00",
   "output_csv": "data/valuation-return-study/delisted-board-price-pilot/delisted-board-price-coverage.csv",
-  "output_csv_sha256": "aab4dfe5e50897c0b562818f50b19781e04f15c6f1643ec15dd2bfcebb9d5a79",
+  "output_csv_sha256": "4558e0c0114e3ccfbed0bbe1c7853879a1187319d0863cd39c3a835c632bd9b0",
   "admissible_as_lifetime_total_return": false,
   "admissible_for_main_forward_return_panel": false,
   "caveats": [
     "Only ledger rows with an actual board_start_date are included; expected-only board dates are excluded.",
     "The quote provider is third-party market data, not a NEEQ official execution file.",
     "The price series is unadjusted and is not a shareholder total-return series.",
+    "F10TradeStatistics fallback rows may only cover a recent display window; start-date gap and exact row count are retained in the audit.",
+    "F10 fallback volume is parsed in 10k shares and normalized to shares; turnover amount in 10k CNY is normalized to CNY, while raw source units are retained.",
     "A quoted close or first trading date does not prove that a particular shareholder could sell at that price.",
     "No-trade days, transfer-frequency changes, custody restrictions and corporate actions require a separate event-level review.",
     "No unsupported code, missing bar or cash amount is imputed."
