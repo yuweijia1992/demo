@@ -1,17 +1,17 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-22T17:41:12.397299+00:00",
-  "rows": 5580,
-  "unique_codes": 5580,
-  "current_spot_universe": 5583,
-  "filtered_not_current_or_non_a_share": 296,
+  "generated_at_utc": "2026-12-23T17:35:28.769385+00:00",
+  "rows": 5581,
+  "unique_codes": 5581,
+  "current_spot_universe": 5584,
+  "filtered_not_current_or_non_a_share": 301,
   "financial_sector_rows_fcf_not_comparable": 121,
   "summary": {
     "report": "RPT_LICO_FN_CPD",
     "filter_field": "REPORTDATE",
     "date": "2026-09-30",
-    "rows": 5876,
-    "provider_count": 5876,
+    "rows": 5882,
+    "provider_count": 5882,
     "pages": 12,
     "attempts": []
   },
@@ -40,19 +40,19 @@
   "raw_files": [
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
-      "sha256": "4f817a617fba8ba7d98c65f7c7bd60e242d92f6fd2dd2faf0e1affe8f43320fd"
+      "sha256": "c4089bf73e2fd6b5320565333c6741f58f72d85b30a18db03f6656a9edd93674"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-balance-sheet-2026-09-30.json",
-      "sha256": "2e079ecf447e761f931ddaa77e9fa9d1eec607913aaa2e880018cd0a9211ae40"
+      "sha256": "91650d594f1a98d0c543358e0e2eb14409f4d4844f2b907c733e7db90471875d"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-cash-flow-2026-09-30.json",
-      "sha256": "7206553fbac716b9aaa0f89c5aa340399710db1949793c2497cb8118898361c9"
+      "sha256": "06e3b0d96ed431cb06ab40ad822962dfc2a75dd8fd5180d3d7644be8e7589b8d"
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
-  "output_sha256": "1f4eb0890b9b3021a60de325a714ac509f30b97ec2037400de9bf8614b2136d9",
+  "output_sha256": "95ec4b2e41e8e9d130dda52dd59846a5a7e0fd66a1cdffeab0253c974dc02b42",
   "limitations": [
     "Latest-report cross-section only; not historical point-in-time financial data.",
     "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
