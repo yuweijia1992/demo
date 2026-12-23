@@ -54,12 +54,20 @@ required = {
     "exportRebBtn", "macroRefreshBtn", "simBtn", "simChart", "simRows",
     "fireBlock", "fireComparisonStatus", "fireSample", "fireInitial",
     "firePaths", "fireComparisonRows", "fireComparisonFootnote",
+    "sleeveCnBroad", "sleeveCnDividend", "sleeveHK", "sleeveUS", "regionalRows", "regionalBar",
 }
 missing_required = sorted(required - id_set)
 if missing_required:
     raise SystemExit(f"Required control center elements missing: {missing_required}")
 
 js_source = "\\n".join(parser.inline_scripts)
+# The four equity sleeves must preserve the user's approved 20:14:8:10 split.
+for token in ("20/52", "14/52", "8/52", "10/52", "20%风险预算检查"):
+    if token not in html:
+        raise SystemExit(f"Approved equity sleeve / risk-budget rule missing: {token}")
+for obsolete in ("regionCN", "regionHK", "regionUS", "regionDev", "regionEM"):
+    if obsolete in html:
+        raise SystemExit(f"Obsolete regional allocation field remains: {obsolete}")
 # The live dashboard must consume the audited FIRE JSON, not only the local deterministic calculator.
 for token in ("fire_comparison_42_45_52_common_paths", "investment-portfolio-stress-fire.json",
               "loadFireComparison", "renderFireComparison", "PASS_COMMON_SAMPLE_PROXY"):
