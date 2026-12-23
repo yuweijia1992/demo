@@ -1,0 +1,47 @@
+name: Validate Investment System Status Dashboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "articles/investment-system-status.html"
+      - "scripts/validate_investment_system_status.py"
+      - "data/investment-monthly-manifest.json"
+      - "data/investment-portfolio-stress-fire.json"
+      - "data/macro-dashboard.json"
+      - "data/index-pit/hk/hsi-monthly-roundup-audit.json"
+      - "data/index-pit/ndx/forward-pe-audit.json"
+      - "data/financial-standardized/pit-panel-coverage-audit.json"
+      - "data/index-pit/us/financial-facts-pit-audit.json"
+      - "data/index-pit/us/sec-fsds-pilot-audit.json"
+      - "data/index-valuation/public-valuation-collection-audit.json"
+      - "articles/investment-lab.html"
+      - "articles/investment-control-center.html"
+      - "index.html"
+      - ".github/workflows/validate-investment-system-status.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: investment-system-status-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate live evidence dashboard
+        run: python scripts/validate_investment_system_status.py
