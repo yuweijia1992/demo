@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "status": "SOURCE_AUDITED_EVENT_LEDGER_WITH_UNVERIFIED_FIELDS_PRESERVED",
-  "generated_at_utc": "2026-12-23T08:26:36.562996+00:00",
+  "generated_at_utc": "2026-12-23T08:45:34.555772+00:00",
   "as_of_date": "2026-12-21",
   "input_pilot_csv": "data/valuation-return-study/delisted-price-pilot/delisted-price-pilot.csv",
   "input_pilot_csv_sha256": "ae5bc27a22cc318e15a380c13c579e83c8b12c496f3400408d67f5857a08fcaf",
@@ -17,9 +17,9 @@
     "TRADE_BASED_DELISTING_POST_EXIT_TRANSFER_PENDING": 1
   },
   "records_with_primary_source_urls": 24,
-  "official_last_trade_date_rows": 10,
-  "expected_last_trade_date_only_rows": 1,
-  "suspension_start_date_rows": 11,
+  "official_last_trade_date_rows": 11,
+  "expected_last_trade_date_only_rows": 3,
+  "suspension_start_date_rows": 13,
   "conditional_cash_option_rows": 3,
   "cash_options_with_no_exercise_confirmed": 2,
   "unclassified_codes": [],
@@ -71,6 +71,10 @@
       "otc_code": "400197"
     },
     {
+      "security_code": "002740",
+      "otc_code": "400206"
+    },
+    {
       "security_code": "002433",
       "otc_code": "400221"
     },
@@ -105,5 +109,5 @@
     "No row in this event ledger is automatically admitted to the main return panel; complete daily total-return and corporate-action linkage is still required."
   ],
   "output_file": "data/valuation-return-study/delisted-price-pilot/delisted-event-ledger.csv",
-  "output_sha256": "0248552b56bebbe490d5888c76cabe455e5cb658ce758d4c6a0fbe293361d167"
+  "output_sha256": "6e9447b2c9e1c99b6d28d00d47924c0683273e5596e8881b478edb36f0c5447f"
 }

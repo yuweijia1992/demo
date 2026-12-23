@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_RESEARCH_OUTPUT",
-  "generated_at_utc": "2026-12-23T08:33:00.169193Z",
+  "generated_at_utc": "2026-12-23T08:52:04.677688Z",
   "universe": "Curated 49-issuer universe; mainland primary listings only; not the full A-share market.",
   "universe_securities": 44,
   "price_series_success": 44,
@@ -86,9 +86,9 @@
     },
     {
       "code": "000333.SZ",
-      "rows": 3160,
+      "rows": 3161,
       "first_date": "2013-09-18",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/000333.csv",
       "min_close": 38.16,
       "max_close": 444.8,
@@ -96,7 +96,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.09491563055062169,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "edff3e4d672284203cdfaac5dd6a586297ca7983b1ae62930bcb69386222d669",
+      "sha256": "e2d89e3f784d40312a81a9badf7bcfc77068fdb9aca90af2e7dd32bdce975ed5",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -112,13 +112,13 @@
       "max_abs_return_gap_le_4_calendar_days": 0.09830644514005937,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "sha256": "37093203dd28df3e774f08214074daf5471ea08a07d00fed7e5208133acaeedd",
-      "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
+      "source": "cached prior audited HFQ series"
     },
     {
       "code": "002594.SZ",
-      "rows": 3749,
+      "rows": 3750,
       "first_date": "2011-06-30",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/002594.csv",
       "min_close": 13.99,
       "max_close": 410.49,
@@ -126,7 +126,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.10021881838074398,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "21bd50e6edfacf6931b6e10183eefc76982a4644b27d958a3450d0e72f9a6346",
+      "sha256": "eef56b9ab0c4a9efe272ea42571a99d54cfe3d5b5bd42cca22942cb4aa2d4b32",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -176,9 +176,9 @@
     },
     {
       "code": "601919.SH",
-      "rows": 4552,
+      "rows": 4553,
       "first_date": "2007-06-26",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/601919.csv",
       "min_close": 3.27,
       "max_close": 63.62,
@@ -186,14 +186,14 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.10015232292460019,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "77604a742e233392d647626be27663e225e9c8a16440d266a02827b4ef849b6b",
+      "sha256": "89588bffd47b639fe5730894393926ce77ea40b52d88f31166c2217509848055",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
       "code": "300760.SZ",
-      "rows": 1988,
+      "rows": 1989,
       "first_date": "2018-10-16",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/300760.csv",
       "min_close": 70.27,
       "max_close": 500.99,
@@ -201,7 +201,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.16804302465689014,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "b7d5fef8a0eede789fc666e640ebe30ab70708955678af9db1aa47e5d9a8152e",
+      "sha256": "20194ffed72cd625c739a0a65ac8c60720642de9ef175345a4926b5daff100cd",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -236,9 +236,9 @@
     },
     {
       "code": "300015.SZ",
-      "rows": 4142,
+      "rows": 4143,
       "first_date": "2009-10-30",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/300015.csv",
       "min_close": 40.35,
       "max_close": 2545.52,
@@ -246,14 +246,14 @@
       "calendar_days_for_max_abs_return": 8,
       "max_abs_return_gap_le_4_calendar_days": 0.19082913212450814,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "94f2d75f7ec2dbc568ba3f5286ab82bb8745ac8e43ccd8704a4d26338f397874",
+      "sha256": "9b4a5ae6252a7405515ce3ca01c6b20073697a07b37bb2728e5163d2d18c173e",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
       "code": "600511.SH",
-      "rows": 4880,
+      "rows": 4881,
       "first_date": "2006-01-04",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/600511.csv",
       "min_close": 6.73,
       "max_close": 301.33,
@@ -261,7 +261,7 @@
       "calendar_days_for_max_abs_return": 4,
       "max_abs_return_gap_le_4_calendar_days": 0.0992678725236864,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "815952a423128c99835eb6b3086c3a1c53bffb4331d94613ba924f89355ea218",
+      "sha256": "ed61380854e3feeae7d3692a7d3364ad1e82d95ca72771221aba48a757ff8c34",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -296,9 +296,9 @@
     },
     {
       "code": "601985.SH",
-      "rows": 2804,
+      "rows": 2805,
       "first_date": "2015-06-10",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/601985.csv",
       "min_close": 4.46,
       "max_close": 13.95,
@@ -306,7 +306,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.10069930069930066,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "0d24470d5ef8203a486d8a8d1982a2d9d4e7f295d71ef395df89695d460c3026",
+      "sha256": "9d7cb7641a9a4e1c328fb83ea9d3cd5ca5c71a864b6cb1581261fed710f6b951",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -322,7 +322,7 @@
       "max_abs_return_gap_le_4_calendar_days": 0.10000000000000009,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "sha256": "3f937815ed5ca2be6b2f3948c10fd8131cfa0a45ec0e1079341f6fca4d751779",
-      "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
+      "source": "cached prior audited HFQ series"
     },
     {
       "code": "600406.SH",
@@ -356,9 +356,9 @@
     },
     {
       "code": "601728.SH",
-      "rows": 1293,
+      "rows": 1294,
       "first_date": "2021-08-20",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/601728.csv",
       "min_close": 3.84,
       "max_close": 9.37,
@@ -366,14 +366,14 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.09999999999999998,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "22e98de43606eb1a16ac94388469c5e06713e95ee12a8c1f86ea2f28ffe6ba54",
+      "sha256": "4dc8c8be20913754cb5da301ab496ae413dd74f651c32b0369df0f45e2deaa9c",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
       "code": "601668.SH",
-      "rows": 4220,
+      "rows": 4221,
       "first_date": "2009-07-29",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/601668.csv",
       "min_close": 2.95,
       "max_close": 12.41,
@@ -381,14 +381,14 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.10062893081761026,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "cb1dbfa7a736e8d0310670d34f70dfb47242dcce76693a072001015e9f8505e0",
+      "sha256": "dd831cd4c0813c545d96a25c42ff9cc2f150e9db1bcfda40ecb25c3426de3aa3",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
       "code": "688981.SH",
-      "rows": 1556,
+      "rows": 1557,
       "first_date": "2020-07-16",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/688981.csv",
       "min_close": 36.83,
       "max_close": 173.0,
@@ -396,7 +396,7 @@
       "calendar_days_for_max_abs_return": 3,
       "max_abs_return_gap_le_4_calendar_days": 0.20004000800160027,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "22f04ec1813eb9bad2a0f09fc1f0a35b8a2c99b72da66688742aded501b446a6",
+      "sha256": "fbdee67d10332f82fde52b7e2aff9da4976fcb753960834489a0890bafa153d5",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -461,9 +461,9 @@
     },
     {
       "code": "300274.SZ",
-      "rows": 3650,
+      "rows": 3651,
       "first_date": "2011-11-02",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/300274.csv",
       "min_close": 12.15,
       "max_close": 1888.14,
@@ -471,7 +471,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.19911400437122517,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "f979d96ee71d5b1b82a674a83dcedce5685e92bb6a9602ef6d15a8227af6fb73",
+      "sha256": "eddf9d55fe9a482a0887326cbedf52f475d5b40caa996803737637d885a838a9",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -491,9 +491,9 @@
     },
     {
       "code": "600036.SH",
-      "rows": 5037,
+      "rows": 5038,
       "first_date": "2006-01-04",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/600036.csv",
       "min_close": 13.38,
       "max_close": 247.99,
@@ -501,7 +501,7 @@
       "calendar_days_for_max_abs_return": 3,
       "max_abs_return_gap_le_4_calendar_days": 0.09874003599897141,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "050649dc8c749a6e193cfe574e0b084b3fc708270d5fd258201fea702cd994cf",
+      "sha256": "3b714bffbcb405564d792e7c2cce4d58d2b7c6399fac67acf57d6ffc6a23263e",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -566,9 +566,9 @@
     },
     {
       "code": "300059.SZ",
-      "rows": 4007,
+      "rows": 4008,
       "first_date": "2010-03-19",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/300059.csv",
       "min_close": 18.48,
       "max_close": 2360.9,
@@ -576,7 +576,7 @@
       "calendar_days_for_max_abs_return": 8,
       "max_abs_return_gap_le_4_calendar_days": 0.19671605269832737,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "47e573e911d89a87ad51f28af3d50acd80082e6db78350db34658594aee5766c",
+      "sha256": "4eace195783bba9c5dda6063681f0b351cc4ae4e1aa8d774db51be4612b7a405",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -611,9 +611,9 @@
     },
     {
       "code": "002027.SZ",
-      "rows": 4978,
+      "rows": 4979,
       "first_date": "2006-01-04",
-      "last_date": "2026-12-22",
+      "last_date": "2026-12-23",
       "file": "data/valuation-return-study/raw/hfq/002027.csv",
       "min_close": 7.75,
       "max_close": 199.11,
@@ -621,7 +621,7 @@
       "calendar_days_for_max_abs_return": 1,
       "max_abs_return_gap_le_4_calendar_days": 0.10008340283569628,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
-      "sha256": "1eff52ab4b20cb98c34720bfb317f4226821a1db8afcb6e4a4c79f599bc5a0c2",
+      "sha256": "43921c75e22eaf9b943c9643544dfb563b5e506690b95c9af0538003d493ec99",
       "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
     },
     {
@@ -637,7 +637,7 @@
       "max_abs_return_gap_le_4_calendar_days": 0.10000000000000009,
       "return_gt_30pct_gap_le_4_calendar_days_count": 0,
       "sha256": "d825ab370037ab487628507dd66a53c5e8d468ed5531251628132c75220c11b7",
-      "source": "Tencent via AKShare stock_zh_a_hist_tx (hfq)"
+      "source": "cached prior audited HFQ series"
     },
     {
       "code": "000598.SZ",
@@ -671,7 +671,8 @@
     }
   ],
   "price_provider_coverage": {
-    "Tencent via AKShare stock_zh_a_hist_tx (hfq)": 44
+    "Tencent via AKShare stock_zh_a_hist_tx (hfq)": 41,
+    "cached prior audited HFQ series": 3
   },
   "financial_pit_audit": {
     "companies": 49,
@@ -775,6 +776,10 @@
         "otc_code": "400197"
       },
       {
+        "security_code": "002740",
+        "otc_code": "400206"
+      },
+      {
         "security_code": "002433",
         "otc_code": "400221"
       },
@@ -799,7 +804,7 @@
         "otc_code": "400293"
       }
     ],
-    "output_sha256": "0248552b56bebbe490d5888c76cabe455e5cb658ce758d4c6a0fbe293361d167"
+    "output_sha256": "6e9447b2c9e1c99b6d28d00d47924c0683273e5596e8881b478edb36f0c5447f"
   },
   "delisted_successor_return_audit": {
     "status": "POST_CONVERSION_SUCCESSOR_HFQ_WEALTH_GROWTH_PROXY",
