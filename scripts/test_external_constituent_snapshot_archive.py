@@ -19,6 +19,8 @@ assert a["indexes"]["csi500"]["snapshots_with_invalid_symbols"]>0
 assert a["indexes"]["csi500"]["max_members_per_snapshot"]>500
 assert any(x["provider"].startswith("CIIS") for x in a["official_acquisition_routes"])
 assert any(x["provider"]=="Hang Seng Indexes" for x in a["official_acquisition_routes"])
+assert any(x["provider"]=="CIIS Historical Data" for x in a["official_acquisition_routes"])
+assert any(x["provider"]=="Hang Seng Indexes public resources" for x in a["official_acquisition_routes"])
 assert all("sha256" in x for x in a["snapshot_audits"] if x["status"]=="AUDITED")
 assert all("Symbol" not in x and "Name" not in x for x in a["snapshot_audits"])
 print(json.dumps({"status":"PASS","source_commit":a["source_commit"],
