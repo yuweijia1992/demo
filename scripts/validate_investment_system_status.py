@@ -120,12 +120,16 @@ if foundation_path.exists():
         need(normalized.get("sp500_interval_rows")==1421,"S&P 500 normalized interval count changed")
         need(normalized.get("nasdaq100_snapshot_membership_rows")==11534,"Nasdaq-100 normalized snapshot row count changed")
         need(normalized.get("weight_data_rows")==0 and normalized.get("weight_status")=="MISSING_NO_SOURCE_DATA","historical weights must remain explicitly missing")
+        need(str(normalized.get("sp500_source_license","")).startswith("MIT"),"S&P source license attribution missing")
+        need(normalized.get("sp500_source_url","").startswith("https://github.com/fja05680/sp500/"),"S&P source URL missing")
+        need(len(normalized.get("sp500_raw_sha256",""))==64,"S&P raw source SHA256 missing")
     else:
-        print("WARN: normalized US membership ledger is awaiting the next refresh build")
+        need(False,"normalized US membership ledger is missing")
 else:
     print("WARN: research data foundation audit is pending the first scheduled monthly refresh build")
 
 candidate_path=ROOT/"data/index-pit/normalized/china-hk-membership-candidate-audit.json"
+need(candidate_path.exists(),"China/HK candidate monthly snapshot audit is missing")
 if candidate_path.exists():
     candidate=read_json("data/index-pit/normalized/china-hk-membership-candidate-audit.json")
     need(candidate.get("status")=="REFERENCE_ONLY_UNDERLYING_DATA_RIGHTS_UNVERIFIED","China/HK candidate archive must not be treated as cleared official data")
@@ -136,6 +140,9 @@ if candidate_path.exists():
     need(set(candidate.get("indexes",{}))=={"csi300","csi500","csi1000","hsi"},"candidate archive index coverage changed")
     need(all(v.get("found_months",0)>0 for v in candidate["indexes"].values()),"candidate archive monthly snapshots missing")
     need(all("sha256" in x for x in candidate.get("snapshot_audits",[]) if x.get("status")=="AUDITED"),"candidate snapshot checksums missing")
+    need(sum(v.get("expected_months",0) for v in candidate["indexes"].values())==len(candidate.get("snapshot_audits",[])),"candidate monthly snapshot audit count does not reconcile")
+    need(all(v.get("found_months")==v.get("expected_months") for v in candidate["indexes"].values()),"candidate monthly archive has missing snapshots; review before acceptance")
+    need(candidate.get("backtest_use")=="REFERENCE_ONLY_NOT_APPROVED_FOR_PRODUCTION_PIT_BACKTEST","candidate snapshots must not be approved for production PIT backtests")
     csi500_issue=next((x for x in candidate.get("quality_findings",[]) if x.get("index_code")=="csi500"),None)
     need(csi500_issue is not None and csi500_issue.get("affected_snapshots",0)>0,"known CSI500 symbol-format defect is not surfaced")
     need(csi500_issue.get("invalid_symbol_observations",0)>0,"CSI500 invalid symbol count is missing")
