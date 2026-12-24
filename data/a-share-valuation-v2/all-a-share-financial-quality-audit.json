@@ -1,17 +1,17 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-23T17:35:28.769385+00:00",
+  "generated_at_utc": "2026-12-24T17:27:20.092278+00:00",
   "rows": 5581,
   "unique_codes": 5581,
   "current_spot_universe": 5584,
-  "filtered_not_current_or_non_a_share": 301,
+  "filtered_not_current_or_non_a_share": 302,
   "financial_sector_rows_fcf_not_comparable": 121,
   "summary": {
     "report": "RPT_LICO_FN_CPD",
     "filter_field": "REPORTDATE",
     "date": "2026-09-30",
-    "rows": 5882,
-    "provider_count": 5882,
+    "rows": 5883,
+    "provider_count": 5883,
     "pages": 12,
     "attempts": []
   },
@@ -40,19 +40,19 @@
   "raw_files": [
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
-      "sha256": "c4089bf73e2fd6b5320565333c6741f58f72d85b30a18db03f6656a9edd93674"
+      "sha256": "3c9d5bc26d6294387e9f24495a3b2f08bbb1f3812718c4c65caffcb29ad030f6"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-balance-sheet-2026-09-30.json",
-      "sha256": "91650d594f1a98d0c543358e0e2eb14409f4d4844f2b907c733e7db90471875d"
+      "sha256": "8668703d1dc39498fcc05f735bd852c448095bd73004c096e36c0acabf2e6d01"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-cash-flow-2026-09-30.json",
-      "sha256": "06e3b0d96ed431cb06ab40ad822962dfc2a75dd8fd5180d3d7644be8e7589b8d"
+      "sha256": "4b4b0f1089f8ffbcd27491455dfb16db7ea0561d2636633083e13a6341da0c57"
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
-  "output_sha256": "95ec4b2e41e8e9d130dda52dd59846a5a7e0fd66a1cdffeab0253c974dc02b42",
+  "output_sha256": "ad35c32b969219ccf4963246ae205a5f4f5fef21de9a6724f8ef899d8853b8a4",
   "limitations": [
     "Latest-report cross-section only; not historical point-in-time financial data.",
     "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
