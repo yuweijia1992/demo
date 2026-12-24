@@ -35,11 +35,10 @@ def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 def chunks(start: date, end: date):
-    cursor = start
-    while cursor <= end:
-        stop = min(date(cursor.year + 1, 1, 1) - timedelta(days=1), end)
-        yield cursor, stop
-        cursor = stop + timedelta(days=1)
+    # The official endpoint accepts an explicit start/end date range. Query the
+    # complete history in one request per index instead of issuing 20+ annual
+    # requests that can stall a scheduled CI build.
+    yield start, end
 
 def parse_day(value):
     raw = str(value or "").strip()
@@ -51,9 +50,9 @@ def parse_day(value):
 def get_payload(index_code, start, end):
     params = {"indexCode":index_code,"startDate":start.strftime("%Y%m%d"),"endDate":end.strftime("%Y%m%d")}
     last = None
-    for attempt in range(5):
+    for attempt in range(3):
         try:
-            r = SESSION.get(BASE, params=params, timeout=45)
+            r = SESSION.get(BASE, params=params, timeout=30)
             r.raise_for_status()
             payload = r.json()
             if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
@@ -61,7 +60,7 @@ def get_payload(index_code, start, end):
             return payload, r.url
         except Exception as exc:
             last = exc
-            if attempt < 4: time.sleep(min(20, 2 ** attempt))
+            if attempt < 2: time.sleep(2 ** attempt)
     raise RuntimeError(f"{index_code} {start}..{end} request failed: {last}")
 
 def fetch_index(index_code, spec, end_date):
