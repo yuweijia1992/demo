@@ -25,8 +25,13 @@ jobs:
       - name: Acquire and audit official total-return index levels
         run: |
           python -m py_compile scripts/fetch_official_csi_tri_candidate.py
+          set +e
           python scripts/fetch_official_csi_tri_candidate.py
+          collector_status=$?
+          set -e
           python -m json.tool data/index-pit/cn/csi-tri-source-audit.json >/dev/null
+          echo "Collector status: $collector_status (partial coverage is recorded in the audit; no partial series is promoted)";
+          
       - name: Commit coverage and provenance audit only
         run: |
           git config user.name "github-actions[bot]"
