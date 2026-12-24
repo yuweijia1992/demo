@@ -6,7 +6,8 @@ source commit, month coverage, hashes and quality flags only; it deliberately
 does not copy ticker/name rows into this public repository.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, re, time\nfrom collections import Counter
+import csv, hashlib, io, json, re, time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
