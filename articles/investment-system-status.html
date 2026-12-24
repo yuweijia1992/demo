@@ -194,7 +194,9 @@ async function load(){
   if(candidate){
    const ci=candidate.indexes||{},coverage=Object.values(ci).map(x=>x.name+' '+fmt(x.found_months)+'/'+fmt(x.expected_months)+'月').join('；');
    const anomalies=Object.values(ci).reduce((n,x)=>n+(Number(x.snapshots_with_invalid_symbols)||0)+(Number(x.snapshots_with_duplicates)||0),0);
-   $('foundationChinaHKNote').textContent='中国/香港候选月度快照：'+coverage+'。代码/重复异常快照合计 '+fmt(anomalies)+'；无权重；底层数据权利未核验，当前仅作外部参考，未并入正式点时成分账本。';
+   const issue=(candidate.quality_findings||[]).find(x=>x.index_code==='csi500');
+   const issueText=issue?'；中证500有'+fmt(issue.affected_snapshots)+'期快照代码异常（'+fmt(issue.invalid_symbol_observations)+'个异常代码）':'';
+   $('foundationChinaHKNote').textContent='中国/香港候选月度快照：'+coverage+'。代码/重复异常快照合计 '+fmt(anomalies)+issueText+'；无权重；底层数据权利未核验，当前仅作外部参考，未并入正式点时成分账本。';
   }else{
    $('foundationChinaHKNote').textContent='中国/香港候选月度快照审计待生成；正式成分与权重仍缺。';
   }
