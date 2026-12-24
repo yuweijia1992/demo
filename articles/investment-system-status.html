@@ -69,6 +69,22 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 </div>
 </section>
 <section class="section">
+<h2>04A / 五层研究数据底座</h2><p class="sub">独立审计官方总回报、共同样本、点时财务、历史成分和组合月度收益。状态反映证据成熟度，不因脚本成功而自动变成完整。</p>
+<div class="grid">
+<div class="kpi"><small>总体验收状态</small><strong id="foundationOverall">—</strong><span class="muted">完整度不以页面/任务成功替代</span></div>
+<div class="kpi"><small>组合共同样本</small><strong id="foundationCommon">—</strong><span class="muted" id="foundationPeriod">—</span></div>
+<div class="kpi"><small>点时财务公告日期</small><strong id="foundationPit">—</strong><span class="muted" id="foundationPitNote">—</span></div>
+<div class="kpi"><small>历史成分覆盖</small><strong id="foundationMembers">—</strong><span class="muted">当前仅美国部分数据</span></div>
+</div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>指数</th><th>官方总回报观测</th><th>当前状态</th><th>缺口说明</th></tr></thead><tbody id="foundationIndexRows"><tr><td colspan="4">读取中…</td></tr></tbody></table></div>
+<div class="grid3" style="margin-top:12px">
+<div class="card"><h3>组合收益矩阵</h3><span class="pill" id="foundationPortfolioStatus">读取中</span><p id="foundationPortfolioNote">—</p></div>
+<div class="card"><h3>点时财务可信度</h3><span class="pill">部分未核验</span><p>公告日期不等于财务数据已逐项核验；估值供应商历史版本也未完整证明。</p></div>
+<div class="card"><h3>历史成分与权重</h3><span class="pill">尚未完整</span><p>有标普500区间和纳指100离散快照；中国/香港历史成分及成分权重仍缺失。</p></div>
+</div>
+<p class="muted" id="foundationBlockers" style="line-height:1.8;margin-top:12px"></p>
+</section>
+<section class="section">
 <h2>05 / FIRE模型与风险边界</h2><p class="sub">模型通过固定种子复算，只代表给定历史代理样本与规则下的模拟结果，不是未来客观概率。</p>
 <div class="tablewrap"><table><thead><tr><th>检查项</th><th>当前结果</th><th>解释</th></tr></thead><tbody id="fireRows"><tr><td colspan="3">读取中…</td></tr></tbody></table></div>
 </section>
@@ -94,7 +110,7 @@ const fetchJson=async path=>{const r=await fetch('../'+path+'?v='+Date.now(),{ca
 const fmtCoverage=x=>x&&x.count?fmt(x.count)+' · '+x.start+'—'+x.end:'0 · 无有效观测';
 async function load(){
  $('refresh').disabled=true;$('overallStatus').textContent='正在刷新审计…';
- const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json'];
+ const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json'];
  const results=await Promise.allSettled(paths.map(fetchJson));
  const d={};paths.forEach((p,i)=>{if(results[i].status==='fulfilled')d[p]=results[i].value;});
  const failures=results.filter(x=>x.status==='rejected').length;
@@ -163,6 +179,22 @@ async function load(){
   entries.forEach(([k,v])=>Object.values(v.metrics||{}).forEach(x=>{metrics++;if(x.status==='OK')ok++;}));
   pill('ashareStatus',ok+' / '+metrics+'项来源状态OK',ok===metrics?'ok':'warn');
   $('ashareNote').textContent=entries.length+'个A股指数对象；'+ok+' / '+metrics+'个PE/PB指标来源状态OK。请区分观测覆盖与可投资性、点时性。';
+ }
+ if(d[paths[9]]){
+  const q=d[paths[9]],cs=q.common_sample||{},pi=q.point_in_time_financials||{},mem=q.historical_index_constituents||{},pm=q.portfolio_return_matrix||{};
+  $('foundationOverall').textContent=q.overall_status||'未知';
+  $('foundationCommon').textContent=fmt(cs.common_observations)+'个月 / '+fmt(cs.segments)+'段';
+  $('foundationPeriod').textContent=(cs.start||'—')+' 至 '+(cs.end||'—')+'；严格共同样本';
+  $('foundationPit').textContent=fmt(pi.values_with_announcement_dates)+' / '+fmt(pi.annual_financial_metric_values);
+  $('foundationPitNote').textContent='公告日期覆盖 '+(pi.announcement_date_coverage_pct??'—')+'%；缺日期 '+fmt(pi.values_missing_announcement_dates)+'项';
+  $('foundationMembers').textContent=mem.status||'未知';
+  $('foundationIndexRows').innerHTML=(q.official_index_total_returns||[]).map(x=>'<tr><td>'+esc(x.index)+' ('+esc(x.code)+')</td><td>'+fmt(x.observations?.count)+' · '+esc(x.observations?.start||'—')+'—'+esc(x.observations?.end||'—')+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.limitation)+'</td></tr>').join('');
+  pill('foundationPortfolioStatus',pm.status||'未知',pm.status==='PASS_REPRODUCIBLE_PROXY_ONLY'?'warn':'bad');
+  $('foundationPortfolioNote').textContent=fmt(pm.observations)+'个月，'+fmt(pm.contiguous_segments)+'段；'+(pm.recomputed_against_source_matrix?'已逐月由源资产重算复核':'未完成源数据复算')+'；月度再平衡、未计交易成本税费。';
+  $('foundationBlockers').textContent='未完成事项：'+(q.blocking_gaps||[]).join('；');
+ }else{
+  $('foundationOverall').textContent='审计文件缺失';
+  $('foundationIndexRows').innerHTML='<tr><td colspan="4">研究数据底座审计文件不可读取。</td></tr>';
  }
  const present=results.filter(x=>x.status==='fulfilled').length;
  $('overallStatus').textContent=failures?'部分审计文件不可读取：'+present+'/'+paths.length:'系统运行中 · 研究证据部分完成';
