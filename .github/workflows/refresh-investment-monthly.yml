@@ -9,6 +9,8 @@ on:
       - 'scripts/build_portfolio_backtest.py'
       - 'scripts/audit_research_data_foundation.py'
       - 'scripts/test_research_data_foundation.py'
+      - 'scripts/normalize_us_index_membership.py'
+      - 'scripts/test_us_index_membership_normalization.py'
   workflow_dispatch:
   schedule:
     - cron: "17 3 20 * *"
@@ -37,6 +39,10 @@ jobs:
         run: python scripts/build_real_return_tests.py
       - name: Build approved 52/28/10/10 portfolio backtest
         run: python scripts/build_portfolio_backtest.py
+      - name: Normalize and test US index membership ledger
+        run: |
+          python scripts/normalize_us_index_membership.py
+          python scripts/test_us_index_membership_normalization.py
       - name: Audit five research data foundation layers
         run: |
           python scripts/audit_research_data_foundation.py
@@ -45,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/investment-monthly.csv data/investment-monthly-manifest.json data/investment-real-return-monthly.csv data/investment-real-return-tests.json data/investment-portfolio-backtest.json data/investment-portfolio-monthly.csv data/research-data-foundation-audit.json data/index-pit/cn/
+          git add data/investment-monthly.csv data/investment-monthly-manifest.json data/investment-real-return-monthly.csv data/investment-real-return-tests.json data/investment-portfolio-backtest.json data/investment-portfolio-monthly.csv data/research-data-foundation-audit.json data/index-pit/normalized/ data/index-pit/cn/
           if git diff --cached --quiet; then
             echo "No monthly data changes."
           else
