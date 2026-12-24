@@ -17,10 +17,11 @@ assert a["source_datasets"]["nasdaq100"]["snapshot_count"]==112
 assert a["source_datasets"]["nasdaq100"]["unique_tickers"]==267
 assert all(r["valid_from"] and r["effective_date"]==r["valid_from"] and r["company_name"] for r in sp)
 assert all(not r["valid_from"] and not r["valid_to"] and r["effective_date"] for r in ndx)
-assert all(r["qa_status"]=="THIRD_PARTY_SOURCE_LICENSED" and r["license"].startswith("MIT") for r in sp)\nassert all(r["qa_status"]=="UNVERIFIED_PROVENANCE" and r["license"]=="UNVERIFIED" for r in ndx)
+assert all(r["qa_status"]=="THIRD_PARTY_SOURCE_LICENSED" and r["license"].startswith("MIT") for r in sp)
+assert all(r["qa_status"]=="UNVERIFIED_PROVENANCE" and r["license"]=="UNVERIFIED" for r in ndx)
 assert len(weights)==0 and a["weights"]["status"]=="MISSING_NO_SOURCE_DATA"
 assert a["source_datasets"]["sp500"]["overlap_pairs"]==0
 print(json.dumps({"status":"PASS","sp500_interval_rows":len(sp),"nasdaq100_snapshot_membership_rows":len(ndx),
  "nasdaq100_snapshots":a["source_datasets"]["nasdaq100"]["snapshot_count"],
  "unique_nasdaq100_tickers":a["source_datasets"]["nasdaq100"]["unique_tickers"],
- "weight_rows":len(weights),"provenance":"UNVERIFIED_NOT_MISREPRESENTED"},ensure_ascii=False,indent=2))
+ "weight_rows":len(weights),"provenance":"S&P MIT upstream; Nasdaq snapshot provenance unverified"},ensure_ascii=False,indent=2))
