@@ -1,0 +1,60 @@
+# 中国与香港指数历史成分/权重：官方数据获取路线
+
+本文件记录可验证的官方或官方代理数据入口。公开网页能访问，不等于底层指数数据可自由再分发；在授权范围确认前，不将候选名单复制进公开仓库。
+
+## 1. 中证指数（沪深300、中证500、中证1000、中证全指）
+
+**优先入口：China Investment Information Services（CIIS）/中证指数数据服务**
+
+- CSI 官方历史数据产品说明：https://www.ciis.com.hk/hongkong/en/historicaldata1/index.shtml
+- CSI Fundamental Data（成分权重、公司行动、除数）：https://www.ciis.com.hk/hongkong/en/idata/csifundamentaldata/index.shtml
+- 联系邮箱：idata@ciis.com.hk
+
+CIIS 页面说明其历史数据产品由上交所、中证指数公司和中金所直接提供；CSI Fundamental Data 可提供：
+- 每日收盘成分权重（Close Weight）
+- 下一交易日开盘权重（Weight for Next Day）
+- 待纳入证券/成分调整文件（Securities To Be Included）
+- 公司行动（分红、股本变化、增发等）
+- 指数除数变化
+
+获取方式包括 CIIS SFTP、CSI 或授权信息供应商。需要询价并确认历史回溯起点、修订数据、文件字段、内部研究与公开再分发的不同授权范围。
+
+## 2. 恒生指数 / 恒生科技
+
+**优先入口：Hang Seng Indexes Data & Analytics**
+
+- 官方数据与分析服务：https://www.hsi.com.hk/en-hk/solutions/data-analytics/
+- 官方指数资源入口：https://www.hsi.com.hk/en-hk/indexes/
+
+官方服务区分数据订阅与数据许可；数据订阅包含成分数据包和历史数据，许可范围另涉及内部使用或数据传播。应分别询问HSI与HSTECH的历史成分、调整公告、每日权重、自由流通因子和历史回溯长度。
+
+## 3. 纳斯达克100
+
+**官方入口：Nasdaq Global Index Watch（GIW）**
+
+- GIW：https://indexes.nasdaq.com/
+- Nasdaq Index Methodology Guide：https://indexes.nasdaq.com/docs/Nasdaq_Index_Methodology_Guide.pdf
+
+Nasdaq方法文件说明GIW提供历史与当前指数值、成分及权重、公司行动和预估成分数据；GIW Web Services通过认证凭据提供API访问。应申请正式凭据并确认历史回溯与许可范围。
+
+## 4. 标普500
+
+- 上游开源重建数据：https://github.com/fja05680/sp500 （MIT许可，已在本仓库单独留存许可证和来源说明）
+- 学术数据访问路径：CRSP/WRDS提供历史成员数据；其使用需要机构/订阅访问。
+- S&P Dow Jones Indices的成分数据应以正式授权为准。第三方MIT重建数据不能替代官方数据产品，也不能解决证券永久ID和退市证券价格覆盖问题。
+
+## 5. 下单/询价时必须确认的字段
+
+要求供应商提供机器可读样本及字段字典，至少包括：
+1. index_id、指数全名、币种、价格/全收益版本和指数方法版本；
+2. security_id（优先ISIN/SEDOL/CIK/交易所证券ID），ticker_asof及历史代码变更；
+3. announcement_date、notice_date、effective_date、asof_date；
+4. 加入/删除事件及其生效日期；
+5. 每日收盘权重、下一交易日权重、自由流通因子、指数股数、市值；
+6. 公司行动、除数调整和历史修订；
+7. 原始文件名、生成时间、供应商文档ID、SHA256；
+8. 授权范围：内部研究、模型回测、公开网页展示、原始数据再分发分别是否允许。
+
+## 6. 当前公开候选档案的使用边界
+
+yfiua/index-constituents提供CSI300/CSI500/CSI1000/HSI月度快照候选档案，仓库代码许可证为Apache-2.0；其README列出的底层来源包含中证指数、Bloomberg等。仓库代码许可证不自动证明底层指数数据可再分发。当前自动审计只保存覆盖数、哈希和质量标记，不保存成分明细、不产生权重，也不将它并入生产点时回测。
