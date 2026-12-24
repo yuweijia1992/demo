@@ -162,11 +162,15 @@
    <tr><td>中证500 PE-TTM / PB</td><td>2007-01 至 2026-11；239个月/指标</td><td><span class="tag good">已验证</span></td><td>Legulegu via AKShare；月度连续、缺月0、重复月0</td></tr>
    <tr><td>中证1000 PE-TTM / PB</td><td>2014-10 至 2026-11；146个月/指标</td><td><span class="tag good">已验证</span></td><td>指数可用历史从2014-10开始；月度连续、缺月0、重复月0</td></tr>
    <tr><td>标普500 PE-TTM / CAPE</td><td>2006-01 至 2026-11；251个月/指标</td><td><span class="tag good">已验证</span></td><td>PE来自DQYDJ；CAPE来自Shiller PE10；口径分开；PB仍缺</td></tr>
-   <tr><td>恒生指数 PE-TTM / PB</td><td>本轮尝试公开Eniu接口</td><td><span class="tag warn">采集失败</span></td><td>AKShare请求返回非JSON内容；未生成月度记录，不用年度统计或估值截图补齐</td></tr>
-   <tr><td>恒生科技 / 恒生国企</td><td>仅有第三方估值快照或零散历史点</td><td><span class="tag warn">月频未验证</span></td><td>没有取得可复核、连续、同口径月度PE/PB；不计算5/10年分位</td></tr>
+   <tr><td>恒生指数官方月报 PE_REPORTED / 股息率</td><td>2020-06 至 2026-10；70个月度观察</td><td><span class="tag warn">部分验证</span></td><td>来自恒生指数公司月度Roundup PDF，字段为“PE Ratio (Times)”；不得重命名为PE-TTM；7个月缺报仍留空</td></tr>
+   <tr><td>恒生指数 PE-TTM / PB / 官方 TRI</td><td>PE-TTM与PB未取得连续月频原始序列；官方TRI历史数据需授权订阅</td><td><span class="tag warn">未通过</span></td><td>Eniu接口返回非JSON；官方月报不提供PE-TTM/PB；官方TRI未授权接入，2800.HK代理不得代替官方指数</td></tr>
+   <tr><td>恒生科技 / 恒生国企 PE_REPORTED</td><td>2020-07至2026-10：恒生科技69个月；国企指数70个月</td><td><span class="tag warn">部分验证</span></td><td>官方月报PDF的PE Ratio (Times)；存在月份缺口，且不是PE-TTM；PB仍未验证</td></tr>
+   <tr><td>恒生科技 / 恒生国企 PE-TTM / PB</td><td>未取得连续、可复核同口径月频原始序列</td><td><span class="tag warn">待补齐</span></td><td>保留空值，不使用第三方估值快照或估值截图补历史月度值</td></tr>
+   <tr><td>中证500 / 中证1000 / 中证全指官方TRI</td><td>已新增中证指数官方接口候选采集器；采集审计运行中</td><td><span class="tag warn">候选待验</span></td><td>候选数据不写入组合回测；先核验全收益指数代码、历史覆盖与批量再分发权</td></tr>
    <tr><td>纳斯达克100 PE_NTM</td><td>2001-04 至 2026-08；287个月度样本</td><td><span class="tag warn">部分验证</span></td><td>History of Market周频12个月前瞻PE；18个月缺口（含2005-01至2006-06）；不等于PE-TTM；PE-TTM/PB仍缺</td></tr>
    <tr><td>标普500 PB</td><td>未取得连续月频原始序列</td><td><span class="tag warn">待补齐</span></td><td>保留空值，不根据PE或行业构成推算PB</td></tr>
-   <tr><td>点时EPS / ROE / 历史成分股</td><td>2006—2026完整点时面板未建立</td><td><span class="tag warn">未通过PIT验收</span></td><td>缺历史成分权重、公告日、重述版本和点时财务数据</td></tr>
+   <tr><td>49家公司财务公告日期PIT</td><td>4,612 / 4,612个年度财务指标值有公告日期；49 / 49家公司有PIT面板行</td><td><span class="tag good">公告日覆盖通过</span></td><td>五家港股公司2021—2025年HKEX年报定位全部通过；但数值逐项对账、历史估值供应商vintage和再分发权仍未通过</td></tr>
+   <tr><td>历史成分权重 / 财务数值核验</td><td>美国成分股部分数据已建立；中国/香港历史成分及权重仍缺</td><td><span class="tag warn">部分验证</span></td><td>公告日覆盖不等于历史成分权重完整，也不等于财务指标已逐项和年报原文核验；不能宣称完全无幸存者偏差</td></tr>
    <tr><td>未来3 / 5 / 10年实际总回报</td><td>尚未启动合格样本外检验</td><td><span class="tag warn">等待数据</span></td><td>必须使用含股息再投资总回报指数、当地CPI、汇率及点时估值</td></tr>
   </tbody></table></div>
   <div class="alert" style="margin-top:12px">样本外研究约束：以2026年12月为观察终点，3年未来回报只有截至2023年12月及之前的起点具备完整结果；5年截至2021年12月；10年截至2016年12月。未来结果不存在的近年样本不能被提前填充或视为已验证。</div>
