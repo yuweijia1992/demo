@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/audit_external_constituent_snapshot_archive.py'
       - 'scripts/test_external_constituent_snapshot_archive.py'
+      - '.github/workflows/audit-external-constituent-snapshots.yml'
   schedule:
     - cron: "41 4 25 * *"
 
