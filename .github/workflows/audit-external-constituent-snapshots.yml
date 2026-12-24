@@ -1,0 +1,45 @@
+name: Audit External China and Hong Kong Constituent Snapshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_external_constituent_snapshot_archive.py'
+      - 'scripts/test_external_constituent_snapshot_archive.py'
+  schedule:
+    - cron: "41 4 25 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: external-constituent-snapshot-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit pinned monthly constituent snapshots
+        run: |
+          python scripts/audit_external_constituent_snapshot_archive.py
+          python scripts/test_external_constituent_snapshot_archive.py
+      - name: Commit source coverage audit only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index-pit/normalized/china-hk-membership-candidate-audit.json
+          if git diff --cached --quiet; then
+            echo "No candidate archive audit changes."
+          else
+            git commit -m "Audit external China and Hong Kong constituent snapshots"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
