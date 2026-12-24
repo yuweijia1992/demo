@@ -125,6 +125,13 @@ def main():
             rows,size,html=fetch_rows(search)
             reports=find_annual_reports(rows,code,search)
             record=records.get(code)
+            if record is None:
+                # Some dual-listed issuers store a composite canonical code such
+                # as "09988.HK / BABA". Match exact tokens, never substring-only.
+                record=next((
+                    item for item in payload.get("records", [])
+                    if code in [part.strip() for part in str(item.get("code", "")).split("/")]
+                ),None)
             if record is None: raise RuntimeError(f"{code} not present in issuer report index")
             original=record.get("annualReports") or {}
             for fy,item in reports.items(): original[fy]=item
