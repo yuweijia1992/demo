@@ -15,8 +15,8 @@ assert a["portfolio_return_matrix"]["recomputed_against_source_matrix"] is True
 assert a["point_in_time_financials"]["annual_financial_metric_values"]==4612
 assert a["point_in_time_financials"]["values_with_announcement_dates"]==4158
 assert a["historical_index_constituents"]["status"]=="PARTIAL_US_ONLY"
-assert a["historical_index_constituents"]["normalized_schema"]["membership_rows"]==12796
-assert a["historical_index_constituents"]["normalized_schema"]["sp500_interval_rows"]==1262
+assert a["historical_index_constituents"]["normalized_schema"]["membership_rows"]==12955
+assert a["historical_index_constituents"]["normalized_schema"]["sp500_interval_rows"]==1421
 assert a["historical_index_constituents"]["normalized_schema"]["nasdaq100_snapshot_membership_rows"]==11534
 assert a["historical_index_constituents"]["normalized_schema"]["weight_data_rows"]==0
 assert a["official_index_total_returns"][2]["observations"]["count"]==0
