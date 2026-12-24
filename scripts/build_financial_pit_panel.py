@@ -66,7 +66,17 @@ def official_report_map():
     if not REPORT_PATH.exists():
         return {}
     payload = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
-    return {r.get("code"): r for r in payload.get("records", []) if r.get("code")}
+    result = {}
+    for record in payload.get("records", []):
+        # The report index preserves dual listings as a composite canonical
+        # field, e.g. "09988.HK / BABA". Financial facts are keyed to the
+        # primary listing code. Map every exact token to the same issuer record.
+        raw_code = str(record.get("code") or "")
+        for token in raw_code.split("/"):
+            key = token.strip().upper()
+            if key:
+                result[key] = record
+    return result
 
 
 def collect_financial_observations(companies, report_map):
