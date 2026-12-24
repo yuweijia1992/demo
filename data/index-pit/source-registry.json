@@ -144,6 +144,29 @@
       ]
     },
     {
+      "id": "china_official_total_return_indices",
+      "market": "China",
+      "dataset": "CSI official total-return index daily levels (H00300, H00905, H00852, H00985)",
+      "provider": "China Securities Index Company (CSIndex)",
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+      "access": "Public keyless JSON history endpoint; indexCode/startDate/endDate parameters",
+      "license_or_rights": "Official source confirmed; bulk historical redistribution rights not yet independently cleared",
+      "frequency": "Daily close; convert to month-end by selecting the last actual trading observation",
+      "status": "COLLECTOR_IMPLEMENTED_CANDIDATE_FETCH_PENDING_RIGHTS_REVIEW",
+      "metrics": [
+        "Official total-return index level",
+        "Daily close",
+        "Provider-reported index name"
+      ],
+      "method": "Reject any series whose returned Chinese/English name does not explicitly include 全收益 / Total Return. Do not convert price-index close into a TRI.",
+      "limitations": [
+        "Data retrieval is not evidence of permission to publicly redistribute bulk historical observations.",
+        "Candidate series are kept out of the live portfolio matrix until code identity, history coverage, methodology and data-use rights pass review.",
+        "No interpolation, forward-fill, ETF proxy or reconstructed dividend series is permitted."
+      ],
+      "source_note": "Endpoint interface documented by public CSIndex data collector implementation; original provider remains CSIndex."
+    },
+    {
       "id": "siblis_ndx_monthly",
       "market": "US",
       "dataset": "Nasdaq-100 historical monthly valuation snapshots",
