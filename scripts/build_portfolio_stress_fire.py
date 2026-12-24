@@ -208,10 +208,12 @@ def build_fire_path_plans(segments,block,paths,seed,horizon_months=600):
 
 
 def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
-                   stress="none",dynamic=False,path_plans=None):
+                   stress="none",dynamic=False,path_plans=None,first_year_shock_pct=0.0):
     """50y FIRE simulation with explicit pre/post-retirement worst-60m sequence overlays."""
     eligible=[s for s in segments if len(s)>=block]
     if not eligible:return None
+    if not 0.0 <= float(first_year_shock_pct) < 1.0:
+        raise ValueError("first_year_shock_pct must be in [0, 1).")
     worst,stress_meta=worst_60m_window([r for s in segments for r in s],w)
     pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
     rng=random.Random(seed)
@@ -249,6 +251,10 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
             pr=sum(wcur[k]*rs[k] for k in w)
             nav*=max(0,(1+pr)/(1+cpi))
             if 1+pr>0: wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
+            if t==12 and first_year_shock_pct>0:
+                # Apply the imposed one-off portfolio loss after the first 12 months
+                # of sampled returns and immediately before the first year-end withdrawal.
+                nav*=1.0-first_year_shock_pct
             if t%12==0:
                 prewithdraw=nav
                 paid=min(current_spend,max(0.0,nav))
@@ -271,7 +277,8 @@ def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
         spend_cuts+=path_cuts; spend_raises+=path_raises
         cuts_per_path.append(path_cuts); raises_per_path.append(path_raises)
     return {"paths":paths,"seed":seed,"block_months":block,"stress_sequence":stress,
-      "dynamic_spending":dynamic,"initial_capital_rmb":initial,"initial_annual_spending_rmb":spend,
+      "dynamic_spending":dynamic,"first_year_shock_pct":first_year_shock_pct,
+      "initial_capital_rmb":initial,"initial_annual_spending_rmb":spend,
       "depletion_share":ruined/paths,"median_ending_real_capital_rmb":statistics.median(endings),
       "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
       "median_cumulative_real_consumption_rmb":statistics.median(consumptions),
@@ -483,6 +490,25 @@ def main():
     for dynamic in (False,True):
      label=stress+("_dynamic" if dynamic else "_fixed")
      sequence[equity_key][str(b)][label]=fire_guardrail(segs,w_eq,4000000,80000,b,10000,20261209,stress,dynamic,path_plans=plans)
+ # First-retirement-year loss overlays: month 12, immediately before the first annual withdrawal.
+ # Each block length has one shared 10k path-plan set reused across 42/45/52% weights,
+ # all three shock sizes, and fixed/dynamic spending modes.
+ first_year_crash={}
+ for b in (12,24,36):
+  plan_seed=20261212+b
+  plans=build_fire_path_plans(segs,b,10000,plan_seed,600)
+  for eq in (.42,.45,.52):
+   equity_key=f"{int(eq*100)}_equity"
+   first_year_crash.setdefault(equity_key,{}).setdefault(str(b),{})
+   w_eq=make_weights(eq)
+   for shock in (.20,.30,.35):
+    shock_key=str(int(shock*100))
+    first_year_crash[equity_key][str(b)].setdefault(shock_key,{})
+    for dynamic in (False,True):
+     mode="dynamic" if dynamic else "fixed"
+     first_year_crash[equity_key][str(b)][shock_key][mode]=fire_guardrail(
+      segs,w_eq,4000000,80000,b,10000,plan_seed,stress="none",
+      dynamic=dynamic,path_plans=plans,first_year_shock_pct=shock)
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),"builder_sha256":sha(Path(__file__)),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
@@ -491,10 +517,11 @@ def main():
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
-   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means.",
+   "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means. First-year crash scenarios impose an additional one-time portfolio-level loss of 20%, 30% or 35% at month 12 immediately before the first year-end withdrawal; each block length reuses the same 600-month bootstrap plans across 42/45/52% allocations, all shock levels and fixed/dynamic modes (10,000 paths per cell). These are imposed stress overlays, not observed historical monthly returns.",
    "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
-  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence}
+  "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence,
+  "first_year_crash_and_dynamic_spending":first_year_crash}
  OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  stability_cells=sum(len(seed_cells) for block_cells in stability.values() for seed_cells in block_cells.values())
  stability_paths=sum(cell["paths"] for block_cells in stability.values() for seed_cells in block_cells.values() for cell in seed_cells.values())

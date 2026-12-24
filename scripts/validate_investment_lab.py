@@ -147,6 +147,12 @@ stability=stress.get("fire_stability_1000",{})
 sequence=stress.get("sequence_risk_and_dynamic_spending",{})
 stability_cells=[x for by_block in stability.values() for by_seed in by_block.values() for x in by_seed.values()]
 sequence_cells=[x for by_equity in sequence.values() for by_block in by_equity.values() for x in by_block.values()]
+baseline=stress.get("fire_simulation",{})
+baseline_cells=[cell for by_spend in baseline.values() for by_block in by_spend.values() for scenarios in by_block.values() for cell in scenarios.values()]
+require(set(baseline)=={"35_equity","40_equity","42_equity","45_equity","52_equity"},"baseline FIRE allocation cases are incomplete")
+require(len(baseline_cells)==90,"baseline FIRE output must contain 90 cells (five allocations x three spending levels x three blocks x two CPI cases)")
+for cell in baseline_cells:
+    require(cell.get("paths")==1000,"baseline FIRE cells must contain exactly 1,000 paths")
 require(len(stability_cells)==45,"stability audit must contain 45 cells (five equity weights x three blocks x three seeds)")
 require(len(sequence_cells)==96,"10k sequence-risk simulation must contain 96 cells (four equity weights x three blocks x eight scenarios)")
 for cell in stability_cells:
@@ -189,6 +195,28 @@ for block in ("12","24","36"):
                      "post_retirement_fixed","post_retirement_dynamic","pre_and_post_fixed","pre_and_post_dynamic"):
         hashes={sequence[equity][block][scenario]["bootstrap_path_sha256"] for equity in expected_sequence_equities}
         require(len(hashes)==1,f"10k sequence bootstrap paths differ across equity weights at {block}m/{scenario}")
+
+# First-year loss overlays: 42/45/52% x three imposed shock levels x two spending modes x three blocks.
+early_crash=stress.get("first_year_crash_and_dynamic_spending",{})
+early_crash_cells=[cell for by_block in early_crash.values() for by_shock in by_block.values() for by_mode in by_shock.values() for cell in by_mode.values()]
+require(set(early_crash)=={"42_equity","45_equity","52_equity"},"first-year crash allocation set is incomplete")
+require(len(early_crash_cells)==54,"first-year crash tests must contain 54 cells (three allocations x three shocks x two modes x three blocks)")
+require(sum(cell.get("paths",0) for cell in early_crash_cells)==540000,"first-year crash suite must contain 540,000 paths")
+for equity in ("42_equity","45_equity","52_equity"):
+    require(set(early_crash[equity])=={"12","24","36"},f"{equity} first-year crash block lengths are incomplete")
+    for block in ("12","24","36"):
+        require(set(early_crash[equity][block])=={"20","30","35"},f"{equity}/{block} first-year crash levels are incomplete")
+        for shock in ("20","30","35"):
+            require(set(early_crash[equity][block][shock])=={"fixed","dynamic"},f"{equity}/{block}/{shock} spending modes are incomplete")
+            for mode,cell in early_crash[equity][block][shock].items():
+                require(cell.get("paths")==10000 and cell.get("block_months")==int(block),f"invalid first-year crash path dimensions: {equity}/{block}/{shock}/{mode}")
+                require(abs(cell.get("first_year_shock_pct",-1)-int(shock)/100)<1e-12,f"first-year shock metadata mismatch: {equity}/{block}/{shock}/{mode}")
+                require(0<=cell.get("depletion_share",-1)<=1,f"invalid first-year crash depletion share: {equity}/{block}/{shock}/{mode}")
+                require(isinstance(cell.get("bootstrap_path_sha256"),str) and len(cell["bootstrap_path_sha256"])==64,f"missing first-year crash path hash: {equity}/{block}/{shock}/{mode}")
+for block in ("12","24","36"):
+    hashes={early_crash[e][block][shock][mode]["bootstrap_path_sha256"]
+            for e in early_crash for shock in ("20","30","35") for mode in ("fixed","dynamic")}
+    require(len(hashes)==1,f"first-year crash common-path hashes differ at {block}m")
 
 # The independent 10k fixed/dynamic comparison must also reuse exactly the same plan list.
 comparison=stress.get("fire_comparison_42_45_52_common_paths",{})
@@ -276,7 +304,8 @@ for rel in pages:
     require("../assets/investment-data-core.js" in html,f"{rel} does not load the shared monthly data layer")
     if rel=="articles/financial-independence-simulator.html":
         require('id="fireResearchStatus"' in html and 'id="fireResearchRows"' in html,"FIRE simulator is missing the high-precision research result tables")
-        require('id="fireDrawdownRows"' in html and 'id="fireStabilityRows"' in html and "wilson=p=>" in html,"FIRE simulator is missing the drawdown-budget, stability or depletion confidence-interval display")
+        require('id="fireDrawdownRows"' in html and 'id="fireStabilityRows"' in html and 'id="fireEarlyCrashRows"' in html and "wilson=p=>" in html,"FIRE simulator is missing drawdown-budget, stability, first-year crash or depletion confidence-interval display")
+        require("first_year_crash_and_dynamic_spending" in html,"FIRE simulator does not bind the first-year crash sensitivity matrix")
         require('blocks=["12","24","36"]' in html and 'labels={"35_equity":"35%（防守参照）","40_equity":"40%"' in html,"FIRE simulator must display all block lengths and all drawdown allocation labels")
         require("investment-portfolio-stress-fire.json" in html,"FIRE simulator does not link/load the audited high-precision output")
         require("Math.random" not in html and "20261220>>>0" in html,"browser bootstrap must be deterministic, not Math.random")
@@ -312,6 +341,8 @@ print(json.dumps({
     "fire_stability_cells":len(stability_cells),
     "fire_sequence_cells":len(sequence_cells),
     "fire_sequence_paths":sum(x["paths"] for x in sequence_cells),
+    "fire_early_crash_cells":len(early_crash_cells),
+    "fire_early_crash_paths":sum(x["paths"] for x in early_crash_cells),
     "fire_common_path_blocks":sorted(comparison.get("blocks",{})),
-    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","FIRE builder SHA256 provenance","45 stability cells x 1,000 paths","96 sequence cells x 10,000 paths","cross-allocation common bootstrap hashes","synthetic fixed-seed replay","full production fixed-seed replay","Python syntax including real-return engine","shared JS syntax","inline JS syntax","module wiring"]
+    "validated_pages":pages,"checks":["configuration","CSV chronology","manifest-sized RMB monthly matrix","partial CSI cutoff","manifest coverage consistency","ETF proxy schema and coverage audit","portfolio-return gate","China CPI real-return deflator coverage","FIRE builder SHA256 provenance","90 baseline FIRE cells x 1,000 paths","45 stability cells x 1,000 paths","96 sequence cells x 10,000 paths","54 first-year crash cells x 10,000 paths","first-year shock timing synthetic test","cross-allocation common bootstrap hashes","synthetic fixed-seed replay","full production fixed-seed replay","Python syntax including real-return engine","shared JS syntax","inline JS syntax","module wiring"]
 },ensure_ascii=False,indent=2))
