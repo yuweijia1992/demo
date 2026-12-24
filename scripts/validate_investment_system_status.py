@@ -30,9 +30,9 @@ class Scripts(HTMLParser):
 page=ROOT/"articles/investment-system-status.html"
 need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
-for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json"]:
+for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json","china-hk-membership-candidate-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
-for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote"]:
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote"]:
     need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
@@ -124,6 +124,18 @@ if foundation_path.exists():
         print("WARN: normalized US membership ledger is awaiting the next refresh build")
 else:
     print("WARN: research data foundation audit is pending the first scheduled monthly refresh build")
+
+candidate_path=ROOT/"data/index-pit/normalized/china-hk-membership-candidate-audit.json"
+if candidate_path.exists():
+    candidate=read_json("data/index-pit/normalized/china-hk-membership-candidate-audit.json")
+    need(candidate.get("status")=="REFERENCE_ONLY_UNDERLYING_DATA_RIGHTS_UNVERIFIED","China/HK candidate archive must not be treated as cleared official data")
+    need(candidate.get("repository_license",{}).get("spdx_id")=="Apache-2.0","candidate source repository license metadata missing")
+    need(candidate.get("underlying_index_data_rights")=="UNVERIFIED_PENDING_PROVIDER_CONFIRMATION","underlying index data rights must remain explicitly unverified")
+    need(str(candidate.get("redistribution","")).startswith("BLOCKED"),"candidate constituent rows must not be redistributed")
+    need(candidate.get("weights",{}).get("available") is False,"candidate archive must not claim constituent weights")
+    need(set(candidate.get("indexes",{}))=={"csi300","csi500","csi1000","hsi"},"candidate archive index coverage changed")
+    need(all(v.get("found_months",0)>0 for v in candidate["indexes"].values()),"candidate archive monthly snapshots missing")
+    need(all("sha256" in x for x in candidate.get("snapshot_audits",[]) if x.get("status")=="AUDITED"),"candidate snapshot checksums missing")
 
 smoke = subprocess.run(["python", "scripts/test_investment_control_center.py"], cwd=ROOT, capture_output=True, text=True)
 need(smoke.returncode==0,"investment control center smoke test failed: "+smoke.stderr+smoke.stdout)
