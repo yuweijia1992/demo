@@ -110,7 +110,7 @@ def find_annual_reports(rows,code,search):
             }
             previous=found.get(str(fy))
             # Keep the latest candidate only when multiple report links match a year.
-            if previous is None or item["announcementDate"] < day:
+            if previous is None or item["announcementDate"] > previous["announcementDate"]:
                 found[str(fy)]=item
     return found
 
@@ -147,6 +147,16 @@ def main():
             print(f"{code}: ERROR {exc}",flush=True)
         time.sleep(.5)
     payload["generatedAtUtc"]=datetime.now(timezone.utc).isoformat()
+    payload["annual2025Resolved"]=sum(bool((r.get("annualReports") or {}).get("2025")) for r in payload.get("records",[]))
+    payload["annualReportLinksByYear"]={
+        str(y):sum(bool((r.get("annualReports") or {}).get(str(y))) for r in payload.get("records",[]))
+        for y in range(2021,2026)
+    }
+    payload["annualReportLinksTotal2021To2025"]=sum(
+        sum(bool(v) for v in (r.get("annualReports") or {}).values())
+        for r in payload.get("records",[])
+    )
+    payload["hkexManualLookup"]=sum(r.get("status")=="hkex_manual_lookup_required" for r in payload.get("records",[]))
     payload["hkexAnnualReportLocatorCoverage"]={
         "companies":len(results),"companiesWithFiveReports":sum(x.get("status")=="PASS_5_REPORTS" for x in results.values()),
         "reportsFound":sum(x.get("reports_found",0) for x in results.values()),
