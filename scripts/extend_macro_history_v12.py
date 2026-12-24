@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -23,9 +24,9 @@ OUT = ROOT / "data" / "index-valuation"
 USER_AGENT = "InvestmentLab-V12-research/1.0 (public-data; contact via repository)"
 SHILLER_CSV = "https://firenum.com/data/shiller-monthly.csv"
 ALFRED_CSV = "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
-SERIES = ("NFCI", "DFII10", "FEDFUNDS")
+SERIES = ("NFCI", "DFII10", "FEDFUNDS", "GS10", "CPIAUCSL")
 # First vintage dates differ by series; do not request dates before ALFRED has a record.
-ALFRED_FIRST_VINTAGE = {"NFCI": dt.date(2011, 5, 1), "DFII10": dt.date(2005, 10, 1), "FEDFUNDS": dt.date(1996, 12, 1)}
+ALFRED_FIRST_VINTAGE = {"NFCI": dt.date(2011, 5, 1), "DFII10": dt.date(2003, 1, 1), "FEDFUNDS": dt.date(2003, 1, 1), "GS10": dt.date(2003, 1, 1), "CPIAUCSL": dt.date(2003, 1, 1)}
 CURRENT_SERIES = ("DFII10", "FEDFUNDS", "GS10", "CPIAUCSL")
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 START = dt.date(2003, 1, 1)
@@ -105,34 +106,47 @@ def build_sp500_total_return() -> dict:
 
 
 def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 12) -> dict:
+    """Download documented vintage-date observations using the FRED API.
+
+    The FRED API requires a registered API key. If no key is configured, this
+    collector records a hard blocker rather than falling back to revised-current
+    history and falsely labelling it as a vintage.
+    """
+    api_key = os.getenv("FRED_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("FRED_API_KEY secret is not configured; ALFRED vintage access requires a registered FRED API key")
     matrix: dict[str, dict[str, str]] = {}
     columns = []
     for offset in range(0, len(vintages), batch_size):
         batch = vintages[offset:offset + batch_size]
         params = {
-            "id": ",".join([series_id] * len(batch)),
-            "vintage_date": ",".join(batch),
+            "series_id": series_id,
+            "api_key": api_key,
+            "file_type": "json",
+            "output_type": "2",
+            "vintage_dates": ",".join(batch),
         }
-        url = ALFRED_CSV + "?id=" + ",".join([series_id] * len(batch)) + "&vintage_date=" + ",".join(batch)
-        content = get(url, attempts=3, timeout=90).decode("utf-8-sig")
-        reader = csv.reader(io.StringIO(content))
-        header = next(reader, [])
-        expected = [f"{series_id}_{d.replace('-', '')}" for d in batch]
-        if len(header) != len(expected) + 1 or header[1:] != expected:
-            raise RuntimeError(
-                f"{series_id}: ALFRED header mismatch. Expected {expected[:2]}..., got {header[:4]}"
-            )
-        columns.extend(header[1:])
-        for row in reader:
-            if not row:
+        url = "https://api.stlouisfed.org/fred/series/observations?" + urllib.parse.urlencode(params)
+        payload = json.loads(get(url, attempts=3, timeout=90).decode("utf-8-sig"))
+        observations = payload.get("observations")
+        if not isinstance(observations, list):
+            raise RuntimeError(f"{series_id}: FRED API response has no observations array")
+        labels = [d.replace("-", "") for d in batch]
+        columns.extend([f"{series_id}_{label}" for label in labels])
+        for obs in observations:
+            obs_date = str(obs.get("date") or "").strip()
+            value = str(obs.get("value") or "").strip()
+            rt_start = str(obs.get("realtime_start") or "").strip()
+            rt_end = str(obs.get("realtime_end") or "").strip()
+            if not obs_date or not rt_start or not value:
                 continue
-            obs_date = row[0].strip()
-            if not obs_date:
-                continue
-            target = matrix.setdefault(obs_date, {})
-            for col, value in zip(header[1:], row[1:]):
-                target[col] = value.strip()
-        time.sleep(2.0)
+            if value.lower() in ("nan", "null"):
+                value = "."
+            for vintage in batch:
+                if rt_start <= vintage <= (rt_end or "9999-12-31"):
+                    matrix.setdefault(obs_date, {})[f"{series_id}_{vintage.replace('-', '')}"] = value
+        print(f"{series_id}: requested {len(batch)} vintage dates; received {len(observations)} vintage observations", flush=True)
+        time.sleep(0.5)
     if len(matrix) < 100:
         raise RuntimeError(f"{series_id}: too few ALFRED observations: {len(matrix)}")
     path = OUT / f"alfred-{series_id.lower()}-vintages.csv.gz"
@@ -143,13 +157,23 @@ def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 1
                 w.writerow(["observation_date", *columns])
                 for obs_date in sorted(matrix):
                     w.writerow([obs_date, *[matrix[obs_date].get(c, ".") for c in columns]])
+    # Verify that vintage columns are actually populated rather than merely
+    # present in the header.
+    populated = {
+        col: sum(1 for row in matrix.values() if row.get(col) not in (None, "", "."))
+        for col in columns
+    }
+    nonempty = sum(v > 0 for v in populated.values())
+    if nonempty < max(1, int(len(columns) * 0.90)):
+        raise RuntimeError(f"{series_id}: only {nonempty}/{len(columns)} requested vintages have observations")
     return {
         "file": path.name, "observation_rows": len(matrix), "vintage_columns": len(columns),
-        "first_observation": min(matrix), "last_observation": max(matrix),
-        "first_vintage": vintages[0], "last_vintage": vintages[-1],
-        "sha256": sha256(path),
-        "source": f"https://alfred.stlouisfed.org/series?seid={series_id}",
-        "method": "Monthly month-end as-of vintages from ALFRED graph CSV; each column is the full series as known on that vintage date."
+        "populated_vintage_columns": nonempty, "first_observation": min(matrix),
+        "last_observation": max(matrix), "first_vintage": vintages[0],
+        "last_vintage": vintages[-1], "sha256": sha256(path),
+        "source": f"https://fred.stlouisfed.org/series/{series_id}",
+        "api_method": "fred/series/observations output_type=2 with explicit vintage_dates",
+        "method": "Each observation is assigned only to vintage dates within its FRED real-time validity interval."
     }
 
 
@@ -189,7 +213,8 @@ def main():
     audit = {
         "title": "V1.2 Historical Data Extension",
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "vintage_policy": "Calendar month-end as-of snapshots; no API key; ALFRED header is validated for every requested vintage.",
+        "vintage_policy": "Calendar month-end as-of snapshots using the documented FRED API output_type=2; a registered FRED_API_KEY secret is required.",
+        "api_access": {"status": "CONFIGURED" if os.getenv("FRED_API_KEY", "").strip() else "BLOCKED_API_KEY_MISSING", "api_key_secret_name": "FRED_API_KEY"},
         "vintage_dates": {"count": len(vintages), "first": vintages[0], "last": vintages[-1]},
         "series": {},
         "current_fred_series": {},
@@ -214,7 +239,7 @@ def main():
         if series_id not in SERIES:
             audit["download_errors"].append({"series": series_id, "type": "ALFRED", "error": "not on approved allowlist"})
             continue
-        print(f"Downloading ALFRED {series_id}: {len(vintages)} monthly vintages in batches of 3", flush=True)
+        print(f"Downloading ALFRED {series_id}: {len(vintages)} monthly vintages in batches of 12", flush=True)
         try:
             series_start = ALFRED_FIRST_VINTAGE[series_id]
             series_vintages = month_ends(series_start, end)
