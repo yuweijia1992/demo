@@ -173,7 +173,7 @@ def main():
     membership["normalized_schema"] = {
         "membership_file": "data/index-pit/normalized/index-membership-us.csv",
         "membership_rows": len(norm_members),
-        "sp500_interval_rows": sum(r.get("index_id") == "SP500" for r in norm_members),
+        "sp500_interval_rows": sum(r.get("index_id") == "SP500" for r in norm_members),\n        "sp500_source_license": norm_audit.get("source_datasets", {}).get("sp500", {}).get("license"),\n        "sp500_source_url": norm_audit.get("source_datasets", {}).get("sp500", {}).get("source_url"),\n        "sp500_raw_sha256": norm_audit.get("source_datasets", {}).get("sp500", {}).get("raw_sha256"),
         "nasdaq100_snapshot_membership_rows": sum(r.get("index_id") == "NDX100" for r in norm_members),
         "nasdaq100_snapshots": norm_audit.get("source_datasets", {}).get("nasdaq100", {}).get("snapshot_count"),
         "nasdaq100_unique_tickers": norm_audit.get("source_datasets", {}).get("nasdaq100", {}).get("unique_tickers"),
@@ -183,7 +183,7 @@ def main():
         "provenance_status": "UNVERIFIED",
         "normalization_audit": "data/index-pit/normalized/membership-normalization-audit.json"
     }
-    if membership["normalized_schema"]["membership_rows"] != 12796:
+    if membership["normalized_schema"]["membership_rows"] != 12955:
         raise RuntimeError("Normalized membership row count changed; review source revisions and acceptance tests")
     if len(norm_weights) != 0:
         raise RuntimeError("Weights unexpectedly appeared; require source provenance and review before accepting")
@@ -236,7 +236,7 @@ def main():
              ROOT / "data/investment-portfolio-backtest.json",
              ROOT / "data/financial-standardized/pit-panel-coverage-audit.json",
              ROOT / "data/index-pit/us/sp500-membership-intervals-fja.csv",
-             ROOT / "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",\n             ROOT / "data/index-pit/normalized/index-membership-us.csv",\n             ROOT / "data/index-pit/normalized/index-weights-us.csv",\n             ROOT / "data/index-pit/normalized/membership-normalization-audit.json"]
+             ROOT / "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",\n             ROOT / "data/index-pit/normalized/index-membership-us.csv",\n             ROOT / "data/index-pit/normalized/index-weights-us.csv",\n             ROOT / "data/index-pit/normalized/membership-normalization-audit.json",\n             ROOT / "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt",\n             ROOT / "data/index-pit/source-notes/fja05680-sp500-source.md"]
     result = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
