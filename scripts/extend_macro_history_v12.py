@@ -105,7 +105,7 @@ def build_sp500_total_return() -> dict:
     }
 
 
-def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 12) -> dict:
+def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 500) -> dict:
     """Download documented vintage-date observations using the FRED API.
 
     The FRED API requires a registered API key. If no key is configured, this
@@ -125,12 +125,20 @@ def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 1
             "file_type": "json",
             "output_type": "2",
             "vintage_dates": ",".join(batch),
+            "observation_start": "2003-01-01",
+            "observation_end": vintages[-1],
+            "frequency": "m",
+            "aggregation_method": "eop",
+            "limit": 100000,
         }
         url = "https://api.stlouisfed.org/fred/series/observations?" + urllib.parse.urlencode(params)
         payload = json.loads(get(url, attempts=3, timeout=90).decode("utf-8-sig"))
         observations = payload.get("observations")
         if not isinstance(observations, list):
             raise RuntimeError(f"{series_id}: FRED API response has no observations array")
+        expected_count = int(payload.get("count", len(observations)))
+        if expected_count > len(observations):
+            raise RuntimeError(f"{series_id}: FRED API response truncated ({len(observations)}/{expected_count}); refusing partial vintage panel")
         labels = [d.replace("-", "") for d in batch]
         columns.extend([f"{series_id}_{label}" for label in labels])
         for obs in observations:
@@ -172,8 +180,8 @@ def fetch_alfred_series(series_id: str, vintages: list[str], batch_size: int = 1
         "last_observation": max(matrix), "first_vintage": vintages[0],
         "last_vintage": vintages[-1], "sha256": sha256(path),
         "source": f"https://fred.stlouisfed.org/series/{series_id}",
-        "api_method": "fred/series/observations output_type=2 with explicit vintage_dates",
-        "method": "Each observation is assigned only to vintage dates within its FRED real-time validity interval."
+        "api_method": "fred/series/observations output_type=2 with explicit vintage_dates; frequency=m, aggregation_method=eop",
+        "method": "Daily and weekly sources are downsampled to monthly end-of-period; each observation is assigned only to vintage dates within its FRED real-time validity interval."
     }
 
 
