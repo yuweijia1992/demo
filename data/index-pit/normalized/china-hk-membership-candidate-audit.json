@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T07:44:40+00:00",
+  "generated_at": "2026-12-24T07:48:22+00:00",
   "status": "REFERENCE_ONLY_UNDERLYING_DATA_RIGHTS_UNVERIFIED",
   "source_repository": "yfiua/index-constituents",
   "source_repository_url": "https://github.com/yfiua/index-constituents",
@@ -2357,6 +2357,18 @@
       "access": "licensed subscription; contact idata@ciis.com.hk"
     },
     {
+      "provider": "CIIS Historical Data",
+      "indexes": [
+        "CSI family indices"
+      ],
+      "url": "https://www.ciis.com.hk/hongkong/en/historicaldata1/index.shtml",
+      "data": [
+        "official CSI index snapshot history",
+        "index end-of-day history"
+      ],
+      "access": "licensed subscription; contact hd@ciis.com.hk; historical values and constituent weights are separate products"
+    },
+    {
       "provider": "Hang Seng Indexes",
       "indexes": [
         "恒生指数",
@@ -2369,6 +2381,20 @@
         "index data licensing"
       ],
       "access": "official subscription/licensing"
+    },
+    {
+      "provider": "Hang Seng Indexes public resources",
+      "indexes": [
+        "恒生指数",
+        "恒生科技"
+      ],
+      "url": "https://www.hsi.com.hk/en-hk/indexes/",
+      "data": [
+        "Index Reports",
+        "Index360 historical constituent changes",
+        "Total Return Index Series"
+      ],
+      "access": "public reports and index resources; full historical data packages/licensing separately confirmed"
     },
     {
       "provider": "Nasdaq GIW",
