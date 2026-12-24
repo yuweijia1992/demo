@@ -7,6 +7,8 @@
   "requestedCompanies": 5,
   "companiesWithHistory": 0,
   "monthlyRowsWritten": 0,
+  "candidateCsvSha256": "e48d0ddef50fd23d69e6ba2b99590e002d08115acc2accc909af551a670b2bdd",
+  "coverageStatus": "PARTIAL_OR_EMPTY",
   "securityAudits": [
     {
       "code": "00700.HK",
@@ -156,5 +158,5 @@
     "Yahoo's current yfinance implementation requests valuation time series from 2016-12-31, so this source cannot alone provide 120 full monthly observations at 2026-10.",
     "This source is for the five HK-listed securities only; no ADR or mainland listing is substituted."
   ],
-  "fetchedAt": "2026-12-04T07:09:06+00:00"
+  "fetchedAt": "2026-12-24T08:21:32+00:00"
 }
