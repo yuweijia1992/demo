@@ -136,6 +136,10 @@ if candidate_path.exists():
     need(set(candidate.get("indexes",{}))=={"csi300","csi500","csi1000","hsi"},"candidate archive index coverage changed")
     need(all(v.get("found_months",0)>0 for v in candidate["indexes"].values()),"candidate archive monthly snapshots missing")
     need(all("sha256" in x for x in candidate.get("snapshot_audits",[]) if x.get("status")=="AUDITED"),"candidate snapshot checksums missing")
+    csi500_issue=next((x for x in candidate.get("quality_findings",[]) if x.get("index_code")=="csi500"),None)
+    need(csi500_issue is not None and csi500_issue.get("affected_snapshots",0)>0,"known CSI500 symbol-format defect is not surfaced")
+    need(csi500_issue.get("invalid_symbol_observations",0)>0,"CSI500 invalid symbol count is missing")
+
 
 smoke = subprocess.run(["python", "scripts/test_investment_control_center.py"], cwd=ROOT, capture_output=True, text=True)
 need(smoke.returncode==0,"investment control center smoke test failed: "+smoke.stderr+smoke.stdout)
