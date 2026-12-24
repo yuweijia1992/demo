@@ -187,7 +187,9 @@ async function load(){
   $('foundationPeriod').textContent=(cs.start||'—')+' 至 '+(cs.end||'—')+'；严格共同样本';
   $('foundationPit').textContent=fmt(pi.values_with_announcement_dates)+' / '+fmt(pi.annual_financial_metric_values);
   $('foundationPitNote').textContent='公告日期覆盖 '+(pi.announcement_date_coverage_pct??'—')+'%；缺日期 '+fmt(pi.values_missing_announcement_dates)+'项';
-  const nm=mem.normalized_schema||{};\n  $('foundationMembers').textContent=nm.membership_rows?('美国部分 · '+fmt(nm.membership_rows)+'条'):(mem.status||'未知');\n  $('foundationMembersNote').textContent=nm.membership_rows?('标普500区间 '+fmt(nm.sp500_interval_rows)+'条；纳指100快照成员 '+fmt(nm.nasdaq100_snapshot_membership_rows)+'条；历史权重 '+fmt(nm.weight_data_rows)+'条（缺数据）。来源授权仍待核验。'):'统一成分账本待刷新生成；中国/香港成分与历史权重尚缺。';
+  const nm=mem.normalized_schema||{};
+  $('foundationMembers').textContent=nm.membership_rows?('美国部分 · '+fmt(nm.membership_rows)+'条'):(mem.status||'未知');
+  $('foundationMembersNote').textContent=nm.membership_rows?('标普500区间 '+fmt(nm.sp500_interval_rows)+'条；纳指100快照成员 '+fmt(nm.nasdaq100_snapshot_membership_rows)+'条；历史权重 '+fmt(nm.weight_data_rows)+'条（缺数据）。来源授权仍待核验。'):'统一成分账本待刷新生成；中国/香港成分与历史权重尚缺。';
   $('foundationIndexRows').innerHTML=(q.official_index_total_returns||[]).map(x=>'<tr><td>'+esc(x.index)+' ('+esc(x.code)+')</td><td>'+fmt(x.observations?.count)+' · '+esc(x.observations?.start||'—')+'—'+esc(x.observations?.end||'—')+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.limitation)+'</td></tr>').join('');
   pill('foundationPortfolioStatus',pm.status||'未知',pm.status==='PASS_REPRODUCIBLE_PROXY_ONLY'?'warn':'bad');
   $('foundationPortfolioNote').textContent=fmt(pm.observations)+'个月，'+fmt(pm.contiguous_segments)+'段；'+(pm.recomputed_against_source_matrix?'已逐月由源资产重算复核':'未完成源数据复算')+'；月度再平衡、未计交易成本税费。';
