@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-24T08:19:12.263956+00:00",
+  "generated_at_utc": "2026-12-24T08:20:39.156801+00:00",
   "source": "HKEXnews Listed Company Information Title Search",
   "from": "20210101",
   "to": "20261224",
@@ -73,7 +73,7 @@
         }
       },
       "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=7609&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
-      "html_bytes": 19317,
+      "html_bytes": 19319,
       "total_records_text_found": true
     },
     "02313.HK": {
@@ -144,26 +144,224 @@
         }
       },
       "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=10132&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
-      "html_bytes": 19362,
+      "html_bytes": 19361,
       "total_records_text_found": true
     },
     "09988.HK": {
-      "status": "REQUEST_OR_PARSE_ERROR",
-      "error": "09988.HK not present in issuer report index",
-      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224"
+      "status": "PASS_5_REPORTS",
+      "reports_found": 5,
+      "years_found": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "reports": {
+        "2025": {
+          "title": "FISCAL YEAR 2025 ANNUAL REPORT",
+          "announcementDate": "2025-06-26",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601064.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601064.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000015694",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2024": {
+          "title": "FISCAL YEAR 2024 ANNUAL REPORT",
+          "announcementDate": "2024-05-23",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052301569.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000015694",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2023": {
+          "title": "FISCAL YEAR 2023 ANNUAL REPORT",
+          "announcementDate": "2023-07-21",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0721/2023072101038.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0721/2023072101038.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000015694",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2022": {
+          "title": "FISCAL YEAR 2022 ANNUAL REPORT",
+          "announcementDate": "2022-07-26",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0726/2022072600087.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0726/2022072600087.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000015694",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2021": {
+          "title": "FISCAL YEAR 2021 ANNUAL REPORT",
+          "announcementDate": "2021-07-27",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0727/2021072701667.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0727/2021072701667.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000015694",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        }
+      },
+      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000015694&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+      "html_bytes": 19279,
+      "total_records_text_found": true
     },
     "09618.HK": {
-      "status": "REQUEST_OR_PARSE_ERROR",
-      "error": "09618.HK not present in issuer report index",
-      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224"
+      "status": "PASS_5_REPORTS",
+      "reports_found": 5,
+      "years_found": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "reports": {
+        "2025": {
+          "title": "2025 ANNUAL REPORT",
+          "announcementDate": "2026-04-16",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601496.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601496.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000042149",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2024": {
+          "title": "2024 ANNUAL REPORT",
+          "announcementDate": "2025-04-17",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0417/2025041701385.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0417/2025041701385.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000042149",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2023": {
+          "title": "2023 ANNUAL REPORT",
+          "announcementDate": "2024-04-18",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0418/2024041801564.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0418/2024041801564.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000042149",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2022": {
+          "title": "2022 ANNUAL REPORT",
+          "announcementDate": "2023-04-20",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042001939.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0420/2023042001939.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000042149",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2021": {
+          "title": "2021 ANNUAL REPORT",
+          "announcementDate": "2022-04-28",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042803935.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042803935.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000042149",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        }
+      },
+      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000042149&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+      "html_bytes": 19384,
+      "total_records_text_found": true
     },
     "09626.HK": {
-      "status": "REQUEST_OR_PARSE_ERROR",
-      "error": "09626.HK not present in issuer report index",
-      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224"
+      "status": "PASS_5_REPORTS",
+      "reports_found": 5,
+      "years_found": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "reports": {
+        "2025": {
+          "title": "2025 Annual Report",
+          "announcementDate": "2026-04-16",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601346.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601346.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000087784",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2024": {
+          "title": "2024 Annual Report",
+          "announcementDate": "2025-04-09",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0409/2025040900539.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0409/2025040900539.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000087784",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2023": {
+          "title": "2023 Annual Report",
+          "announcementDate": "2024-04-09",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0409/2024040900324.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0409/2024040900324.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000087784",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2022": {
+          "title": "2022 Annual Report",
+          "announcementDate": "2023-04-27",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042703073.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0427/2023042703073.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000087784",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        },
+        "2021": {
+          "title": "2021 Annual report",
+          "announcementDate": "2022-04-25",
+          "announcementId": null,
+          "pdfUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0425/2022042502532.pdf",
+          "documentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0425/2022042502532.pdf",
+          "detailUrl": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+          "source": "HKEXnews Listed Company Information Title Search",
+          "sourceStockId": "1000087784",
+          "verificationStatus": "official_release_date_and_document_locator_only_not_financial_content_verified"
+        }
+      },
+      "search_url": "https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&from=20210101&lang=EN&market=SEHK&stockId=1000087784&t1code=40000&t2Gcode=-1&t2code=40100&to=20261224",
+      "html_bytes": 19140,
+      "total_records_text_found": true
     }
   },
-  "overall_status": "PARTIAL",
+  "overall_status": "PASS",
   "guardrails": [
     "Only official release dates and links are imported; reporting-period end is never used as announcement date.",
     "A report link does not prove that extracted financial line items match the report.",
