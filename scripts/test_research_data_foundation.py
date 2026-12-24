@@ -24,4 +24,6 @@ assert len(a["source_file_sha256"])>=7
 print(json.dumps({"status":"PASS","common_observations":a["common_sample"]["common_observations"],
  "segments":a["common_sample"]["segments"],"pit_dated":a["point_in_time_financials"]["values_with_announcement_dates"],
  "pit_total":a["point_in_time_financials"]["annual_financial_metric_values"],
- "membership":a["historical_index_constituents"]["status"],\n "normalized_membership_rows":a["historical_index_constituents"]["normalized_schema"]["membership_rows"],\n "historical_weight_rows":a["historical_index_constituents"]["normalized_schema"]["weight_data_rows"]},ensure_ascii=False,indent=2))
+ "membership":a["historical_index_constituents"]["status"],
+ "normalized_membership_rows":a["historical_index_constituents"]["normalized_schema"]["membership_rows"],
+ "historical_weight_rows":a["historical_index_constituents"]["normalized_schema"]["weight_data_rows"]},ensure_ascii=False,indent=2))
