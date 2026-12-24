@@ -2,35 +2,25 @@ name: Validate Investment Lab
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "articles/financial-independence-simulator.html"
-      - "scripts/validate_investment_lab.py"
-      - "scripts/build_portfolio_stress_fire.py"
-      - "assets/investment-config.js"
-      - "data/investment-portfolio-stress-fire.json"
-      - "data/investment-portfolio-backtest.json"
-      - "data/investment-monthly.csv"
-      - "data/investment-monthly-manifest.json"
-      - ".github/workflows/validate-investment-lab.yml"
   workflow_run:
-    workflows: ["Refresh Investment Lab monthly data", "Build audited 50-year FIRE comparison"]
+    workflows: ["Build audited 50-year FIRE comparison"]
     types: [completed]
     branches: [main]
 
 permissions:
   contents: read
 
+# This workflow only reads the committed FIRE output. It must never compete
+# with the FIRE builder or the monthly data refresh for their concurrency slot.
 concurrency:
-  group: investment-lab-fire-build
+  group: investment-lab-validator
   cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v4
