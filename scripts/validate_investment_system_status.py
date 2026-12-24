@@ -114,6 +114,14 @@ if foundation_path.exists():
     need(foundation.get("historical_index_constituents",{}).get("status")=="PARTIAL_US_ONLY","historical index membership completeness status changed")
     need(foundation.get("official_index_total_returns",[])[2].get("observations",{}).get("count")==0,"official HSI TRI must remain explicitly absent until verified")
     need(len(foundation.get("source_file_sha256",{}))>=7,"research data foundation source checksums missing")
+    normalized=foundation.get("historical_index_constituents",{}).get("normalized_schema",{})
+    if normalized:
+        need(normalized.get("membership_rows")==12796,"normalized membership row count changed")
+        need(normalized.get("sp500_interval_rows")==1262,"S&P 500 normalized interval count changed")
+        need(normalized.get("nasdaq100_snapshot_membership_rows")==11534,"Nasdaq-100 normalized snapshot row count changed")
+        need(normalized.get("weight_data_rows")==0 and normalized.get("weight_status")=="MISSING_NO_SOURCE_DATA","historical weights must remain explicitly missing")
+    else:
+        print("WARN: normalized US membership ledger is awaiting the next refresh build")
 else:
     print("WARN: research data foundation audit is pending the first scheduled monthly refresh build")
 
