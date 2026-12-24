@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Build a source-aware readiness audit for the five investment research data layers.
+
+This is an audit, not a data synthesizer: missing or unlicensed series remain missing.
+"""
+from __future__ import annotations
+import csv, hashlib, json, math
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+OUT = DATA / "research-data-foundation-audit.json"
+WEIGHTS = {
+    "csi300_total_return_pct": 0.20,
+    "cn_dividend_etf_510880_total_return_cny_pct": 0.14,
+    "hang_seng_etf_2800_total_return_cny_pct": 0.08,
+    "sp500_total_return_cny_pct": 0.10,
+    "china_bond_wealth_return_cny_pct": 0.28,
+    "gold_cny_return_pct": 0.10,
+    "cny_cash_return_pct": 0.10,
+}
+QUARANTINED = {"2016-09"}
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def read_json(rel: str):
+    p = ROOT / rel
+    if not p.exists():
+        raise RuntimeError(f"Required audit input missing: {rel}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def read_csv(rel: str):
+    p = ROOT / rel
+    if not p.exists():
+        raise RuntimeError(f"Required CSV input missing: {rel}")
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def number(value):
+    try:
+        x = float(value)
+        return x if math.isfinite(x) else None
+    except (TypeError, ValueError):
+        return None
+
+def contiguous_segments(months):
+    groups, current, prior = [], [], None
+    for month in months:
+        y, m = map(int, month.split("-"))
+        serial = y * 12 + m - 1
+        if prior is not None and serial != prior + 1:
+            if current:
+                groups.append(current)
+            current = []
+        current.append(month)
+        prior = serial
+    if current:
+        groups.append(current)
+    return groups
+
+def main():
+    manifest = read_json("data/investment-monthly-manifest.json")
+    backtest = read_json("data/investment-portfolio-backtest.json")
+    pit = read_json("data/financial-standardized/pit-panel-coverage-audit.json")
+    hsi = read_json("data/index-pit/hk/hsi-monthly-roundup-audit.json")
+    sec = read_json("data/index-pit/us/financial-facts-pit-audit.json")
+    fsds = read_json("data/index-pit/us/sec-fsds-pilot-audit.json")
+    licensing = read_json("data/a-share-v2/index-data-licensing-register.json")
+    assets = read_json("data/a-share-v2/existing-assets-audit.json")
+    matrix_rel = "data/investment-monthly.csv"
+    portfolio_rel = "data/investment-portfolio-monthly.csv"
+    matrix = read_csv(matrix_rel)
+    portfolio = read_csv(portfolio_rel)
+    matrix_path, portfolio_path = ROOT / matrix_rel, ROOT / portfolio_rel
+    manifest_path = ROOT / "data/investment-monthly-manifest.json"
+
+    # Rebuild the monthly proxy series from the seven source legs and CPI.
+    expected = []
+    for row in matrix:
+        month = row["date"]
+        if month in QUARANTINED:
+            continue
+        legs = {field: number(row.get(field)) for field in WEIGHTS}
+        cpi = number(row.get("china_cpi_mom_pct"))
+        if cpi is None or any(v is None for v in legs.values()):
+            continue
+        nominal = sum(WEIGHTS[k] * (legs[k] / 100.0) for k in WEIGHTS)
+        real = (1.0 + nominal) / (1.0 + cpi / 100.0) - 1.0
+        expected.append((month, nominal * 100.0, cpi, real * 100.0))
+    actual = [(r["month"], number(r["nominal_return_cny_pct"]),
+               number(r["china_cpi_mom_pct"]), number(r["real_return_cny_pct"]))
+              for r in portfolio]
+    if len(expected) != len(actual):
+        raise RuntimeError(f"Portfolio common-sample row mismatch: expected {len(expected)}, got {len(actual)}")
+    for i, (e, a) in enumerate(zip(expected, actual)):
+        if e[0] != a[0] or any(v is None for v in a[1:]) or any(abs(e[j] - a[j]) > 1e-7 for j in range(1, 4)):
+            raise RuntimeError(f"Portfolio matrix does not reproduce from source legs at row {i}: {e} vs {a}")
+    months = [r[0] for r in expected]
+    segments = contiguous_segments(months)
+    if len(segments) != 2:
+        raise RuntimeError(f"Expected two contiguous proxy sample segments; found {len(segments)}")
+    if sha(portfolio_path) != backtest.get("portfolio_monthly_sha256"):
+        raise RuntimeError("Portfolio monthly CSV SHA256 does not match backtest manifest")
+    if sha(matrix_path) != backtest.get("matrix_sha256"):
+        raise RuntimeError("Source monthly matrix SHA256 does not match backtest manifest")
+
+    coverage = manifest.get("coverage_audit", {})
+    def cov(field):
+        return coverage.get(field, {"count": 0, "start": None, "end": None})
+    official_index_series = [
+        {"index": "沪深300", "code": "H00300", "field": "csi300_total_return_pct",
+         "observations": cov("csi300_total_return_pct"), "evidence": "third_party_archived_official_series_reference",
+         "status": "PARTIAL_SOURCE_VERIFICATION", "limitation": "已有第三方归档月度序列及独立采集器79个月交叉核验；仓库并非直接从中证指数官方接口获取原始全历史文件，公开再分发权仍需核实。"},
+        {"index": "标普500", "code": "^SP500TR", "field": "sp500_total_return_cny_pct",
+         "observations": cov("sp500_total_return_cny_pct"), "evidence": "third_party_archived_official_index_series",
+         "status": "PARTIAL", "limitation": "官方指数总回报定义的第三方归档序列，人民币回报另经USD/CNY换算；仍需独立官方源及再分发权复核。"},
+        {"index": "恒生指数", "code": "HSIDV", "field": "hang_seng_total_return_cny_pct",
+         "observations": cov("hang_seng_total_return_cny_pct"), "evidence": "official_series_not_ingested",
+         "status": "BLOCKED", "limitation": "官方恒生总回报月度序列当前0条；2800.HK ETF代理单独存储，不能替代。"},
+        {"index": "中证500", "code": "H00905", "field": None,
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
+         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"},
+        {"index": "中证1000", "code": "H00852", "field": None,
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
+         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"},
+        {"index": "中证全指", "code": "H00985", "field": None,
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
+         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清；不得用其他全A代理冒充。"},
+    ]
+
+    # Historical index membership coverage: existing US datasets only.
+    sp = read_csv("data/index-pit/us/sp500-membership-intervals-fja.csv")
+    ndx = read_csv("data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv")
+    sp_starts = [r.get("start_date") for r in sp if r.get("start_date")]
+    sp_ends = [r.get("end_date") for r in sp if r.get("end_date")]
+    sp_tickers = sorted({r.get("ticker") for r in sp if r.get("ticker")})
+    ndx_dates = sorted({r.get("date") for r in ndx if r.get("date")})
+    ndx_sizes = [len([x for x in (r.get("tickers") or "").split(",") if x]) for r in ndx]
+    membership = {
+        "status": "PARTIAL_US_ONLY",
+        "sp500": {"source_file": "data/index-pit/us/sp500-membership-intervals-fja.csv",
+                  "rows": len(sp), "unique_tickers": len(sp_tickers),
+                  "first_start_date": min(sp_starts) if sp_starts else None,
+                  "last_known_end_date": max(sp_ends) if sp_ends else None,
+                  "open_membership_intervals": sum(not r.get("end_date") for r in sp),
+                  "source_label": "FJA membership interval dataset (as stored)",
+                  "license_and_original_source_audit": "NOT_VERIFIED"},
+        "nasdaq100": {"source_file": "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",
+                      "snapshot_count": len(ndx), "first_snapshot": ndx_dates[0] if ndx_dates else None,
+                      "last_snapshot": ndx_dates[-1] if ndx_dates else None,
+                      "minimum_snapshot_constituents": min(ndx_sizes) if ndx_sizes else None,
+                      "maximum_snapshot_constituents": max(ndx_sizes) if ndx_sizes else None,
+                      "source_label": "Wikipedia snapshots (as filename; row-level source URLs absent)",
+                      "license_and_original_source_audit": "NOT_VERIFIED"},
+        "china_hong_kong_indices": {"status": "MISSING",
+          "indices": ["沪深300", "中证500", "中证1000", "中证全指", "恒生指数", "恒生科技"],
+          "note": "The normalized membership/weight schema exists, but no historical China/HK membership interval or constituent-weight rows are populated."},
+        "limitations": ["S&P 500 intervals and Nasdaq-100 snapshots are not a complete global historical constituent database.",
+                        "Nasdaq-100 data are irregular snapshots, not a complete effective-date event ledger.",
+                        "No historical index constituent weights are present in the two source CSVs.",
+                        "Survivorship-bias control is therefore not yet available for China/HK strategies."]}
+
+    total_values = int(pit.get("annualFinancialMetricValues", 0))
+    dated_values = int(pit.get("annualFinancialValuesWithAnnouncementDate", 0))
+    missing_dates = int(pit.get("annualFinancialValuesMissingAnnouncementDate", 0))
+    if dated_values + missing_dates != total_values:
+        raise RuntimeError("PIT announcement-date counts do not reconcile")
+    pending = sum(int(v.get("financialMetricAudit", {}).get("financialSourceStatusPending", 0))
+                  for v in (pit.get("perCompany") or {}).values())
+    pit_layer = {
+        "status": "PARTIAL_UNVERIFIED",
+        "companies": pit.get("companyCount"),
+        "valuation_monthly_rows": pit.get("valuationMonthlyObservations"),
+        "companies_with_point_in_time_rows": pit.get("companiesWithAnyPointInTimePanelRows"),
+        "companies_without_point_in_time_rows": pit.get("companiesWithNoPointInTimePanelRows"),
+        "annual_financial_metric_values": total_values,
+        "values_with_announcement_dates": dated_values,
+        "values_missing_announcement_dates": missing_dates,
+        "announcement_date_coverage_pct": round(dated_values / total_values * 100, 2) if total_values else None,
+        "financial_values_pending_source_verification": pending,
+        "public_panel_export": pit.get("publicPanelExport"),
+        "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
+        "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Five HK issuers lack parsed announcement dates and PIT rows in the current audit.",
+    }
+
+    portfolio_layer = {
+        "status": "PASS_REPRODUCIBLE_PROXY_ONLY",
+        "source_matrix": matrix_rel,
+        "portfolio_matrix": portfolio_rel,
+        "observations": len(actual),
+        "coverage_start": months[0] if months else None,
+        "coverage_end": months[-1] if months else None,
+        "contiguous_segments": len(segments),
+        "segment_ranges": [{"start": s[0], "end": s[-1], "months": len(s)} for s in segments],
+        "weights": WEIGHTS,
+        "weights_sum": round(sum(WEIGHTS.values()), 10),
+        "rebalancing": "monthly target-weight reset",
+        "costs_and_taxes": "excluded",
+        "quarantined_months": sorted(QUARANTINED),
+        "recomputed_against_source_matrix": True,
+        "official_index_portfolio_status": backtest.get("official_data_portfolio", {}).get("status"),
+        "limitations": ["Portfolio is a mixed official-index/ETF-proxy/price-series baseline, not a pure official-index portfolio.",
+                        "Monthly rebalance, pre-fee and pre-tax; no transaction costs, withholding or tracking-error model.",
+                        "Two separated sample segments; do not compound across the missing interval.",
+                        "A full 120-month rolling horizon is unavailable in the current common sample."]}
+
+    files = [matrix_path, manifest_path, portfolio_path,
+             ROOT / "data/investment-portfolio-backtest.json",
+             ROOT / "data/financial-standardized/pit-panel-coverage-audit.json",
+             ROOT / "data/index-pit/us/sp500-membership-intervals-fja.csv",
+             ROOT / "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv"]
+    result = {
+        "schema_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "overall_status": "PARTIAL",
+        "summary": {
+            "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
+            "complete_common_sample": "PASS_PROXY_SAMPLE_REPRODUCED",
+            "historical_point_in_time_financials": "PARTIAL_UNVERIFIED",
+            "historical_index_constituents": "PARTIAL_US_ONLY",
+            "portfolio_actual_return_matrix": "PASS_REPRODUCIBLE_PROXY_ONLY"
+        },
+        "official_index_total_returns": official_index_series,
+        "common_sample": {
+            "status": "PASS_PROXY_SAMPLE_REPRODUCED", "source_matrix_rows": len(matrix),
+            "common_observations": len(months), "segments": len(segments),
+            "start": months[0] if months else None, "end": months[-1] if months else None,
+            "method": "Strict complete-case across all seven approved portfolio legs plus China CPI; exclude quarantined H11025 2016-09; no forward fill, interpolation or missing-as-zero."
+        },
+        "point_in_time_financials": pit_layer,
+        "historical_index_constituents": membership,
+        "portfolio_return_matrix": portfolio_layer,
+        "source_file_sha256": {str(p.relative_to(ROOT)): sha(p) for p in files},
+        "blocking_gaps": [
+            "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
+            "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+            "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
+            "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
+            "Independently verify every standardized financial metric against official filings; current 4,158 dated values remain source-verification pending.",
+            "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
+            "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
+        ],
+        "guardrails": ["No missing return is converted to zero or forward-filled.",
+                       "No ETF proxy is relabeled as an official index TRI.",
+                       "No current constituent list is backfilled into historical periods.",
+                       "No PIT financial value is visible before its announcement date.",
+                       "A reproducible proxy portfolio is not described as an official-index portfolio."]
+    }
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"status": result["overall_status"], "common_observations": len(months),
+                      "segments": len(segments), "pit_dated_values": f"{dated_values}/{total_values}",
+                      "membership": membership["status"], "portfolio_reproduced": True,
+                      "output": str(OUT.relative_to(ROOT))}, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    main()
