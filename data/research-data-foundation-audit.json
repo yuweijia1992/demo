@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-24T06:21:22+00:00",
+  "overall_status": "PARTIAL",
+  "summary": {
+    "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
+    "complete_common_sample": "PASS_PROXY_SAMPLE_REPRODUCED",
+    "historical_point_in_time_financials": "PARTIAL_UNVERIFIED",
+    "historical_index_constituents": "PARTIAL_US_ONLY",
+    "portfolio_actual_return_matrix": "PASS_REPRODUCIBLE_PROXY_ONLY"
+  },
+  "official_index_total_returns": [
+    {
+      "index": "沪深300",
+      "code": "H00300",
+      "field": "csi300_total_return_pct",
+      "observations": {
+        "count": 248,
+        "start": "2006-01",
+        "end": "2026-08"
+      },
+      "evidence": "third_party_archived_official_series_reference",
+      "status": "PARTIAL_SOURCE_VERIFICATION",
+      "limitation": "已有第三方归档月度序列及独立采集器79个月交叉核验；仓库并非直接从中证指数官方接口获取原始全历史文件，公开再分发权仍需核实。"
+    },
+    {
+      "index": "标普500",
+      "code": "^SP500TR",
+      "field": "sp500_total_return_cny_pct",
+      "observations": {
+        "count": 247,
+        "start": "2006-01",
+        "end": "2026-07"
+      },
+      "evidence": "third_party_archived_official_index_series",
+      "status": "PARTIAL",
+      "limitation": "官方指数总回报定义的第三方归档序列，人民币回报另经USD/CNY换算；仍需独立官方源及再分发权复核。"
+    },
+    {
+      "index": "恒生指数",
+      "code": "HSIDV",
+      "field": "hang_seng_total_return_cny_pct",
+      "observations": {
+        "count": 0,
+        "start": null,
+        "end": null
+      },
+      "evidence": "official_series_not_ingested",
+      "status": "BLOCKED",
+      "limitation": "官方恒生总回报月度序列当前0条；2800.HK ETF代理单独存储，不能替代。"
+    },
+    {
+      "index": "中证500",
+      "code": "H00905",
+      "field": null,
+      "observations": {
+        "count": 0,
+        "start": null,
+        "end": null
+      },
+      "evidence": "not_ingested",
+      "status": "BLOCKED_LICENSE_AND_COVERAGE",
+      "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"
+    },
+    {
+      "index": "中证1000",
+      "code": "H00852",
+      "field": null,
+      "observations": {
+        "count": 0,
+        "start": null,
+        "end": null
+      },
+      "evidence": "not_ingested",
+      "status": "BLOCKED_LICENSE_AND_COVERAGE",
+      "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"
+    },
+    {
+      "index": "中证全指",
+      "code": "H00985",
+      "field": null,
+      "observations": {
+        "count": 0,
+        "start": null,
+        "end": null
+      },
+      "evidence": "not_ingested",
+      "status": "BLOCKED_LICENSE_AND_COVERAGE",
+      "limitation": "候选公开采集数据再分发权未清；不得用其他全A代理冒充。"
+    }
+  ],
+  "common_sample": {
+    "status": "PASS_PROXY_SAMPLE_REPRODUCED",
+    "source_matrix_rows": 251,
+    "common_observations": 215,
+    "segments": 2,
+    "start": "2008-02",
+    "end": "2026-07",
+    "method": "Strict complete-case across all seven approved portfolio legs plus China CPI; exclude quarantined H11025 2016-09; no forward fill, interpolation or missing-as-zero."
+  },
+  "point_in_time_financials": {
+    "status": "PARTIAL_UNVERIFIED",
+    "companies": 49,
+    "valuation_monthly_rows": 8942,
+    "companies_with_point_in_time_rows": 44,
+    "companies_without_point_in_time_rows": 5,
+    "annual_financial_metric_values": 4612,
+    "values_with_announcement_dates": 4158,
+    "values_missing_announcement_dates": 454,
+    "announcement_date_coverage_pct": 90.16,
+    "financial_values_pending_source_verification": 4612,
+    "public_panel_export": "blocked_pending_explicit_redistribution_license_approval",
+    "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
+    "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Five HK issuers lack parsed announcement dates and PIT rows in the current audit."
+  },
+  "historical_index_constituents": {
+    "status": "PARTIAL_US_ONLY",
+    "sp500": {
+      "source_file": "data/index-pit/us/sp500-membership-intervals-fja.csv",
+      "rows": 1262,
+      "unique_tickers": 1209,
+      "first_start_date": "1996-01-02",
+      "last_known_end_date": "2026-08-18",
+      "open_membership_intervals": 503,
+      "source_label": "FJA membership interval dataset (as stored)",
+      "license_and_original_source_audit": "NOT_VERIFIED"
+    },
+    "nasdaq100": {
+      "source_file": "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",
+      "snapshot_count": 112,
+      "first_snapshot": "2007-02-01",
+      "last_snapshot": "2026-05-18",
+      "minimum_snapshot_constituents": 100,
+      "maximum_snapshot_constituents": 108,
+      "source_label": "Wikipedia snapshots (as filename; row-level source URLs absent)",
+      "license_and_original_source_audit": "NOT_VERIFIED"
+    },
+    "china_hong_kong_indices": {
+      "status": "MISSING",
+      "indices": [
+        "沪深300",
+        "中证500",
+        "中证1000",
+        "中证全指",
+        "恒生指数",
+        "恒生科技"
+      ],
+      "note": "The normalized membership/weight schema exists, but no historical China/HK membership interval or constituent-weight rows are populated."
+    },
+    "limitations": [
+      "S&P 500 intervals and Nasdaq-100 snapshots are not a complete global historical constituent database.",
+      "Nasdaq-100 data are irregular snapshots, not a complete effective-date event ledger.",
+      "No historical index constituent weights are present in the two source CSVs.",
+      "Survivorship-bias control is therefore not yet available for China/HK strategies."
+    ]
+  },
+  "portfolio_return_matrix": {
+    "status": "PASS_REPRODUCIBLE_PROXY_ONLY",
+    "source_matrix": "data/investment-monthly.csv",
+    "portfolio_matrix": "data/investment-portfolio-monthly.csv",
+    "observations": 215,
+    "coverage_start": "2008-02",
+    "coverage_end": "2026-07",
+    "contiguous_segments": 2,
+    "segment_ranges": [
+      {
+        "start": "2008-02",
+        "end": "2016-08",
+        "months": 103
+      },
+      {
+        "start": "2017-04",
+        "end": "2026-07",
+        "months": 112
+      }
+    ],
+    "weights": {
+      "csi300_total_return_pct": 0.2,
+      "cn_dividend_etf_510880_total_return_cny_pct": 0.14,
+      "hang_seng_etf_2800_total_return_cny_pct": 0.08,
+      "sp500_total_return_cny_pct": 0.1,
+      "china_bond_wealth_return_cny_pct": 0.28,
+      "gold_cny_return_pct": 0.1,
+      "cny_cash_return_pct": 0.1
+    },
+    "weights_sum": 1.0,
+    "rebalancing": "monthly target-weight reset",
+    "costs_and_taxes": "excluded",
+    "quarantined_months": [
+      "2016-09"
+    ],
+    "recomputed_against_source_matrix": true,
+    "official_index_portfolio_status": "BLOCKED_INCOMPLETE_OFFICIAL_LEGS",
+    "limitations": [
+      "Portfolio is a mixed official-index/ETF-proxy/price-series baseline, not a pure official-index portfolio.",
+      "Monthly rebalance, pre-fee and pre-tax; no transaction costs, withholding or tracking-error model.",
+      "Two separated sample segments; do not compound across the missing interval.",
+      "A full 120-month rolling horizon is unavailable in the current common sample."
+    ]
+  },
+  "source_file_sha256": {
+    "data/investment-monthly.csv": "5015b57d8dbc7864d9da0d7cf4ed19152bf8ab88afe75455214d2319fdbb7144",
+    "data/investment-monthly-manifest.json": "27012b9d7e8dde64f2520a647f0022562adf96aa25ddbc2e2bdc27e93569dd7b",
+    "data/investment-portfolio-monthly.csv": "67623cf9fca90c40f30757b6d009a7de2c5a6a3aa8609dba21f8a103ed965319",
+    "data/investment-portfolio-backtest.json": "aa5cfa191e442cb4532a62207c4d84185b4b92bf2fa51d48902e00412ef725f6",
+    "data/financial-standardized/pit-panel-coverage-audit.json": "3098a164aaa6441ca85838d5ae2fd3b645e8ee8c6bf05306f26cd628c9cb7f7e",
+    "data/index-pit/us/sp500-membership-intervals-fja.csv": "b2f4fe2f2e4dce8eaf0eb4fbd3946a32a20c1ddfe69687dfca3b6b59a0b71f9f",
+    "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8"
+  },
+  "blocking_gaps": [
+    "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
+    "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+    "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
+    "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
+    "Independently verify every standardized financial metric against official filings; current 4,158 dated values remain source-verification pending.",
+    "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
+    "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
+  ],
+  "guardrails": [
+    "No missing return is converted to zero or forward-filled.",
+    "No ETF proxy is relabeled as an official index TRI.",
+    "No current constituent list is backfilled into historical periods.",
+    "No PIT financial value is visible before its announcement date.",
+    "A reproducible proxy portfolio is not described as an official-index portfolio."
+  ]
+}

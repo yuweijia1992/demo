@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-20T10:14:25Z",
+  "generated_at": "2026-12-24T06:21:20Z",
   "status": "PASS_PROXY_BASELINE",
   "matrix_file": "data/investment-monthly.csv",
-  "matrix_sha256": "3b1ba79964cba70f02c27201e6cdbb3697ef805a14d6142def4f97895c51b069",
-  "manifest_sha256": "debbdc84973b813c33cee519a205fa9cde06629b0fdfbb33a7a3e983f0be055d",
+  "matrix_sha256": "5015b57d8dbc7864d9da0d7cf4ed19152bf8ab88afe75455214d2319fdbb7144",
+  "manifest_sha256": "27012b9d7e8dde64f2520a647f0022562adf96aa25ddbc2e2bdc27e93569dd7b",
   "weights_sum": 1.0,
   "quarantined_months": [
     "2016-09"
@@ -86,42 +86,42 @@
     "observations": 215,
     "segments": 2,
     "full_sample_annualized_real_return": null,
-    "worst_segment_max_drawdown": -0.33356914849350383,
+    "worst_segment_max_drawdown": -0.3335691429521399,
     "horizons": {
       "36": {
         "status": "PASS",
         "windows": 145,
-        "annualized_return_median": 0.037571540204861975,
-        "annualized_return_p05": -0.036674056627191164,
-        "annualized_return_p95": 0.10674819938845545,
+        "annualized_return_median": 0.037571536134968886,
+        "annualized_return_p05": -0.03667404676142001,
+        "annualized_return_p95": 0.10674819818086587,
         "probability_negative": 0.21379310344827587,
-        "max_drawdown_worst_segment": -0.33356914849350383,
+        "max_drawdown_worst_segment": -0.3335691429521399,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.05591365622343862,
-            "annualized_median": 0.05045156071970014,
-            "annualized_p95": 0.1433166794232296,
+            "annualized_p05": -0.05591367733958356,
+            "annualized_median": 0.0504515894309443,
+            "annualized_p95": 0.14331667000547982,
             "probability_negative": 0.22433333333333333
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.043458797418212534,
-            "annualized_median": 0.04682054039955086,
-            "annualized_p95": 0.12672390486668403,
+            "annualized_p05": -0.043458821139082386,
+            "annualized_median": 0.046820536807614666,
+            "annualized_p95": 0.126723904781268,
             "probability_negative": 0.20633333333333334
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.03750768079193256,
-            "annualized_median": 0.03691315946471785,
-            "annualized_p95": 0.1072850060078181,
+            "annualized_p05": -0.03750769105356366,
+            "annualized_median": 0.03691315820729635,
+            "annualized_p95": 0.10728500410142705,
             "probability_negative": 0.203
           }
         }
@@ -129,37 +129,37 @@
       "60": {
         "status": "PASS",
         "windows": 97,
-        "annualized_return_median": 0.03554285072007235,
-        "annualized_return_p05": -0.011053054582459086,
-        "annualized_return_p95": 0.06500839883295008,
+        "annualized_return_median": 0.03554284999811186,
+        "annualized_return_p05": -0.011053055908543661,
+        "annualized_return_p95": 0.06500840843311652,
         "probability_negative": 0.14432989690721648,
-        "max_drawdown_worst_segment": -0.33356914849350383,
+        "max_drawdown_worst_segment": -0.3335691429521399,
         "block_bootstrap": {
           "12": {
             "paths": 3000,
             "block_months": 12,
             "eligible_segments": 2,
-            "annualized_p05": -0.041844960305333335,
-            "annualized_median": 0.04746044547371353,
-            "annualized_p95": 0.11723535267732711,
+            "annualized_p05": -0.04184497344267557,
+            "annualized_median": 0.04746046441951146,
+            "annualized_p95": 0.11723535292539955,
             "probability_negative": 0.16566666666666666
           },
           "24": {
             "paths": 3000,
             "block_months": 24,
             "eligible_segments": 2,
-            "annualized_p05": -0.02953029206205081,
-            "annualized_median": 0.04451102359570058,
-            "annualized_p95": 0.10837839780088078,
+            "annualized_p05": -0.029530272611565517,
+            "annualized_median": 0.04451102333140555,
+            "annualized_p95": 0.10837839393116018,
             "probability_negative": 0.145
           },
           "36": {
             "paths": 3000,
             "block_months": 36,
             "eligible_segments": 2,
-            "annualized_p05": -0.0296638893139404,
-            "annualized_median": 0.03705959151415006,
-            "annualized_p95": 0.08796453826963375,
+            "annualized_p05": -0.029663877905675647,
+            "annualized_median": 0.037059594144326136,
+            "annualized_p95": 0.08796454075740831,
             "probability_negative": 0.16666666666666666
           }
         }
@@ -203,19 +203,19 @@
         "coverage_end": "2026-07",
         "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.33356914849350383,
+        "worst_segment_max_drawdown": -0.3335691429521399,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_return_median": 0.037571540204861975,
-            "annualized_return_p05": -0.036674056627191164,
+            "annualized_return_median": 0.037571536134968886,
+            "annualized_return_p05": -0.03667404676142001,
             "probability_negative": 0.21379310344827587
           },
           "60": {
             "windows": 97,
-            "annualized_return_median": 0.03554285072007235,
-            "annualized_return_p05": -0.011053054582459086,
+            "annualized_return_median": 0.03554284999811186,
+            "annualized_return_p05": -0.011053055908543661,
             "probability_negative": 0.14432989690721648
           },
           "120": {
@@ -248,19 +248,19 @@
         "coverage_end": "2026-07",
         "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.29050733498708836,
+        "worst_segment_max_drawdown": -0.2905073300090175,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_return_median": 0.03653375409952586,
-            "annualized_return_p05": -0.031046130807129348,
+            "annualized_return_median": 0.03653375219443222,
+            "annualized_return_p05": -0.031046140131647238,
             "probability_negative": 0.2
           },
           "60": {
             "windows": 97,
-            "annualized_return_median": 0.03478601302616391,
-            "annualized_return_p05": -0.007425096945168729,
+            "annualized_return_median": 0.03478601686372729,
+            "annualized_return_p05": -0.007425099204208795,
             "probability_negative": 0.10309278350515463
           },
           "120": {
@@ -293,19 +293,19 @@
         "coverage_end": "2026-07",
         "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.27142103207837487,
+        "worst_segment_max_drawdown": -0.271421027357895,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_return_median": 0.036291909548794354,
-            "annualized_return_p05": -0.028768903514191545,
+            "annualized_return_median": 0.0362919169446978,
+            "annualized_return_p05": -0.028768913209911595,
             "probability_negative": 0.19310344827586207
           },
           "60": {
             "windows": 97,
-            "annualized_return_median": 0.034032418862409264,
-            "annualized_return_p05": -0.006098170612921505,
+            "annualized_return_median": 0.034032418147033505,
+            "annualized_return_p05": -0.006098171943024333,
             "probability_negative": 0.10309278350515463
           },
           "120": {
@@ -338,19 +338,19 @@
         "coverage_end": "2026-07",
         "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.25848246649487283,
+        "worst_segment_max_drawdown": -0.2584824619516217,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_return_median": 0.03624947193819694,
-            "annualized_return_p05": -0.027241522364827506,
+            "annualized_return_median": 0.03624948875110179,
+            "annualized_return_p05": -0.027241518962290413,
             "probability_negative": 0.19310344827586207
           },
           "60": {
             "windows": 97,
-            "annualized_return_median": 0.033852716860819365,
-            "annualized_return_p05": -0.0047682649130302394,
+            "annualized_return_median": 0.0338527149952228,
+            "annualized_return_p05": -0.004768266213398652,
             "probability_negative": 0.10309278350515463
           },
           "120": {
@@ -383,19 +383,19 @@
         "coverage_end": "2026-07",
         "observations": 215,
         "segments": 2,
-        "worst_segment_max_drawdown": -0.22537413486291202,
+        "worst_segment_max_drawdown": -0.22537413078231427,
         "full_sample_annualized_real_return": null,
         "horizons": {
           "36": {
             "windows": 145,
-            "annualized_return_median": 0.03645056884026365,
-            "annualized_return_p05": -0.023340065374466826,
+            "annualized_return_median": 0.036450580486517836,
+            "annualized_return_p05": -0.02334005926991793,
             "probability_negative": 0.18620689655172415
           },
           "60": {
             "windows": 97,
-            "annualized_return_median": 0.03345640193463928,
-            "annualized_return_p05": -0.003192557980249687,
+            "annualized_return_median": 0.03345640006889683,
+            "annualized_return_p05": -0.003192553815094777,
             "probability_negative": 0.09278350515463918
           },
           "120": {
@@ -410,5 +410,5 @@
   },
   "risk_sensitivity_method": "52%, 45%, 42%, 40% and 35% equity scenarios proportionally scale the four equity sleeves from the approved 52% mix; the difference is transferred to ChinaBond. Gold/cash remain 10% each. All scenarios use the identical strict complete-case common months; monthly rebalancing; pre-fee/pre-tax.",
   "portfolio_monthly_file": "data/investment-portfolio-monthly.csv",
-  "portfolio_monthly_sha256": "3acc9e67d37036e7540382d0c2f768bd9e15ba79126998fc8277f931ad073573"
+  "portfolio_monthly_sha256": "67623cf9fca90c40f30757b6d009a7de2c5a6a3aa8609dba21f8a103ed965319"
 }
