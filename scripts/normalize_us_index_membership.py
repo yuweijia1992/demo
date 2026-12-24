@@ -74,7 +74,7 @@ def main():
     for ticker,intervals in sp_by_ticker.items():
         intervals.sort()
         for a,b in zip(intervals,intervals[1:]):
-            if b[0]<=a[1]: overlaps.append({"ticker":ticker,"previous":a,"next":b})
+            if b[0]<a[1]: overlaps.append({"ticker":ticker,"previous":a,"next":b})
     if overlaps: raise RuntimeError(f"S&P intervals overlap for {len(overlaps)} ticker pairs; review before normalization")
 
     ndx_snapshot_dates=[]
