@@ -64,8 +64,8 @@ def main():
             "index_id":"SP500","index_name":"S&P 500","security_id":"ticker:"+ticker,
             "ticker_asof":ticker,"company_name":(r.get("company") or "").strip(),"exchange":"","country":"US",
             "valid_from":start,"valid_to":end or "","notice_date":"","announcement_date":"",
-            "effective_date":start,"source_provider":"FJA_interval_dataset",
-            "source_document_id":SP.name,"source_url":"","raw_file":str(SP.relative_to(ROOT)),
+            "effective_date":start,"source_provider":"FJA05680_GitHub",
+            "source_document_id":"S&P 500 Ticker Intervals.csv","source_url":"https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv","raw_file":str(SP.relative_to(ROOT)),
             "raw_sha256":sp_sha,"license":"MIT (upstream repository; see preserved LICENSE)","methodology_version":"upstream_interval_definition",
             "revision_id":"","qa_status":"UNVERIFIED_PROVENANCE",
             "qa_notes":"Source interval preserved as supplied; no official provider URL, notice date, stable issuer ID or redistribution license verified."
@@ -93,7 +93,7 @@ def main():
             ndx_memberships+=1; ndx_unique.add(ticker)
             out.append({
                 "index_id":"NDX100","index_name":"Nasdaq-100","security_id":"ticker:"+ticker,
-                "ticker_asof":ticker,"company_name":"","exchange":"","country":"US",
+                "ticker_asof":ticker,"company_name":(r.get("company") or "").strip(),"exchange":"","country":"US",
                 "valid_from":"","valid_to":"","notice_date":"","announcement_date":"",
                 "effective_date":date,"source_provider":"Wikipedia_snapshot_archive",
                 "source_document_id":NDX.name,"source_url":"","raw_file":str(NDX.relative_to(ROOT)),
@@ -123,7 +123,7 @@ def main():
                 "open_intervals":sum(not r.get("end_date") for r in sp_rows),"overlap_pairs":len(overlaps),
                 "source_provider_label":"FJA interval dataset (original upstream identity not verified)",
                 "source_url":None,"license":"UNVERIFIED",
-                "semantics":"start_date is first membership date; end_date is first date no longer a member (exclusive); empty end_date means open interval. Company names preserved.",},
+                "semantics":"start_date is first membership date; end_date is first date no longer a member (exclusive); empty end_date means open interval. Company names preserved."},
             "nasdaq100":{"source_file":str(NDX.relative_to(ROOT)),"raw_sha256":ndx_sha,
                 "source_rows":len(ndx_rows),"snapshot_count":len(ndx_snapshot_dates),
                 "first_snapshot":min(ndx_snapshot_dates,default=None),"last_snapshot":max(ndx_snapshot_dates,default=None),
@@ -138,7 +138,7 @@ def main():
             "data_rows":0,"status":"MISSING_NO_SOURCE_DATA",
             "note":"No historical constituent weights, float factors, index shares or market-cap weights were present in source inputs; no weights are fabricated."},
         "limitations":["Ticker is used only as a namespaced fallback security_id, not a verified permanent issuer identifier.",
-            "Source URLs, upstream provenance and redistribution rights remain unverified.",
+            "Nasdaq-100 source URLs, upstream provenance and redistribution rights remain unverified; the S&P upstream repo has an MIT license copy and attribution note.",
             "No China/Hong Kong membership history or weights are included.",
             "Nasdaq-100 snapshot rows must not be treated as continuous membership intervals."]
     }
