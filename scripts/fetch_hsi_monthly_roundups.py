@@ -151,23 +151,27 @@ def fetch_month(month: str):
         except ValueError:
             continue
         report_date = candidate.strftime("%Y%m%d")
-        url = f"{BASE_URL}{report_date}T000000.pdf"
-        req = Request(url, headers={
-            "User-Agent": "Mozilla/5.0 (compatible; InvestmentLabResearch/1.0)",
-            "Accept": "application/pdf,*/*",
-        })
-        try:
-            with urlopen(req, timeout=12) as resp:
-                data = resp.read()
-            if not data.startswith(b"%PDF"):
-                errors.append({"date": report_date, "reason": "response is not PDF", "bytes": len(data)})
-                continue
-            return parse_pdf(data, url, report_date, month)
-        except HTTPError as exc:
-            if exc.code not in (404, 403):
-                errors.append({"date": report_date, "reason": f"HTTP {exc.code}"})
-        except (URLError, TimeoutError, OSError) as exc:
-            errors.append({"date": report_date, "reason": type(exc).__name__})
+        # Most reports use T000000, but older releases were published with
+        # a non-midnight timestamp (e.g. 20210105T140100). Probe known
+        # official suffix variants before declaring the month missing.
+        for suffix in ("T000000", "T140100"):
+            url = f"{BASE_URL}{report_date}{suffix}.pdf"
+            req = Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; InvestmentLabResearch/1.1)",
+                "Accept": "application/pdf,*/*",
+            })
+            try:
+                with urlopen(req, timeout=12) as resp:
+                    data = resp.read()
+                if not data.startswith(b"%PDF"):
+                    errors.append({"date": report_date, "suffix": suffix, "reason": "response is not PDF", "bytes": len(data)})
+                    continue
+                return parse_pdf(data, url, report_date, month)
+            except HTTPError as exc:
+                if exc.code not in (404, 403):
+                    errors.append({"date": report_date, "suffix": suffix, "reason": f"HTTP {exc.code}"})
+            except (URLError, TimeoutError, OSError) as exc:
+                errors.append({"date": report_date, "suffix": suffix, "reason": type(exc).__name__})
     return {"status": "NO_REPORT_FOUND", "report_month": month, "errors": errors[:5]}
 
 def write_values_csv(rows):
@@ -338,7 +342,7 @@ def main():
         "status": "OK" if successful == len(all_months) and successful else ("PARTIAL_GAPS" if successful else "ERROR"),
         "report_start_month": START_MONTH, "report_end_month": END_MONTH,
         "expected_asof_start_month": asof_start_month, "expected_asof_end_month": asof_end_month,
-        "candidate_rule": "Monthly PDF URL uses YYYYMMDDT000000.pdf; each month probes day 1 through day 10. A row is admitted only if the PDF contains an explicit as-of date and parseable index table row.",
+        "candidate_rule": "Monthly PDF URL uses YYYYMMDD plus known official time suffixes T000000/T140100; each month probes day 1 through day 10. A row is admitted only if the PDF contains an explicit as-of date and parseable index table row.",
         "metrics": ["PE_REPORTED", "DIVIDEND_YIELD"],
         "important_method_note": "Official report labels the metric PE Ratio (Times), not PE-TTM. Values remain PE_REPORTED and are not mixed with TTM or forward PE series.",
         "rights_note": "Official report PDFs are publicly accessible. Bulk redistribution rights are not separately asserted here; store report URL and PDF SHA256, not the PDFs themselves.",
