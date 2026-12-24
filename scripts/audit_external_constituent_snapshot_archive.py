@@ -6,7 +6,7 @@ source commit, month coverage, hashes and quality flags only; it deliberately
 does not copy ticker/name rows into this public repository.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, re, time
+import csv, hashlib, io, json, re, time\nfrom collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -77,7 +77,7 @@ def audit_one(code,month,commit):
         return {"index_code":code,"month":month,"path":path,"url":url,"status":"PARSE_ERROR","sha256":digest,"error":str(e)}
     symbols=[(r.get("Symbol") or "").strip() for r in rows]
     names=[(r.get("Name") or "").strip() for r in rows]
-    duplicates=sorted({s for s in symbols if s and symbols.count(s)>1})
+    counts=Counter(s for s in symbols if s)\n    duplicates=sorted(s for s,n in counts.items() if n>1)
     pattern=re.compile(INDEXES[code]["pattern"])
     invalid=sorted({s for s in symbols if not s or not pattern.fullmatch(s)})
     expected=INDEXES[code]["expected_members"]
@@ -89,8 +89,8 @@ def audit_one(code,month,commit):
     if count_warning:flags.append("MEMBER_COUNT_DEVIATION")
     return {"index_code":code,"month":month,"path":path,"url":url,"status":"AUDITED",
         "sha256":digest,"rows":len(rows),"unique_symbols":len(set(symbols)),
-        "duplicate_symbol_count":len(duplicates),"duplicate_symbol_examples":duplicates[:12],
-        "invalid_symbol_count":len(invalid),"invalid_symbol_examples":invalid[:20],
+        "duplicate_symbol_count":len(duplicates),
+        "invalid_symbol_count":len(invalid),
         "blank_name_rows":sum(not n for n in names),"expected_member_count":expected,
         "member_count_deviation":count_warning,"quality_flags":flags}
 
