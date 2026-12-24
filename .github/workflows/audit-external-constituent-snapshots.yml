@@ -41,6 +41,14 @@ jobs:
             echo "No candidate archive audit changes."
           else
             git commit -m "Audit external China and Hong Kong constituent snapshots"
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push race detected; retrying (\${attempt}/3)."
+              sleep $((attempt * 2))
+            done
             git pull --rebase -X theirs origin main
             git push
           fi
