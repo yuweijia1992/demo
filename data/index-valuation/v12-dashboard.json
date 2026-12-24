@@ -1,21 +1,226 @@
 {
-  "generated_at_utc": "2026-12-03T09:07:00Z",
-  "gate": "BUILD_PENDING_NOT_PASSED",
+  "generated_at_utc": "2026-12-24T08:31:20.243871+00:00",
+  "gate": "NOT_PASSED_STRICT_PIT",
+  "decision_use_status": "EXPLORATORY_ONLY_NOT_A_STRICT_PIT_SIGNAL",
   "pit": {
     "CAPE": false,
     "DFII10": false,
     "NFCI": false,
-    "FEDFUNDS": false,
-    "policy_direction": false
+    "FEDFUNDS": true,
+    "policy_direction": "derived from FEDFUNDS vintage"
   },
   "checks": {
+    "macro_vintages_present": false,
     "panel_built": false,
     "all_five_factor_inputs_strict_pit": false,
     "strict_v12_pass": false
   },
+  "strict_blockers": [
+    "CAPE vintage/release history is not available; the Shiller CAPE series is a current reconstructed historical series, and a one-month lag is not proof of historical public availability.",
+    "DFII10 ALFRED vintage file is missing or invalid; configure the repository Actions secret FRED_API_KEY and rerun the vintage collector.",
+    "NFCI ALFRED vintage file is missing or invalid; configure the repository Actions secret FRED_API_KEY and rerun the vintage collector."
+  ],
   "panel": {
-    "status": "NOT_BUILT"
+    "status": "NOT_BUILT",
+    "reason": "Required source files or ALFRED vintages missing"
   },
   "latest_proxy_signal": null,
-  "note": "构建中的占位状态。数据下载和审计流水线完成后会自动替换。严格PIT当前未通过；不得将旧版示意分数作为当前信号。"
+  "manifest": {
+    "ESTIMATED-VALUATION-METHODOLOGY.md": {
+      "sha256": "907e69c57330231a0d4fd38ba9dc8074290f79d5d1e4568c50aa4202ae244ba8",
+      "bytes": 4344
+    },
+    "README-2026-12-07-collection-upgrade.md": {
+      "sha256": "e5c3d3dd67909cac00d3916619804d745267e349ec8960245071f144b31304d2",
+      "bytes": 8415
+    },
+    "README-V12.md": {
+      "sha256": "8f2dd3cf0cbaf03926b83422ac0e4b72dea50561263a4de8610e617b70c0c105",
+      "bytes": 6354
+    },
+    "README.md": {
+      "sha256": "ee5e5a13b01f5d536884ec380d41ed701cacc5f9f7e62f8f22b35df09490fba3",
+      "bytes": 19641
+    },
+    "SHA256SUMS-2026-12-07.txt": {
+      "sha256": "b9eb73c5d13ecf1f4899bb79e52df1da09e8764d6e81b27a4c7c1f277b178ad6",
+      "bytes": 2134
+    },
+    "SHA256SUMS-current.txt": {
+      "sha256": "5f6252ee994883308bad436212ed58249871f890ba19c8b47aca3431937c052d",
+      "bytes": 7804
+    },
+    "V12-AUDIT-REPORT.md": {
+      "sha256": "50e8c99b64ad5985c1846ec95525c9878dfb8d54b922e42ecb19e037424b31c9",
+      "bytes": 774
+    },
+    "V12-STRICT-PIT-GATE.md": {
+      "sha256": "858c6fb5b2637238e22bc903cc5510ce13d86e5dc41d06a4948dbc16cba32bee",
+      "bytes": 3105
+    },
+    "alfred-fedfunds-vintages.csv.gz": {
+      "sha256": "9f6f0a3deb9058c77de03742e99752d531a74c578c2b2a738b444ed9505c8450",
+      "bytes": 10263
+    },
+    "csi300-legu-audit.json": {
+      "sha256": "a35307f4c5f389bcc18e6e0375a73ad7b04a138dd27c9309623c574105034e0c",
+      "bytes": 758
+    },
+    "csi300-legu-monthly.csv": {
+      "sha256": "ecb16ad69582c4ffacd063154f5c9b8e04ff87beafe4709355f2d97ec14cbdcc",
+      "bytes": 126781
+    },
+    "fred-cpiaucsl-current.csv": {
+      "sha256": "9f90eb5859c35061979c27dca3de5b7c8b96670f804d1070d04adecc40661631",
+      "bytes": 18741
+    },
+    "fred-dfii10-current.csv": {
+      "sha256": "d914a330cae9ff8ac59b6bfc39fcd8d04d321353563842340a08e034175c9677",
+      "bytes": 106015
+    },
+    "fred-dfii10-daily.csv": {
+      "sha256": "1d142810ef690fafa28a6993ab98d98294ec8e8a487d25ac0efc7caa019826af",
+      "bytes": 99183
+    },
+    "fred-fedfunds-current.csv": {
+      "sha256": "5cfbaf674eb1bf46ac05ca226f2510970c17e27a10a4ac4c9ef6ec7314ac97c4",
+      "bytes": 14861
+    },
+    "fred-fedfunds-monthly.csv": {
+      "sha256": "2acd027e508ea6f224550757e1a96714e151602c7804711d4b8383c1f7f5c9b6",
+      "bytes": 3268
+    },
+    "fred-gs10-current.csv": {
+      "sha256": "e1db50e22b1b056a3d6cd16034bf819e7b4bc61b06d2241ee2d0aea112898831",
+      "bytes": 15123
+    },
+    "fred-nfci-weekly.csv": {
+      "sha256": "84fdc5cabddc413c87174b5a743fa7f83c1b3368f00e272fdd9e64e13e0053de",
+      "bytes": 24824
+    },
+    "hang-seng-annual-pe-summary-public.csv": {
+      "sha256": "84a9c38d0bce39aa1cffc3053fb9b4b92c5869af7867185687d7329eec595040",
+      "bytes": 10799
+    },
+    "hsi-nasdaq-public-source-audit-2026-11-14.json": {
+      "sha256": "cf554b4f159cce44ecf3d350179ff2ddcfe70451c7843585e415d2c4881c1ad4",
+      "bytes": 4012
+    },
+    "nasdaq100-annual-pe-public.csv": {
+      "sha256": "aeeb5e143c82849d94b9528d47703334f38b5ae5371ef462edcb93299024a820",
+      "bytes": 6992
+    },
+    "ndx-hsi-estimated-audit.json": {
+      "sha256": "353b233ed785d38b8dedd153fd540f82a12a12db4b41a27e9a6b46c7dcff63aa",
+      "bytes": 6985
+    },
+    "ndx-hsi-estimated-monthly.csv": {
+      "sha256": "92cc2bef8315eb27d0de1b1022a2fcfcfb6208599e5ba8f4b279b40a09ad8163",
+      "bytes": 514672
+    },
+    "ndx-hsi-price-proxies-monthly.csv": {
+      "sha256": "fec9c11622a6a1cf11fed718cf0c8f47bd66175e313be598a61f69c4ba487b7a",
+      "bytes": 166556
+    },
+    "public-source-research-2026-11-13.json": {
+      "sha256": "ef3a85196baee80655238d6eea61197bbd9dc62be17d1d7db590b72e688c61c8",
+      "bytes": 2292
+    },
+    "public-valuation-collection-audit.json": {
+      "sha256": "992c810510c16079f44946168e79ffce5b75b3a85cdad8123a2fb68f1ae64e84",
+      "bytes": 6734
+    },
+    "public-valuation-snapshots.csv": {
+      "sha256": "190b86b615c25addff61bffb48852ebc3707d15010e0598540462a6a3cc2cb56",
+      "bytes": 3037
+    },
+    "siblis-free-tier-audit.json": {
+      "sha256": "d381fed5f4fd14d344b02287208206c05d19b4686a2a77c3c4871764428f2499",
+      "bytes": 4927
+    },
+    "sp500-long-run-total-return-monthly.csv": {
+      "sha256": "cbc94a6ddedc1d679c7d514a9692d18fe2d2ac6e40fc40950359a3c812cc4241",
+      "bytes": 55030
+    },
+    "sp500-macro-factor-model-monthly.csv": {
+      "sha256": "8de44463991ada2986fb514abc60c9cf4de2c20826a6c7776d352cf42814cedc",
+      "bytes": 36542
+    },
+    "sp500-macro-factor-model-summary.json": {
+      "sha256": "5564664df762177250f1a1409070419b743d04d0409e744fcc09c761cecc5a86",
+      "bytes": 11219
+    },
+    "sp500-macro-model-oos-monthly.csv": {
+      "sha256": "1edcfd0cdbf634854f859ff8d7ba3d71110be38cdfc72e55182fc5953ac9376b",
+      "bytes": 3998
+    },
+    "sp500-macro-model-oos-summary.json": {
+      "sha256": "369d86b6ed721fd5fa9ae5c4057bf928ad8ecbc5df15ece21dc417045dfb55a7",
+      "bytes": 11094
+    },
+    "sp500-macro-model-oos-weights.csv": {
+      "sha256": "abe7d9904592a8a0d9cbd893098cdf5a36f3a507ff5a364b4032485cf46395c1",
+      "bytes": 1015
+    },
+    "sp500-macro-model-v11-calibration-summary.json": {
+      "sha256": "8f5931f8228576ff4c02616033dc9a5f1a66ced02b8cb0064fa600679cef45be",
+      "bytes": 9706
+    },
+    "sp500-macro-model-v11-calibration.csv": {
+      "sha256": "dd3b47392eeaa4126791d30a6e0198e4f41294dae4ad197162405e5ca7faad3a",
+      "bytes": 2792
+    },
+    "sp500-pb-public-observations.csv": {
+      "sha256": "36bddce0e69cb0d0a6509602516a0ba0c02c21598f45507957fb3ff7fd98a5bd",
+      "bytes": 6886
+    },
+    "sp500-pb-quarterly-public.csv": {
+      "sha256": "e69bf4fa4cf36d2f74b7dd5bd149155c27628c486729b18bcc83bd86a6ce26ef",
+      "bytes": 23626
+    },
+    "sp500-shiller-monthly.csv": {
+      "sha256": "8feaf4698aa84745b8cd729f03d15f7bbd453cd70481f86dd6fa58ef272cba94",
+      "bytes": 160386
+    },
+    "sp500-valuation-forward-observations.csv": {
+      "sha256": "2712e1328983df58c4351b3b189b39a710a0b9c23b5022daee3a7d000b89128b",
+      "bytes": 80921
+    },
+    "sp500-valuation-forward-summary.json": {
+      "sha256": "64e76cd16dd393855fc213c8bb0bbc41b42ef3a1b34ee973362fd9edef182818",
+      "bytes": 55927
+    },
+    "sp500-valuation-macro-regimes.csv": {
+      "sha256": "a4118aa61e87dd99d25f6127b5d88362e8eece3c9ff27bc76b01cb911ce99cbe",
+      "bytes": 64304
+    },
+    "sp500-valuation-macro-regimes.json": {
+      "sha256": "bd55d4ff60a1cd968c6f3328d3ccf3e8dea12b6be351a9f39ed1bfed1b6db282",
+      "bytes": 28250
+    },
+    "v12-dashboard.json": {
+      "sha256": "df7966af121908d69d3ad2f05c8b69a4c49711231b81357fbe00994232c6a4dd",
+      "bytes": 585
+    },
+    "v12-download-attempt-audit.json": {
+      "sha256": "d2eb5bdda2e62f2e2cc3fb475eeca49d7fcfd4e52654d30e1108a3f4c15f44b9",
+      "bytes": 4663
+    },
+    "v12-historical-data-audit.json": {
+      "sha256": "298533773204e5f1292ab8965930ae8a988d00b0a7ddb6cec0d4e7b7cf8a908e",
+      "bytes": 2373
+    },
+    "v12-oos-summary.json": {
+      "sha256": "16d4ded93abf7a1f5c38c182f5d7a5efbbd75008ec901bf6762dfa45ef846666",
+      "bytes": 3649
+    },
+    "valuation-monthly-partial.csv": {
+      "sha256": "ca39356fecbb1dc55b32d63a8898c899f77c4378a98b582a6432352ffa9ef9fc",
+      "bytes": 1447933
+    },
+    "valuation-source-audit.json": {
+      "sha256": "85bda3c4ed1efc83c9cfd2d14865a58b3232c0d87868fbae35cd0b8a32ae22e8",
+      "bytes": 21616
+    }
+  }
 }

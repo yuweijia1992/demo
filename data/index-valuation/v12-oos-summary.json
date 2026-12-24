@@ -1,5 +1,142 @@
 {
-  "status": "NOT_RUN",
-  "reason": "需要通过ALFRED vintage数据生成真实月度因子面板后才能计算前瞻收益和样本外结果。",
-  "horizons": {}
+  "status": "EXPLORATORY_PROXY_ONLY",
+  "split": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "horizons": {
+    "12": {
+      "valid_samples_total": 0,
+      "train_samples": 0,
+      "validation_samples": 0,
+      "test_samples": 0,
+      "test_mean_forward_return": null,
+      "test_median_forward_return": null,
+      "test_negative_return_rate": null,
+      "test_mean_max_drawdown": null,
+      "test_unrecovered_rate": null,
+      "test_pearson_score_return": null,
+      "test_spearman_score_return": null,
+      "block_bootstrap_3m_ci": null,
+      "block_bootstrap_6m_ci": null,
+      "block_bootstrap_12m_ci": null,
+      "test_by_risk_band": {
+        "Q1": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q2": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q3": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q4": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q5": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        }
+      },
+      "interpretation": "样本不足20个，不作预测力判断"
+    },
+    "36": {
+      "valid_samples_total": 0,
+      "train_samples": 0,
+      "validation_samples": 0,
+      "test_samples": 0,
+      "test_mean_forward_return": null,
+      "test_median_forward_return": null,
+      "test_negative_return_rate": null,
+      "test_mean_max_drawdown": null,
+      "test_unrecovered_rate": null,
+      "test_pearson_score_return": null,
+      "test_spearman_score_return": null,
+      "block_bootstrap_3m_ci": null,
+      "block_bootstrap_6m_ci": null,
+      "block_bootstrap_12m_ci": null,
+      "test_by_risk_band": {
+        "Q1": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q2": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q3": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q4": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q5": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        }
+      },
+      "interpretation": "样本不足20个，不作预测力判断"
+    },
+    "60": {
+      "valid_samples_total": 0,
+      "train_samples": 0,
+      "validation_samples": 0,
+      "test_samples": 0,
+      "test_mean_forward_return": null,
+      "test_median_forward_return": null,
+      "test_negative_return_rate": null,
+      "test_mean_max_drawdown": null,
+      "test_unrecovered_rate": null,
+      "test_pearson_score_return": null,
+      "test_spearman_score_return": null,
+      "block_bootstrap_3m_ci": null,
+      "block_bootstrap_6m_ci": null,
+      "block_bootstrap_12m_ci": null,
+      "test_by_risk_band": {
+        "Q1": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q2": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q3": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q4": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        },
+        "Q5": {
+          "n": 0,
+          "mean_return": null,
+          "negative_rate": null
+        }
+      },
+      "interpretation": "样本不足20个，不作预测力判断"
+    }
+  }
 }
