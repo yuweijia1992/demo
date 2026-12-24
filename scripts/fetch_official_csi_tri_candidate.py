@@ -67,6 +67,7 @@ def get_payload(index_code, start, end):
 def fetch_index(index_code, spec, end_date):
     start = date.fromisoformat(spec["start"])
     records = {}
+    duplicate_dates = 0
     names = {"cn":set(),"en":set()}
     urls = []
     response_hashes = []
@@ -88,6 +89,8 @@ def fetch_index(index_code, spec, end_date):
                 cn = str(item.get("indexNameCnAll") or item.get("indexNameCn") or "").strip()
                 en = str(item.get("indexNameEnAll") or item.get("indexNameEn") or "").strip()
                 names["cn"].add(cn); names["en"].add(en)
+                if day in records:
+                    duplicate_dates += 1
                 records[day] = {
                     "date":day, "index_code":index_code, "index_name_cn":cn, "index_name_en":en,
                     "close":f"{value:.10g}", "change_pct":str(item.get("changePct") or ""),
@@ -110,11 +113,12 @@ def fetch_index(index_code, spec, end_date):
         "index_code":index_code,"expected_name":spec["name"],"provider_names_cn":cn_names,"provider_names_en":en_names,
         "series_identity_check":"PASS_TOTAL_RETURN_NAME" if tri_name_verified else "FAIL_NAME_NOT_CONFIRMED_AS_TOTAL_RETURN",
         "rows":len(ordered),"start":ordered[0]["date"] if ordered else None,"end":ordered[-1]["date"] if ordered else None,
-        "duplicate_dates_removed":0,"chronological":list(records)==sorted(records),
+        "duplicate_dates_removed":duplicate_dates,"chronological":list(records)==sorted(records),
         "candidate_file":str(local_path.relative_to(ROOT)),"candidate_sha256":sha256_bytes(body),
         "response_chunks":len(response_hashes),"response_hashes":response_hashes[:50],
         "query_urls":urls[:20],"errors":errors,
-        "status":"CANDIDATE_READY" if ordered and tri_name_verified and not errors else "PARTIAL_OR_IDENTITY_REVIEW",
+        "minimum_rows_required": {"H00300":4000,"H00905":4000,"H00852":2500,"H00985":4500}.get(index_code,1000),
+        "status":"CANDIDATE_READY" if ordered and len(ordered) >= {"H00300":4000,"H00905":4000,"H00852":2500,"H00985":4500}.get(index_code,1000) and tri_name_verified and not errors else "PARTIAL_OR_IDENTITY_REVIEW",
     }
 
 def main():
