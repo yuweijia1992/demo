@@ -46,7 +46,7 @@ jobs:
               if git push; then
                 exit 0
               fi
-              echo "Push race detected; retrying (\${attempt}/3)."
+              echo "Push race detected; retrying (${attempt}/3)."
               sleep $((attempt * 2))
             done
             git pull --rebase -X theirs origin main
