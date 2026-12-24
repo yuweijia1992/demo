@@ -113,7 +113,8 @@ async function load(){
  const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json'];
  const results=await Promise.allSettled(paths.map(fetchJson));
  const d={};paths.forEach((p,i)=>{if(results[i].status==='fulfilled')d[p]=results[i].value;});
- const failures=results.filter(x=>x.status==='rejected').length;\n const candidate=d[paths[10]];
+ const failures=results.filter(x=>x.status==='rejected').length;
+ const candidate=d[paths[10]];
  const m=d[paths[0]],f=d[paths[1]],macro=d[paths[2]],hsi=d[paths[3]],ndx=d[paths[4]],pit=d[paths[5]],sec=d[paths[6]],fsds=d[paths[7]],ash=d[paths[8]];
  $('updatedAt').textContent='页面读取时间：'+new Date().toLocaleString('zh-CN')+' · 审计文件按各自生成时间展示';
  if(m){
