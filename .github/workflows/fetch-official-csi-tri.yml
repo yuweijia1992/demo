@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: official-csi-tri-candidate
+  group: official-csi-tri-candidate-v2
   cancel-in-progress: false
 jobs:
   acquire:
