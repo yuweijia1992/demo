@@ -14,7 +14,11 @@ assert a["redistribution"].startswith("BLOCKED")
 assert a["backtest_use"].startswith("REFERENCE_ONLY")
 assert set(a["indexes"])=={"csi300","csi500","csi1000","hsi"}
 assert all(v["found_months"]>0 for v in a["indexes"].values())
-assert a["weights"]["available"] is False and a["weights"]["rows"]==0\nassert a["indexes"]["csi500"]["snapshots_with_invalid_symbols"]>0\nassert a["indexes"]["csi500"]["max_members_per_snapshot"]>500\nassert any(x["provider"].startswith("CIIS") for x in a["official_acquisition_routes"])\nassert any(x["provider"]=="Hang Seng Indexes" for x in a["official_acquisition_routes"])
+assert a["weights"]["available"] is False and a["weights"]["rows"]==0
+assert a["indexes"]["csi500"]["snapshots_with_invalid_symbols"]>0
+assert a["indexes"]["csi500"]["max_members_per_snapshot"]>500
+assert any(x["provider"].startswith("CIIS") for x in a["official_acquisition_routes"])
+assert any(x["provider"]=="Hang Seng Indexes" for x in a["official_acquisition_routes"])
 assert all("sha256" in x for x in a["snapshot_audits"] if x["status"]=="AUDITED")
 assert all("Symbol" not in x and "Name" not in x for x in a["snapshot_audits"])
 print(json.dumps({"status":"PASS","source_commit":a["source_commit"],
