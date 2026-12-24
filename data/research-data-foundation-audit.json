@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T06:21:22+00:00",
+  "generated_at": "2026-12-24T07:46:07+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -117,13 +117,15 @@
     "status": "PARTIAL_US_ONLY",
     "sp500": {
       "source_file": "data/index-pit/us/sp500-membership-intervals-fja.csv",
-      "rows": 1262,
-      "unique_tickers": 1209,
+      "rows": 1421,
+      "unique_tickers": 1340,
       "first_start_date": "1996-01-02",
-      "last_known_end_date": "2026-08-18",
+      "last_known_end_date": "2026-12-21",
       "open_membership_intervals": 503,
-      "source_label": "FJA membership interval dataset (as stored)",
-      "license_and_original_source_audit": "NOT_VERIFIED"
+      "source_label": "FJA05680 GitHub upstream repository",
+      "license_and_original_source_audit": "UPSTREAM_REPOSITORY_MIT_LICENSE_VERIFIED; NOT_AN_OFFICIAL_S&P_PROVIDER_FEED",
+      "source_url": "https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv",
+      "raw_sha256": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff"
     },
     "nasdaq100": {
       "source_file": "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",
@@ -152,7 +154,23 @@
       "Nasdaq-100 data are irregular snapshots, not a complete effective-date event ledger.",
       "No historical index constituent weights are present in the two source CSVs.",
       "Survivorship-bias control is therefore not yet available for China/HK strategies."
-    ]
+    ],
+    "normalized_schema": {
+      "membership_file": "data/index-pit/normalized/index-membership-us.csv",
+      "membership_rows": 12955,
+      "sp500_interval_rows": 1421,
+      "sp500_source_license": "MIT (upstream repository; license text preserved locally)",
+      "sp500_source_url": "https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv",
+      "sp500_raw_sha256": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff",
+      "nasdaq100_snapshot_membership_rows": 11534,
+      "nasdaq100_snapshots": 112,
+      "nasdaq100_unique_tickers": 267,
+      "weight_file": "data/index-pit/normalized/index-weights-us.csv",
+      "weight_data_rows": 0,
+      "weight_status": "MISSING_NO_SOURCE_DATA",
+      "provenance_status": "PARTIAL_SOURCE_PROVENANCE",
+      "normalization_audit": "data/index-pit/normalized/membership-normalization-audit.json"
+    }
   },
   "portfolio_return_matrix": {
     "status": "PASS_REPRODUCIBLE_PROXY_ONLY",
@@ -204,8 +222,13 @@
     "data/investment-portfolio-monthly.csv": "67623cf9fca90c40f30757b6d009a7de2c5a6a3aa8609dba21f8a103ed965319",
     "data/investment-portfolio-backtest.json": "aa5cfa191e442cb4532a62207c4d84185b4b92bf2fa51d48902e00412ef725f6",
     "data/financial-standardized/pit-panel-coverage-audit.json": "3098a164aaa6441ca85838d5ae2fd3b645e8ee8c6bf05306f26cd628c9cb7f7e",
-    "data/index-pit/us/sp500-membership-intervals-fja.csv": "b2f4fe2f2e4dce8eaf0eb4fbd3946a32a20c1ddfe69687dfca3b6b59a0b71f9f",
-    "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8"
+    "data/index-pit/us/sp500-membership-intervals-fja.csv": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff",
+    "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
+    "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
+    "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
+    "data/index-pit/normalized/membership-normalization-audit.json": "cf7ad215e436b789e6c1afe7aa0d06f37a38f7db1d35da587dd9cf4129e9d2f9",
+    "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
+    "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709"
   },
   "blocking_gaps": [
     "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",

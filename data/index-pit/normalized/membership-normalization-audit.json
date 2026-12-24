@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-24T07:46:06+00:00",
+  "status": "NORMALIZED_US_MEMBERSHIP_ONLY_WEIGHTS_MISSING",
+  "normalized_membership_file": "data/index-pit/normalized/index-membership-us.csv",
+  "normalized_membership_rows": 12955,
+  "canonical_schema_file": "data/index-pit/schemas/index-membership.csv",
+  "source_datasets": {
+    "sp500": {
+      "source_file": "data/index-pit/us/sp500-membership-intervals-fja.csv",
+      "raw_sha256": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff",
+      "source_rows": 1421,
+      "normalized_interval_rows": 1421,
+      "unique_tickers": 1340,
+      "first_start": "1996-01-02",
+      "last_start": "2026-12-21",
+      "last_end": "2026-12-21",
+      "open_intervals": 503,
+      "overlap_pairs": 0,
+      "source_provider_label": "FJA05680 GitHub upstream repository",
+      "source_url": "https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv",
+      "license": "MIT (upstream repository; license text preserved locally)",
+      "semantics": "start_date is first membership date; end_date is first date no longer a member (exclusive); empty end_date means open interval. Company names preserved."
+    },
+    "nasdaq100": {
+      "source_file": "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv",
+      "raw_sha256": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
+      "source_rows": 112,
+      "snapshot_count": 112,
+      "first_snapshot": "2007-02-01",
+      "last_snapshot": "2026-05-18",
+      "membership_observations": 11534,
+      "unique_tickers": 267,
+      "min_members_per_snapshot": 100,
+      "max_members_per_snapshot": 108,
+      "source_provider_label": "Wikipedia snapshot archive (row-level source URLs absent)",
+      "source_url": null,
+      "license": "UNVERIFIED",
+      "semantics": "Each ticker/date is a discrete snapshot observation; valid_from/valid_to deliberately blank."
+    }
+  },
+  "weights": {
+    "normalized_file": "data/index-pit/normalized/index-weights-us.csv",
+    "schema_columns": 22,
+    "data_rows": 0,
+    "status": "MISSING_NO_SOURCE_DATA",
+    "note": "No historical constituent weights, float factors, index shares or market-cap weights were present in source inputs; no weights are fabricated."
+  },
+  "limitations": [
+    "Ticker is used only as a namespaced fallback security_id, not a verified permanent issuer identifier.",
+    "Nasdaq-100 source URLs, upstream provenance and redistribution rights remain unverified; the S&P upstream repo has an MIT license copy and attribution note.",
+    "No China/Hong Kong membership history or weights are included.",
+    "Nasdaq-100 snapshot rows must not be treated as continuous membership intervals."
+  ]
+}
