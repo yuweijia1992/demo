@@ -102,6 +102,17 @@ need(pit.get("annualFinancialValuesMissingAnnouncementDate",0)+pit.get("annualFi
 need(sec.get("issuers_requested",0)>=0 and "facts_rows" in sec,"SEC facts status must be explicit")
 need(fsds.get("archives_expected",0)>=1 and "archives_passed" in fsds,"SEC FSDS pilot status must be explicit")
 
+foundation=read_json("data/research-data-foundation-audit.json")
+need(foundation.get("overall_status")=="PARTIAL","research data foundation audit must preserve partial status")
+need(foundation.get("common_sample",{}).get("common_observations")==foundation.get("portfolio_return_matrix",{}).get("observations"),"portfolio proxy matrix/common-sample count mismatch")
+need(foundation.get("portfolio_return_matrix",{}).get("recomputed_against_source_matrix") is True,"portfolio monthly return matrix is not reproduced from source legs")
+need(foundation.get("common_sample",{}).get("segments")==2,"portfolio common sample segment count changed; review missing-month treatment")
+pit_layer=foundation.get("point_in_time_financials",{})
+need(pit_layer.get("annual_financial_metric_values")==4612 and pit_layer.get("values_with_announcement_dates")==4158,"PIT financial audit totals changed; review the data foundation audit")
+need(foundation.get("historical_index_constituents",{}).get("status")=="PARTIAL_US_ONLY","historical index membership completeness status changed")
+need(foundation.get("official_index_total_returns",[])[2].get("observations",{}).get("count")==0,"official HSI TRI must remain explicitly absent until verified")
+need(len(foundation.get("source_file_sha256",{}))>=7,"research data foundation source checksums missing")
+
 smoke = subprocess.run(["python", "scripts/test_investment_control_center.py"], cwd=ROOT, capture_output=True, text=True)
 need(smoke.returncode==0,"investment control center smoke test failed: "+smoke.stderr+smoke.stdout)
 
@@ -121,5 +132,5 @@ print(json.dumps({
  "pit_companies":pit["companyCount"],
  "sec_facts_rows":sec.get("facts_rows"),
  "fsds_rows":fsds.get("rows"),
- "checks":["dashboard assets","inline JavaScript syntax","monthly manifest","FIRE sample and common blocks","stability/sequence allocation coverage","builder SHA256","macro snapshot","HSI/Nasdaq/PIT/SEC evidence states","primary navigation links"]
+ "checks":["dashboard assets","inline JavaScript syntax","monthly manifest","five-layer research data foundation audit","FIRE sample and common blocks","stability/sequence allocation coverage","builder SHA256","macro snapshot","HSI/Nasdaq/PIT/SEC evidence states","primary navigation links"]
 },ensure_ascii=False,indent=2))
