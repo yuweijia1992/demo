@@ -78,7 +78,8 @@ def audit_one(code,month,commit):
         return {"index_code":code,"month":month,"path":path,"url":url,"status":"PARSE_ERROR","sha256":digest,"error":str(e)}
     symbols=[(r.get("Symbol") or "").strip() for r in rows]
     names=[(r.get("Name") or "").strip() for r in rows]
-    counts=Counter(s for s in symbols if s)\n    duplicates=sorted(s for s,n in counts.items() if n>1)
+    counts=Counter(s for s in symbols if s)
+    duplicates=sorted(s for s,n in counts.items() if n>1)
     pattern=re.compile(INDEXES[code]["pattern"])
     invalid=sorted({s for s in symbols if not s or not pattern.fullmatch(s)})
     expected=INDEXES[code]["expected_members"]
