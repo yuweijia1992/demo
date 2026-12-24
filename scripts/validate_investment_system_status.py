@@ -30,9 +30,9 @@ class Scripts(HTMLParser):
 page=ROOT/"articles/investment-system-status.html"
 need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
-for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json"]:
+for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
-for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate"]:
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote"]:
     need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
