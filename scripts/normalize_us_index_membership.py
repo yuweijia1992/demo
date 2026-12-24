@@ -119,7 +119,7 @@ def main():
             "sp500":{"source_file":str(SP.relative_to(ROOT)),"raw_sha256":sp_sha,
                 "source_rows":len(sp_rows),"normalized_interval_rows":len(sp_rows),
                 "unique_tickers":len(sp_by_ticker),"first_start":min((r["start_date"] for r in sp_rows),default=None),
-                "last_start":max((r["start_date"] for r in sp_rows),default=None),
+                "last_start":max((r["start_date"] for r in sp_rows),default=None),\n                "last_end":max((r["end_date"] for r in sp_rows if r.get("end_date")),default=None),
                 "open_intervals":sum(not r.get("end_date") for r in sp_rows),"overlap_pairs":len(overlaps),
                 "source_provider_label":"FJA interval dataset (original upstream identity not verified)",
                 "source_url":None,"license":"UNVERIFIED",
