@@ -1,0 +1,57 @@
+name: Build and Verify US Historical Membership Ledger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/normalize_us_index_membership.py'
+      - 'scripts/test_us_index_membership_normalization.py'
+      - 'scripts/audit_research_data_foundation.py'
+      - 'scripts/test_research_data_foundation.py'
+      - 'data/index-pit/us/sp500-membership-intervals-fja.csv'
+      - 'data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv'
+      - 'data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt'
+      - 'data/index-pit/source-notes/fja05680-sp500-source.md'
+      - '.github/workflows/build-us-index-membership-ledger.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: investment-lab-membership-ledger
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Normalize and verify historical US constituents
+        run: |
+          python scripts/normalize_us_index_membership.py
+          python scripts/test_us_index_membership_normalization.py
+      - name: Rebuild and test five-layer research data foundation audit
+        run: |
+          python scripts/audit_research_data_foundation.py
+          python scripts/test_research_data_foundation.py
+      - name: Commit normalized ledger and source audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index-pit/normalized/index-membership-us.csv
+          git add data/index-pit/normalized/index-weights-us.csv
+          git add data/index-pit/normalized/membership-normalization-audit.json
+          git add data/research-data-foundation-audit.json
+          if git diff --cached --quiet; then
+            echo "No normalized membership changes."
+          else
+            git commit -m "Build normalized US historical membership ledger"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
