@@ -19,7 +19,7 @@ th{font-size:11px;color:var(--muted);font-weight:500}.table-wrap{overflow:auto}.
 <h2>模拟参数</h2>
 <div class="inputs">
 <div class="field"><label for="capital">初始资产（人民币元）</label><input id="capital" type="number" min="100000" step="10000" value="4000000"></div>
-<div class="field"><label for="spend">第一年支出（万元）</label><select id="spend"><option value="8">8万元</option><option value="9" selected>9万元</option><option value="10">10万元</option></select></div>
+<div class="field"><label for="spend">第一年支出（万元）</label><select id="spend"><option value="8" selected>8万元</option><option value="9">9万元</option><option value="10">10万元</option></select></div>
 <div class="field"><label for="inflation">年通胀率（%）</label><input id="inflation" type="number" min="-2" max="15" step="0.1" value="2"></div>
 <div class="field"><label for="return">年化名义收益假设（%）</label><input id="return" type="number" min="-20" max="20" step="0.1" value="5"></div>
 <div class="field"><label for="years">模拟年限</label><input id="years" type="number" min="1" max="70" step="1" value="50"></div>
@@ -151,7 +151,7 @@ function run(){
 }
 $("runModel").addEventListener("click",run);
 $("resetModel").addEventListener("click",()=>{
- $("capital").value=4000000;$("spend").value=9;$("inflation").value=2;$("return").value=5;$("years").value=50;$("crash").value=30;$("crashYear").value=1;$("crashMonth").value=1;$("simulations").value=500;run();
+ $("capital").value=4000000;$("spend").value=8;$("inflation").value=2;$("return").value=5;$("years").value=50;$("crash").value=30;$("crashYear").value=1;$("crashMonth").value=1;$("simulations").value=500;run();
 });
 run();
 })();
