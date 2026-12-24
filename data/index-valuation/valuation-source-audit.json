@@ -1,11 +1,11 @@
 {
   "schema_version": "0.5",
   "status": "PARTIAL",
-  "generated_at": "2026-12-24T08:20:09+00:00",
+  "generated_at": "2026-12-24T08:28:58+00:00",
   "completed_month_cutoff": "2026-11",
   "coverage": {
     "assets_metrics": 18,
-    "observations": 3274,
+    "observations": 3286,
     "start": "2001-04",
     "end": "2026-11"
   },
@@ -249,7 +249,7 @@
     "Hang Seng Indexes Monthly Roundup values are stored as PE_REPORTED; the official PDF does not label them PE-TTM. Coverage has explicit monthly gaps and no gap filling."
   ],
   "collector_audit": {
-    "generated_at": "2026-12-24T08:19:26+00:00",
+    "generated_at": "2026-12-24T08:28:04+00:00",
     "cutoff_month": "2026-11",
     "a_share": {
       "000016": {
@@ -435,20 +435,18 @@
     },
     "hsi_official_monthly_roundup": {
       "status": "PARTIAL_GAPS",
-      "reports_found": 70,
+      "reports_found": 72,
       "reports_expected": 77,
-      "rows": 418,
+      "rows": 430,
       "csv_file": "data/index-pit/hk/hsi-monthly-roundup-values.csv",
-      "csv_sha256": "f09023e4455477be9c8cbf757e9b0f687296d171fa782a7f04633f06e64c6bb0",
+      "csv_sha256": "b4cabda3d06f4c6c581a0cea4ef5d507e65519f8dfc2bd51d02f179638ba99e6",
       "coverage": {
         "Hang Seng": {
-          "pe_observations": 70,
+          "pe_observations": 72,
           "first_month": "2020-06",
           "last_month": "2026-10",
-          "missing_months_count": 7,
+          "missing_months_count": 5,
           "missing_months_sample": [
-            "2020-11",
-            "2020-12",
             "2024-07",
             "2024-10",
             "2025-01",
@@ -458,14 +456,12 @@
           "continuous_monthly": false
         },
         "Hang Seng TECH": {
-          "pe_observations": 69,
+          "pe_observations": 71,
           "first_month": "2020-07",
           "last_month": "2026-10",
-          "missing_months_count": 8,
+          "missing_months_count": 6,
           "missing_months_sample": [
             "2020-06",
-            "2020-11",
-            "2020-12",
             "2024-07",
             "2024-10",
             "2025-01",
@@ -475,13 +471,11 @@
           "continuous_monthly": false
         },
         "Hang Seng China Enterprises": {
-          "pe_observations": 70,
+          "pe_observations": 72,
           "first_month": "2020-06",
           "last_month": "2026-10",
-          "missing_months_count": 7,
+          "missing_months_count": 5,
           "missing_months_sample": [
-            "2020-11",
-            "2020-12",
             "2024-07",
             "2024-10",
             "2025-01",
