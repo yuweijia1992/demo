@@ -67,8 +67,8 @@ def main():
             "effective_date":start,"source_provider":"FJA05680_GitHub",
             "source_document_id":"S&P 500 Ticker Intervals.csv","source_url":"https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv","raw_file":str(SP.relative_to(ROOT)),
             "raw_sha256":sp_sha,"license":"MIT (upstream repository; see preserved LICENSE)","methodology_version":"upstream_interval_definition",
-            "revision_id":"","qa_status":"UNVERIFIED_PROVENANCE",
-            "qa_notes":"Source interval preserved as supplied; no official provider URL, notice date, stable issuer ID or redistribution license verified."
+            "revision_id":"","qa_status":"THIRD_PARTY_SOURCE_LICENSED",
+            "qa_notes":"MIT-licensed upstream FJA05680 dataset; curated third-party reconstruction, not a direct S&P provider feed. No notice/announcement date or permanent issuer ID inferred."
         })
     overlaps=[]
     for ticker,intervals in sp_by_ticker.items():
@@ -119,10 +119,11 @@ def main():
             "sp500":{"source_file":str(SP.relative_to(ROOT)),"raw_sha256":sp_sha,
                 "source_rows":len(sp_rows),"normalized_interval_rows":len(sp_rows),
                 "unique_tickers":len(sp_by_ticker),"first_start":min((r["start_date"] for r in sp_rows),default=None),
-                "last_start":max((r["start_date"] for r in sp_rows),default=None),\n                "last_end":max((r["end_date"] for r in sp_rows if r.get("end_date")),default=None),
+                "last_start":max((r["start_date"] for r in sp_rows),default=None),
+                "last_end":max((r["end_date"] for r in sp_rows if r.get("end_date")),default=None),
                 "open_intervals":sum(not r.get("end_date") for r in sp_rows),"overlap_pairs":len(overlaps),
-                "source_provider_label":"FJA interval dataset (original upstream identity not verified)",
-                "source_url":None,"license":"UNVERIFIED",
+                "source_provider_label":"FJA05680 GitHub upstream repository",
+                "source_url":"https://github.com/fja05680/sp500/blob/master/S%26P%20500%20Ticker%20Intervals.csv","license":"MIT (upstream repository; license text preserved locally)",
                 "semantics":"start_date is first membership date; end_date is first date no longer a member (exclusive); empty end_date means open interval. Company names preserved."},
             "nasdaq100":{"source_file":str(NDX.relative_to(ROOT)),"raw_sha256":ndx_sha,
                 "source_rows":len(ndx_rows),"snapshot_count":len(ndx_snapshot_dates),
