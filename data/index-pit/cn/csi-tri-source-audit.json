@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-24T08:30:19.238502+00:00",
+  "provider": "China Securities Index Co. (CSIndex) official public index performance endpoint",
+  "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "method": "Daily close level; monthly value must be sampled from the final available trading day of each month. No missing values are filled.",
+  "required_indexes": [
+    "H00905",
+    "H00852",
+    "H00985"
+  ],
+  "indexes": {
+    "H00300": {
+      "index_code": "H00300",
+      "expected_name": "CSI 300 Total Return",
+      "provider_names_cn": [
+        "沪深300全收益指数"
+      ],
+      "provider_names_en": [
+        "CSI 300 Total Return Index"
+      ],
+      "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+      "rows": 5357,
+      "start": "2005-01-01",
+      "end": "2026-12-23",
+      "duplicate_dates_removed": 0,
+      "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00300-daily-candidate.csv",
+      "candidate_sha256": "2b1e84ae9e0ccba9386155d9fa15ba3d681e1fada5f5baa69df36b97fbf87c07",
+      "response_chunks": 22,
+      "response_hashes": [
+        "c6ba62c9f01bb3977199d16f5530baf17d1b58cf19fb389e2fd3c2b0ad01d0d6",
+        "2e2b3eb3f52f29b9174afff89ee51dfb23c840760d7702f34f9c8a4643a81ec9",
+        "abf1c898b298da0012ff9ad667d5b4cdd420791f2db437e02bb9c15e9bab3af3",
+        "834ff7a77a20232aed95e76e37426f8fbab61e74a1ed934010022a5d2a0e14bf",
+        "2620cf258dbb8ae80d0f4a7b37fd93c6865c50cf4dd49e0ab8fc94281ae8f5b9",
+        "ff86b29128072efd7da8d1b8e7ffb7be20c281b9772aff9f7dd8c9c4c05bbeb1",
+        "afdf266b45c43b15901ff6a31a8f1ac8eac49c7bd3f5f026cfd18e5e335fd27f",
+        "ea37a22dd5905a3b1035fec3b108d624719f856d99fdfa9a505d1c662775a003",
+        "44c80b1e490509da49c9e4c76e36de4c3a2195713a01e6db4c6a8e2b936a8e90",
+        "6b75b711460f3ee4088b0d720b2219899f0de7351a9e99985edb13d73c222770",
+        "a9c73ac1220a6271082b59e17a6eef82f600b068f5bd8cb3faba78d212b26650",
+        "3448f692891349562cc5d7907e7eca6cca410f5741236d18bf8ee09dcf6233e4",
+        "fa44238568edd2a5f7a99fb9ba5b453812f23da95f06dfca81a1a7c858060b2f",
+        "0a168a081905ecf2e0b0193ce2bf39912b41f5bf33f37f53f983c80c939571ff",
+        "262af7afdba9760e366e1f0cdbb8ee5aff6102a1591c2e2f6018efe40acc4d0d",
+        "31c4a647d7896388c9c4dbceb5900873fb0a3dfc15946085d22f671a2f8f53d4",
+        "440197cec0d981a2c0e191e53b0e46fe6e1bfabc51e2686f2c3645d31b6535b1",
+        "c1cdd683c21e428ae4055d30885629fb20e4a89a37a6cf8e1d0d40c351764d50",
+        "069cb73b7cdac44a0e9f9065463821af70391ef1b36ffcff1f484367b737898c",
+        "2913cb13d2ac79a690082cfdd40988f8ed1bd3197bb9e5eafc13d64d96690845",
+        "681569e47fbf996928a920f1ee64b2033bc0bb74e8bb478825858bc3d45fb26b",
+        "a1fe63a5a0eb14bd994a476acf0ff89ddb94f2104f02d28d4477e0a1f6e67cdf"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20050101&endDate=20051231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20060101&endDate=20061231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20070101&endDate=20071231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20080101&endDate=20081231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20090101&endDate=20091231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20100101&endDate=20101231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20110101&endDate=20111231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20120101&endDate=20121231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20130101&endDate=20131231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20140101&endDate=20141231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20150101&endDate=20151231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20160101&endDate=20161231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20170101&endDate=20171231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20180101&endDate=20181231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20190101&endDate=20191231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20200101&endDate=20201231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20210101&endDate=20211231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20220101&endDate=20221231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20230101&endDate=20231231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20240101&endDate=20241231"
+      ],
+      "errors": [],
+      "minimum_rows_required": 4000,
+      "status": "CANDIDATE_READY"
+    },
+    "H00905": {
+      "index_code": "H00905",
+      "expected_name": "CSI 500 Total Return",
+      "provider_names_cn": [
+        "中证小盘500全收益指数"
+      ],
+      "provider_names_en": [
+        "CSI Smallcap 500 Total Return Index"
+      ],
+      "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+      "rows": 3166,
+      "start": "2007-01-15",
+      "end": "2019-12-31",
+      "duplicate_dates_removed": 0,
+      "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv",
+      "candidate_sha256": "f514af05574f8229c23c542fb3211086bc5b287df9220af56349a18c1df87346",
+      "response_chunks": 13,
+      "response_hashes": [
+        "6937f91fa2451cde27b9daeb9e698bcd189368996fb46bcbeaf431019059521a",
+        "4f39589bf025c53c9106e7f0372dbc7f70d61a20e5799c3f3522241e86456d96",
+        "32f1b283b909cc91bde3315b57c1aab2e920bad2c0635a847e15b0744007ee17",
+        "89d3efc8662ab0c558ab06475bdf1439fdf785512dfee05271abaec748373de9",
+        "413d6d67310a06abbce18fc3af41a82288697678782434cc1c41afd4ccc5f4fc",
+        "e7ae4a38c6de17eff846495b77a92a593925732602caf733d52a1dbf9792a85e",
+        "fc7c4d6476351ecd60e7b16508527478d3b9bb789ec5d179d2c885b8d1b2b81a",
+        "036ba66f6ac091628799360ff1e544149d6e1b935c2393a1f1894dc41ee3a082",
+        "b7ae9353e4c8e4b304412c263a67aa288ecc72b57f3691459d09b137d0866245",
+        "c1599ca6dd2e4580f9ce26de8c658a7dbeed813bea7f542a865cadb27f3a226a",
+        "77d09b6fb9a82e2769fef32f80c041ccfa77469f087900497c98ea0fdb9fbf13",
+        "df23073b6bd17b962e12fd6e62a84a7d13e01f6367b3704805d8ddbf4c7ab01a",
+        "6e17437708daf167d1ca9ef6090295a08502eb81e4158a589eb69e7ec4783e54"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20070115&endDate=20071231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20080101&endDate=20081231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20090101&endDate=20091231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20100101&endDate=20101231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20110101&endDate=20111231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20120101&endDate=20121231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20130101&endDate=20131231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20140101&endDate=20141231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20150101&endDate=20151231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20160101&endDate=20161231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20170101&endDate=20171231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20180101&endDate=20181231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20190101&endDate=20191231"
+      ],
+      "errors": [
+        {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "error": "H00905 2020-01-01..2020-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20200101&endDate=20201231"
+        },
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "error": "H00905 2021-01-01..2021-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20210101&endDate=20211231"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "error": "H00905 2022-01-01..2022-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20220101&endDate=20221231"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "error": "H00905 2023-01-01..2023-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20230101&endDate=20231231"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "error": "H00905 2024-01-01..2024-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20240101&endDate=20241231"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "error": "H00905 2025-01-01..2025-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20250101&endDate=20251231"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-12-24",
+          "error": "H00905 2026-01-01..2026-12-24 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20260101&endDate=20261224"
+        }
+      ],
+      "minimum_rows_required": 4000,
+      "status": "PARTIAL_OR_IDENTITY_REVIEW"
+    },
+    "H00852": {
+      "index_code": "H00852",
+      "expected_name": "CSI 1000 Total Return",
+      "provider_names_cn": [],
+      "provider_names_en": [],
+      "series_identity_check": "FAIL_NAME_NOT_CONFIRMED_AS_TOTAL_RETURN",
+      "rows": 0,
+      "start": null,
+      "end": null,
+      "duplicate_dates_removed": 0,
+      "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv",
+      "candidate_sha256": "8f4fa6f7ac8599f01d8c84e132c0769141b0b0c9e9b203b9659355b0f093d661",
+      "response_chunks": 0,
+      "response_hashes": [],
+      "query_urls": [],
+      "errors": [
+        {
+          "start": "2014-10-17",
+          "end": "2014-12-31",
+          "error": "H00852 2014-10-17..2014-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20141017&endDate=20141231"
+        },
+        {
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "error": "H00852 2015-01-01..2015-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20150101&endDate=20151231"
+        },
+        {
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "error": "H00852 2016-01-01..2016-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20160101&endDate=20161231"
+        },
+        {
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "error": "H00852 2017-01-01..2017-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20170101&endDate=20171231"
+        },
+        {
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "error": "H00852 2018-01-01..2018-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20180101&endDate=20181231"
+        },
+        {
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "error": "H00852 2019-01-01..2019-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20190101&endDate=20191231"
+        },
+        {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "error": "H00852 2020-01-01..2020-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20200101&endDate=20201231"
+        },
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "error": "H00852 2021-01-01..2021-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20210101&endDate=20211231"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "error": "H00852 2022-01-01..2022-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20220101&endDate=20221231"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "error": "H00852 2023-01-01..2023-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20230101&endDate=20231231"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "error": "H00852 2024-01-01..2024-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20240101&endDate=20241231"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "error": "H00852 2025-01-01..2025-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20250101&endDate=20251231"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-12-24",
+          "error": "H00852 2026-01-01..2026-12-24 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20260101&endDate=20261224"
+        }
+      ],
+      "minimum_rows_required": 2500,
+      "status": "PARTIAL_OR_IDENTITY_REVIEW"
+    },
+    "H00985": {
+      "index_code": "H00985",
+      "expected_name": "CSI All Share Total Return",
+      "provider_names_cn": [
+        "中证全指全收益指数"
+      ],
+      "provider_names_en": [
+        "CSI All Share Total Return Index"
+      ],
+      "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+      "rows": 1454,
+      "start": "2021-01-01",
+      "end": "2026-12-23",
+      "duplicate_dates_removed": 0,
+      "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv",
+      "candidate_sha256": "1cd38b4bfb114f3e424beda7d743556fbe67fe6c2f849ed0629de0a2645bbe31",
+      "response_chunks": 6,
+      "response_hashes": [
+        "6357245f3caf3e450dfa7b34f4f0c19aaed1567c3502743e3b23f5f945cf3318",
+        "5f96c31efab28e150613cfa815fd33873767f3784714c3bc75cac18c20d4e690",
+        "800ff46f8b374921f259f30e55a95c0147f60d5395bb3b3f2ab3a8020b19200e",
+        "bcc2557450f4a4b37ad52f825d3277f54153d922020f8e98a228d400dd55e790",
+        "51eeae654b7b82ee975b29c47aa9ce430345459fef83810dec969e093453ae10",
+        "16af6eabd3baba711e2955b4bde4f538d6d42fb86ea9b4da7756fbb021f0bca9"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20210101&endDate=20211231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20220101&endDate=20221231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20230101&endDate=20231231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20240101&endDate=20241231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20250101&endDate=20251231",
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20260101&endDate=20261224"
+      ],
+      "errors": [
+        {
+          "start": "2005-01-01",
+          "end": "2005-12-31",
+          "error": "H00985 2005-01-01..2005-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20050101&endDate=20051231"
+        },
+        {
+          "start": "2006-01-01",
+          "end": "2006-12-31",
+          "error": "H00985 2006-01-01..2006-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20060101&endDate=20061231"
+        },
+        {
+          "start": "2007-01-01",
+          "end": "2007-12-31",
+          "error": "H00985 2007-01-01..2007-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20070101&endDate=20071231"
+        },
+        {
+          "start": "2008-01-01",
+          "end": "2008-12-31",
+          "error": "H00985 2008-01-01..2008-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20080101&endDate=20081231"
+        },
+        {
+          "start": "2009-01-01",
+          "end": "2009-12-31",
+          "error": "H00985 2009-01-01..2009-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20090101&endDate=20091231"
+        },
+        {
+          "start": "2010-01-01",
+          "end": "2010-12-31",
+          "error": "H00985 2010-01-01..2010-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20100101&endDate=20101231"
+        },
+        {
+          "start": "2011-01-01",
+          "end": "2011-12-31",
+          "error": "H00985 2011-01-01..2011-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20110101&endDate=20111231"
+        },
+        {
+          "start": "2012-01-01",
+          "end": "2012-12-31",
+          "error": "H00985 2012-01-01..2012-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20120101&endDate=20121231"
+        },
+        {
+          "start": "2013-01-01",
+          "end": "2013-12-31",
+          "error": "H00985 2013-01-01..2013-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20130101&endDate=20131231"
+        },
+        {
+          "start": "2014-01-01",
+          "end": "2014-12-31",
+          "error": "H00985 2014-01-01..2014-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20140101&endDate=20141231"
+        },
+        {
+          "start": "2015-01-01",
+          "end": "2015-12-31",
+          "error": "H00985 2015-01-01..2015-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20150101&endDate=20151231"
+        },
+        {
+          "start": "2016-01-01",
+          "end": "2016-12-31",
+          "error": "H00985 2016-01-01..2016-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20160101&endDate=20161231"
+        },
+        {
+          "start": "2017-01-01",
+          "end": "2017-12-31",
+          "error": "H00985 2017-01-01..2017-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20170101&endDate=20171231"
+        },
+        {
+          "start": "2018-01-01",
+          "end": "2018-12-31",
+          "error": "H00985 2018-01-01..2018-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20180101&endDate=20181231"
+        },
+        {
+          "start": "2019-01-01",
+          "end": "2019-12-31",
+          "error": "H00985 2019-01-01..2019-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20190101&endDate=20191231"
+        },
+        {
+          "start": "2020-01-01",
+          "end": "2020-12-31",
+          "error": "H00985 2020-01-01..2020-12-31 request failed: 403 Client Error: Forbidden for url: https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20200101&endDate=20201231"
+        }
+      ],
+      "minimum_rows_required": 4500,
+      "status": "PARTIAL_OR_IDENTITY_REVIEW"
+    }
+  },
+  "coverage_gate": "INCOMPLETE_OR_IDENTITY_REVIEW",
+  "publication_gate": "BLOCKED_RIGHTS_REVIEW",
+  "public_data_policy": "Candidate CSVs remain in the ephemeral runner and are not committed or published. Only this audit is committed unless CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after rights review.",
+  "limitations": [
+    "A successful official endpoint fetch establishes source and coverage, not a licence to redistribute bulk historical index levels.",
+    "Only the provider's returned index names can confirm that a code represents a total-return index; otherwise the series is rejected from the TRI universe.",
+    "This collector does not insert data into the live portfolio return matrix. A separate review must confirm naming, return-index methodology, history start and data-use rights.",
+    "No ETF proxy, price index, or reconstructed dividend yield is substituted for an official total-return index."
+  ]
+}
