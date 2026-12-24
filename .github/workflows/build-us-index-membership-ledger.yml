@@ -13,6 +13,7 @@ on:
       - 'data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt'
       - 'data/index-pit/source-notes/fja05680-sp500-source.md'
       - '.github/workflows/build-us-index-membership-ledger.yml'
+      - '.github/workflows/build-us-index-membership-ledger.yml'
 
 permissions:
   contents: write
