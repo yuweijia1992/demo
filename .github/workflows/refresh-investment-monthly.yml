@@ -2,6 +2,7 @@ name: Refresh Investment Lab monthly data
 
 on:
   push:
+    branches: [main]
     paths:
       - 'scripts/update_investment_monthly_data.py'
       - 'scripts/build_real_return_tests.py'
