@@ -12,12 +12,12 @@ with (base/"index-weights-us.csv").open(encoding="utf-8",newline="") as f: weigh
 assert len(rows)==a["normalized_membership_rows"]
 sp=[r for r in rows if r["index_id"]=="SP500"]
 ndx=[r for r in rows if r["index_id"]=="NDX100"]
-assert len(sp)==1262 and len(ndx)==11534
+assert len(sp)==1421 and len(ndx)==11534
 assert a["source_datasets"]["nasdaq100"]["snapshot_count"]==112
 assert a["source_datasets"]["nasdaq100"]["unique_tickers"]==267
-assert all(r["valid_from"] and r["effective_date"]==r["valid_from"] for r in sp)
+assert all(r["valid_from"] and r["effective_date"]==r["valid_from"] and r["company_name"] for r in sp)
 assert all(not r["valid_from"] and not r["valid_to"] and r["effective_date"] for r in ndx)
-assert all(r["qa_status"]=="UNVERIFIED_PROVENANCE" and r["license"]=="UNVERIFIED" for r in rows)
+assert all(r["qa_status"]=="THIRD_PARTY_SOURCE_LICENSED" and r["license"].startswith("MIT") for r in sp)\nassert all(r["qa_status"]=="UNVERIFIED_PROVENANCE" and r["license"]=="UNVERIFIED" for r in ndx)
 assert len(weights)==0 and a["weights"]["status"]=="MISSING_NO_SOURCE_DATA"
 assert a["source_datasets"]["sp500"]["overlap_pairs"]==0
 print(json.dumps({"status":"PASS","sp500_interval_rows":len(sp),"nasdaq100_snapshot_membership_rows":len(ndx),
