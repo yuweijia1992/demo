@@ -170,6 +170,18 @@ def main():
     norm_audit = read_json("data/index-pit/normalized/membership-normalization-audit.json")
     norm_members = read_csv("data/index-pit/normalized/index-membership-us.csv")
     norm_weights = read_csv("data/index-pit/normalized/index-weights-us.csv")
+    sp_norm = norm_audit.get("source_datasets", {}).get("sp500", {})
+    membership["sp500"].update({
+        "source_label": sp_norm.get("source_provider_label"),
+        "source_url": sp_norm.get("source_url"),
+        "license_and_original_source_audit": "UPSTREAM_REPOSITORY_MIT_LICENSE_VERIFIED; NOT_AN_OFFICIAL_S&P_PROVIDER_FEED",
+        "rows": sp_norm.get("normalized_interval_rows"),
+        "unique_tickers": sp_norm.get("unique_tickers"),
+        "first_start_date": sp_norm.get("first_start"),
+        "last_known_end_date": sp_norm.get("last_end"),
+        "open_membership_intervals": sp_norm.get("open_intervals"),
+        "raw_sha256": sp_norm.get("raw_sha256")
+    })
     membership["normalized_schema"] = {
         "membership_file": "data/index-pit/normalized/index-membership-us.csv",
         "membership_rows": len(norm_members),
