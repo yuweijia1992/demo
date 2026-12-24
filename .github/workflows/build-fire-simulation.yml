@@ -12,6 +12,7 @@ permissions:
   contents: write
 # Sole writer of data/investment-portfolio-stress-fire.json.
 # Monthly refresh publishes the source matrix; this workflow consumes it.
+# This revision explicitly rebuilds FIRE after the December 24 matrix refresh.
 concurrency:
   group: investment-lab-fire-build-v2
   cancel-in-progress: false
