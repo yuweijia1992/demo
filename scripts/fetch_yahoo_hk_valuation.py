@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import math
+import hashlib
 import re
 import time
 from datetime import date, datetime, timezone
@@ -34,10 +35,26 @@ OUTPUT_COLUMNS = [
 
 
 def parse_date_label(value: Any) -> str | None:
-    raw = str(value or "").strip()
+    if value is None:
+        return None
+    if hasattr(value, "to_pydatetime"):
+        try:
+            value = value.to_pydatetime()
+        except Exception:
+            pass
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    raw = str(value).strip()
     if not raw or raw.lower() == "current":
         return None
-    for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%b %d, %Y"):
+    # yfinance may expose pandas Timestamp / datetime-like column labels.
+    try:
+        return date.fromisoformat(raw[:10]).isoformat()
+    except ValueError:
+        pass
+    for fmt in ("%m/%d/%Y", "%b %d, %Y"):
         try:
             return datetime.strptime(raw, fmt).date().isoformat()
         except ValueError:
@@ -158,6 +175,8 @@ def main() -> int:
         "requestedCompanies": len(TICKERS),
         "companiesWithHistory": sum(1 for x in audits if x.get("rowsWritten", 0) > 0),
         "monthlyRowsWritten": len(rows),
+        "candidateCsvSha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+        "coverageStatus": "PASS_ALL_FIVE" if all(x.get("rowsWritten", 0) > 0 for x in audits) else "PARTIAL_OR_EMPTY",
         "securityAudits": audits,
         "caveats": [
             "Yahoo monthly measures are independent vendor calculations, not an exchange official record.",
@@ -177,7 +196,7 @@ def main() -> int:
         "monthlyRowsWritten": len(rows),
         "perSecurity": [{k: x.get(k) for k in ("code", "status", "rowsWritten", "firstDate", "lastDate", "validMetricMonths", "error")} for x in audits],
     }, ensure_ascii=False, indent=2))
-    return 0
+    return 0 if summary["companiesWithHistory"] > 0 else 2
 
 
 if __name__ == "__main__":

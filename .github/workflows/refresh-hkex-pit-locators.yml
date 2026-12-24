@@ -1,0 +1,43 @@
+name: Refresh HKEX annual-report locators for PIT panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_hkex_issuer_report_index.py"
+      - "scripts/build_financial_pit_panel.py"
+      - ".github/workflows/refresh-hkex-pit-locators.yml"
+permissions:
+  contents: write
+concurrency:
+  group: hkex-pit-locators
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and refresh official HKEX locators
+        run: |
+          python -m py_compile scripts/refresh_hkex_issuer_report_index.py scripts/build_financial_pit_panel.py
+          python scripts/refresh_hkex_issuer_report_index.py
+      - name: Rebuild PIT coverage audit
+        run: |
+          python scripts/build_financial_pit_panel.py
+          python -m json.tool data/financial-standardized/pit-panel-coverage-audit.json >/dev/null
+      - name: Commit HKEX locators and PIT audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/valuation-model/issuer-report-index-49.json data/valuation-model/hkex-annual-report-locator-audit.json data/financial-standardized/pit-panel-coverage-audit.json
+          if git diff --cached --quiet; then
+            echo "No HKEX locator changes"
+          else
+            git commit -m "Add HKEX annual report dates to financial PIT audit"
+            git pull --rebase -X ours origin main
+            git push
+          fi

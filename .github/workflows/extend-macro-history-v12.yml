@@ -21,9 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download public source files (best effort; preserve partial successes)
+      - name: Download public source files and ALFRED vintage snapshots (best effort)
         id: download
         continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/extend_macro_history_v12.py
       - name: Audit all available source files and build monthly panel
         id: audit

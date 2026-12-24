@@ -168,7 +168,14 @@ def main():
   oos["horizons"][str(h)]=item
  (P/"v12-oos-summary.json").write_text(json.dumps(oos,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  pit={"CAPE":False,"DFII10":bool(v.get("DFII10")),"NFCI":bool(v.get("NFCI")),"FEDFUNDS":bool(v.get("FEDFUNDS")),"policy_direction":"derived from FEDFUNDS vintage"}
+ strict_blockers=[]
+ if not pit["CAPE"]:
+  strict_blockers.append("CAPE vintage/release history is not available; the Shiller CAPE series is a current reconstructed historical series, and a one-month lag is not proof of historical public availability.")
+ for factor in ("DFII10","NFCI","FEDFUNDS"):
+  if not pit[factor]:
+   strict_blockers.append(f"{factor} ALFRED vintage file is missing or invalid; configure the repository Actions secret FRED_API_KEY and rerun the vintage collector.")
  audit["factor_pit_eligibility"]=pit
+ audit["strict_blockers"]=strict_blockers
  audit["checks"]={"macro_vintages_present":all(v.get(s) for s in v),"panel_built":bool(panel),"all_five_factor_inputs_strict_pit":False,"strict_v12_pass":False}
  audit["limitations"]=["CAPE historical values are available but no release/vintage archive was established; one-month lag is only a proxy, not strict PIT.","No score or strategy can pass the strict publication gate while CAPE availability is not historically verified.","No missing values are interpolated or forward-filled.","S&P total returns are USD nominal Shiller monthly-average-price returns; not RMB returns or month-end close returns."]
  (P/"v12-historical-data-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -177,7 +184,7 @@ def main():
   if p.is_file() and p.name!="v12-sha256-manifest.json":manifest[p.name]={"sha256":sha(p),"bytes":p.stat().st_size}
  (P/"v12-sha256-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  latest=next((r for r in reversed(panel) if r.get("composite_score") not in ("",None)),None)
- payload={"generated_at_utc":audit["generated_at_utc"],"gate":"NOT_PASSED_STRICT_PIT","pit":pit,"checks":audit["checks"],"panel":audit["panel"],"latest_proxy_signal":latest,"manifest":manifest}
+ payload={"generated_at_utc":audit["generated_at_utc"],"gate":"NOT_PASSED_STRICT_PIT","decision_use_status":"EXPLORATORY_ONLY_NOT_A_STRICT_PIT_SIGNAL","pit":pit,"checks":audit["checks"],"strict_blockers":strict_blockers,"panel":audit["panel"],"latest_proxy_signal":latest,"manifest":manifest}
  (P/"v12-dashboard.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  lines=["# V1.2 数据审计报告","","严格PIT验收：未通过。CAPE缺少历史发布日期/vintage档案。","","## 文件审计"]
  for k,x in audit["files"].items():lines.append(f"- {k}: {json.dumps(x,ensure_ascii=False)}")
