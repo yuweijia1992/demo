@@ -21,6 +21,12 @@ assert all(r["qa_status"]=="THIRD_PARTY_SOURCE_LICENSED" and r["license"].starts
 assert all(r["qa_status"]=="UNVERIFIED_PROVENANCE" and r["license"]=="UNVERIFIED" for r in ndx)
 assert len(weights)==0 and a["weights"]["status"]=="MISSING_NO_SOURCE_DATA"
 assert a["source_datasets"]["sp500"]["overlap_pairs"]==0
+assert a["source_datasets"]["sp500"]["license"].startswith("MIT")
+assert a["source_datasets"]["sp500"]["source_url"].startswith("https://github.com/fja05680/sp500/")
+assert a["source_datasets"]["sp500"]["unique_tickers"]==1340
+assert a["source_datasets"]["sp500"]["open_intervals"]==503
+assert all(r["source_provider"]=="FJA05680_GitHub" and r["source_url"] for r in sp)
+
 print(json.dumps({"status":"PASS","sp500_interval_rows":len(sp),"nasdaq100_snapshot_membership_rows":len(ndx),
  "nasdaq100_snapshots":a["source_datasets"]["nasdaq100"]["snapshot_count"],
  "unique_nasdaq100_tickers":a["source_datasets"]["nasdaq100"]["unique_tickers"],
