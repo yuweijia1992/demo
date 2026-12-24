@@ -57,6 +57,19 @@ for block,b in cmp["blocks"].items():
                         "worst_5pct_lifetime_real_consumption_mean_rmb"):
                 assert metrics[key]>=0, f"Invalid {key} in {allocation}/{mode}/{block}"
             assert metrics["sample_plan_sha256"]==b["sample_plan_sha256"]
+# Baseline 50-year FIRE results: five allocations x three spending levels x three blocks x two CPI cases.
+baseline=d.get("fire_simulation",{})
+assert set(baseline)=={"35_equity","40_equity","42_equity","45_equity","52_equity"}
+for equity,by_spend in baseline.items():
+    assert set(by_spend)=={"80000","90000","100000"}
+    for spend,by_block in by_spend.items():
+        assert set(by_block)=={"12","24","36"}
+        for block,scenarios in by_block.items():
+            assert set(scenarios)=={"base","inflation_5pct_first_5y"}
+            for label,cell in scenarios.items():
+                assert cell["paths"]==1000, f"Baseline path count mismatch: {equity}/{spend}/{block}/{label}"
+                assert cell["block_months"]==int(block)
+
 # High-precision sequential-bear tests: 35% defensive reference plus 42/45/52% target cases.
 sequence=d.get("sequence_risk_and_dynamic_spending")
 assert isinstance(sequence,dict), "Missing 10k sequence-risk results"
@@ -86,6 +99,52 @@ for block in ("12","24","36"):
     for label in expected_labels:
         hashes={sequence[equity][block][label]["bootstrap_path_sha256"] for equity in expected_equities}
         assert len(hashes)==1, f"Sequence common-path mismatch at {block}m/{label}"
+# First-year crash overlays: 42/45/52% x 20/30/35% x fixed/dynamic x 12/24/36m.
+early=d.get("first_year_crash_and_dynamic_spending",{})
+assert set(early)=={"42_equity","45_equity","52_equity"}
+for equity,by_block in early.items():
+    assert set(by_block)=={"12","24","36"}
+    for block,by_shock in by_block.items():
+        assert set(by_shock)=={"20","30","35"}
+        for shock,by_mode in by_shock.items():
+            assert set(by_mode)=={"fixed","dynamic"}
+            for mode,m in by_mode.items():
+                assert m["paths"]==10000, f"Wrong first-year crash path count: {equity}/{block}/{shock}/{mode}"
+                assert m["block_months"]==int(block)
+                assert abs(m["first_year_shock_pct"]-int(shock)/100)<1e-12
+                assert m["stress_sequence"]=="none"
+                assert 0<=m["depletion_share"]<=1
+                assert m["ending_capital_p05_rmb"]<=m["median_ending_real_capital_rmb"]<=m["ending_capital_p95_rmb"]
+                assert m["cumulative_real_consumption_p05_rmb"]<=m["median_cumulative_real_consumption_rmb"]<=m["cumulative_real_consumption_p95_rmb"]
+                assert 0<=m["worst_5pct_lifetime_real_consumption_mean_rmb"]<=m["median_cumulative_real_consumption_rmb"]
+                assert len(m["bootstrap_path_sha256"])==64
+# The exact same month-block plan must be replayed across all weights, shock levels and modes.
+for block in ("12","24","36"):
+    hashes={
+        early[equity][block][shock][mode]["bootstrap_path_sha256"]
+        for equity in early for shock in ("20","30","35") for mode in ("fixed","dynamic")
+    }
+    assert len(hashes)==1, f"First-year crash common-path mismatch at {block}m"
+assert sum(m["paths"] for by_block in early.values() for by_shock in by_block.values()
+           for by_mode in by_shock.values() for m in by_mode.values())==540000
+
+# First-year shock timing unit test: zero-return paths lose exactly 20% once, at month 12.
+import importlib.util
+spec=importlib.util.spec_from_file_location("portfolio_stress_fire",ROOT/"scripts/build_portfolio_stress_fire.py")
+firemod=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(firemod)
+synthetic=[]
+for i in range(120):
+    y=2000+i//12; mo=i%12+1
+    synthetic.append({"date":f"{y:04d}-{mo:02d}",**{k:0.0 for k in firemod.make_weights(.42)},"cpi":0.0})
+plans=firemod.build_fire_path_plans([synthetic],12,8,20261224,600)
+no_shock=firemod.fire_guardrail([synthetic],firemod.make_weights(.42),10000000,0,12,8,20261224,
+    stress="none",dynamic=False,path_plans=plans,first_year_shock_pct=0.0)
+one_shock=firemod.fire_guardrail([synthetic],firemod.make_weights(.42),10000000,0,12,8,20261224,
+    stress="none",dynamic=False,path_plans=plans,first_year_shock_pct=0.20)
+assert abs(no_shock["median_ending_real_capital_rmb"]-10000000)<1e-6
+assert abs(one_shock["median_ending_real_capital_rmb"]-8000000)<1e-6, "First-year shock must be applied once at month 12 before withdrawal."
+
 # Stability cells: 5 allocations x 3 blocks x 3 fixed seeds, 1,000 paths each.
 stability=d.get("fire_stability_1000",{})
 assert set(stability)=={"35_equity","40_equity","42_equity","45_equity","52_equity"}
@@ -101,4 +160,4 @@ for block in ("12","24","36"):
         hashes={stability[equity][block][seed]["bootstrap_path_sha256"] for equity in stability}
         assert len(hashes)==1, f"Stability common-path mismatch at {block}m/{seed}"
 assert sum(m["paths"] for by_block in sequence.values() for cells in by_block.values() for m in cells.values())==960000
-print("FIRE QA PASS: stability 45 cells / 45,000 paths + sequence 96 cells / 960,000 paths + common-path 18 cells / 180,000 paths; all fixed/dynamic and common-path checks passed.")
+print("FIRE QA PASS: baseline 90 cells / 90,000 paths + stability 45 cells / 45,000 paths + sequence 96 cells / 960,000 paths + first-year crash 54 cells / 540,000 paths + common-path 18 cells / 180,000 paths; all fixed/dynamic, timing and common-path checks passed.")
