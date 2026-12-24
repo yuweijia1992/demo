@@ -1,8 +1,153 @@
 {
-  "generated_at": "2026-12-21T07:54:29+00:00",
+  "generated_at": "2026-12-24T07:37:52+00:00",
   "source_url": "https://quant500.com/api/descarga/anuncios.csv",
   "source_page": "https://quant500.com/data",
   "publisher_license": "CC0 1.0",
-  "status": "ERROR",
-  "error": "HTTPError: HTTP Error 502: Bad Gateway"
+  "status": "OK",
+  "source_sha256": "a86f0cf091604048bf85072afbe5bebb93bbf8065b49b82d3aa1c2bf75ca03a7",
+  "raw_file": "data/index-pit/us/raw/quant500_earnings_announcements.csv.gz",
+  "delimiter": "','",
+  "duplicate_qa": {
+    "source_rows": 65743,
+    "unique_accessions": 65632,
+    "unique_cik_accession_keys": 65743,
+    "multi_cik_accession_groups": 111,
+    "multi_cik_accession_examples": [
+      {
+        "accession": "0000950103-17-007313",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0000808362-17-000032",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-17-000095",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-18-000009",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-18-000042",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-18-000078",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-18-000098",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-19-000015",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-19-000035",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-19-000055",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-19-000087",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      },
+      {
+        "accession": "0001701605-20-000004",
+        "ciks": [
+          "0000808362",
+          "0001701605"
+        ]
+      }
+    ],
+    "accession_url_mismatch_rows": 0,
+    "accession_url_mismatch_examples": [],
+    "deduplicated_rows": 0,
+    "key_definition": "CIK + accession; raw issuer rows are preserved because an accession may be associated with more than one issuer in the publisher dataset."
+  },
+  "rows": 65743,
+  "unique_accessions": 65632,
+  "unique_cik_accession_events": 65743,
+  "unique_ciks": 808,
+  "first_announcement_date": "2003-04-25",
+  "last_announcement_date": "2026-12-22",
+  "uncertain_announcement_dates": 3605,
+  "source_bytes": 17015456,
+  "normalized_file": "data/index-pit/us/earnings-announcements.csv.gz",
+  "normalized_sha256": "cfd25e5f517645c91a7879fc0e123d2d3bc49b01335551b5f2f90285fcd3f699",
+  "source_header": [
+    "cik",
+    "ticker",
+    "company",
+    "announcement_date",
+    "session",
+    "time_et",
+    "filing_date",
+    "accepted_raw",
+    "time_convention",
+    "date_source",
+    "date_uncertain",
+    "form",
+    "items",
+    "rule",
+    "accession",
+    "sec_url"
+  ],
+  "leading_comment_lines": [
+    "# S&P 500 earnings announcement dates and times. Source: SEC EDGAR, Form 8-K item 2.02",
+    "# (and the old item 12 before 2004-08-23). One row per 8-K filing.",
+    "# Coverage: 2003-04-25 to 2026-12-22. 65743 filings covering 64767 distinct announcements, 808 companies.",
+    "# A row is a FILING. 976 rows share a company and date with",
+    "# another row: amended filings, and 8-K items filed separately by co-registrants.",
+    "# Group by cik + announcement_date to count announcements.",
+    "# time_convention is utc, ny, or inconsistent. inconsistent means the two clues about that",
+    "# company disagreed, so no time could be trusted: those rows have empty time_et and",
+    "# session=unknown. They are the rows behind the missing fraction of resolved times.",
+    "# CAVEAT ON time_convention, ADDED 2026-09-04. Both conventions really are present:",
+    "# 924 rows carry a raw stamp between 00:00 and 05:59 (superseded: see the corrected",
+    "# window below, the right count is 1,504 over 23:00-03:59), impossible if it were already",
+    "# Eastern because EDGAR is closed, and 4,835 carry one between 06:00 and 09:59,",
+    "# impossible if it were UTC. But the convention is assigned PER COMPANY, and that is",
+    "# probably the wrong unit: the share classified as already-Eastern falls steadily from"
+  ],
+  "field_quality_note": "announcement_date and SEC accession are primary anchors. time_et/session are provisional EDGAR-processing bounds; date_uncertain=yes must be retained as a QA flag.",
+  "scope_note": "This is an issuer event ledger from a publisher-described S&P 500 research universe. It is NOT proof that every issuer was an S&P 500 constituent on each event date. Join CIK/security identifiers to a separately verified point-in-time membership table before index-level analysis."
 }

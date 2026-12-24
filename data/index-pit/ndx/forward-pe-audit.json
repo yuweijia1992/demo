@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T07:55:06+00:00",
+  "generated_at": "2026-12-24T07:37:56+00:00",
   "source_url": "https://charts.allofthesewords.com/nasdaq100-fwdpe-data.json",
   "source_page": "https://charts.allofthesewords.com/nasdaq100-fwdpe.html",
   "asset": "NASDAQ 100",
@@ -8,7 +8,7 @@
   "cutoff_month": "2026-11",
   "license_expected": "CC BY 4.0",
   "method_expected": "12-month blended-forward consensus P/E; weekly terminal data",
-  "source_updated": "2026-12-19",
+  "source_updated": "2026-12-23",
   "attribution": "History of Market (historyofmarket.com)",
   "license": "CC BY 4.0",
   "source_method": "Terminal data — 12-month blended-forward consensus P/E, weekly",
@@ -43,7 +43,7 @@
     "2006-05",
     "2006-06"
   ],
-  "raw_sha256": "e82bdde3596868ee80422cd3c3de54f14eea4e2e1b783df9619c8b405d0f3bb8",
+  "raw_sha256": "d7a706310c425aa0f9a8e0564c6563a9e3fc00f137c7fc5aa84104f7ffc2c88d",
   "raw_file": "data/index-pit/ndx/forward-pe-weekly-source.json.gz",
   "monthly_file": "data/index-pit/ndx/forward-pe-monthly.csv",
   "note": "PE_NTM is not PE_TTM. The historical weekly series only is used; separate daily estimates are excluded. No gaps are interpolated."
