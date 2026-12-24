@@ -53,6 +53,14 @@ jobs:
             echo "No normalized membership changes."
           else
             git commit -m "Build normalized US historical membership ledger"
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push race detected; retrying (\${attempt}/3)."
+              sleep $((attempt * 2))
+            done
             git pull --rebase -X theirs origin main
             git push
           fi
