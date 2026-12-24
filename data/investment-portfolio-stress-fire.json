@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T08:06:31Z",
+  "generated_at": "2026-12-24T08:29:20Z",
   "status": "PASS_COMMON_SAMPLE_PROXY",
-  "matrix_sha256": "3b1ba79964cba70f02c27201e6cdbb3697ef805a14d6142def4f97895c51b069",
+  "matrix_sha256": "5015b57d8dbc7864d9da0d7cf4ed19152bf8ab88afe75455214d2319fdbb7144",
   "builder_sha256": "51ea7a4087aa1024127b14663b219d73e9bd7aeb6650c1f952308616428573f2",
   "sample": {
     "rows": 215,
@@ -7957,13 +7957,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0165,
-            "median_ending_real_capital_rmb": 10698461.49729636,
-            "ending_capital_p05_rmb": 1372407.8948867498,
-            "ending_capital_p95_rmb": 41066602.054922566,
+            "median_ending_real_capital_rmb": 10698461.61093792,
+            "ending_capital_p05_rmb": 1372406.7288249852,
+            "ending_capital_p95_rmb": 41066605.03260938,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3793893.53840167,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3793893.531337561,
             "median_depletion_year": 44,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -7980,8 +7980,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -7994,13 +7994,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0032,
-            "median_ending_real_capital_rmb": 9691543.906602163,
-            "ending_capital_p05_rmb": 1931305.4357030643,
-            "ending_capital_p95_rmb": 38853133.83971231,
+            "median_ending_real_capital_rmb": 9691541.082371444,
+            "ending_capital_p05_rmb": 1931306.261044462,
+            "ending_capital_p95_rmb": 38853125.996480584,
             "median_cumulative_real_consumption_rmb": 4380000.0,
             "cumulative_real_consumption_p05_rmb": 3610132.3384375,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3376756.928187804,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3376756.932934563,
             "median_depletion_year": 47.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8021,8 +8021,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8037,13 +8037,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0452,
-            "median_ending_real_capital_rmb": 7772955.118017434,
-            "ending_capital_p05_rmb": 142089.24459438,
-            "ending_capital_p95_rmb": 32947003.694064178,
+            "median_ending_real_capital_rmb": 7772955.5299176425,
+            "ending_capital_p05_rmb": 142090.1379897793,
+            "ending_capital_p95_rmb": 32947002.261866137,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3361626.5153819593,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3361626.4772307537,
             "median_depletion_year": 43.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8060,8 +8060,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8074,13 +8074,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0079,
-            "median_ending_real_capital_rmb": 7185880.464796478,
-            "ending_capital_p05_rmb": 1335927.4450918688,
-            "ending_capital_p95_rmb": 31177090.594944354,
+            "median_ending_real_capital_rmb": 7185880.15407639,
+            "ending_capital_p05_rmb": 1335927.437009344,
+            "ending_capital_p95_rmb": 31177094.533181276,
             "median_cumulative_real_consumption_rmb": 4316000.0,
             "cumulative_real_consumption_p05_rmb": 3305580.466875,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3132792.0595470634,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3132792.0667160824,
             "median_depletion_year": 44,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8101,8 +8101,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8117,13 +8117,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0743,
-            "median_ending_real_capital_rmb": 6287410.9732863065,
+            "median_ending_real_capital_rmb": 6287413.754287862,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 28748560.0226081,
+            "ending_capital_p95_rmb": 28748568.48177756,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3543278.2156121833,
+            "cumulative_real_consumption_p05_rmb": 3543277.6707240995,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2962136.8759453516,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2962136.839549973,
             "median_depletion_year": 42,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8140,8 +8140,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8154,13 +8154,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.014,
-            "median_ending_real_capital_rmb": 6055797.584952656,
-            "ending_capital_p05_rmb": 986764.390320849,
-            "ending_capital_p95_rmb": 27367106.659893073,
+            "median_ending_real_capital_rmb": 6055796.419383837,
+            "ending_capital_p05_rmb": 986764.5014975867,
+            "ending_capital_p95_rmb": 27367111.0936076,
             "median_cumulative_real_consumption_rmb": 4241515.45,
             "cumulative_real_consumption_p05_rmb": 3191200.0,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3015147.522737589,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3015147.5257221097,
             "median_depletion_year": 45.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8181,8 +8181,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         }
@@ -8199,13 +8199,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0051,
-            "median_ending_real_capital_rmb": 10953009.847111803,
-            "ending_capital_p05_rmb": 2192437.537510602,
-            "ending_capital_p95_rmb": 33808674.46228643,
+            "median_ending_real_capital_rmb": 10953010.445982635,
+            "ending_capital_p05_rmb": 2192437.6720586885,
+            "ending_capital_p95_rmb": 33808671.70690371,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3950604.41749914,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3950604.437048521,
             "median_depletion_year": 45,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8222,8 +8222,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8236,13 +8236,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0002,
-            "median_ending_real_capital_rmb": 9929573.900934355,
-            "ending_capital_p05_rmb": 2397308.196090154,
-            "ending_capital_p95_rmb": 31753964.148516867,
+            "median_ending_real_capital_rmb": 9929575.382499319,
+            "ending_capital_p05_rmb": 2397308.0927536003,
+            "ending_capital_p95_rmb": 31753960.11137558,
             "median_cumulative_real_consumption_rmb": 4380000.0,
             "cumulative_real_consumption_p05_rmb": 3810750.546314244,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3552383.963957336,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3552383.964717911,
             "median_depletion_year": 44.5,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8263,8 +8263,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8279,13 +8279,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0226,
-            "median_ending_real_capital_rmb": 7979959.088130634,
-            "ending_capital_p05_rmb": 820351.3454944976,
-            "ending_capital_p95_rmb": 26800027.796527326,
+            "median_ending_real_capital_rmb": 7979959.730161417,
+            "ending_capital_p05_rmb": 820351.3374611529,
+            "ending_capital_p95_rmb": 26800020.367202904,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3753098.146059436,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3753098.202591682,
             "median_depletion_year": 45.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8302,8 +8302,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8316,13 +8316,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0018,
-            "median_ending_real_capital_rmb": 7345721.950354185,
-            "ending_capital_p05_rmb": 1790956.7360409726,
-            "ending_capital_p95_rmb": 25215827.796218812,
+            "median_ending_real_capital_rmb": 7345721.616250305,
+            "ending_capital_p05_rmb": 1790957.2920273524,
+            "ending_capital_p95_rmb": 25215827.015510153,
             "median_cumulative_real_consumption_rmb": 4324000.0,
             "cumulative_real_consumption_p05_rmb": 3414325.508732031,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3263862.0137725663,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3263862.0155019932,
             "median_depletion_year": 47.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8343,8 +8343,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8359,13 +8359,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0456,
-            "median_ending_real_capital_rmb": 6481522.997172603,
-            "ending_capital_p05_rmb": 126395.97845349637,
-            "ending_capital_p95_rmb": 23392285.048086226,
+            "median_ending_real_capital_rmb": 6481522.906586044,
+            "ending_capital_p05_rmb": 126396.8846981619,
+            "ending_capital_p95_rmb": 23392288.285851177,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3444744.606172966,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3444744.696440724,
             "median_depletion_year": 44.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8382,8 +8382,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8396,13 +8396,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0042,
-            "median_ending_real_capital_rmb": 6201670.443267061,
-            "ending_capital_p05_rmb": 1453125.000639906,
-            "ending_capital_p95_rmb": 22120711.299586065,
+            "median_ending_real_capital_rmb": 6201671.067642773,
+            "ending_capital_p05_rmb": 1453124.5085329157,
+            "ending_capital_p95_rmb": 22120713.155669797,
             "median_cumulative_real_consumption_rmb": 4260000.0,
             "cumulative_real_consumption_p05_rmb": 3259987.4625,
             "cumulative_real_consumption_p95_rmb": 4372000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3148045.352466277,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3148045.3551445403,
             "median_depletion_year": 46.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8423,8 +8423,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         }
@@ -8441,13 +8441,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0167,
-            "median_ending_real_capital_rmb": 6350333.484174695,
-            "ending_capital_p05_rmb": 902550.1217539817,
-            "ending_capital_p95_rmb": 18873297.523677688,
+            "median_ending_real_capital_rmb": 6350333.409220618,
+            "ending_capital_p05_rmb": 902550.5608433875,
+            "ending_capital_p95_rmb": 18873295.245109886,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3841233.2401492503,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3841233.2786717038,
             "median_depletion_year": 45,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8464,8 +8464,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8478,13 +8478,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0013,
-            "median_ending_real_capital_rmb": 5583470.051960029,
-            "ending_capital_p05_rmb": 1543854.352920919,
-            "ending_capital_p95_rmb": 17475191.04647211,
+            "median_ending_real_capital_rmb": 5583469.608109022,
+            "ending_capital_p05_rmb": 1543853.9586061405,
+            "ending_capital_p95_rmb": 17475191.83838771,
             "median_cumulative_real_consumption_rmb": 4372000.0,
             "cumulative_real_consumption_p05_rmb": 3500150.458000002,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3351994.9419726003,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3351994.941462223,
             "median_depletion_year": 48,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8505,8 +8505,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8521,13 +8521,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0615,
-            "median_ending_real_capital_rmb": 4303878.486751292,
+            "median_ending_real_capital_rmb": 4303878.802502029,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 14478808.640521456,
+            "ending_capital_p95_rmb": 14478806.521416567,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3844716.610778897,
+            "cumulative_real_consumption_p05_rmb": 3844716.786427947,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3318011.3842733377,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3318011.463703488,
             "median_depletion_year": 44,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8544,8 +8544,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8558,13 +8558,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0077,
-            "median_ending_real_capital_rmb": 4001397.7480085236,
-            "ending_capital_p05_rmb": 996229.2086535908,
-            "ending_capital_p95_rmb": 13434607.83891551,
+            "median_ending_real_capital_rmb": 4001397.8674291056,
+            "ending_capital_p05_rmb": 996229.5422085151,
+            "ending_capital_p95_rmb": 13434607.572483836,
             "median_cumulative_real_consumption_rmb": 4244000.0,
             "cumulative_real_consumption_p05_rmb": 3241383.6,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3142864.1394190704,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3142864.1555169728,
             "median_depletion_year": 47,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8572,12 +8572,12 @@
               "measurement": "current annual real spending divided by portfolio value immediately before year-end withdrawal"
             },
             "guardrail_adjustment_counts": {
-              "cuts": 13072,
-              "raises": 27174
+              "cuts": 13073,
+              "raises": 27176
             },
             "guardrail_adjustments_mean_per_path": {
-              "cuts": 1.3072,
-              "raises": 2.7174
+              "cuts": 1.3073,
+              "raises": 2.7176
             },
             "bootstrap_path_sha256": "411d701415c0748588d69e48679045dc7104d766e282cb37f01322a0cd2b0497",
             "pre_retirement_stress_factor": 1.0,
@@ -8585,8 +8585,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         },
@@ -8601,13 +8601,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.1099,
-            "median_ending_real_capital_rmb": 3289465.8900565086,
+            "median_ending_real_capital_rmb": 3289464.909046769,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 12298491.100190593,
+            "ending_capital_p95_rmb": 12298490.921880897,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3353767.279723442,
+            "cumulative_real_consumption_p05_rmb": 3353766.952577342,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2950108.294154307,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2950108.3611112675,
             "median_depletion_year": 43,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8624,8 +8624,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           },
           "dynamic": {
@@ -8638,13 +8638,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0129,
-            "median_ending_real_capital_rmb": 3379543.610693329,
-            "ending_capital_p05_rmb": 683633.5083479392,
-            "ending_capital_p95_rmb": 11426144.430275233,
+            "median_ending_real_capital_rmb": 3379543.500884086,
+            "ending_capital_p05_rmb": 683633.8153451573,
+            "ending_capital_p95_rmb": 11426146.889855895,
             "median_cumulative_real_consumption_rmb": 4061744.8884500004,
             "cumulative_real_consumption_p05_rmb": 3148800.0,
             "cumulative_real_consumption_p95_rmb": 4364000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3033444.7799095768,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3033444.801228061,
             "median_depletion_year": 45,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8665,8 +8665,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9160811860590693,
-              "real_return_pct": -8.39188139409307
+              "real_growth_factor": 0.9160812010647148,
+              "real_return_pct": -8.39187989352852
             }
           }
         }
@@ -8685,13 +8685,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0219,
-            "median_ending_real_capital_rmb": 10986912.033420255,
-            "ending_capital_p05_rmb": 1152515.0991473473,
-            "ending_capital_p95_rmb": 45281818.71051359,
+            "median_ending_real_capital_rmb": 10986913.18685656,
+            "ending_capital_p05_rmb": 1152514.1407524543,
+            "ending_capital_p95_rmb": 45281823.98540965,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3707380.9105389165,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3707380.8958928557,
             "median_depletion_year": 43,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8708,8 +8708,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -8722,13 +8722,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0048,
-            "median_ending_real_capital_rmb": 9975492.60774889,
-            "ending_capital_p05_rmb": 1774918.7123704124,
-            "ending_capital_p95_rmb": 42683173.58989415,
+            "median_ending_real_capital_rmb": 9975495.20307677,
+            "ending_capital_p05_rmb": 1774919.1159601498,
+            "ending_capital_p95_rmb": 42683180.35180893,
             "median_cumulative_real_consumption_rmb": 4376000.0,
             "cumulative_real_consumption_p05_rmb": 3552877.587890624,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3319895.72036318,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3319895.7234545737,
             "median_depletion_year": 45.5,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8749,8 +8749,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -8765,13 +8765,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0532,
-            "median_ending_real_capital_rmb": 7969682.53151113,
+            "median_ending_real_capital_rmb": 7969682.642937191,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 36078089.52902578,
+            "ending_capital_p95_rmb": 36078087.16282596,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3917083.7001258903,
+            "cumulative_real_consumption_p05_rmb": 3917083.694616363,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3189137.748447239,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3189137.710838933,
             "median_depletion_year": 42.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8788,8 +8788,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -8802,13 +8802,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.011,
-            "median_ending_real_capital_rmb": 7435766.133167399,
-            "ending_capital_p05_rmb": 1196469.183250974,
-            "ending_capital_p95_rmb": 34295324.19179938,
+            "median_ending_real_capital_rmb": 7435766.627747254,
+            "ending_capital_p05_rmb": 1196468.668898897,
+            "ending_capital_p95_rmb": 34295323.909566,
             "median_cumulative_real_consumption_rmb": 4316000.0,
             "cumulative_real_consumption_p05_rmb": 3280274.910000001,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3082704.272155944,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3082704.2758656647,
             "median_depletion_year": 44.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8829,8 +8829,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -8845,13 +8845,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0851,
-            "median_ending_real_capital_rmb": 6453002.957470073,
+            "median_ending_real_capital_rmb": 6453004.242153626,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 31647080.8623586,
+            "ending_capital_p95_rmb": 31647083.243244037,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3374314.094930575,
+            "cumulative_real_consumption_p05_rmb": 3374314.7481246144,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2822698.840914677,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2822698.799610626,
             "median_depletion_year": 41,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8868,8 +8868,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -8882,13 +8882,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0192,
-            "median_ending_real_capital_rmb": 6273206.653313763,
-            "ending_capital_p05_rmb": 839561.7839999233,
-            "ending_capital_p95_rmb": 30125803.1167079,
+            "median_ending_real_capital_rmb": 6273207.5852953335,
+            "ending_capital_p05_rmb": 839561.8404785085,
+            "ending_capital_p95_rmb": 30125807.626154885,
             "median_cumulative_real_consumption_rmb": 4238002.725,
             "cumulative_real_consumption_p05_rmb": 3167200.0,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2955226.3136081565,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2955226.307008734,
             "median_depletion_year": 44.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8909,8 +8909,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         }
@@ -8927,13 +8927,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0067,
-            "median_ending_real_capital_rmb": 11387896.259285942,
-            "ending_capital_p05_rmb": 2091444.2969056205,
-            "ending_capital_p95_rmb": 36993422.645331435,
+            "median_ending_real_capital_rmb": 11387897.33735287,
+            "ending_capital_p05_rmb": 2091444.7518723626,
+            "ending_capital_p95_rmb": 36993420.88183765,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3935131.6423219563,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3935131.6667849137,
             "median_depletion_year": 45,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -8950,8 +8950,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -8964,13 +8964,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0005,
-            "median_ending_real_capital_rmb": 10376881.76457773,
-            "ending_capital_p05_rmb": 2367753.341386188,
-            "ending_capital_p95_rmb": 35001574.958737224,
+            "median_ending_real_capital_rmb": 10376879.911109636,
+            "ending_capital_p05_rmb": 2367754.2375370543,
+            "ending_capital_p95_rmb": 35001579.99095918,
             "median_cumulative_real_consumption_rmb": 4380000.0,
             "cumulative_real_consumption_p05_rmb": 3775641.326627344,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3524412.849002584,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3524412.8508562176,
             "median_depletion_year": 49,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -8991,8 +8991,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -9007,13 +9007,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0259,
-            "median_ending_real_capital_rmb": 8311730.879466245,
-            "ending_capital_p05_rmb": 727752.561075819,
-            "ending_capital_p95_rmb": 29486749.169443265,
+            "median_ending_real_capital_rmb": 8311729.691161558,
+            "ending_capital_p05_rmb": 727752.737094934,
+            "ending_capital_p95_rmb": 29486750.22893758,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3700419.169202146,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3700419.230016886,
             "median_depletion_year": 44,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9030,8 +9030,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -9044,13 +9044,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0026,
-            "median_ending_real_capital_rmb": 7699033.094429102,
-            "ending_capital_p05_rmb": 1739836.183254902,
-            "ending_capital_p95_rmb": 27613999.743829213,
+            "median_ending_real_capital_rmb": 7699033.543777453,
+            "ending_capital_p05_rmb": 1739837.3958689156,
+            "ending_capital_p95_rmb": 27614004.31546814,
             "median_cumulative_real_consumption_rmb": 4324000.0,
             "cumulative_real_consumption_p05_rmb": 3399778.55625,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3244407.0836861446,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3244407.086845167,
             "median_depletion_year": 45.5,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9071,8 +9071,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -9087,13 +9087,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0487,
-            "median_ending_real_capital_rmb": 6771795.874869954,
-            "ending_capital_p05_rmb": 37488.099382117536,
-            "ending_capital_p95_rmb": 25679598.12143974,
+            "median_ending_real_capital_rmb": 6771795.772031351,
+            "ending_capital_p05_rmb": 37488.36357631208,
+            "ending_capital_p95_rmb": 25679600.2566532,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3363797.37687532,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3363797.468171154,
             "median_depletion_year": 43,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9110,8 +9110,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -9124,13 +9124,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0054,
-            "median_ending_real_capital_rmb": 6527150.786063338,
-            "ending_capital_p05_rmb": 1408217.540540335,
-            "ending_capital_p95_rmb": 24251049.91908208,
+            "median_ending_real_capital_rmb": 6527150.746575946,
+            "ending_capital_p05_rmb": 1408218.2139992272,
+            "ending_capital_p95_rmb": 24251052.868352477,
             "median_cumulative_real_consumption_rmb": 4261780.725,
             "cumulative_real_consumption_p05_rmb": 3252800.0,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3130250.6283717444,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3130250.6420262847,
             "median_depletion_year": 46.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9151,8 +9151,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         }
@@ -9169,13 +9169,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.021,
-            "median_ending_real_capital_rmb": 6529379.346889919,
-            "ending_capital_p05_rmb": 796884.3039881261,
-            "ending_capital_p95_rmb": 20087817.411302604,
+            "median_ending_real_capital_rmb": 6529378.640227076,
+            "ending_capital_p05_rmb": 796883.9814339788,
+            "ending_capital_p95_rmb": 20087817.52770862,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3799027.8486091075,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3799027.893635019,
             "median_depletion_year": 45.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9192,8 +9192,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -9206,13 +9206,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.002,
-            "median_ending_real_capital_rmb": 5741548.636519659,
-            "ending_capital_p05_rmb": 1467659.5826790556,
-            "ending_capital_p95_rmb": 18707337.65309972,
+            "median_ending_real_capital_rmb": 5741549.4197599795,
+            "ending_capital_p05_rmb": 1467659.5518775154,
+            "ending_capital_p95_rmb": 18707339.95656927,
             "median_cumulative_real_consumption_rmb": 4372000.0,
             "cumulative_real_consumption_p05_rmb": 3477283.639999999,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3328834.152026475,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3328834.157525606,
             "median_depletion_year": 48.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9233,8 +9233,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -9249,13 +9249,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0677,
-            "median_ending_real_capital_rmb": 4414140.570406066,
+            "median_ending_real_capital_rmb": 4414140.642817543,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 15541581.84690914,
+            "ending_capital_p95_rmb": 15541583.494880304,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3754561.4887931864,
+            "cumulative_real_consumption_p05_rmb": 3754561.8266736567,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3233960.2761438685,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3233960.3592911945,
             "median_depletion_year": 44,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9272,8 +9272,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -9286,13 +9286,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0089,
-            "median_ending_real_capital_rmb": 4126880.6415242795,
-            "ending_capital_p05_rmb": 931681.2960894151,
-            "ending_capital_p95_rmb": 14333708.679755341,
+            "median_ending_real_capital_rmb": 4126880.6883724863,
+            "ending_capital_p05_rmb": 931681.5632457124,
+            "ending_capital_p95_rmb": 14333707.296371058,
             "median_cumulative_real_consumption_rmb": 4244000.0,
             "cumulative_real_consumption_p05_rmb": 3228800.0,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3118374.7433963614,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3118374.76574883,
             "median_depletion_year": 46,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9313,8 +9313,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         },
@@ -9329,13 +9329,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.1158,
-            "median_ending_real_capital_rmb": 3386620.2952491194,
+            "median_ending_real_capital_rmb": 3386620.307008369,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 13207338.526340991,
+            "ending_capital_p95_rmb": 13207338.495643865,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3275083.3403495443,
+            "cumulative_real_consumption_p05_rmb": 3275083.83844676,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2881451.3480342235,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2881451.4139246047,
             "median_depletion_year": 43.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9352,8 +9352,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           },
           "dynamic": {
@@ -9366,13 +9366,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0159,
-            "median_ending_real_capital_rmb": 3493870.0121330693,
-            "ending_capital_p05_rmb": 618531.6232598869,
-            "ending_capital_p95_rmb": 12311268.781374155,
+            "median_ending_real_capital_rmb": 3493870.6080613327,
+            "ending_capital_p05_rmb": 618531.4323348076,
+            "ending_capital_p95_rmb": 12311269.344606683,
             "median_cumulative_real_consumption_rmb": 4068396.5627625,
             "cumulative_real_consumption_p05_rmb": 3141560.0,
             "cumulative_real_consumption_p95_rmb": 4368000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3005864.601031378,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3005864.6289301417,
             "median_depletion_year": 45,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9393,8 +9393,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.9086825722054701,
-              "real_return_pct": -9.131742779452988
+              "real_growth_factor": 0.9086825874011865,
+              "real_return_pct": -9.131741259881354
             }
           }
         }
@@ -9413,13 +9413,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0359,
-            "median_ending_real_capital_rmb": 11480715.826026622,
-            "ending_capital_p05_rmb": 527549.0362972445,
-            "ending_capital_p95_rmb": 55497206.627846316,
+            "median_ending_real_capital_rmb": 11480717.011462435,
+            "ending_capital_p05_rmb": 527548.4859885591,
+            "ending_capital_p95_rmb": 55497210.18935205,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3428548.0659096283,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3428548.0364396484,
             "median_depletion_year": 41,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9436,8 +9436,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9450,13 +9450,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0095,
-            "median_ending_real_capital_rmb": 10566404.226490106,
-            "ending_capital_p05_rmb": 1424584.5363422257,
-            "ending_capital_p95_rmb": 52959520.93609198,
+            "median_ending_real_capital_rmb": 10566405.137725819,
+            "ending_capital_p05_rmb": 1424583.191958127,
+            "ending_capital_p95_rmb": 52959509.21464659,
             "median_cumulative_real_consumption_rmb": 4372000.0,
             "cumulative_real_consumption_p05_rmb": 3438170.222050001,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3179584.5662994753,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3179584.5656233216,
             "median_depletion_year": 42,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9477,8 +9477,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -9493,13 +9493,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0747,
-            "median_ending_real_capital_rmb": 8345613.673978539,
+            "median_ending_real_capital_rmb": 8345611.407554994,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 44752808.8671764,
+            "ending_capital_p95_rmb": 44752810.165070534,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3447404.2938800277,
+            "cumulative_real_consumption_p05_rmb": 3447404.4575150395,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2817398.880144228,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2817398.8367925384,
             "median_depletion_year": 40,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9516,8 +9516,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9530,13 +9530,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.023,
-            "median_ending_real_capital_rmb": 7905348.268100659,
-            "ending_capital_p05_rmb": 809060.4056773394,
-            "ending_capital_p95_rmb": 42725224.247802295,
+            "median_ending_real_capital_rmb": 7905343.401845237,
+            "ending_capital_p05_rmb": 809059.693211472,
+            "ending_capital_p95_rmb": 42725228.08332765,
             "median_cumulative_real_consumption_rmb": 4308173.49775,
             "cumulative_real_consumption_p05_rmb": 3212794.8000000003,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2931252.4035391742,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2931252.3891566508,
             "median_depletion_year": 44.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9557,8 +9557,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -9573,13 +9573,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.1087,
-            "median_ending_real_capital_rmb": 6780901.045767059,
+            "median_ending_real_capital_rmb": 6780901.710817754,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 39385510.59209152,
+            "ending_capital_p95_rmb": 39385508.396148086,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3041452.566761804,
+            "cumulative_real_consumption_p05_rmb": 3041452.7016058587,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2529800.4128393955,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2529800.376398765,
             "median_depletion_year": 39,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9596,8 +9596,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9610,13 +9610,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0327,
-            "median_ending_real_capital_rmb": 6724094.034966774,
-            "ending_capital_p05_rmb": 453876.86924419866,
-            "ending_capital_p95_rmb": 37597474.94452066,
+            "median_ending_real_capital_rmb": 6724090.534321556,
+            "ending_capital_p05_rmb": 453876.38770006417,
+            "ending_capital_p95_rmb": 37597478.48260518,
             "median_cumulative_real_consumption_rmb": 4228000.0,
             "cumulative_real_consumption_p05_rmb": 3125990.0,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2762810.1301275473,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2762810.1179386983,
             "median_depletion_year": 43,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9637,8 +9637,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         }
@@ -9655,13 +9655,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0114,
-            "median_ending_real_capital_rmb": 12455784.478427649,
-            "ending_capital_p05_rmb": 1833028.576268424,
-            "ending_capital_p95_rmb": 44956769.656933725,
+            "median_ending_real_capital_rmb": 12455787.119477794,
+            "ending_capital_p05_rmb": 1833028.5326792917,
+            "ending_capital_p95_rmb": 44956769.686820984,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3874627.7353658215,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3874627.7711059162,
             "median_depletion_year": 44.5,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9678,8 +9678,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9692,13 +9692,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0014,
-            "median_ending_real_capital_rmb": 11364267.118514644,
-            "ending_capital_p05_rmb": 2245387.7493628487,
-            "ending_capital_p95_rmb": 42662835.637539215,
+            "median_ending_real_capital_rmb": 11364267.455344971,
+            "ending_capital_p05_rmb": 2245388.3306982047,
+            "ending_capital_p95_rmb": 42662839.54098018,
             "median_cumulative_real_consumption_rmb": 4380000.0,
             "cumulative_real_consumption_p05_rmb": 3708893.8,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3451396.9962595827,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3451396.9995460245,
             "median_depletion_year": 47.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9719,8 +9719,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -9735,13 +9735,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0341,
-            "median_ending_real_capital_rmb": 9134143.218182277,
-            "ending_capital_p05_rmb": 472919.5063187707,
-            "ending_capital_p95_rmb": 36086488.99708519,
+            "median_ending_real_capital_rmb": 9134144.181250997,
+            "ending_capital_p05_rmb": 472920.0708646158,
+            "ending_capital_p95_rmb": 36086496.42747245,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3552399.482705758,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3552399.554462228,
             "median_depletion_year": 43,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9758,8 +9758,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9772,13 +9772,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0046,
-            "median_ending_real_capital_rmb": 8484798.496875562,
-            "ending_capital_p05_rmb": 1629770.0477695218,
-            "ending_capital_p95_rmb": 34148527.995080374,
+            "median_ending_real_capital_rmb": 8484799.657637253,
+            "ending_capital_p05_rmb": 1629770.9693127573,
+            "ending_capital_p95_rmb": 34148529.95104468,
             "median_cumulative_real_consumption_rmb": 4327993.0,
             "cumulative_real_consumption_p05_rmb": 3356800.0,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3193900.2989356085,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3193900.3028611597,
             "median_depletion_year": 45.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9799,8 +9799,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -9815,13 +9815,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0603,
-            "median_ending_real_capital_rmb": 7481167.388272205,
+            "median_ending_real_capital_rmb": 7481167.382027401,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 31732977.421913184,
+            "ending_capital_p95_rmb": 31732971.987826027,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3799567.7478262195,
+            "cumulative_real_consumption_p05_rmb": 3799567.5733263874,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3155798.175761474,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3155798.2813845687,
             "median_depletion_year": 42,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9838,8 +9838,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9852,13 +9852,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0092,
-            "median_ending_real_capital_rmb": 7220471.338801623,
-            "ending_capital_p05_rmb": 1260696.948605076,
-            "ending_capital_p95_rmb": 30046251.047749277,
+            "median_ending_real_capital_rmb": 7220472.493457161,
+            "ending_capital_p05_rmb": 1260697.663534272,
+            "ending_capital_p95_rmb": 30046249.34864971,
             "median_cumulative_real_consumption_rmb": 4265194.45,
             "cumulative_real_consumption_p05_rmb": 3222644.3293749997,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3079870.2633567285,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3079870.2907443424,
             "median_depletion_year": 46.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9879,8 +9879,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         }
@@ -9897,13 +9897,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0297,
-            "median_ending_real_capital_rmb": 6880849.098630729,
-            "ending_capital_p05_rmb": 491438.3535524729,
-            "ending_capital_p95_rmb": 23178131.821392678,
+            "median_ending_real_capital_rmb": 6880850.371645688,
+            "ending_capital_p05_rmb": 491438.0947415572,
+            "ending_capital_p95_rmb": 23178124.82657624,
             "median_cumulative_real_consumption_rmb": 4000000.0,
             "cumulative_real_consumption_p05_rmb": 4000000.0,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3666116.9139953717,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3666116.9803531915,
             "median_depletion_year": 44,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -9920,8 +9920,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -9934,13 +9934,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0048,
-            "median_ending_real_capital_rmb": 6095125.983509785,
-            "ending_capital_p05_rmb": 1324677.1942358185,
-            "ending_capital_p95_rmb": 21625251.560005557,
+            "median_ending_real_capital_rmb": 6095126.178529659,
+            "ending_capital_p05_rmb": 1324678.0515210722,
+            "ending_capital_p95_rmb": 21625251.186195422,
             "median_cumulative_real_consumption_rmb": 4368000.0,
             "cumulative_real_consumption_p05_rmb": 3417685.2125000004,
             "cumulative_real_consumption_p95_rmb": 4388000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3267793.0960454997,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3267793.1080032494,
             "median_depletion_year": 47.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -9961,8 +9961,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -9977,13 +9977,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0843,
-            "median_ending_real_capital_rmb": 4676018.336969401,
+            "median_ending_real_capital_rmb": 4676019.685140031,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 17990587.313883252,
+            "ending_capital_p95_rmb": 17990587.23826786,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3514071.5707929963,
+            "cumulative_real_consumption_p05_rmb": 3514071.71285014,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3038591.037989045,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3038591.12508737,
             "median_depletion_year": 43,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -10000,8 +10000,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -10014,13 +10014,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0142,
-            "median_ending_real_capital_rmb": 4404592.5271298485,
-            "ending_capital_p05_rmb": 756727.5717139781,
-            "ending_capital_p95_rmb": 16813878.004540484,
+            "median_ending_real_capital_rmb": 4404592.923868042,
+            "ending_capital_p05_rmb": 756727.4001759582,
+            "ending_capital_p95_rmb": 16813875.64214552,
             "median_cumulative_real_consumption_rmb": 4246383.675000001,
             "cumulative_real_consumption_p05_rmb": 3197592.5,
             "cumulative_real_consumption_p95_rmb": 4380000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 3054879.7519365735,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 3054879.7815901474,
             "median_depletion_year": 45.0,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -10041,8 +10041,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         },
@@ -10057,13 +10057,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.1294,
-            "median_ending_real_capital_rmb": 3625243.035083249,
+            "median_ending_real_capital_rmb": 3625244.268925314,
             "ending_capital_p05_rmb": 0.0,
-            "ending_capital_p95_rmb": 15405758.865050659,
+            "ending_capital_p95_rmb": 15405757.16826066,
             "median_cumulative_real_consumption_rmb": 4000000.0,
-            "cumulative_real_consumption_p05_rmb": 3107319.8614307037,
+            "cumulative_real_consumption_p05_rmb": 3107320.0626876745,
             "cumulative_real_consumption_p95_rmb": 4000000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2720872.6462537246,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2720872.7139558922,
             "median_depletion_year": 41.0,
             "guardrail_rule": null,
             "guardrail_adjustment_counts": {
@@ -10080,8 +10080,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           },
           "dynamic": {
@@ -10094,13 +10094,13 @@
             "initial_capital_rmb": 4000000,
             "initial_annual_spending_rmb": 80000,
             "depletion_share": 0.0256,
-            "median_ending_real_capital_rmb": 3718128.231323981,
-            "ending_capital_p05_rmb": 438845.96410548524,
-            "ending_capital_p95_rmb": 14474813.519589579,
+            "median_ending_real_capital_rmb": 3718127.8841641285,
+            "ending_capital_p05_rmb": 438845.4474784412,
+            "ending_capital_p95_rmb": 14474811.866187736,
             "median_cumulative_real_consumption_rmb": 4081312.9000000004,
-            "cumulative_real_consumption_p05_rmb": 3117570.0816594,
+            "cumulative_real_consumption_p05_rmb": 3117570.0665730564,
             "cumulative_real_consumption_p95_rmb": 4372000.0,
-            "worst_5pct_lifetime_real_consumption_mean_rmb": 2922944.1781516024,
+            "worst_5pct_lifetime_real_consumption_mean_rmb": 2922944.217106469,
             "median_depletion_year": 45.5,
             "guardrail_rule": {
               "reduce_10pct_if_withdrawal_rate_above_3_5pct": "floor 75% of base real spending",
@@ -10121,8 +10121,8 @@
               "months": 60,
               "start": "2009-08",
               "end": "2014-07",
-              "real_growth_factor": 0.8915041723503627,
-              "real_return_pct": -10.849582764963728
+              "real_growth_factor": 0.8915041877106467,
+              "real_return_pct": -10.849581228935335
             }
           }
         }
