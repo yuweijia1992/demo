@@ -80,7 +80,7 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 <div class="grid3" style="margin-top:12px">
 <div class="card"><h3>组合收益矩阵</h3><span class="pill" id="foundationPortfolioStatus">读取中</span><p id="foundationPortfolioNote">—</p></div>
 <div class="card"><h3>点时财务可信度</h3><span class="pill">部分未核验</span><p>公告日期不等于财务数据已逐项核验；估值供应商历史版本也未完整证明。</p></div>
-<div class="card"><h3>历史成分与权重</h3><span class="pill">尚未完整</span><p>有标普500区间和纳指100离散快照；中国/香港历史成分及成分权重仍缺失。</p></div>
+<div class="card"><h3>历史成分与权重</h3><span class="pill">尚未完整</span><p id="foundationChinaHKNote">有标普500区间和纳指100离散快照；中国/香港历史成分及成分权重仍缺失。</p></div>
 </div>
 <p class="muted" id="foundationBlockers" style="line-height:1.8;margin-top:12px"></p>
 </section>
@@ -110,10 +110,10 @@ const fetchJson=async path=>{const r=await fetch('../'+path+'?v='+Date.now(),{ca
 const fmtCoverage=x=>x&&x.count?fmt(x.count)+' · '+x.start+'—'+x.end:'0 · 无有效观测';
 async function load(){
  $('refresh').disabled=true;$('overallStatus').textContent='正在刷新审计…';
- const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json'];
+ const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json'];
  const results=await Promise.allSettled(paths.map(fetchJson));
  const d={};paths.forEach((p,i)=>{if(results[i].status==='fulfilled')d[p]=results[i].value;});
- const failures=results.filter(x=>x.status==='rejected').length;
+ const failures=results.filter(x=>x.status==='rejected').length;\n const candidate=d[paths[10]];
  const m=d[paths[0]],f=d[paths[1]],macro=d[paths[2]],hsi=d[paths[3]],ndx=d[paths[4]],pit=d[paths[5]],sec=d[paths[6]],fsds=d[paths[7]],ash=d[paths[8]];
  $('updatedAt').textContent='页面读取时间：'+new Date().toLocaleString('zh-CN')+' · 审计文件按各自生成时间展示';
  if(m){
@@ -190,6 +190,13 @@ async function load(){
   const nm=mem.normalized_schema||{};
   $('foundationMembers').textContent=nm.membership_rows?('美国部分 · '+fmt(nm.membership_rows)+'条'):(mem.status||'未知');
   $('foundationMembersNote').textContent=nm.membership_rows?('标普500区间 '+fmt(nm.sp500_interval_rows)+'条；纳指100快照成员 '+fmt(nm.nasdaq100_snapshot_membership_rows)+'条；历史权重 '+fmt(nm.weight_data_rows)+'条（缺数据）。S&P上游MIT授权已留档；纳指来源授权仍待核验。'):'统一成分账本待刷新生成；中国/香港成分与历史权重尚缺。';
+  if(candidate){
+   const ci=candidate.indexes||{},coverage=Object.values(ci).map(x=>x.name+' '+fmt(x.found_months)+'/'+fmt(x.expected_months)+'月').join('；');
+   const anomalies=Object.values(ci).reduce((n,x)=>n+(Number(x.snapshots_with_invalid_symbols)||0)+(Number(x.snapshots_with_duplicates)||0),0);
+   $('foundationChinaHKNote').textContent='中国/香港候选月度快照：'+coverage+'。代码/重复异常快照合计 '+fmt(anomalies)+'；无权重；底层数据权利未核验，当前仅作外部参考，未并入正式点时成分账本。';
+  }else{
+   $('foundationChinaHKNote').textContent='中国/香港候选月度快照审计待生成；正式成分与权重仍缺。';
+  }
   $('foundationIndexRows').innerHTML=(q.official_index_total_returns||[]).map(x=>'<tr><td>'+esc(x.index)+' ('+esc(x.code)+')</td><td>'+fmt(x.observations?.count)+' · '+esc(x.observations?.start||'—')+'—'+esc(x.observations?.end||'—')+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.limitation)+'</td></tr>').join('');
   pill('foundationPortfolioStatus',pm.status||'未知',pm.status==='PASS_REPRODUCIBLE_PROXY_ONLY'?'warn':'bad');
   $('foundationPortfolioNote').textContent=fmt(pm.observations)+'个月，'+fmt(pm.contiguous_segments)+'段；'+(pm.recomputed_against_source_matrix?'已逐月由源资产重算复核':'未完成源数据复算')+'；月度再平衡、未计交易成本税费。';
