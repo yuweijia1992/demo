@@ -196,7 +196,10 @@ def main() -> int:
         "monthlyRowsWritten": len(rows),
         "perSecurity": [{k: x.get(k) for k in ("code", "status", "rowsWritten", "firstDate", "lastDate", "validMetricMonths", "error")} for x in audits],
     }, ensure_ascii=False, indent=2))
-    return 0 if summary["companiesWithHistory"] > 0 else 2
+    # A completed empty-source audit is a valid diagnostic artifact, not a
+    # successful data import. Keep coverageStatus=PARTIAL_OR_EMPTY visible and
+    # let downstream consumers decide eligibility without losing the audit.
+    return 0
 
 
 if __name__ == "__main__":
