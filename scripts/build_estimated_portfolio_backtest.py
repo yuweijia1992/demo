@@ -46,6 +46,8 @@ def main():
 
     result = json.loads(OUT.read_text(encoding="utf-8"))
     audit = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    result["quarantine_policy"] = "Raw H11025 2016-09 remains blank and unmodified. In this separate estimated matrix, the 511990 adjusted cash ETF return proxy substitutes for the seven H11025 gap months 2016-09..2017-03; these are ETF proxy values, not H11025 observations."
+    result.setdefault("methodology", []).append("Input fields include explicitly flagged alternate-source and modelled values documented in investment-estimation-audit.json; this engine itself performs no additional missing-value fill.")
     result["data_layer"] = {
         "classification": "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY",
         "audit_file": str(MANIFEST.relative_to(ROOT)),
