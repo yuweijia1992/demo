@@ -37,6 +37,9 @@ with sync_playwright() as p:
     check("macro_json_rendered", page.locator("#macroCards article").count() >= 5, macro_text)
     check("fire_json_rendered", page.locator("#fireComparisonRows tr").count() >= 3, fire_text)
     check("fire_status_not_blocked", "失败" not in fire_text and "错误" not in fire_text, fire_text)
+    fire_footnote = page.locator("#fireComparisonFootnote").inner_text()
+    check("estimated_dataset_disclosure", "估计/代理层" in fire_footnote and "Shiller" in fire_footnote and "511990" in fire_footnote, fire_footnote)
+    check("estimated_sample_size", page.locator("#fireSample").inner_text().startswith("249个月 / 1段"), page.locator("#fireSample").inner_text())
 
     page.locator("#calcBtn").click()
     check("allocation_calculation", page.locator("#allocationRows tr").count() >= 4,
