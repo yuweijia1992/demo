@@ -19,6 +19,8 @@ on:
       - "scripts/build_estimated_fire_simulation.py"
       - "scripts/test_estimated_investment_matrix.py"
       - "scripts/test_estimated_portfolio_outputs.py"
+      - "scripts/calculate_estimated_portfolio_risk.py"
+      - "scripts/test_estimated_portfolio_risk.py"
       - "articles/investment-control-center.html"
       - "articles/investment-decision-engine.html"
       - "data/**"
@@ -66,8 +68,8 @@ jobs:
         run: python scripts/test_estimated_portfolio_outputs.py
       - name: Validate control center HTML and JavaScript
         run: python scripts/test_investment_control_center.py
-      - name: Rebuild portfolio risk dashboard from the current monthly matrix
-        run: python scripts/calculate_portfolio_risk.py
+      - name: Build estimated historical risk dashboard on the FIRE target allocation
+        run: python scripts/calculate_estimated_portfolio_risk.py && python scripts/test_estimated_portfolio_risk.py
       - name: Start local static site for real browser checks
         run: |
           python -m http.server 8000 --bind 127.0.0.1 > /tmp/investment-e2e-http.log 2>&1 &
@@ -93,7 +95,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --mixed origin/main
-            git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/system-e2e-acceptance-report.json
+            git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/research/portfolio-risk-dashboard-estimated.json data/research/asset-correlation-matrix-estimated.csv data/research/portfolio-nav-monthly-estimated.csv data/research/portfolio-stress-scenarios-estimated.csv data/system-e2e-acceptance-report.json
             if git diff --cached --quiet; then
               echo "No estimated outputs changed."
               exit 0
@@ -117,6 +119,10 @@ jobs:
             data/investment-portfolio-backtest-estimated.json
             data/investment-portfolio-monthly-estimated.csv
             data/investment-portfolio-stress-fire-estimated.json
+            data/research/portfolio-risk-dashboard-estimated.json
+            data/research/asset-correlation-matrix-estimated.csv
+            data/research/portfolio-nav-monthly-estimated.csv
+            data/research/portfolio-stress-scenarios-estimated.csv
             /tmp/investment-e2e-http.log
           if-no-files-found: warn
           retention-days: 30
