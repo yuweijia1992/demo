@@ -62,7 +62,8 @@ def level_returns(rows, level_field="level"):
     for row in ordered:
         month = row["month"]
         level = number(row.get(level_field))
-        if not truth(row.get("is_complete_month", "true")) or level is None or level <= 0:
+        complete_flag = row.get("is_complete_month", row.get("is_complete", "true"))
+        if not truth(complete_flag) or level is None or level <= 0:
             prior = (month, level) if level and level > 0 else None
             continue
         if prior and month_num(month) == month_num(prior[0]) + 1 and prior[1] > 0:
