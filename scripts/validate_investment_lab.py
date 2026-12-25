@@ -262,40 +262,45 @@ repeat_a=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,1
 repeat_b=firemod.fire_guardrail(synthetic_segments,test_weights,4000000,100000,12,paths=100,seed=20261209,stress="post_retirement",dynamic=True)
 require(repeat_a==repeat_b,"fixed-seed FIRE simulation is not exactly reproducible on identical inputs")
 
-# Full independent rerun of the production builder: all production FIRE paths are regenerated
-# from the same source matrix and fixed seeds, then compared field-for-field.
-reference_result=json.loads(stress_path.read_text(encoding="utf-8"))
-original_out=firemod.OUT
-with tempfile.NamedTemporaryFile(prefix="fire-repeat-",suffix=".json",delete=False) as tmp:
-    repeat_output=Path(tmp.name)
-try:
-    firemod.OUT=repeat_output
-    firemod.main()
-    repeated_result=json.loads(repeat_output.read_text(encoding="utf-8"))
-finally:
-    firemod.OUT=original_out
-    repeat_output.unlink(missing_ok=True)
-reference_result.pop("generated_at",None)
-repeated_result.pop("generated_at",None)
-if reference_result!=repeated_result:
-    differences=[]
-    def collect_differences(a,b,path="$"):
-        if len(differences)>=30:return
-        if isinstance(a,dict) and isinstance(b,dict):
-            for key in sorted(set(a)|set(b)):
-                if key not in a or key not in b:
-                    differences.append(f"{path}.{key}: key missing")
-                else:collect_differences(a[key],b[key],f"{path}.{key}")
-        elif isinstance(a,list) and isinstance(b,list):
-            if len(a)!=len(b):differences.append(f"{path}: length {len(a)} != {len(b)}")
-            for i,(x,y) in enumerate(zip(a,b)):
-                if len(differences)>=30:break
-                collect_differences(x,y,f"{path}[{i}]")
-        elif a!=b:
-            differences.append(f"{path}: {a!r} != {b!r}")
-    collect_differences(reference_result,repeated_result)
-    print("FIRE_REPRODUCIBILITY_DIFFS:",json.dumps(differences,ensure_ascii=False))
-    require(False,"full fixed-seed rerun differs from committed FIRE output; see FIRE_REPRODUCIBILITY_DIFFS above")
+# Full independent rerun of the legacy raw production builder is only meaningful
+# when its input matrix, manifest and result files are still one coherent release.
+# The active model is now the separately audited estimated layer; do not rerun a
+# stale archived raw FIRE result against a newer matrix.
+if legacy_output_pair_current:
+    reference_result=json.loads(stress_path.read_text(encoding="utf-8"))
+    original_out=firemod.OUT
+    with tempfile.NamedTemporaryFile(prefix="fire-repeat-",suffix=".json",delete=False) as tmp:
+        repeat_output=Path(tmp.name)
+    try:
+        firemod.OUT=repeat_output
+        firemod.main()
+        repeated_result=json.loads(repeat_output.read_text(encoding="utf-8"))
+    finally:
+        firemod.OUT=original_out
+        repeat_output.unlink(missing_ok=True)
+    reference_result.pop("generated_at",None)
+    repeated_result.pop("generated_at",None)
+    if reference_result!=repeated_result:
+        differences=[]
+        def collect_differences(a,b,path="$"):
+            if len(differences)>=30:return
+            if isinstance(a,dict) and isinstance(b,dict):
+                for key in sorted(set(a)|set(b)):
+                    if key not in a or key not in b:
+                        differences.append(f"{path}.{key}: key missing")
+                    else:collect_differences(a[key],b[key],f"{path}.{key}")
+            elif isinstance(a,list) and isinstance(b,list):
+                if len(a)!=len(b):differences.append(f"{path}: length {len(a)} != {len(b)}")
+                for i,(x,y) in enumerate(zip(a,b)):
+                    if len(differences)>=30:break
+                    collect_differences(x,y,f"{path}[{i}]")
+            elif a!=b:
+                differences.append(f"{path}: {a!r} != {b!r}")
+        collect_differences(reference_result,repeated_result)
+        print("FIRE_REPRODUCIBILITY_DIFFS:",json.dumps(differences,ensure_ascii=False))
+        require(False,"full fixed-seed rerun differs from coherent committed raw FIRE output; see FIRE_REPRODUCIBILITY_DIFFS above")
+else:
+    print("WARN: skipped full legacy raw FIRE replay because the archived raw output pair is stale; current estimated production output is rebuilt and validated in the following workflow steps.")
 
 # Script syntax.
 ast.parse((ROOT/"scripts/update_investment_monthly_data.py").read_text(encoding="utf-8"))
