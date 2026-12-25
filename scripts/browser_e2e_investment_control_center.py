@@ -78,6 +78,11 @@ with sync_playwright() as p:
 
     page.goto(BASE + "/articles/investment-decision-engine.html", wait_until="networkidle", timeout=60000)
     check("decision_engine_http", page.url.endswith("investment-decision-engine.html"), page.url)
+    page.wait_for_function("document.querySelector('#historicalRiskStatus')?.textContent.includes('249个月')", timeout=30000)
+    risk_status = page.locator("#historicalRiskStatus").inner_text()
+    check("estimated_historical_risk_rendered", "249个月" in risk_status and "估计/代理" in risk_status, risk_status)
+    corr_rows = page.locator("#correlationTable table tbody tr").count()
+    check("estimated_correlation_rendered", corr_rows == 7, f"correlation rows={corr_rows}")
     page.locator("#runDecision").click()
     decision_title = page.locator("#decisionTitle").inner_text()
     decision_why = page.locator("#decisionWhy").inner_text()
