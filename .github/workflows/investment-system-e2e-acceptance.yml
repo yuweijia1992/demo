@@ -15,6 +15,7 @@ on:
       - "scripts/calculate_portfolio_risk.py"
       - "scripts/build_estimated_investment_matrix.py"
       - "scripts/build_estimated_portfolio_backtest.py"
+      - "scripts/build_portfolio_backtest.py"
       - "scripts/build_estimated_fire_simulation.py"
       - "scripts/test_estimated_investment_matrix.py"
       - "scripts/test_estimated_portfolio_outputs.py"
