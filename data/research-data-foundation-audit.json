@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T07:53:27+00:00",
+  "generated_at": "2026-12-25T08:22:33+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -102,16 +102,16 @@
     "status": "PARTIAL_UNVERIFIED",
     "companies": 49,
     "valuation_monthly_rows": 8942,
-    "companies_with_point_in_time_rows": 44,
-    "companies_without_point_in_time_rows": 5,
+    "companies_with_point_in_time_rows": 49,
+    "companies_without_point_in_time_rows": 0,
     "annual_financial_metric_values": 4612,
-    "values_with_announcement_dates": 4158,
-    "values_missing_announcement_dates": 454,
-    "announcement_date_coverage_pct": 90.16,
+    "values_with_announcement_dates": 4612,
+    "values_missing_announcement_dates": 0,
+    "announcement_date_coverage_pct": 100.0,
     "financial_values_pending_source_verification": 4612,
     "public_panel_export": "blocked_pending_explicit_redistribution_license_approval",
     "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
-    "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Five HK issuers lack parsed announcement dates and PIT rows in the current audit."
+    "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. The current audit has announcement dates for all 4,612 annual metric values and PIT rows for all 49 companies; source-item verification and valuation-vintage validation remain incomplete."
   },
   "historical_index_constituents": {
     "status": "PARTIAL_US_ONLY",
@@ -221,12 +221,12 @@
     "data/investment-monthly-manifest.json": "2fe864fd5a05dcc48b6e61c590215f548e75ebd319f2503fe4deac5bbbb4c371",
     "data/investment-portfolio-monthly.csv": "d38e8069b48753d7b546f0b1ec2ed15c140c1abe819ea689fa4231f934fae72e",
     "data/investment-portfolio-backtest.json": "9395e74a69ff658d2102a855d01719a9ca10a4be0dde39591bddc10eb40fca01",
-    "data/financial-standardized/pit-panel-coverage-audit.json": "3098a164aaa6441ca85838d5ae2fd3b645e8ee8c6bf05306f26cd628c9cb7f7e",
+    "data/financial-standardized/pit-panel-coverage-audit.json": "e096c2a5ed7f9f1fd8044a4184c3bbcebe4f078590b17abf510c1b21f17475ca",
     "data/index-pit/us/sp500-membership-intervals-fja.csv": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff",
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "8d25298d93f7f546c04cd33f6b320a3367b3d9fb0c240d8e8e7dffb125fd2136",
+    "data/index-pit/normalized/membership-normalization-audit.json": "bde9ac140e88574d40e10f764a822af5c4d8033c9fd95d03740d3133074ba3bb",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709"
   },
@@ -235,7 +235,7 @@
     "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
     "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
     "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
-    "Independently verify every standardized financial metric against official filings; current 4,158 dated values remain source-verification pending.",
+    "Independently verify every standardized financial metric against official filings; current 4,612 dated values remain source-verification pending.",
     "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
     "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
   ],
