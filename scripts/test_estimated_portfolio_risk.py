@@ -25,7 +25,7 @@ assert d["sample"] == {
 }
 assert len(d["target_weights"]) == 7
 assert math.isclose(sum(d["target_weights"].values()), 1.0, abs_tol=1e-12)
-assert sorted(round(x, 2) for x in d["target_weights"].values()) == [0.08,0.10,0.10,0.14,0.20,0.10,0.28]
+assert sorted(round(x, 2) for x in d["target_weights"].values()) == [0.08,0.10,0.10,0.10,0.14,0.20,0.28]
 assert set(d["strategies"]) == {"buy_hold","annual","threshold"}
 for name, s in d["strategies"].items():
     assert s["months"] == 249
