@@ -120,11 +120,17 @@ add("pit_financial_date_reconciliation", "PASS" if pit_ok else "FAIL",
     f"companies={pit.get('companyCount')}; dated={pit_dated}/{pit_total}; missing_dates={pit_missing}; source_verification_pending={sum(v.get('financialMetricAudit',{}).get('financialSourceStatusPending',0) for v in pit.get('perCompany',{}).values())}")
 
 # 4. Risk and FIRE engines
-risk = load_json("data/research/portfolio-risk-dashboard.json")
+risk = load_json("data/research/portfolio-risk-dashboard-estimated.json")
 risk_time = risk.get("generated_at")
-risk_fresh = bool(risk_time and risk.get("sample", {}).get("months", 0) >= 120)
-add("portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
-    f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}")
+risk_fresh = bool(
+    risk_time and risk.get("sample", {}).get("months", 0) == 249
+    and risk.get("sample", {}).get("segments") == 1
+    and risk.get("matrix_sha256") == estimated_matrix_sha
+    and risk.get("classification") == "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY"
+    and abs(sum(risk.get("target_weights", {}).values()) - 1.0) < 1e-10
+)
+add("estimated_portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
+    f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}; matrix_sha_match={risk.get('matrix_sha256') == estimated_matrix_sha}; weights_sum={sum(risk.get('target_weights', {}).values())}")
 fire = load_json("data/investment-portfolio-stress-fire.json")
 fire_ok = fire.get("matrix_sha256") == matrix_sha and fire.get("status") == "PASS_COMMON_SAMPLE_PROXY"
 cmp = fire.get("fire_comparison_42_45_52_common_paths", {})
@@ -236,6 +242,7 @@ report = {
         "data/investment-estimation-audit.json": digest("data/investment-estimation-audit.json"),
         "data/investment-portfolio-backtest-estimated.json": digest("data/investment-portfolio-backtest-estimated.json"),
         "data/investment-portfolio-stress-fire-estimated.json": digest("data/investment-portfolio-stress-fire-estimated.json"),
+        "data/research/portfolio-risk-dashboard-estimated.json": digest("data/research/portfolio-risk-dashboard-estimated.json"),
         "data/macro-dashboard.json": digest("data/macro-dashboard.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
