@@ -239,8 +239,8 @@ def main():
           "block_bootstrap":boots}
     # Risk sensitivity: preserve the relative mix of the four equity sleeves,
     # transfer the reduced equity weight entirely to ChinaBond; keep gold/cash at 10% each.
-    equity_keys=["csi300_total_return_pct","cn_dividend_etf_510880_total_return_cny_pct",
-                 "hang_seng_etf_2800_total_return_cny_pct","sp500_total_return_cny_pct"]
+    non_equity_keys={"china_bond_wealth_return_cny_pct","gold_cny_return_pct","cny_cash_return_pct"}
+    equity_keys=[k for k in WEIGHTS if k not in non_equity_keys]
     risk_sensitivity={}
     for equity_total in (0.52,0.45,0.42,0.40,0.35):
         scenario=dict(WEIGHTS)
