@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T08:34:15+00:00",
+  "generated_at": "2026-12-25T09:04:12+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -217,16 +217,16 @@
     ]
   },
   "source_file_sha256": {
-    "data/investment-monthly.csv": "e2992460a3f27469982014a55b86960547644010b838d48979ce0a1dbc72b01c",
-    "data/investment-monthly-manifest.json": "a3e2431cd8976f07df99c84d627819235edef3aa72793cb6fee88a6e743a0498",
-    "data/investment-portfolio-monthly.csv": "0cc41889a7a59a3988f926d1cd80f7069e83b0ab4e0df11a2c761babb98bf610",
-    "data/investment-portfolio-backtest.json": "345e61f318c388c5c8665ae22a5da526012a45e7251c482cf9cd1e524e3c684f",
+    "data/investment-monthly.csv": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+    "data/investment-monthly-manifest.json": "2d1957c357ac68d19e7553f36638e1dce73b88b7fe9bb4d9bb40a14e64051a6e",
+    "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
+    "data/investment-portfolio-backtest.json": "2d969f2f6c6bacbe3d9b6a1f00d576ed0a921dda527a6f70932c9450d71d5a75",
     "data/financial-standardized/pit-panel-coverage-audit.json": "e096c2a5ed7f9f1fd8044a4184c3bbcebe4f078590b17abf510c1b21f17475ca",
     "data/index-pit/us/sp500-membership-intervals-fja.csv": "d07aeb03c410cf039c2e08ed640a467bbb39488a0cc916a31b9865d3aa6f6aff",
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "f87330d98297d77c292f8c00b9a560c2d4500720004cfbc0ac619c8f28de4451",
+    "data/index-pit/normalized/membership-normalization-audit.json": "2bcfa1ec1160a72db03e1bea32f13fc9aaf114b186c043c4f6fa414cc0b3e8e1",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709"
   },
