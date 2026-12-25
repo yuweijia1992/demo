@@ -120,17 +120,6 @@ add("pit_financial_date_reconciliation", "PASS" if pit_ok else "FAIL",
     f"companies={pit.get('companyCount')}; dated={pit_dated}/{pit_total}; missing_dates={pit_missing}; source_verification_pending={sum(v.get('financialMetricAudit',{}).get('financialSourceStatusPending',0) for v in pit.get('perCompany',{}).values())}")
 
 # 4. Risk and FIRE engines
-risk = load_json("data/research/portfolio-risk-dashboard-estimated.json")
-risk_time = risk.get("generated_at")
-risk_fresh = bool(
-    risk_time and risk.get("sample", {}).get("months", 0) == 249
-    and risk.get("sample", {}).get("segments") == 1
-    and risk.get("matrix_sha256") == estimated_matrix_sha
-    and risk.get("classification") == "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY"
-    and abs(sum(risk.get("target_weights", {}).values()) - 1.0) < 1e-10
-)
-add("estimated_portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
-    f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}; matrix_sha_match={risk.get('matrix_sha256') == estimated_matrix_sha}; weights_sum={sum(risk.get('target_weights', {}).values())}")
 fire = load_json("data/investment-portfolio-stress-fire.json")
 fire_ok = fire.get("matrix_sha256") == matrix_sha and fire.get("status") == "PASS_COMMON_SAMPLE_PROXY"
 cmp = fire.get("fire_comparison_42_45_52_common_paths", {})
@@ -165,6 +154,19 @@ estimated_matrix_ok = (
 )
 add("estimated_monthly_matrix", "PASS" if estimated_matrix_ok else "FAIL",
     f"rows={len(estimated_matrix)}; range={estimated_dates[0]}..{estimated_dates[-1]}; continuous={estimated_contiguous}; raw_unchanged={estimated_audit.get('raw_matrix_sha256') == matrix_sha}; sha_match={estimated_audit.get('estimated_matrix_sha256') == estimated_matrix_sha}; cash_proxy_months={estimated_audit.get('cash_fallback_months')}")
+
+# Historical risk outputs are checked only after the estimated matrix and SHA are established.
+risk = load_json("data/research/portfolio-risk-dashboard-estimated.json")
+risk_time = risk.get("generated_at")
+risk_fresh = bool(
+    risk_time and risk.get("sample", {}).get("months", 0) == 249
+    and risk.get("sample", {}).get("segments") == 1
+    and risk.get("matrix_sha256") == estimated_matrix_sha
+    and risk.get("classification") == "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY"
+    and abs(sum(risk.get("target_weights", {}).values()) - 1.0) < 1e-10
+)
+add("estimated_portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
+    f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}; matrix_sha_match={risk.get('matrix_sha256') == estimated_matrix_sha}; weights_sum={sum(risk.get('target_weights', {}).values())}")
 
 estimated_backtest = load_json("data/investment-portfolio-backtest-estimated.json")
 estimated_backtest_ok = (
