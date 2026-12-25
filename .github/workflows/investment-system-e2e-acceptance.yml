@@ -1,0 +1,84 @@
+name: Investment system end-to-end acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/system_e2e_acceptance.py"
+      - "scripts/browser_e2e_investment_control_center.py"
+      - "scripts/audit_research_data_foundation.py"
+      - "scripts/test_research_data_foundation.py"
+      - "scripts/test_fire_simulation.py"
+      - "scripts/validate_investment_lab.py"
+      - "scripts/test_investment_control_center.py"
+      - "scripts/calculate_portfolio_risk.py"
+      - "articles/investment-control-center.html"
+      - "articles/investment-decision-engine.html"
+      - "data/**"
+      - ".github/workflows/investment-system-e2e-acceptance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: investment-system-e2e-acceptance
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser test runtime
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Reconcile the research data foundation
+        run: python scripts/test_research_data_foundation.py
+      - name: Validate 50-year FIRE output and shared paths
+        run: python scripts/test_fire_simulation.py
+      - name: Validate monthly matrix, full FIRE reproducibility and research pages
+        run: python scripts/validate_investment_lab.py
+      - name: Validate control center HTML and JavaScript
+        run: python scripts/test_investment_control_center.py
+      - name: Rebuild portfolio risk dashboard from the current monthly matrix
+        run: python scripts/calculate_portfolio_risk.py
+      - name: Start local static site for real browser checks
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/investment-e2e-http.log 2>&1 &
+          echo $! > /tmp/investment-e2e-http.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/articles/investment-control-center.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/investment-e2e-http.log
+          exit 1
+      - name: Exercise browser rendering, actions and CSV exports
+        run: python scripts/browser_e2e_investment_control_center.py
+      - name: Stop local static site
+        if: always()
+        run: |
+          if [ -f /tmp/investment-e2e-http.pid ]; then kill "$(cat /tmp/investment-e2e-http.pid)" || true; fi
+      - name: Build consolidated acceptance report
+        run: python scripts/system_e2e_acceptance.py
+      - name: Upload acceptance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: investment-system-e2e-acceptance
+          path: |
+            data/system-e2e-acceptance-report.json
+            /tmp/investment-e2e-http.log
+          if-no-files-found: warn
+          retention-days: 30
