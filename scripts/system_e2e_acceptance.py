@@ -136,13 +136,69 @@ plans_ok = set(blocks) == {"12", "24", "36"} and all(
 )
 add("fire_common_path_integrity", "PASS" if fire_ok and plans_ok else "FAIL",
     f"matrix_sha_match={fire.get('matrix_sha256')==matrix_sha}; status={fire.get('status')}; blocks={sorted(blocks)}; paths_per_cell={cmp.get('paths_per_cell')}; common_paths={plans_ok}")
+
+# 4A. Separate estimated/alternate-source data layer and its production outputs
+estimated_audit = load_json("data/investment-estimation-audit.json")
+estimated_matrix_rel = "data/investment-monthly-estimated.csv"
+with (ROOT / estimated_matrix_rel).open(encoding="utf-8-sig", newline="") as f:
+    estimated_matrix = list(csv.DictReader(f))
+estimated_dates = [r["date"] for r in estimated_matrix]
+estimated_matrix_sha = digest(estimated_matrix_rel)
+estimated_contiguous = bool(estimated_dates) and all(
+    (int(b[:4]) * 12 + int(b[5:7]) - 1) == (int(a[:4]) * 12 + int(a[5:7]) - 1) + 1
+    for a, b in zip(estimated_dates, estimated_dates[1:])
+)
+estimated_matrix_ok = (
+    estimated_audit.get("status") == "PASS_WITH_MODELLED_PROXY"
+    and estimated_audit.get("classification") == "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY"
+    and estimated_audit.get("estimated_matrix_sha256") == estimated_matrix_sha
+    and estimated_audit.get("raw_matrix_sha256") == matrix_sha
+    and estimated_audit.get("row_count") == len(estimated_matrix) == 249
+    and estimated_dates[0] == "2006-02" and estimated_dates[-1] == "2026-10"
+    and estimated_contiguous
+)
+add("estimated_monthly_matrix", "PASS" if estimated_matrix_ok else "FAIL",
+    f"rows={len(estimated_matrix)}; range={estimated_dates[0]}..{estimated_dates[-1]}; continuous={estimated_contiguous}; raw_unchanged={estimated_audit.get('raw_matrix_sha256') == matrix_sha}; sha_match={estimated_audit.get('estimated_matrix_sha256') == estimated_matrix_sha}; cash_proxy_months={estimated_audit.get('cash_fallback_months')}")
+
+estimated_backtest = load_json("data/investment-portfolio-backtest-estimated.json")
+estimated_backtest_ok = (
+    estimated_backtest.get("matrix_sha256") == estimated_matrix_sha
+    and estimated_backtest.get("proxy_portfolio", {}).get("observations") == 249
+    and estimated_backtest.get("proxy_portfolio", {}).get("segments") == 1
+    and estimated_backtest.get("proxy_portfolio", {}).get("coverage_start") == "2006-02"
+    and estimated_backtest.get("proxy_portfolio", {}).get("coverage_end") == "2026-10"
+)
+add("estimated_portfolio_backtest", "PASS" if estimated_backtest_ok else "FAIL",
+    f"status={estimated_backtest.get('status')}; sample={estimated_backtest.get('proxy_portfolio')}; matrix_sha_match={estimated_backtest.get('matrix_sha256') == estimated_matrix_sha}")
+
+estimated_fire = load_json("data/investment-portfolio-stress-fire-estimated.json")
+estimated_cmp = estimated_fire.get("fire_comparison_42_45_52_common_paths", {})
+estimated_blocks = estimated_cmp.get("blocks", {})
+estimated_paths_ok = set(estimated_blocks) == {"12", "24", "36"} and all(
+    item.get("same_paths_verified") is True
+    and item.get("same_paths_across_allocations") is True
+    and set(item.get("allocations", {})) == {"42_equity", "45_equity", "52_equity"}
+    for item in estimated_blocks.values()
+)
+estimated_fire_ok = (
+    estimated_fire.get("matrix_sha256") == estimated_matrix_sha
+    and estimated_fire.get("status") == "PASS_COMMON_SAMPLE_PROXY"
+    and estimated_fire.get("sample", {}).get("rows") == 249
+    and estimated_fire.get("sample", {}).get("segments") == 1
+    and estimated_fire.get("sample", {}).get("start") == "2006-02"
+    and estimated_fire.get("sample", {}).get("end") == "2026-10"
+    and estimated_fire.get("data_layer", {}).get("classification") == "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY"
+    and estimated_paths_ok
+)
+add("estimated_fire_engine", "PASS" if estimated_fire_ok else "FAIL",
+    f"status={estimated_fire.get('status')}; sample={estimated_fire.get('sample')}; blocks={sorted(estimated_blocks)}; common_paths={estimated_paths_ok}; matrix_sha_match={estimated_fire.get('matrix_sha256') == estimated_matrix_sha}")
 add("official_data_completeness", "WARN",
-    "Official HSI TRI remains absent; H00905/H00852/H00985 licensed full history and China/HK historical constituent weights are missing. The FIRE result is a proxy-sample model, not a full official-index backtest.")
+    "Official HSI TRI and complete licensed historical constituent weights remain unavailable. The active dashboard uses a separately audited estimated/proxy layer; its outputs are operational model results, not official complete-index backtests.")
 
 # 5. Website display and export wiring
 control = (ROOT / "articles/investment-control-center.html").read_text(encoding="utf-8")
 decision = (ROOT / "articles/investment-decision-engine.html").read_text(encoding="utf-8")
-required = ["../data/macro-dashboard.json", "investment-portfolio-stress-fire.json",
+required = ["../data/macro-dashboard.json", "investment-portfolio-stress-fire-estimated.json",
             "id=\"calcBtn\"", "id=\"exportBtn\"", "id=\"exportRebBtn\"",
             "new Blob", "URL.createObjectURL", "id=\"fireComparisonRows\""]
 ui_ok = all(x in control for x in required)
