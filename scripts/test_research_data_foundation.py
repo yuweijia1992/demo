@@ -13,7 +13,10 @@ assert a["common_sample"]["common_observations"]==a["portfolio_return_matrix"]["
 assert a["common_sample"]["segments"]==2
 assert a["portfolio_return_matrix"]["recomputed_against_source_matrix"] is True
 assert a["point_in_time_financials"]["annual_financial_metric_values"]==4612
-assert a["point_in_time_financials"]["values_with_announcement_dates"]==4158
+pit=json.loads((ROOT/"data/financial-standardized/pit-panel-coverage-audit.json").read_text(encoding="utf-8"))
+assert a["point_in_time_financials"]["annual_financial_metric_values"]==pit["annualFinancialMetricValues"]
+assert a["point_in_time_financials"]["values_with_announcement_dates"]==pit["annualFinancialValuesWithAnnouncementDate"]
+assert a["point_in_time_financials"]["values_missing_announcement_dates"]==pit["annualFinancialValuesMissingAnnouncementDate"]
 assert a["historical_index_constituents"]["status"]=="PARTIAL_US_ONLY"
 assert a["historical_index_constituents"]["normalized_schema"]["membership_rows"]==12955
 assert a["historical_index_constituents"]["normalized_schema"]["sp500_interval_rows"]==1421
