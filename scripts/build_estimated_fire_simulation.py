@@ -523,7 +523,9 @@ def main():
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence,
   "first_year_crash_and_dynamic_spending":first_year_crash}
- result["data_layer"]={"classification":"ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY","audit_file":"data/investment-estimation-audit.json","matrix_file":"data/investment-monthly-estimated.csv","notes":["This is a mixed observed/alternate-source/modelled proxy panel, not official complete TRI history.","HSI early history includes price interpolation and dividend-yield carry estimates.","H00922 pre-publication values are backfilled; S&P includes Shiller-derived returns; cash gap uses 511990 ETF proxy."]}\n OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ audit_path=ROOT/"data/investment-estimation-audit.json"
+ audit=json.loads(audit_path.read_text(encoding="utf-8"))
+ result["data_layer"]={"classification":"ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY","audit_file":"data/investment-estimation-audit.json","audit_sha256":sha(audit_path),"matrix_file":"data/investment-monthly-estimated.csv","field_quality_counts":audit.get("field_quality_counts",{}),"notes":["This is a mixed observed/alternate-source/modelled proxy panel, not official complete TRI history.","HSI early history includes price-grid interpolation and dividend-yield carry estimates.","H00922 pre-publication values are backfilled; S&P includes Shiller-derived returns; cash gap uses 511990 ETF proxy."]}\n OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  stability_cells=sum(len(seed_cells) for block_cells in stability.values() for seed_cells in block_cells.values())
  stability_paths=sum(cell["paths"] for block_cells in stability.values() for seed_cells in block_cells.values() for cell in seed_cells.values())
  sequence_cells=0
