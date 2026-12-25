@@ -24,7 +24,7 @@ on:
       - ".github/workflows/investment-system-e2e-acceptance.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: investment-system-e2e-acceptance
@@ -85,6 +85,17 @@ jobs:
           if [ -f /tmp/investment-e2e-http.pid ]; then kill "$(cat /tmp/investment-e2e-http.pid)" || true; fi
       - name: Build consolidated acceptance report
         run: python scripts/system_e2e_acceptance.py
+      - name: Publish reproducible estimated data layer and model outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/system-e2e-acceptance-report.json
+          if git diff --cached --quiet; then
+            echo "No estimated outputs changed."
+          else
+            git commit -m "Publish estimated investment data layer [skip ci]"
+            git push origin HEAD:main
+          fi
       - name: Upload acceptance report
         if: always()
         uses: actions/upload-artifact@v4
@@ -92,6 +103,11 @@ jobs:
           name: investment-system-e2e-acceptance
           path: |
             data/system-e2e-acceptance-report.json
+            data/investment-monthly-estimated.csv
+            data/investment-estimation-audit.json
+            data/investment-portfolio-backtest-estimated.json
+            data/investment-portfolio-monthly-estimated.csv
+            data/investment-portfolio-stress-fire-estimated.json
             /tmp/investment-e2e-http.log
           if-no-files-found: warn
           retention-days: 30
