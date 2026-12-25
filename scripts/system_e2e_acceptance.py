@@ -232,6 +232,10 @@ report = {
         matrix_path: matrix_sha,
         portfolio_rel: portfolio_sha,
         "data/investment-portfolio-stress-fire.json": digest("data/investment-portfolio-stress-fire.json"),
+        "data/investment-monthly-estimated.csv": estimated_matrix_sha,
+        "data/investment-estimation-audit.json": digest("data/investment-estimation-audit.json"),
+        "data/investment-portfolio-backtest-estimated.json": digest("data/investment-portfolio-backtest-estimated.json"),
+        "data/investment-portfolio-stress-fire-estimated.json": digest("data/investment-portfolio-stress-fire-estimated.json"),
         "data/macro-dashboard.json": digest("data/macro-dashboard.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
