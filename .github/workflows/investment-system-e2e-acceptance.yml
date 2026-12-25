@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: investment-system-e2e-estimated-layer-v2
+  group: investment-system-e2e-estimated-layer-v3
   cancel-in-progress: false
 
 jobs:
