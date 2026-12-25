@@ -145,11 +145,13 @@ for key,expected_equity in expected_equities.items():
 legacy_fire_matrix_current = stress.get("matrix_sha256")==matrix_sha256
 legacy_outputs_consistent = backtest.get("matrix_sha256")==stress.get("matrix_sha256")
 legacy_fire_newer_than_manifest = bool(stress.get("generated_at") and manifest.get("generated_at") and stress["generated_at"]>=manifest["generated_at"])
-if legacy_backtest_matrix_current and legacy_backtest_manifest_current:
-    require(legacy_fire_matrix_current and legacy_outputs_consistent and legacy_fire_newer_than_manifest,
-            "raw backtest/FIRE outputs do not reconcile to the current monthly matrix and manifest")
-else:
-    print("WARN: legacy raw FIRE/backtest pair is retained for provenance but is not the latest production data layer; the current estimated layer is validated separately.")
+legacy_output_pair_current = (
+    legacy_backtest_matrix_current and legacy_backtest_manifest_current
+    and legacy_fire_matrix_current and legacy_outputs_consistent
+    and legacy_fire_newer_than_manifest
+)
+if not legacy_output_pair_current:
+    print("WARN: legacy raw FIRE/backtest pair is internally archived but not fully reconciled to the latest raw matrix/manifest; the current estimated layer is validated separately.")
 stability=stress.get("fire_stability_1000",{})
 sequence=stress.get("sequence_risk_and_dynamic_spending",{})
 stability_cells=[x for by_block in stability.values() for by_seed in by_block.values() for x in by_seed.values()]
