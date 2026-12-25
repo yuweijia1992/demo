@@ -46,8 +46,23 @@ def main():
 
     result = json.loads(OUT.read_text(encoding="utf-8"))
     audit = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    result["matrix_file"] = str(MATRIX.relative_to(ROOT))
     result["quarantine_policy"] = "Raw H11025 2016-09 remains blank and unmodified. In this separate estimated matrix, the 511990 adjusted cash ETF return proxy substitutes for the seven H11025 gap months 2016-09..2017-03; these are ETF proxy values, not H11025 observations."
-    result.setdefault("methodology", []).append("Input fields include explicitly flagged alternate-source and modelled values documented in investment-estimation-audit.json; this engine itself performs no additional missing-value fill.")
+    result["methodology"] = [
+        "Equity total 52%: A-share broad 20% (CSI300 total return with H00300 alternate-source tail), A-share dividend 14% (CSI H00922 total return with pre-publication backfill flags), Hong Kong 8% (2800.HK ETF CNY proxy plus explicit pre-ETF HSI price/dividend estimate), and US 10% (third-party S&P 500 CNY total return with Shiller-derived proxy tail).",
+        "Bonds total 28%: ChinaBond wealth candidate series; mapping and redistribution rights remain subject to independent verification.",
+        "Gold 10% uses RMB gold price changes; this is not a gold fund total-return series. CNY cash 10% uses H11025 when present and 511990 ETF proxy in the seven missing months.",
+        "Real CNY return=(1+nominal portfolio return)/(1+China CPI MoM)-1.",
+        "The upstream estimated matrix applies only documented alternate-source/index backfill/model substitutions. Each row retains quality, source and method fields; this backtest engine itself performs no additional missing-return fill.",
+        "The canonical H11025 2016-09 value remains quarantined and blank. The estimated panel includes 511990 adjusted-return proxies for 2016-09 through 2017-03 without changing the raw source.",
+        "Historical rolling-window negative share is descriptive, not a forecast probability. Windows overlap.",
+        "Block bootstrap uses contiguous complete estimated-sample segments. Results remain conditional on source-proxy choices and model assumptions.",
+        "This is an estimated mixed-source research portfolio, not a pure official-index or fully investable product record. ETF costs, tracking effects, taxes, withholding, fees and execution timing are not fully modelled."
+    ]
+    quality_by_field = audit.get("field_quality_counts", {})
+    for leg in result.get("legs", []):
+        leg["quality_counts"] = quality_by_field.get(leg["field"], {})
+        leg["status"] = "ESTIMATED_SOURCE_LAYER_WITH_ROW_LEVEL_FLAGS"
     result["data_layer"] = {
         "classification": "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY",
         "audit_file": str(MANIFEST.relative_to(ROOT)),
