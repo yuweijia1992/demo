@@ -223,7 +223,7 @@ def main():
         "financial_values_pending_source_verification": pending,
         "public_panel_export": pit.get("publicPanelExport"),
         "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
-        "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Five HK issuers lack parsed announcement dates and PIT rows in the current audit.",
+        "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. The current audit has announcement dates for all 4,612 annual metric values and PIT rows for all 49 companies; source-item verification and valuation-vintage validation remain incomplete.",
     }
 
     portfolio_layer = {
@@ -284,7 +284,7 @@ def main():
             "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
             "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
             "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
-            "Independently verify every standardized financial metric against official filings; current 4,158 dated values remain source-verification pending.",
+            f"Independently verify every standardized financial metric against official filings; current {dated_values:,} dated values remain source-verification pending.",
             "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
             "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
         ],
