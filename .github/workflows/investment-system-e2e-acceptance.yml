@@ -13,6 +13,11 @@ on:
       - "scripts/validate_investment_lab.py"
       - "scripts/test_investment_control_center.py"
       - "scripts/calculate_portfolio_risk.py"
+      - "scripts/build_estimated_investment_matrix.py"
+      - "scripts/build_estimated_portfolio_backtest.py"
+      - "scripts/build_estimated_fire_simulation.py"
+      - "scripts/test_estimated_investment_matrix.py"
+      - "scripts/test_estimated_portfolio_outputs.py"
       - "articles/investment-control-center.html"
       - "articles/investment-decision-engine.html"
       - "data/**"
@@ -50,6 +55,14 @@ jobs:
         run: python scripts/test_fire_simulation.py
       - name: Validate monthly matrix, full FIRE reproducibility and research pages
         run: python scripts/validate_investment_lab.py
+      - name: Build estimated monthly data layer
+        run: python scripts/build_estimated_investment_matrix.py && python scripts/test_estimated_investment_matrix.py
+      - name: Build estimated portfolio backtest
+        run: python scripts/build_estimated_portfolio_backtest.py
+      - name: Build estimated 50-year FIRE model
+        run: python scripts/build_estimated_fire_simulation.py
+      - name: Validate estimated portfolio and FIRE outputs
+        run: python scripts/test_estimated_portfolio_outputs.py
       - name: Validate control center HTML and JavaScript
         run: python scripts/test_investment_control_center.py
       - name: Rebuild portfolio risk dashboard from the current monthly matrix
