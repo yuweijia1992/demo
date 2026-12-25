@@ -82,7 +82,7 @@ if reproduced:
             reproduced = False; break
 segments = []
 for item in expected:
-    if not segments or (int(item[0][:4])*12+int(item[0][5:7])-1) != (int(segments[-1][-1][:4])*12+int(segments[-1][-1][5:7])):
+    if not segments or (int(item[0][:4])*12+int(item[0][5:7])-1) != (int(segments[-1][-1][:4])*12+int(segments[-1][-1][5:7])-1) + 1:
         segments.append([])
     segments[-1].append(item[0])
 add("cleaned_portfolio_reconstruction", "PASS" if reproduced else "FAIL",
