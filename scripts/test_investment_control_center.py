@@ -69,7 +69,7 @@ for obsolete in ("regionCN", "regionHK", "regionUS", "regionDev", "regionEM"):
     if obsolete in html:
         raise SystemExit(f"Obsolete regional allocation field remains: {obsolete}")
 # The live dashboard must consume the audited FIRE JSON, not only the local deterministic calculator.
-for token in ("fire_comparison_42_45_52_common_paths", "investment-portfolio-stress-fire.json",
+for token in ("fire_comparison_42_45_52_common_paths", "investment-portfolio-stress-fire-estimated.json", "估计/代理数据层",
               "loadFireComparison", "renderFireComparison", "PASS_COMMON_SAMPLE_PROXY"):
     if token not in html:
         raise SystemExit(f"FIRE comparison dashboard integration missing: {token}")
