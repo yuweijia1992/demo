@@ -188,7 +188,7 @@ function renderFireComparison(){
  $('fireSample').textContent=d.sample.rows+'个月 / '+d.sample.segments+'段';
  $('fireInitial').textContent=fmtRmb(d.fire_comparison_42_45_52_common_paths.initial_capital_rmb)+' / '+fmtRmb(d.fire_comparison_42_45_52_common_paths.base_annual_real_spending_rmb);
  $('firePaths').textContent=Number(d.fire_comparison_42_45_52_common_paths.paths_per_cell).toLocaleString('zh-CN');
- $('fireComparisonFootnote').textContent='样本区间：'+d.sample.start+' 至 '+d.sample.end+'。历史共同样本仅'+d.sample.rows+'个月，且分为'+d.sample.segments+'段；每个区块分别抽取10,000条600个月路径。该结果是历史代理样本下的Bootstrap模型输出，不是未来50年客观概率。动态消费按提款率规则调整，消费以今日人民币计。';
+ $('fireComparisonFootnote').textContent='样本区间：'+d.sample.start+' 至 '+d.sample.end+'。历史共同样本'+d.sample.rows+'个月，分为'+d.sample.segments+'段；每个区块分别抽取10,000条600个月路径。该结果是模型输出，不是未来50年客观概率。动态消费按提款率规则调整，消费以今日人民币计。当前估计/代理层包括H00922上市前回溯、早期恒生价格与股息率模型、2800.HK ETF、Shiller标普人民币代理及511990现金ETF补缺；不等同于官方完整总回报指数。';
 }
 async function loadFireComparison(){
  $('fireComparisonStatus').textContent='正在读取最新模拟数据…';
