@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Annual-rebalanced portfolio stress tests and 50-year FIRE simulations.
+"""Annual-rebalanced portfolio stress tests and 50-year FIRE simulations on a modelled panel.
 
-All source returns are percentage points in investment-monthly.csv. Missing observations
-are never filled. Bootstrap paths sample contiguous blocks from common valid months.
+The upstream estimated matrix has documented alternative-source substitutions and
+explicit modelled values. This simulation engine performs no further gap filling; it
+samples contiguous blocks from the complete estimated common-month panel.
 """
 from __future__ import annotations
 import csv, json, math, random, statistics, hashlib
@@ -512,13 +513,13 @@ def main():
  result={"generated_at":datetime.utcnow().replace(microsecond=0).isoformat()+"Z",
   "status":"PASS_COMMON_SAMPLE_PROXY","matrix_sha256":sha(MATRIX),"builder_sha256":sha(Path(__file__)),
   "sample":{"rows":sum(map(len,segs)),"segments":len(segs),"start":segs[0][0]["date"],"end":segs[-1][-1]["date"],
-   "missing_policy":"strict complete-case common months; no interpolation, zero-fill or gap crossing"},
+   "missing_policy":"strict complete-case on explicitly source-labelled estimated inputs; the simulation performs no forward/zero fill or gap crossing; the upstream HSI segment contains price-grid interpolation and dividend-yield carry"},
   "methodology":{"rebalancing":"annual calendar-year reset; monthly drift between rebalances",
    "costs":"10bp and 25bp one-way turnover sensitivities; no tax/withholding",
    "crisis":"transparent instantaneous one-month sleeve shocks; not historical crisis reconstructions",
    "inflation":"FIRE inflation stress applies a 5% annual CPI floor for the first five years; all other months use sampled historical CPI. Real spending remains fixed in today's RMB.",
    "fire":"Baseline 50-year FIRE model retains 1,000 paths per cell. Stability tests: all five equity weights (35%, 40%, 42%, 45%, 52%), 100k real annual spend, 1,000 paths per cell, 12/24/36-month blocks, three fixed seeds. High-precision sequence/dynamic tests: 35%, 42%, 45%, 52% equity, 80k initial real annual spend, 10,000 paths per cell, 12/24/36-month blocks, all four sequences (none, pre-retirement, post-retirement, both) crossed with fixed/dynamic spending. Identical seeded bootstrap block selections are reused across equity allocations; each allocation retains its own worst observed 60-month stress window. A separate 42/45/52 comparison also replays common paths for fixed/dynamic spending. Dynamic spending reduces 10% when withdrawal rate exceeds 3.5% (floor 75% of base) and raises 5% below 2.5% (cap 110%). Sequence results report cumulative real consumption, worst-5% lifetime consumption and per-path guardrail adjustment means. First-year crash scenarios impose an additional one-time portfolio-level loss of 20%, 30% or 35% at month 12 immediately before the first year-end withdrawal; each block length reuses the same 600-month bootstrap plans across 42/45/52% allocations, all shock levels and fixed/dynamic modes (10,000 paths per cell). These are imposed stress overlays, not observed historical monthly returns.",
-   "limitations":"Historical sample is under 20 years and contains gaps. The suspect H11025 2016-09 return is quarantined pending independent cross-check. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
+   "limitations":"The model sample is continuous from 2006-02 to 2026-10 but combines observed indices, ETF proxies, pre-publication index backfills, Shiller-derived returns and a low-confidence pre-ETF HSI price/dividend model. H11025 missing months use the 511990 cash ETF proxy in this separate estimated layer; the original raw H11025 2016-09 value remains blank. Bootstrap depletion shares are model-dependent, not objective future probabilities. The 60-month bear sequence is the worst observed sample window, not a forecast; the pre-retirement overlay assumes no contributions during the five-year period."},
   "fire_comparison_42_45_52_common_paths":fire_comparison_common_paths(segs),
   "risk_scenarios":scenarios,"fire_simulation":fire,"fire_stability_1000":stability,"sequence_risk_and_dynamic_spending":sequence,
   "first_year_crash_and_dynamic_spending":first_year_crash}
