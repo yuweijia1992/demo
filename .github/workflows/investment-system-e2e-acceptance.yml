@@ -31,7 +31,7 @@ permissions:
 
 concurrency:
   group: investment-system-e2e-estimated-layer-v3
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   acceptance:
