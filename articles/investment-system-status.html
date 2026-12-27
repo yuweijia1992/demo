@@ -78,7 +78,7 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 </div>
 <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>指数</th><th>官方总回报观测</th><th>当前状态</th><th>缺口说明</th></tr></thead><tbody id="foundationIndexRows"><tr><td colspan="4">读取中…</td></tr></tbody></table></div>
 <div class="grid3" style="margin-top:12px">
-<div class="card"><h3>中证官方全收益候选采集</h3><strong id="foundationCsiCandidate" style="font-size:22px">—</strong><p id="foundationCsiNote">读取中…</p></div>
+<div class="card"><h3>中证官方全收益候选采集</h3><strong id="foundationCsiCandidate" style="font-size:22px">—</strong><p id="foundationCsiNote">读取中…</p><p><a href="../data/index-pit/cn/csi-tri-license-audit.md" target="_blank" rel="noopener">查看数据许可与月末采样审计</a></p></div>
 <div class="card"><h3>恒生官方Gross TRI</h3><span class="pill" id="foundationHsiStatus">读取中</span><p id="foundationHsiNote">—</p></div>
 </div>
 <div class="grid3" style="margin-top:12px">
@@ -207,7 +207,7 @@ async function load(){
   }
   const csi=q.csi_official_tri_candidate_acquisition||{},csiIndexes=csi.indexes||{},csiReady=Object.values(csiIndexes).filter(x=>x.status==='CANDIDATE_READY').length;
   $('foundationCsiCandidate').textContent=fmt(csiReady)+' / '+fmt(Object.keys(csiIndexes).length)+' 条候选就绪';
-  $('foundationCsiNote').textContent='官方中证指数接口已采集日线候选：'+Object.entries(csiIndexes).map(([code,x])=>code+' '+fmt(x.rows)+'条（'+(x.start||'—')+'—'+(x.end||'—')+'）').join('；')+'。覆盖QA通过；发布闸门 '+(csi.publication_gate||'未知')+'。候选CSV未提交/发布，也未并入正式月度矩阵，须先完成权利与月末采样核验。';
+  $('foundationCsiNote').textContent='官方中证指数接口已采集日线候选：'+Object.entries(csiIndexes).map(([code,x])=>code+' '+fmt(x.rows)+'日线 / '+fmt(x.month_end_observations||0)+'个月末点位（'+(x.start||'—')+'—'+(x.end||'—')+'）').join('；')+'。月末抽样QA '+Object.values(csiIndexes).map(x=>x.monthly_sampling_quality||'待核验').filter((x,i,a)=>a.indexOf(x)===i).join('/')+'；发布闸门 '+(csi.publication_gate||'未知')+'，许可状态 '+(csi.rights_review_status||'未知')+'。候选CSV未提交/发布，也未并入正式月度矩阵。';
   const hsiItem=(q.official_index_total_returns||[]).find(x=>x.index==='恒生指数')||{},hsiMeta=hsiItem.provider_metadata||{};
   pill('foundationHsiStatus',hsiItem.status||'状态未知',hsiItem.status==='SUBSCRIPTION_REQUIRED_NOT_ACQUIRED'?'warn':'bad');
   $('foundationHsiNote').textContent='官方Gross TRI已确认存在：Launch '+(hsiMeta.launch_date||'—')+'；Backdated to '+(hsiMeta.backdated_to||'—')+'；日收盘订阅起点 '+(hsiMeta.daily_close_data_available_from||'—')+'。当前已入库 '+fmt(hsiItem.observations?.count)+'个月；原始历史订阅及公开展示授权尚未取得，2800.HK仍单独作为ETF代理。';
