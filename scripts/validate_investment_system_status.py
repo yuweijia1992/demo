@@ -32,7 +32,7 @@ need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
 for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json","china-hk-membership-candidate-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
-for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote"]:
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote","foundationCsiCandidate","foundationCsiNote","foundationHsiStatus","foundationHsiNote","csi_official_tri_candidate_acquisition"]:
     need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
@@ -113,8 +113,22 @@ if foundation_path.exists():
     need(pit_layer.get("annual_financial_metric_values")==pit.get("annualFinancialMetricValues") and pit_layer.get("values_with_announcement_dates")==pit.get("annualFinancialValuesWithAnnouncementDate") and pit_layer.get("values_missing_announcement_dates")==pit.get("annualFinancialValuesMissingAnnouncementDate"),"PIT financial audit totals differ from the detailed PIT coverage audit")
     need(pit_layer.get("financial_values_pending_source_verification")==pit.get("annualFinancialMetricValues"),"PIT source-item verification status must remain explicitly pending until independently checked")
     need(foundation.get("historical_index_constituents",{}).get("status")=="PARTIAL_US_ONLY","historical index membership completeness status changed")
-    need(foundation.get("official_index_total_returns",[])[2].get("observations",{}).get("count")==0,"official HSI TRI must remain explicitly absent until verified")
-    need(len(foundation.get("source_file_sha256",{}))>=7,"research data foundation source checksums missing")
+    hsi_item=next((x for x in foundation.get("official_index_total_returns",[]) if x.get("index")=="恒生指数"),{})
+    need(hsi_item.get("observations",{}).get("count")==0,"official HSI TRI must remain absent from live matrix until subscribed")
+    need(hsi_item.get("status")=="SUBSCRIPTION_REQUIRED_NOT_ACQUIRED","HSI Gross TRI product existence/subscription state must be explicit")
+    hsi_meta=hsi_item.get("provider_metadata",{})
+    need(hsi_meta.get("launch_date")=="2004-10-11" and hsi_meta.get("backdated_to")=="1990-01-02","official HSI launch/backdate metadata missing")
+    tri=foundation.get("csi_official_tri_candidate_acquisition",{})
+    tri_indexes=tri.get("indexes",{})
+    need(tri.get("coverage_gate")=="PASS_CANDIDATE_SERIES_COLLECTED","CSIndex candidate coverage QA not passed")
+    need(tri.get("publication_gate")=="BLOCKED_RIGHTS_REVIEW","unlicensed CSI daily candidates must remain blocked from publication")
+    need(tri.get("candidate_files_committed") is False and tri.get("live_matrix_promoted") is False,"unlicensed CSI candidates were incorrectly promoted")
+    need(set(tri_indexes)=={"H00300","H00905","H00852","H00985"},"CSI candidate index coverage set changed")
+    need(all(x.get("status")=="CANDIDATE_READY" and len(x.get("candidate_sha256",""))==64 for x in tri_indexes.values()),"one or more official CSI candidate files failed source/coverage QA")
+    source_hashes=foundation.get("source_file_sha256",{})
+    for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
+        need(required_hash in source_hashes,f"missing foundation source hash for {required_hash}")
+    need(len(source_hashes)>=7,"research data foundation source checksums missing")
     normalized=foundation.get("historical_index_constituents",{}).get("normalized_schema",{})
     if normalized:
         need(normalized.get("membership_rows")==12955,"normalized membership row count changed")
