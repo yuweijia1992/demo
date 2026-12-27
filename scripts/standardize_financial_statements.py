@@ -108,6 +108,11 @@ def expand_rows(rows, company, statement, mode):
 def mapped(row, section, record):
  fields={}
  for key,aliases in MAP[section].items():
+  # Tencent's historical provider field "营业额" excludes the "Others" segment.
+  # Its HKEX Annual Report 2025 five-year Financial Summary reports Group Revenue
+  # under "营运收入"; prefer that exact total only for the primary 00700.HK listing.
+  if section=="income" and key=="revenue" and str(record.get("master_code") or "").upper()=="00700.HK":
+   aliases=("营运收入","营业收入","营业额","经营收入")
   raw,field=first(row,aliases); val=number(raw); status="pending"; mapping_status="mapped" if val is not None else "pending"
   if section=="cashflow" and key=="capex" and val is None:
    fixed=number(row.get("购建固定资产")); intangible=number(row.get("购建无形资产及其他资产"))
@@ -189,6 +194,88 @@ def listing_dataset(listing_code, sections, financial=False):
   "unitPolicy":"Raw source values retained; no conversion or inferred unit. Verify reporting currency/unit before per-share valuation.",
   "annual":annual,"ttm":ttm,"coverage":coverage}
 
+
+TENCENT_HKEX_FIVE_YEAR = {
+ 2021: {"revenue":560118,"profitBeforeTax":248062,"netProfit":227810,"netProfitParent":224822,
+        "totalAssets":1612364,"parentEquity":806299,"totalLiabilities":735671},
+ 2022: {"revenue":554552,"profitBeforeTax":210225,"netProfit":188709,"netProfitParent":188243,
+        "totalAssets":1578131,"parentEquity":721391,"totalLiabilities":795271},
+ 2023: {"revenue":609015,"profitBeforeTax":161324,"netProfit":118048,"netProfitParent":115216,
+        "totalAssets":1577246,"parentEquity":808591,"totalLiabilities":703565},
+ 2024: {"revenue":660257,"profitBeforeTax":241485,"netProfit":196467,"netProfitParent":194073,
+        "totalAssets":1780995,"parentEquity":973548,"totalLiabilities":727099},
+ 2025: {"revenue":751766,"profitBeforeTax":277249,"netProfit":229801,"netProfitParent":224842,
+        "totalAssets":2038986,"parentEquity":1154152,"totalLiabilities":797921},
+}
+TENCENT_HKEX_METRICS = {
+ "income": ("revenue","profitBeforeTax","netProfit","netProfitParent"),
+ "balance": ("totalAssets","parentEquity","totalLiabilities"),
+}
+TENCENT_HKEX_REPORT = {
+ "title":"Tencent Holdings Limited Annual Report 2025",
+ "announcementDate":"2026-04-09",
+ "url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf",
+ "page":3,
+ "unit":"RMB million",
+ "conversionFactorToStoredRmb":1000000,
+ "reference":"Five-year Financial Summary; condensed consolidated statements of comprehensive income and financial position",
+}
+
+def apply_tencent_official_reconciliation(companies):
+ tencent=next((x for x in companies if x.get("primaryListingCode")=="00700.HK"),None)
+ if tencent is None:
+  raise RuntimeError("Tencent primary listing 00700.HK is missing from standardized financials.")
+ annual_by_year={int(x["year"]):x for x in tencent.get("annual",[]) if x.get("year") is not None}
+ verified=0
+ for year,expected in TENCENT_HKEX_FIVE_YEAR.items():
+  annual=annual_by_year.get(year)
+  if annual is None:
+   raise RuntimeError(f"Tencent annual statement for {year} is missing; HKEX reconciliation blocked.")
+  for section,metrics in TENCENT_HKEX_METRICS.items():
+   statement=annual.get(section) or {}
+   for metric in metrics:
+    rec=(statement.get("fields") or {}).get(metric)
+    if not rec:
+     raise RuntimeError(f"Tencent {year} {section}.{metric} is missing; HKEX reconciliation blocked.")
+    actual=number(rec.get("value"))
+    expected_rmb=expected[metric]*TENCENT_HKEX_REPORT["conversionFactorToStoredRmb"]
+    if actual is None or abs(actual-expected_rmb)>0.5:
+     raise RuntimeError(
+      f"Tencent {year} {section}.{metric} does not match HKEX Annual Report 2025: "
+      f"actual={actual}; expected_rmb={expected_rmb}; source_field={rec.get('sourceField')}"
+     )
+    if section=="income" and metric=="revenue" and rec.get("sourceField")!="营运收入":
+     raise RuntimeError(f"Tencent {year} revenue must use '营运收入', got {rec.get('sourceField')!r}")
+    rec["sourceVerification"]="verified"
+    rec["officialVerification"]={
+     "status":"verified",
+     "verificationMethod":"Exact numeric match to HKEX Annual Report 2025 five-year Financial Summary",
+     "documentTitle":TENCENT_HKEX_REPORT["title"],
+     "documentUrl":TENCENT_HKEX_REPORT["url"],
+     "announcementDate":TENCENT_HKEX_REPORT["announcementDate"],
+     "sourcePage":TENCENT_HKEX_REPORT["page"],
+     "reportedUnit":TENCENT_HKEX_REPORT["unit"],
+     "sourceValue":expected[metric],
+     "storedValueRmb":expected_rmb,
+     "conversionFactorToStoredRmb":TENCENT_HKEX_REPORT["conversionFactorToStoredRmb"],
+     "fiscalYear":year,
+    }
+    verified+=1
+ return {
+  "status":"PASS_HKEX_FIVE_YEAR_FINANCIAL_SUMMARY",
+  "company":"腾讯控股",
+  "primaryListingCode":"00700.HK",
+  "verifiedValues":verified,
+  "verifiedMetrics":[f"{s}.{m}" for s,metrics in TENCENT_HKEX_METRICS.items() for m in metrics],
+  "years":sorted(TENCENT_HKEX_FIVE_YEAR),
+  "source":TENCENT_HKEX_REPORT,
+  "limitations":[
+   "Operating profit is not marked verified: the 2021 normalized provider value differs from the five-year HKEX summary.",
+   "Basic/diluted EPS, cash flow, cash, capex, borrowings and all other issuers remain pending unless separately reconciled.",
+   "This cross-check verifies reported values; PIT availability continues to use each fiscal year's original official announcement date from the issuer report index."
+  ],
+ }
+
 def main():
  master=json.loads(MASTER_PATH.read_text(encoding="utf-8"));stocks=master.get("stocks",[])
  archives=sorted(RAW_DIR.glob("company_statements_*.json"))
@@ -226,10 +313,12 @@ def main():
    "annualIncomeYears":chosen["coverage"].get("annualIncomeYears",0),"annualBalanceYears":chosen["coverage"].get("annualBalanceYears",0),
    "annualCashflowYears":chosen["coverage"].get("annualCashflowYears",0),"ttmStatus":chosen["ttm"].get("status"),
    "ttmAsOf":chosen["ttm"].get("asOf"),"alternateListingCodes":[x["listingCode"] for x in alternates]})
+ official_reconciliation=apply_tencent_official_reconciliation(companies)
  OUT_DIR.mkdir(parents=True,exist_ok=True)
- output={"schemaVersion":"1.1.0","generatedAtUtc":datetime.now(timezone.utc).isoformat(),"sourceArchive":str(archive.relative_to(ROOT)),
+ output={"schemaVersion":"1.2.0","generatedAtUtc":datetime.now(timezone.utc).isoformat(),"sourceArchive":str(archive.relative_to(ROOT)),
   "sourceArchiveSha256":archive_sha,"sourceRunId":payload.get("run_id"),"companyCount":len(companies),"years":YEARS,
-  "fieldPolicy":"Exact field mapping. Source-retrieved values remain pending independent report verification; calculated formulas are marked derived. Raw values remain in source-reported units; no currency/unit conversion, interpolation, ROIC, net debt or per-share derivation.",
+  "fieldPolicy":"Exact field mapping. Source-retrieved values remain pending independent report verification except the explicitly marked Tencent 2021-2025 metrics cross-checked to HKEX Annual Report 2025. Calculated formulas are marked derived. Raw values remain in source-reported units; no currency/unit conversion, interpolation, ROIC, net debt or per-share derivation.",
+  "officialReconciliation":official_reconciliation,
   "listingPolicy":"A/H cross-listings are standardized separately. The first listing in the master code is primary; alternate listing statements are never merged.",
   "ttmPolicy":"Calendar-year A-share TTM = FY2025 + 2026 cumulative period - 2025 same-period cumulative. HK TTM pending fiscal-year alignment.",
   "companies":companies}
@@ -239,6 +328,8 @@ def main():
   "masterCompanies":len(stocks),"normalizedCompanies":len(companies),"annualFiveYearCompleteByMetric":annual_cov,
   "ttmDerived":sum(x["ttm"].get("status")=="derived" for x in companies),"ttmPartial":sum(x["ttm"].get("status")=="partial" for x in companies),
   "ttmPending":sum(x["ttm"].get("status")=="pending" for x in companies),
+  "officiallyVerifiedFinancialMetricValues":official_reconciliation["verifiedValues"],
+  "officialReconciliation":official_reconciliation,
   "unitCaution":"No unit conversion. A/H alternate listing statements are not merged into primary listing data.","companies":audit_rows}
  (OUT_DIR/"standardization-audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
  (OUT_DIR/"hk-item-map-audit.json").write_text(json.dumps(HK_ITEM_AUDIT,ensure_ascii=False,indent=2),encoding="utf-8")

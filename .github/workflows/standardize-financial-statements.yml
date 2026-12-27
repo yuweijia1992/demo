@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'scripts/standardize_financial_statements.py'
+      - 'scripts/test_tencent_official_financial_reconciliation.py'
       - 'scripts/build_financial_pit_panel.py'
       - 'data/valuation-model/issuer-report-index-49.json'
       - '.github/workflows/standardize-financial-statements.yml'
@@ -27,8 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Normalize archived statements
-        run: python scripts/standardize_financial_statements.py
+      - name: Normalize archived statements and reconcile Tencent official annual-report values
+        run: |
+          python scripts/standardize_financial_statements.py
+          python scripts/test_tencent_official_financial_reconciliation.py
       - name: Build announcement-date point-in-time panel audit
         env:
           PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED: ${{ vars.PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED }}
@@ -59,6 +62,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/standardize_financial_statements.py
+            python scripts/test_tencent_official_financial_reconciliation.py
             python scripts/build_financial_pit_panel.py
             python -c 'import json; p=json.load(open("data/financial-standardized/pit-panel-coverage-audit.json",encoding="utf-8")); assert p["companyCount"] == 49; assert p["valuationMonthlyObservations"] == 8942; print("Rebuilt PIT audit:", p["companyCount"], "companies,", p["valuationMonthlyObservations"], "observations")'
             git add data/financial-standardized/
