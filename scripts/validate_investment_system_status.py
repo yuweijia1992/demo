@@ -32,7 +32,7 @@ need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
 for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json","china-hk-membership-candidate-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
-for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote","foundationCsiCandidate","foundationCsiNote","foundationHsiStatus","foundationHsiNote","csi_official_tri_candidate_acquisition","csi-tri-license-audit.md"]:
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote","foundationCsiCandidate","foundationCsiNote","foundationHsiStatus","foundationHsiNote","csi_official_tri_candidate_acquisition","csi-tri-license-audit.md","h00300_overlap_reconciliation","overlapSummary"]:
     need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
@@ -132,6 +132,7 @@ if foundation_path.exists():
     need(overlap.get("overlap_observations",0)>=200,"H00300 overlap comparison unexpectedly short")
     need(len(overlap.get("source_matrix_sha256",""))==64 and -1<=float(overlap.get("correlation"))<=1,"H00300 overlap source hash/correlation invalid")
     need(float(overlap.get("mean_absolute_error_pp", -1))>=0 and float(overlap.get("rmse_pp",-1))>=0,"H00300 overlap error metrics invalid")
+    need(foundation.get("official_index_total_returns",[])[0].get("overlap_reconciliation",{}).get("overlap_observations")==overlap.get("overlap_observations"),"H00300 overlap metadata missing from official index table")
     source_hashes=foundation.get("source_file_sha256",{})
     for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/index-pit/cn/csi-tri-license-audit.md","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
         need(required_hash in source_hashes,f"missing foundation source hash for {required_hash}")
