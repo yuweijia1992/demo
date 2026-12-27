@@ -132,6 +132,7 @@ if foundation_path.exists():
     need(overlap.get("overlap_observations",0)>=200,"H00300 overlap comparison unexpectedly short")
     need(len(overlap.get("source_matrix_sha256",""))==64 and -1<=float(overlap.get("correlation"))<=1,"H00300 overlap source hash/correlation invalid")
     need(float(overlap.get("mean_absolute_error_pp", -1))>=0 and float(overlap.get("rmse_pp",-1))>=0,"H00300 overlap error metrics invalid")
+    need(str(overlap.get("independence_assessment","")).startswith("NOT_PROVEN"),"H00300 overlap must not be presented as independent validation")
     need(foundation.get("official_index_total_returns",[])[0].get("overlap_reconciliation",{}).get("overlap_observations")==overlap.get("overlap_observations"),"H00300 overlap metadata missing from official index table")
     source_hashes=foundation.get("source_file_sha256",{})
     for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/index-pit/cn/csi-tri-license-audit.md","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
