@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T07:42:24+00:00",
+  "overall_status": "PARTIAL",
+  "checks_passed": 17,
+  "checks_warned": 3,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "raw_monthly_matrix",
+      "status": "PASS",
+      "detail": "rows=251; manifest=251; range=2006-01..2026-11; unique_sorted=True"
+    },
+    {
+      "name": "macro_source_snapshot",
+      "status": "PASS",
+      "detail": "generated_at=2026-12-25T06:32:16+00:00; source=Federal Reserve Bank of St. Louis FRED public CSV graph endpoint; series=15; errors={}"
+    },
+    {
+      "name": "macro_observation_dates",
+      "status": "PASS",
+      "detail": "dated_series=15; latest=2026-12-24"
+    },
+    {
+      "name": "source_and_output_hashes",
+      "status": "PASS",
+      "detail": "matrix_sha_match=True; portfolio_sha_match=True"
+    },
+    {
+      "name": "cleaned_portfolio_reconstruction",
+      "status": "PASS",
+      "detail": "complete_cases=215; output_rows=215; segments=2; weights_sum=1.00; formula_reproduced=True"
+    },
+    {
+      "name": "sample_interpretation",
+      "status": "PASS",
+      "detail": "strict common sample=215 months in 2 segments; no compounding across gaps"
+    },
+    {
+      "name": "all_a_share_valuation_snapshot",
+      "status": "PASS",
+      "detail": "as_of=2026-12-25; rows=5585; audit_rows=5585; output_sha_match=True"
+    },
+    {
+      "name": "all_a_share_financial_quality",
+      "status": "PASS",
+      "detail": "generated_at=2026-12-25T17:23:46.400267+00:00; rows=5582; unique_codes=5582; sha_match=True"
+    },
+    {
+      "name": "sw_industry_valuation",
+      "status": "PASS",
+      "detail": "date=2026-12-25; rows=499; sha_match=True"
+    },
+    {
+      "name": "pit_financial_date_reconciliation",
+      "status": "PASS",
+      "detail": "companies=49; dated=4612/4612; missing_dates=0; source_verification_pending=4612"
+    },
+    {
+      "name": "legacy_raw_fire_common_path_integrity",
+      "status": "WARN",
+      "detail": "current_raw_matrix_sha_match=False; status=PASS_COMMON_SAMPLE_PROXY; blocks=['12', '24', '36']; paths_per_cell=10000; common_paths=True; active_estimated_fire_layer_is_validated_separately"
+    },
+    {
+      "name": "estimated_monthly_matrix",
+      "status": "PASS",
+      "detail": "rows=249; range=2006-02..2026-10; continuous=True; raw_unchanged=True; sha_match=True; cash_proxy_months=['2016-09', '2016-10', '2016-11', '2016-12', '2017-01', '2017-02', '2017-03']"
+    },
+    {
+      "name": "estimated_portfolio_risk_engine",
+      "status": "PASS",
+      "detail": "generated_at=2026-12-27T07:42:20+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+    },
+    {
+      "name": "estimated_portfolio_backtest",
+      "status": "PASS",
+      "detail": "status=PASS_PROXY_BASELINE; sample={'status': 'PASS', 'rebalancing': 'Monthly reset to target weights; pre-tax/pre-fee; no transaction costs.', 'coverage_start': '2006-02', 'coverage_end': '2026-10', 'observations': 249, 'segments': 1, 'full_sample_annualized_real_return': 0.061187702644178055, 'worst_segment_max_drawdown': -0.38567762343735057, 'horizons': {'36': {'status': 'PASS', 'windows': 214, 'annualized_return_median': 0.04839663492472346, 'annualized_return_p05': -0.03368082832779512, 'annualized_return_p95': 0.11273985300651239, 'probability_negative': 0.17289719626168223, 'max_drawdown_worst_segment': -0.38567762343735057, 'block_bootstrap': {'12': {'paths': 3000, 'block_months': 12, 'eligible_segments': 1, 'annualized_p05': -0.07479770308886796, 'annualized_median': 0.05420058602429356, 'annualized_p95': 0.21790136320150338, 'probability_negative': 0.20566666666666666}, '24': {'paths': 3000, 'block_months': 24, 'eligible_segments': 1, 'annualized_p05': -0.04852730155330978, 'annualized_median': 0.045960804760012186, 'annualized_p95': 0.17615001821452644, 'probability_negative': 0.22366666666666668}, '36': {'paths': 3000, 'block_months': 36, 'eligible_segments': 1, 'annualized_p05': -0.03315312710981111, 'annualized_median': 0.04685073686562247, 'annualized_p95': 0.11281104113793425, 'probability_negative': 0.18133333333333335}}}, '60': {'status': 'PASS', 'windows': 190, 'annualized_return_median': 0.05143791075517279, 'annualized_return_p05': -0.015169609959861169, 'annualized_return_p95': 0.07842872081251939, 'probability_negative': 0.09473684210526316, 'max_drawdown_worst_segment': -0.38567762343735057, 'block_bootstrap': {'12': {'paths': 3000, 'block_months': 12, 'eligible_segments': 1, 'annualized_p05': -0.047178878893580356, 'annualized_median': 0.0587779173307571, 'annualized_p95': 0.17999369852506938, 'probability_negative': 0.166}, '24': {'paths': 3000, 'block_months': 24, 'eligible_segments': 1, 'annualized_p05': -0.02433991265447547, 'annualized_median': 0.050695921760923746, 'annualized_p95': 0.14235742051849506, 'probability_negative': 0.131}, '36': {'paths': 3000, 'block_months': 36, 'eligible_segments': 1, 'annualized_p05': -0.015603770146889224, 'annualized_median': 0.04445260738316836, 'annualized_p95': 0.10786601197217816, 'probability_negative': 0.113}}}, '120': {'status': 'PASS', 'windows': 130, 'annualized_return_median': 0.05186457622716367, 'annualized_return_p05': 0.022127542231641394, 'annualized_return_p95': 0.06453131388906597, 'probability_negative': 0.0, 'max_drawdown_worst_segment': -0.38567762343735057, 'block_bootstrap': {'12': {'paths': 3000, 'block_months': 12, 'eligible_segments': 1, 'annualized_p05': -0.014533315017209376, 'annualized_median': 0.05882506998334591, 'annualized_p95': 0.13913187488039866, 'probability_negative': 0.08966666666666667}, '24': {'paths': 3000, 'block_months': 24, 'eligible_segments': 1, 'annualized_p05': 0.0012445604263478522, 'annualized_median': 0.04775779236274802, 'annualized_p95': 0.10480792834563307, 'probability_negative': 0.04566666666666667}, '36': {'paths': 3000, 'block_months': 36, 'eligible_segments': 1, 'annualized_p05': -0.0003162828007949451, 'annualized_median': 0.04604483873939047, 'annualized_p95': 0.09141777458996789, 'probability_negative': 0.051}}}}}; matrix_sha_match=True"
+    },
+    {
+      "name": "estimated_fire_engine",
+      "status": "PASS",
+      "detail": "status=PASS_COMMON_SAMPLE_PROXY; sample={'rows': 249, 'segments': 1, 'start': '2006-02', 'end': '2026-10', 'missing_policy': 'strict complete-case on explicitly source-labelled estimated inputs; the simulation performs no forward/zero fill or gap crossing; the upstream HSI segment contains price-grid interpolation and dividend-yield carry'}; blocks=['12', '24', '36']; common_paths=True; matrix_sha_match=True"
+    },
+    {
+      "name": "official_data_completeness",
+      "status": "WARN",
+      "detail": "Official HSI TRI and complete licensed historical constituent weights remain unavailable. The active dashboard uses a separately audited estimated/proxy layer; its outputs are operational model results, not official complete-index backtests."
+    },
+    {
+      "name": "control_center_data_and_export_wiring",
+      "status": "PASS",
+      "detail": "required_tokens=8; passed=8; macro_cards=3; fire_rows=4"
+    },
+    {
+      "name": "decision_engine_export_wiring",
+      "status": "PASS",
+      "detail": "decision_and_export_controls=True"
+    },
+    {
+      "name": "control_center_coverage_labels",
+      "status": "PASS",
+      "detail": "manifest_rows=251; page_updated=True"
+    },
+    {
+      "name": "research_foundation_status",
+      "status": "WARN",
+      "detail": "overall=PARTIAL; common=215; PIT=4612/4612; membership=PARTIAL_US_ONLY; weights=0"
+    }
+  ],
+  "failed_checks": [],
+  "known_blockers": [
+    "legacy_raw_fire_common_path_integrity",
+    "official_data_completeness",
+    "research_foundation_status",
+    "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
+    "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+    "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
+    "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
+    "Independently verify every standardized financial metric against official filings; current 4,612 dated values remain source-verification pending.",
+    "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
+    "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
+  ],
+  "source_hashes": {
+    "data/investment-monthly.csv": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+    "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
+    "data/investment-portfolio-stress-fire.json": "5d82ab2364a78125c9a39059d841bb75c0ebec9ef6b10fb4eaefb33dafe35fb7",
+    "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
+    "data/investment-estimation-audit.json": "2ead0800172baa6f385a60c82d53ab066f7779f108f5a2d006423244c1af5bdd",
+    "data/investment-portfolio-backtest-estimated.json": "f519b35bbaed1103296a08402b6f56ca3958b96f3da207a64b0dbdf7da710e0d",
+    "data/investment-portfolio-stress-fire-estimated.json": "42b448543a6c0db8447c52b11f20c2386d9fff1bcfdb3cbd85eebb18fee36d5f",
+    "data/research/portfolio-risk-dashboard-estimated.json": "f392af2295ecb5109eb4e1fb88ca51ca23631f99d008d497debe34a7bdd60873",
+    "data/macro-dashboard.json": "c9c02ab9d44fc9e37798f4eea5bf51ae735ddf569b943835a52f58639a535851"
+  },
+  "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "estimated-proxy-1.0",
+  "generated_at": "2026-12-27T07:40:48+00:00",
+  "status": "PASS_WITH_MODELLED_PROXY",
+  "classification": "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY",
+  "dataset_file": "data/investment-monthly-estimated.csv",
+  "row_count": 249,
+  "date_start": "2006-02",
+  "date_end": "2026-10",
+  "frequency": "monthly",
+  "value_unit": "percentage points for *_pct return fields",
+  "raw_matrix_file": "data/investment-monthly.csv",
+  "raw_matrix_sha256": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+  "estimated_matrix_sha256": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
+  "input_sha256": {
+    "data/investment-monthly.csv": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+    "data/research/dividend-low-vol/monthly/csi300_total_return_month_end.csv": "5c4be14f3074b6388f7031317de50f48927d20233f0b770ba84b753f12d78848",
+    "data/research/dividend-low-vol/monthly/csi_dividend_total_return_month_end.csv": "ab0982fc9b67b8328e884a8f415dcf00ee0ea6765c90b69c790c8089fb9cf0a3",
+    "data/research/dividend-low-vol/monthly/five_equity_common_monthly_returns.csv": "f24f7765a8e756f24d4aaedb58e20354cae8063f682fd3fd79e8cb05ee3c575e",
+    "data/index-valuation/ndx-hsi-price-proxies-monthly.csv": "fec9c11622a6a1cf11fed718cf0c8f47bd66175e313be598a61f69c4ba487b7a",
+    "data/index-pit/hk/hsi-monthly-roundup-values.csv": "b4cabda3d06f4c6c581a0cea4ef5d507e65519f8dfc2bd51d02f179638ba99e6"
+  },
+  "field_quality_counts": {
+    "csi300_total_return_pct": {
+      "OBSERVED_PRIMARY_SOURCE": 247,
+      "OBSERVED_ALTERNATE_OFFICIAL_INDEX": 2
+    },
+    "cn_dividend_total_return_cny_pct": {
+      "BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX": 27,
+      "OFFICIAL_INDEX_OBSERVATION": 222
+    },
+    "hang_seng_estimated_proxy_total_return_cny_pct": {
+      "MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX": 24,
+      "INVESTABLE_ETF_PROXY": 225
+    },
+    "sp500_total_return_cny_pct": {
+      "OBSERVED_THIRD_PARTY_INDEX_TR_PROXY": 246,
+      "SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY": 3
+    },
+    "china_bond_wealth_return_cny_pct": {
+      "OBSERVED_SOURCE": 249
+    },
+    "gold_cny_return_pct": {
+      "OBSERVED_SOURCE": 249
+    },
+    "cny_cash_total_return_estimated_pct": {
+      "OBSERVED_H11025_MONEY_MARKET_INDEX": 242,
+      "INVESTABLE_CASH_ETF_PROXY": 7
+    },
+    "china_cpi_mom_pct": {
+      "OBSERVED_SOURCE": 249
+    }
+  },
+  "cash_fallback_months": [
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-01",
+    "2017-02",
+    "2017-03"
+  ],
+  "assumptions": {
+    "sample": "2006-02 to 2026-10, all months consecutive; Jan-2006 lacks prior-month CPI/return base and Nov-2026 CPI is unavailable.",
+    "csi300": "Canonical monthly series retained where present; late missing months are calculated from alternate CSI H00300 complete month-end total-return levels.",
+    "dividend_equity": "CSI H00922 Dividend Total Return Index substitutes for short 510880 ETF history; pre-publication values before 2008-05-26 are provider backfills, not contemporaneous investable returns.",
+    "hong_kong": "2800.HK adjusted ETF CNY return used where available; earlier periods use HSI price grid plus annual dividend-yield carry. Yield anchor median=3.2900%, low=2.2600%, high=4.5300% from 72 official Hang Seng Monthly Roundup observations. Historical HSI monthly prices include log-linear interpolations between sparse provider points.",
+    "us_equity": "Existing monthly S&P 500 CNY total-return series retained; missing tail extended using independent Shiller-derived RMB total-return proxy. Neither is presented as a licensed official SPTR archive.",
+    "cash": "CSI H11025 retained when observed; missing months are replaced with 511990 adjusted ETF returns. 2016-09 H11025 remains blank in the raw matrix; model layer uses ETF proxy instead.",
+    "bond_gold_cpi": "ChinaBond wealth candidate, RMB gold price-return proxy, and China CPI changes are taken from observed canonical monthly fields; gold is price return, not a fund total-return series.",
+    "no_silent_fill": "No forward fill, zero fill, interpolation of returns, or cross-gap concatenation. Only documented alternate sources and the HSI explicit dividend-yield model are used."
+  },
+  "limitations": [
+    "This is a modelled/proxy investable research layer, not a full official-index portfolio.",
+    "H00922 pre-launch history is backfilled and not a contemporaneously investable track record.",
+    "HSI pre-2800 history depends on sparse/interpolated Yahoo HSI prices and a 2020-2026 dividend-yield distribution proxy; uncertainty is high.",
+    "S&P history is third-party/Shiller-derived and not licensed official SPTR.",
+    "Cash proxy replacement changes instrument during 2016-09 to 2017-03; 511990 fees/tracking differences apply.",
+    "ChinaBond wealth source identity/redistribution and live fund investability are not fully independently verified.",
+    "Portfolio costs, tax, withholding, ETF tracking differences and execution timing are not fully modelled."
+  ]
+}

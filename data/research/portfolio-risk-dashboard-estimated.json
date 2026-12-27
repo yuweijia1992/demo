@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "status": "PROVISIONAL_PROXY_RESEARCH",
+  "classification": "ESTIMATED_AND_ALTERNATE_SOURCE_NOT_OFFICIAL_COMPLETE_HISTORY",
+  "generated_at": "2026-12-27T07:42:20+00:00",
+  "matrix_file": "data/investment-monthly-estimated.csv",
+  "matrix_sha256": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
+  "estimation_audit_sha256": "2ead0800172baa6f385a60c82d53ab066f7779f108f5a2d006423244c1af5bdd",
+  "sample": {
+    "start": "2006-02",
+    "end": "2026-10",
+    "months": 249,
+    "segments": 1,
+    "complete_case_rule": "All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled."
+  },
+  "target_weights": {
+    "A股宽基_CSI300": 0.2,
+    "A股红利_H00922": 0.14,
+    "港股_2800加恒生估计": 0.08,
+    "美股_SP500_Shiller代理": 0.1,
+    "中国债券_中债财富候选": 0.28,
+    "黄金_人民币金价": 0.1,
+    "人民币现金_H11025加511990": 0.1
+  },
+  "asset_fields": {
+    "A股宽基_CSI300": "csi300_total_return_pct",
+    "A股红利_H00922": "cn_dividend_total_return_cny_pct",
+    "港股_2800加恒生估计": "hang_seng_estimated_proxy_total_return_cny_pct",
+    "美股_SP500_Shiller代理": "sp500_total_return_cny_pct",
+    "中国债券_中债财富候选": "china_bond_wealth_return_cny_pct",
+    "黄金_人民币金价": "gold_cny_return_pct",
+    "人民币现金_H11025加511990": "cny_cash_total_return_estimated_pct"
+  },
+  "field_quality_counts": {
+    "csi300_total_return_pct": {
+      "OBSERVED_PRIMARY_SOURCE": 247,
+      "OBSERVED_ALTERNATE_OFFICIAL_INDEX": 2
+    },
+    "cn_dividend_total_return_cny_pct": {
+      "BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX": 27,
+      "OFFICIAL_INDEX_OBSERVATION": 222
+    },
+    "hang_seng_estimated_proxy_total_return_cny_pct": {
+      "MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX": 24,
+      "INVESTABLE_ETF_PROXY": 225
+    },
+    "sp500_total_return_cny_pct": {
+      "OBSERVED_THIRD_PARTY_INDEX_TR_PROXY": 246,
+      "SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY": 3
+    },
+    "china_bond_wealth_return_cny_pct": {
+      "OBSERVED_SOURCE": 249
+    },
+    "gold_cny_return_pct": {
+      "OBSERVED_SOURCE": 249
+    },
+    "cny_cash_total_return_estimated_pct": {
+      "OBSERVED_H11025_MONEY_MARKET_INDEX": 242,
+      "INVESTABLE_CASH_ETF_PROXY": 7
+    },
+    "china_cpi_mom_pct": {
+      "OBSERVED_SOURCE": 249
+    }
+  },
+  "strategies": {
+    "buy_hold": {
+      "months": 249,
+      "annualized_return": 0.08309782200864513,
+      "annualized_volatility": 0.16494085174551687,
+      "max_drawdown": -0.5336563958948513,
+      "drawdown_peak_to_trough_months": 13,
+      "months_to_recover_old_peak": 78,
+      "ongoing_drawdown_months": 0,
+      "worst_month": -0.1594272049969261,
+      "best_month": 0.17722200921579145,
+      "terminal_wealth_multiple": 5.240279025965661,
+      "average_annual_turnover": 0.0,
+      "one_way_transaction_cost": 0.001,
+      "rebalancing": "no rebalance; sleeve weights drift with returns"
+    },
+    "annual": {
+      "months": 249,
+      "annualized_return": 0.094397296054888,
+      "annualized_volatility": 0.11425164716355218,
+      "max_drawdown": -0.30725751588705374,
+      "drawdown_peak_to_trough_months": 13,
+      "months_to_recover_old_peak": 9,
+      "ongoing_drawdown_months": 0,
+      "worst_month": -0.11698007479191797,
+      "best_month": 0.13439666694306074,
+      "terminal_wealth_multiple": 6.499523011352483,
+      "average_annual_turnover": 0.07129844122373574,
+      "one_way_transaction_cost": 0.001,
+      "rebalancing": "reset to target weights each January"
+    },
+    "threshold": {
+      "months": 249,
+      "annualized_return": 0.08651948468783632,
+      "annualized_volatility": 0.10891574580961562,
+      "max_drawdown": -0.3649639249220302,
+      "drawdown_peak_to_trough_months": 13,
+      "months_to_recover_old_peak": 30,
+      "ongoing_drawdown_months": 0,
+      "worst_month": -0.11426248251345217,
+      "best_month": 0.11779124134930363,
+      "terminal_wealth_multiple": 5.594722095994908,
+      "average_annual_turnover": 0.06001667089540888,
+      "one_way_transaction_cost": 0.001,
+      "rebalancing": "reset when any sleeve drifts more than 5 percentage points"
+    }
+  },
+  "foreign_currency_gross_weight": 0.18,
+  "correlation_file": "asset-correlation-matrix-estimated.csv",
+  "nav_file": "portfolio-nav-monthly-estimated.csv",
+  "stress_file": "portfolio-stress-scenarios-estimated.csv",
+  "stress_scenarios": [
+    {
+      "scenario": "Global recession",
+      "portfolio_return": -0.1548,
+      "loss_cny_at_400w": 619200.0,
+      "assumptions": "{\"A股宽基_CSI300\": -0.35, \"A股红利_H00922\": -0.28, \"港股_2800加恒生估计\": -0.4, \"美股_SP500_Shiller代理\": -0.3, \"中国债券_中债财富候选\": 0.03, \"黄金_人民币金价\": 0.08, \"人民币现金_H11025加511990\": 0.0}"
+    },
+    {
+      "scenario": "Inflation and rate shock",
+      "portfolio_return": -0.11300000000000002,
+      "loss_cny_at_400w": 452000.00000000006,
+      "assumptions": "{\"A股宽基_CSI300\": -0.2, \"A股红利_H00922\": -0.16, \"港股_2800加恒生估计\": -0.22, \"美股_SP500_Shiller代理\": -0.25, \"中国债券_中债财富候选\": -0.05, \"黄金_人民币金价\": 0.05, \"人民币现金_H11025加511990\": 0.01}"
+    },
+    {
+      "scenario": "China/HK banking and property stress",
+      "portfolio_return": -0.1569,
+      "loss_cny_at_400w": 627600.0,
+      "assumptions": "{\"A股宽基_CSI300\": -0.4, \"A股红利_H00922\": -0.3, \"港股_2800加恒生估计\": -0.38, \"美股_SP500_Shiller代理\": -0.18, \"中国债券_中债财富候选\": 0.03, \"黄金_人民币金价\": 0.05, \"人民币现金_H11025加511990\": 0.001}"
+    },
+    {
+      "scenario": "Liquidity selloff",
+      "portfolio_return": -0.1722,
+      "loss_cny_at_400w": 688800.0,
+      "assumptions": "{\"A股宽基_CSI300\": -0.3, \"A股红利_H00922\": -0.25, \"港股_2800加恒生估计\": -0.35, \"美股_SP500_Shiller代理\": -0.3, \"中国债券_中债财富候选\": -0.04, \"黄金_人民币金价\": -0.08, \"人民币现金_H11025加511990\": 0.0}"
+    },
+    {
+      "scenario": "Stagflation",
+      "portfolio_return": -0.13,
+      "loss_cny_at_400w": 520000.0,
+      "assumptions": "{\"A股宽基_CSI300\": -0.25, \"A股红利_H00922\": -0.18, \"港股_2800加恒生估计\": -0.3, \"美股_SP500_Shiller代理\": -0.25, \"中国债券_中债财富候选\": -0.06, \"黄金_人民币金价\": 0.1, \"人民币现金_H11025加511990\": 0.01}"
+    },
+    {
+      "scenario": "Foreign-currency basket moves -20% vs CNY (simplified)",
+      "portfolio_return": -0.036,
+      "loss_cny_at_400w": 144000.0,
+      "assumptions": "Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices."
+    },
+    {
+      "scenario": "Foreign-currency basket moves -10% vs CNY (simplified)",
+      "portfolio_return": -0.018,
+      "loss_cny_at_400w": 72000.0,
+      "assumptions": "Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices."
+    },
+    {
+      "scenario": "Foreign-currency basket moves +10% vs CNY (simplified)",
+      "portfolio_return": 0.018,
+      "loss_cny_at_400w": -72000.0,
+      "assumptions": "Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices."
+    },
+    {
+      "scenario": "Foreign-currency basket moves +20% vs CNY (simplified)",
+      "portfolio_return": 0.036,
+      "loss_cny_at_400w": -144000.0,
+      "assumptions": "Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices."
+    }
+  ],
+  "cost_assumptions": {
+    "one_way_transaction_cost": 0.001,
+    "description": "10bp of one-way traded notional at rebalance; taxes, spread, FX conversion and product-level tracking differences not fully included."
+  },
+  "limitations": [
+    "This risk model uses the same 52/28/10/10 allocation and seven sleeves as the estimated FIRE model.",
+    "A股红利 uses H00922 index backfill before publication; this is not the 510880 ETF's contemporaneous investable history.",
+    "Early HK history uses HSI price grid plus dividend-yield carry model and price interpolation; later history uses 2800.HK ETF CNY proxy, not official HSI TRI.",
+    "US S&P 500 tail includes Shiller-derived CNY return proxy, not licensed official SPTR.",
+    "Cash gaps 2016-09 through 2017-03 use 511990 ETF adjusted returns; raw H11025 observations remain unchanged.",
+    "ChinaBond candidate index mapping and redistribution rights remain unverified; gold uses RMB price return, not an investable gold fund total-return series.",
+    "Bootstrap-based FIRE risk and historical metrics are model dependent; transaction costs, taxes, withholding, execution timing and full ETF tracking differences are incomplete."
+  ],
+  "upstream_assumptions": {
+    "sample": "2006-02 to 2026-10, all months consecutive; Jan-2006 lacks prior-month CPI/return base and Nov-2026 CPI is unavailable.",
+    "csi300": "Canonical monthly series retained where present; late missing months are calculated from alternate CSI H00300 complete month-end total-return levels.",
+    "dividend_equity": "CSI H00922 Dividend Total Return Index substitutes for short 510880 ETF history; pre-publication values before 2008-05-26 are provider backfills, not contemporaneous investable returns.",
+    "hong_kong": "2800.HK adjusted ETF CNY return used where available; earlier periods use HSI price grid plus annual dividend-yield carry. Yield anchor median=3.2900%, low=2.2600%, high=4.5300% from 72 official Hang Seng Monthly Roundup observations. Historical HSI monthly prices include log-linear interpolations between sparse provider points.",
+    "us_equity": "Existing monthly S&P 500 CNY total-return series retained; missing tail extended using independent Shiller-derived RMB total-return proxy. Neither is presented as a licensed official SPTR archive.",
+    "cash": "CSI H11025 retained when observed; missing months are replaced with 511990 adjusted ETF returns. 2016-09 H11025 remains blank in the raw matrix; model layer uses ETF proxy instead.",
+    "bond_gold_cpi": "ChinaBond wealth candidate, RMB gold price-return proxy, and China CPI changes are taken from observed canonical monthly fields; gold is price return, not a fund total-return series.",
+    "no_silent_fill": "No forward fill, zero fill, interpolation of returns, or cross-gap concatenation. Only documented alternate sources and the HSI explicit dividend-yield model are used."
+  },
+  "upstream_limitations": [
+    "This is a modelled/proxy investable research layer, not a full official-index portfolio.",
+    "H00922 pre-launch history is backfilled and not a contemporaneously investable track record.",
+    "HSI pre-2800 history depends on sparse/interpolated Yahoo HSI prices and a 2020-2026 dividend-yield distribution proxy; uncertainty is high.",
+    "S&P history is third-party/Shiller-derived and not licensed official SPTR.",
+    "Cash proxy replacement changes instrument during 2016-09 to 2017-03; 511990 fees/tracking differences apply.",
+    "ChinaBond wealth source identity/redistribution and live fund investability are not fully independently verified.",
+    "Portfolio costs, tax, withholding, ETF tracking differences and execution timing are not fully modelled."
+  ]
+}

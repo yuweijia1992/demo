@@ -1,0 +1,10 @@
+﻿scenario,portfolio_return,loss_cny_at_400w,assumptions
+Global recession,-0.1548,619200.0,"{""A股宽基_CSI300"": -0.35, ""A股红利_H00922"": -0.28, ""港股_2800加恒生估计"": -0.4, ""美股_SP500_Shiller代理"": -0.3, ""中国债券_中债财富候选"": 0.03, ""黄金_人民币金价"": 0.08, ""人民币现金_H11025加511990"": 0.0}"
+Inflation and rate shock,-0.11300000000000002,452000.00000000006,"{""A股宽基_CSI300"": -0.2, ""A股红利_H00922"": -0.16, ""港股_2800加恒生估计"": -0.22, ""美股_SP500_Shiller代理"": -0.25, ""中国债券_中债财富候选"": -0.05, ""黄金_人民币金价"": 0.05, ""人民币现金_H11025加511990"": 0.01}"
+China/HK banking and property stress,-0.1569,627600.0,"{""A股宽基_CSI300"": -0.4, ""A股红利_H00922"": -0.3, ""港股_2800加恒生估计"": -0.38, ""美股_SP500_Shiller代理"": -0.18, ""中国债券_中债财富候选"": 0.03, ""黄金_人民币金价"": 0.05, ""人民币现金_H11025加511990"": 0.001}"
+Liquidity selloff,-0.1722,688800.0,"{""A股宽基_CSI300"": -0.3, ""A股红利_H00922"": -0.25, ""港股_2800加恒生估计"": -0.35, ""美股_SP500_Shiller代理"": -0.3, ""中国债券_中债财富候选"": -0.04, ""黄金_人民币金价"": -0.08, ""人民币现金_H11025加511990"": 0.0}"
+Stagflation,-0.13,520000.0,"{""A股宽基_CSI300"": -0.25, ""A股红利_H00922"": -0.18, ""港股_2800加恒生估计"": -0.3, ""美股_SP500_Shiller代理"": -0.25, ""中国债券_中债财富候选"": -0.06, ""黄金_人民币金价"": 0.1, ""人民币现金_H11025加511990"": 0.01}"
+Foreign-currency basket moves -20% vs CNY (simplified),-0.036,144000.0,Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices.
+Foreign-currency basket moves -10% vs CNY (simplified),-0.018,72000.0,Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices.
+Foreign-currency basket moves +10% vs CNY (simplified),0.018,-72000.0,Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices.
+Foreign-currency basket moves +20% vs CNY (simplified),0.036,-144000.0,Foreign-currency sleeve 18.0%; simplified shock assumes unchanged local asset prices.
