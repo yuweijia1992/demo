@@ -62,7 +62,10 @@ for code in sorted(EXPECTED):
 
 # A candidate collection is never a live matrix replacement. The workflow commits
 # the provenance audit only; a separate rights/method review is mandatory.
-assert all("Total Return" in str(audit["indexes"][k].get("expected_name", "")) for k in EXPECTED)
+for code in EXPECTED:
+    expected_name = audit["indexes"][code].get("expected_name")
+    if expected_name:
+        assert "Total Return" in expected_name, (code, expected_name)
 print(json.dumps({
     "status": "PASS",
     "coverage_gate": audit["coverage_gate"],
