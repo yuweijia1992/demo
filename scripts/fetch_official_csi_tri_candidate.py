@@ -63,6 +63,72 @@ def get_payload(index_code, start, end):
             if attempt < 2: time.sleep(2 ** attempt)
     raise RuntimeError(f"{index_code} {start}..{end} request failed: {last}")
 
+def month_serial(period):
+    year, month = map(int, period.split("-"))
+    return year * 12 + month - 1
+
+def previous_period(period):
+    serial = month_serial(period) - 1
+    year, month0 = divmod(serial, 12)
+    return f"{year:04d}-{month0 + 1:02d}"
+
+def build_month_end_candidate(index_code, ordered, request_url):
+    """Select the last observed trading day each calendar month; calculate returns only across adjacent months."""
+    monthly_level = {}
+    for row in ordered:
+        period = row["date"][:7]
+        monthly_level[period] = row  # rows are sorted; last observation is the month's last trading day
+
+    periods = sorted(monthly_level)
+    expected_periods = []
+    if periods:
+        for serial in range(month_serial(periods[0]), month_serial(periods[-1]) + 1):
+            year, month0 = divmod(serial, 12)
+            expected_periods.append(f"{year:04d}-{month0 + 1:02d}")
+    missing_periods = [p for p in expected_periods if p not in monthly_level]
+
+    fields = ["month", "index_code", "month_end_trade_date", "month_end_close",
+              "previous_month", "previous_month_end_trade_date", "previous_month_end_close",
+              "return_pct", "source_url"]
+    out = CANDIDATE_DIR / f"{index_code.lower()}-month-end-candidate.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for period in periods:
+        current = monthly_level[period]
+        prior_period = previous_period(period)
+        prior = monthly_level.get(prior_period)
+        ret = ""
+        if prior is not None:
+            ret = f"{(float(current['close']) / float(prior['close']) - 1.0) * 100.0:.12g}"
+        rows.append({
+            "month": period,
+            "index_code": index_code,
+            "month_end_trade_date": current["date"],
+            "month_end_close": current["close"],
+            "previous_month": prior_period if prior is not None else "",
+            "previous_month_end_trade_date": prior["date"] if prior is not None else "",
+            "previous_month_end_close": prior["close"] if prior is not None else "",
+            "return_pct": ret,
+            "source_url": request_url,
+        })
+    with out.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    return_rows = [r for r in rows if r["return_pct"] != ""]
+    return {
+        "monthly_candidate_file": str(out.relative_to(ROOT)),
+        "monthly_candidate_sha256": sha256_bytes(out.read_bytes()),
+        "month_end_observations": len(rows),
+        "month_end_start": periods[0] if periods else None,
+        "month_end_end": periods[-1] if periods else None,
+        "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+        "monthly_return_observations": len(return_rows),
+        "calendar_months_missing": missing_periods,
+        "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+    }
+
 def fetch_index(index_code, spec, end_date):
     start = date.fromisoformat(spec["start"])
     records = {}
@@ -108,16 +174,24 @@ def fetch_index(index_code, spec, end_date):
     with local_path.open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader(); w.writerows(ordered)
     body = local_path.read_bytes()
+    month_end = build_month_end_candidate(index_code, ordered, urls[-1] if urls else BASE)
+    monthly_ready = (
+        month_end["month_end_observations"] >= 100
+        and month_end["monthly_return_observations"] == month_end["month_end_observations"] - 1
+        and month_end["calendar_months_missing"] == []
+    )
     return {
         "index_code":index_code,"expected_name":spec["name"],"provider_names_cn":cn_names,"provider_names_en":en_names,
         "series_identity_check":"PASS_TOTAL_RETURN_NAME" if tri_name_verified else "FAIL_NAME_NOT_CONFIRMED_AS_TOTAL_RETURN",
         "rows":len(ordered),"start":ordered[0]["date"] if ordered else None,"end":ordered[-1]["date"] if ordered else None,
         "duplicate_dates_removed":duplicate_dates,"chronological":list(records)==sorted(records),
         "candidate_file":str(local_path.relative_to(ROOT)),"candidate_sha256":sha256_bytes(body),
+        **month_end,
+        "monthly_sampling_quality":"PASS_CONSECUTIVE_MONTH_ENDS" if monthly_ready else "REVIEW_MONTH_END_SAMPLING",
         "response_chunks":len(response_hashes),"response_hashes":response_hashes[:50],
         "query_urls":urls[:20],"errors":errors,
         "minimum_rows_required": {"H00300":4000,"H00905":4000,"H00852":2500,"H00985":4500}.get(index_code,1000),
-        "status":"CANDIDATE_READY" if ordered and len(ordered) >= {"H00300":4000,"H00905":4000,"H00852":2500,"H00985":4500}.get(index_code,1000) and tri_name_verified and not errors else "PARTIAL_OR_IDENTITY_REVIEW",
+        "status":"CANDIDATE_READY" if ordered and len(ordered) >= {"H00300":4000,"H00905":4000,"H00852":2500,"H00985":4500}.get(index_code,1000) and tri_name_verified and not errors and monthly_ready else "PARTIAL_OR_IDENTITY_REVIEW",
     }
 
 def main():
@@ -130,15 +204,34 @@ def main():
         print(json.dumps(results[code],ensure_ascii=False),flush=True)
     ready = all(results.get(c,{}).get("status")=="CANDIDATE_READY" for c in ("H00905","H00852","H00985"))
     licence = os.getenv("CSI_INDEX_REPUBLISH_LICENSE_APPROVED","").strip().upper()=="YES"
+    rights_review = {
+        "status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
+        "public_endpoint_access_is_not_a_redistribution_license": True,
+        "sse_official_fee_directory_url": "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/",
+        "sse_fee_directory_updated": "2026-11",
+        "sse_fee_directory_evidence": "The Shanghai Stock Exchange fee directory lists CSI Index Authorization and Data Service Fees and describes services including index authorization and index data.",
+        "provider_report_rights_example_url": "https://oss-ch.csindex.com.cn/home_research/20260320165037-2026%E5%B9%B42%E6%9C%88%E4%B8%AD%E8%AF%81ESG%E6%9C%88%E6%8A%A5.pdf",
+        "provider_report_rights_evidence": "An official CSIndex report states that its report and contained information are CSIndex intellectual property and prohibits reproduction without written permission; this is evidence of a conservative rights posture, not a substitute for API-specific terms.",
+        "written_confirmation_required": True,
+        "questions": [
+            "Confirm personal/internal research and backtesting use rights for these historical daily TRI levels.",
+            "Confirm private raw-data storage and retention rights.",
+            "Confirm public GitHub Pages display, public CSV download, and API redistribution rights separately.",
+            "Confirm whether derived monthly returns, charts, and portfolio performance summaries may be publicly disclosed.",
+            "Confirm the fee, historical revision policy, methodology version, and attribution requirements for each index."
+        ]
+    }
     audit = {
-        "schema_version":"1.0.0","generated_at_utc":datetime.now(timezone.utc).isoformat(),
+        "schema_version":"1.1.0","generated_at_utc":datetime.now(timezone.utc).isoformat(),
+        "rights_review": rights_review,
         "provider":"China Securities Index Co. (CSIndex) official public index performance endpoint",
         "endpoint":BASE,"method":"Daily close level; monthly value must be sampled from the final available trading day of each month. No missing values are filled.",
         "required_indexes":["H00905","H00852","H00985"],
         "indexes":results,
         "coverage_gate":"PASS_CANDIDATE_SERIES_COLLECTED" if ready else "INCOMPLETE_OR_IDENTITY_REVIEW",
         "publication_gate":"PASS_EXPLICIT_LICENCE_APPROVED" if licence else "BLOCKED_RIGHTS_REVIEW",
-        "public_data_policy":"Candidate CSVs remain in the ephemeral runner and are not committed or published. Only this audit is committed unless CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after rights review.",
+        "public_data_policy":"Candidate daily and month-end CSVs remain in the ephemeral runner and are not committed or published. Public endpoint access is not treated as a redistribution licence; only this audit is committed unless written rights are confirmed and CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after review.",
+        "rights_review_status": rights_review["status"],
         "limitations":[
             "A successful official endpoint fetch establishes source and coverage, not a licence to redistribute bulk historical index levels.",
             "Only the provider's returned index names can confirm that a code represents a total-return index; otherwise the series is rejected from the TRI universe.",
