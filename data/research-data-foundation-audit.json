@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T08:13:23+00:00",
+  "generated_at": "2026-12-27T08:15:17+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -19,9 +19,10 @@
         "start": "2006-01",
         "end": "2026-08"
       },
-      "evidence": "third_party_archived_official_series_reference",
+      "evidence": "third_party_archived_official_series_reference_plus_official_endpoint_overlap_audit",
       "status": "PARTIAL_SOURCE_VERIFICATION",
-      "limitation": "已有第三方归档月度序列及独立采集器79个月交叉核验；仓库并非直接从中证指数官方接口获取原始全历史文件，公开再分发权仍需核实。"
+      "overlap_reconciliation": {},
+      "limitation": "已有第三方归档月度序列与中证指数官方H00300全收益候选日线/月末收益进行重叠期差异审计；该审计不替代源文件授权、完整历史交付或指数方法版本核验，候选数据不自动替换生产序列。"
     },
     {
       "index": "标普500",
@@ -296,7 +297,8 @@
         "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "calendar_months_missing": []
       }
-    }
+    },
+    "h00300_overlap_reconciliation": {}
   },
   "common_sample": {
     "status": "PASS_PROXY_SAMPLE_REPRODUCED",
@@ -435,7 +437,7 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "0395b4d0ddf6a7aecc327228a8250af8569dcab95b35bb0e3f57ae9d38ff3ec9",
+    "data/index-pit/normalized/membership-normalization-audit.json": "d70a90fd94d145e4b1fc5d8942f03f19a58f5305bded498e7bf1497ca77e948d",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709",
     "data/index-pit/cn/csi-tri-source-audit.json": "b9b727777f4cd518e83e77f91565aae6f98bdff7ff46aa620200907855cc06c7",
