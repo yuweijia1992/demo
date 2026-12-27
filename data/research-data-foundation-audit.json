@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T09:04:12+00:00",
+  "generated_at": "2026-12-27T08:04:36+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -45,9 +45,15 @@
         "start": null,
         "end": null
       },
-      "evidence": "official_series_not_ingested",
-      "status": "BLOCKED",
-      "limitation": "官方恒生总回报月度序列当前0条；2800.HK ETF代理单独存储，不能替代。"
+      "evidence": "official_series_confirmed_subscription_required",
+      "status": "SUBSCRIPTION_REQUIRED_NOT_ACQUIRED",
+      "provider_metadata": {
+        "launch_date": "2004-10-11",
+        "backdated_to": "1990-01-02",
+        "daily_close_data_available_from": "2004-10-11",
+        "published_subscription_basis": "HKD 1,000 per consecutive 5 years"
+      },
+      "limitation": "官方HSI Gross TRI已确认存在；Launch Date 2004-10-11、Backdated to 1990-01-02。官方日收盘订阅起点为2004-10-11，尚未取得数据与授权；项目矩阵仍为0条，2800.HK继续单独作为ETF代理。"
     },
     {
       "index": "中证500",
@@ -58,9 +64,37 @@
         "start": null,
         "end": null
       },
-      "evidence": "not_ingested",
-      "status": "BLOCKED_LICENSE_AND_COVERAGE",
-      "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"
+      "evidence": "official_provider_daily_candidate_collected_not_promoted",
+      "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED",
+      "candidate_history": {
+        "index_code": "H00905",
+        "expected_name": "CSI 500 Total Return",
+        "provider_names_cn": [
+          "中证小盘500全收益指数"
+        ],
+        "provider_names_en": [
+          "CSI Smallcap 500 Total Return Index"
+        ],
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+        "rows": 4850,
+        "start": "2007-01-15",
+        "end": "2026-12-25",
+        "duplicate_dates_removed": 0,
+        "chronological": true,
+        "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv",
+        "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
+        "response_chunks": 1,
+        "response_hashes": [
+          "71c89ec45d95c69f5f65d5042878ff922524f4a255aeb2ed6fbca51869ce29ec"
+        ],
+        "query_urls": [
+          "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20070115&endDate=20261227"
+        ],
+        "errors": [],
+        "minimum_rows_required": 4000,
+        "status": "CANDIDATE_READY"
+      },
+      "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"
     },
     {
       "index": "中证1000",
@@ -71,9 +105,37 @@
         "start": null,
         "end": null
       },
-      "evidence": "not_ingested",
-      "status": "BLOCKED_LICENSE_AND_COVERAGE",
-      "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"
+      "evidence": "official_provider_daily_candidate_collected_not_promoted",
+      "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED",
+      "candidate_history": {
+        "index_code": "H00852",
+        "expected_name": "CSI 1000 Total Return",
+        "provider_names_cn": [
+          "中证1000全收益指数"
+        ],
+        "provider_names_en": [
+          "CSI 1000 Total Return Index"
+        ],
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+        "rows": 2967,
+        "start": "2014-10-17",
+        "end": "2026-12-25",
+        "duplicate_dates_removed": 0,
+        "chronological": true,
+        "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv",
+        "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
+        "response_chunks": 1,
+        "response_hashes": [
+          "9a555c5458c94c239d301071acddfba58a5e02938b7f58e780a41dfb13634379"
+        ],
+        "query_urls": [
+          "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20141017&endDate=20261227"
+        ],
+        "errors": [],
+        "minimum_rows_required": 2500,
+        "status": "CANDIDATE_READY"
+      },
+      "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"
     },
     {
       "index": "中证全指",
@@ -84,11 +146,82 @@
         "start": null,
         "end": null
       },
-      "evidence": "not_ingested",
-      "status": "BLOCKED_LICENSE_AND_COVERAGE",
-      "limitation": "候选公开采集数据再分发权未清；不得用其他全A代理冒充。"
+      "evidence": "official_provider_daily_candidate_collected_not_promoted",
+      "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED",
+      "candidate_history": {
+        "index_code": "H00985",
+        "expected_name": "CSI All Share Total Return",
+        "provider_names_cn": [
+          "中证全指全收益指数"
+        ],
+        "provider_names_en": [
+          "CSI All Share Total Return Index"
+        ],
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME",
+        "rows": 5341,
+        "start": "2005-01-01",
+        "end": "2026-12-25",
+        "duplicate_dates_removed": 0,
+        "chronological": true,
+        "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv",
+        "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
+        "response_chunks": 1,
+        "response_hashes": [
+          "970f958dc9fe3fa0020b1c2674e4a8ed5e677fc3ccb1f50044411f093bd2be4c"
+        ],
+        "query_urls": [
+          "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20050101&endDate=20261227"
+        ],
+        "errors": [],
+        "minimum_rows_required": 4500,
+        "status": "CANDIDATE_READY"
+      },
+      "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"
     }
   ],
+  "csi_official_tri_candidate_acquisition": {
+    "provider": "China Securities Index Co. (CSIndex) official public index performance endpoint",
+    "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+    "coverage_gate": "PASS_CANDIDATE_SERIES_COLLECTED",
+    "publication_gate": "BLOCKED_RIGHTS_REVIEW",
+    "generated_at_utc": "2026-12-27T08:03:05.316156+00:00",
+    "candidate_files_committed": false,
+    "live_matrix_promoted": false,
+    "indexes": {
+      "H00300": {
+        "status": "CANDIDATE_READY",
+        "rows": 5341,
+        "start": "2005-01-01",
+        "end": "2026-12-25",
+        "candidate_sha256": "f364b793ab8603e4a5c4324fd69a92431a58d94dad1baadffb0f346ed19152fa",
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME"
+      },
+      "H00905": {
+        "status": "CANDIDATE_READY",
+        "rows": 4850,
+        "start": "2007-01-15",
+        "end": "2026-12-25",
+        "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME"
+      },
+      "H00852": {
+        "status": "CANDIDATE_READY",
+        "rows": 2967,
+        "start": "2014-10-17",
+        "end": "2026-12-25",
+        "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME"
+      },
+      "H00985": {
+        "status": "CANDIDATE_READY",
+        "rows": 5341,
+        "start": "2005-01-01",
+        "end": "2026-12-25",
+        "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
+        "series_identity_check": "PASS_TOTAL_RETURN_NAME"
+      }
+    }
+  },
   "common_sample": {
     "status": "PASS_PROXY_SAMPLE_REPRODUCED",
     "source_matrix_rows": 251,
@@ -226,13 +359,13 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "2bcfa1ec1160a72db03e1bea32f13fc9aaf114b186c043c4f6fa414cc0b3e8e1",
+    "data/index-pit/normalized/membership-normalization-audit.json": "73aeed3d4f1f3efbab4d603f47e1d33aabaf63692dd8d90898b72da46a60d706",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709"
   },
   "blocking_gaps": [
-    "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
-    "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+    "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
+    "Complete independent monthly-end sampling and methodology QA for the collected H00905/H00852/H00985 official TRI daily candidates; written redistribution rights remain blocked and candidates are not promoted.",
     "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
     "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
     "Independently verify every standardized financial metric against official filings; current 4,612 dated values remain source-verification pending.",
