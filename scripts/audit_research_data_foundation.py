@@ -262,7 +262,10 @@ def main():
              ROOT / "data/index-pit/normalized/index-weights-us.csv",
              ROOT / "data/index-pit/normalized/membership-normalization-audit.json",
              ROOT / "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt",
-             ROOT / "data/index-pit/source-notes/fja05680-sp500-source.md"]
+             ROOT / "data/index-pit/source-notes/fja05680-sp500-source.md",
+             ROOT / "data/index-pit/cn/csi-tri-source-audit.json",
+             ROOT / "data/research/hang_seng_tri_license_audit.md",
+             ROOT / "data/research/index_data_acquisition_status.csv"]
     result = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
