@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T07:42:24+00:00",
+  "generated_at_utc": "2026-12-27T08:05:21+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 17,
   "checks_warned": 3,
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-27T07:42:20+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-27T08:05:16+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -112,8 +112,8 @@
     "legacy_raw_fire_common_path_integrity",
     "official_data_completeness",
     "research_foundation_status",
-    "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
-    "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+    "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
+    "Complete independent monthly-end sampling and methodology QA for the collected H00905/H00852/H00985 official TRI daily candidates; written redistribution rights remain blocked and candidates are not promoted.",
     "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
     "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
     "Independently verify every standardized financial metric against official filings; current 4,612 dated values remain source-verification pending.",
@@ -125,10 +125,10 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "5d82ab2364a78125c9a39059d841bb75c0ebec9ef6b10fb4eaefb33dafe35fb7",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "2ead0800172baa6f385a60c82d53ab066f7779f108f5a2d006423244c1af5bdd",
-    "data/investment-portfolio-backtest-estimated.json": "f519b35bbaed1103296a08402b6f56ca3958b96f3da207a64b0dbdf7da710e0d",
+    "data/investment-estimation-audit.json": "abac04efd99901f662fa4ac7e52e2ed22ea029a978c8fd935c3f9d4a0471cb0c",
+    "data/investment-portfolio-backtest-estimated.json": "fcd795b943fa5bad04932691dd985f44da422d6f5a1baa812d93226ebeeaf402",
     "data/investment-portfolio-stress-fire-estimated.json": "42b448543a6c0db8447c52b11f20c2386d9fff1bcfdb3cbd85eebb18fee36d5f",
-    "data/research/portfolio-risk-dashboard-estimated.json": "f392af2295ecb5109eb4e1fb88ca51ca23631f99d008d497debe34a7bdd60873",
+    "data/research/portfolio-risk-dashboard-estimated.json": "bba27fd044f9832d0a2d8655c3575aafe83fbfbaae74fd9c48fd5b2f009e14ab",
     "data/macro-dashboard.json": "c9c02ab9d44fc9e37798f4eea5bf51ae735ddf569b943835a52f58639a535851"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
