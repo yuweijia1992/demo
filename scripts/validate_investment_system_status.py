@@ -32,7 +32,7 @@ need(page.exists(),"status dashboard page missing")
 html=page.read_text(encoding="utf-8")
 for marker in ["investment-monthly-manifest.json","investment-portfolio-stress-fire.json","macro-dashboard.json","hsi-monthly-roundup-audit.json","forward-pe-audit.json","pit-panel-coverage-audit.json","financial-facts-pit-audit.json","sec-fsds-pilot-audit.json","public-valuation-collection-audit.json","research-data-foundation-audit.json","china-hk-membership-candidate-audit.json"]:
     need(marker in html,f"dashboard does not load {marker}")
-for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote","foundationCsiCandidate","foundationCsiNote","foundationHsiStatus","foundationHsiNote","csi_official_tri_candidate_acquisition"]:
+for marker in ["macroAlerts","Object.entries(series)","commonVerified","seqCells.length","annualFinancialValuesMissingAnnouncementDate","foundationIndexRows","foundationPortfolioNote","foundationChinaHKNote","foundationCsiCandidate","foundationCsiNote","foundationHsiStatus","foundationHsiNote","csi_official_tri_candidate_acquisition","csi-tri-license-audit.md"]:
     need(marker in html,f"dashboard missing required live audit behavior: {marker}")
 parser=Scripts(); parser.feed(html)
 need(bool(parser.items),"dashboard has no inline application script")
@@ -125,8 +125,10 @@ if foundation_path.exists():
     need(tri.get("candidate_files_committed") is False and tri.get("live_matrix_promoted") is False,"unlicensed CSI candidates were incorrectly promoted")
     need(set(tri_indexes)=={"H00300","H00905","H00852","H00985"},"CSI candidate index coverage set changed")
     need(all(x.get("status")=="CANDIDATE_READY" and len(x.get("candidate_sha256",""))==64 for x in tri_indexes.values()),"one or more official CSI candidate files failed source/coverage QA")
+    need(all(x.get("monthly_sampling_quality")=="PASS_CONSECUTIVE_MONTH_ENDS" and x.get("month_end_observations",0)>=100 and x.get("monthly_return_observations")==x.get("month_end_observations",0)-1 and x.get("calendar_months_missing")==[] and len(x.get("monthly_candidate_sha256",""))==64 for x in tri_indexes.values()),"official CSI month-end sampling/return QA failed")
+    need(tri.get("rights_review_status")=="BLOCKED_PENDING_WRITTEN_CONFIRMATION" and tri.get("rights_review",{}).get("written_confirmation_required") is True,"CSI written redistribution rights must remain explicitly pending")
     source_hashes=foundation.get("source_file_sha256",{})
-    for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
+    for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/index-pit/cn/csi-tri-license-audit.md","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
         need(required_hash in source_hashes,f"missing foundation source hash for {required_hash}")
     need(len(source_hashes)>=7,"research data foundation source checksums missing")
     normalized=foundation.get("historical_index_constituents",{}).get("normalized_schema",{})
