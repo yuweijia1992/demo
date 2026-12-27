@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at_utc": "2026-12-27T08:09:07.167440+00:00",
+  "generated_at_utc": "2026-12-27T08:15:03.495569+00:00",
   "rights_review": {
     "status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
     "public_endpoint_access_is_not_a_redistribution_license": true,
@@ -53,6 +53,30 @@
       "monthly_return_observations": 263,
       "calendar_months_missing": [],
       "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "overlap_reconciliation": {
+        "status": "COMPARISON_COMPLETE_REVIEW_REQUIRED",
+        "source_matrix": "data/investment-monthly.csv",
+        "source_field": "csi300_total_return_pct",
+        "candidate_month_end_file": "data/index-pit/cn/csi-tri-candidate/h00300-month-end-candidate.csv",
+        "candidate_month_end_sha256": "21eb1fd7bb630f6ed59b379667565014ddf96961fdcbd9f9e6919fb92f231d57",
+        "source_matrix_sha256": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+        "overlap_observations": 248,
+        "overlap_start": "2006-01",
+        "overlap_end": "2026-08",
+        "return_unit": "percentage_points",
+        "candidate_minus_existing_bias_pp": -6.371814676399345e-10,
+        "mean_absolute_error_pp": 9.412162497788133e-08,
+        "median_absolute_error_pp": 7.160999970778903e-08,
+        "rmse_pp": 1.2260800613678127e-07,
+        "p95_absolute_error_pp": 2.3922649825536234e-07,
+        "max_absolute_error_pp": 3.9348000013816886e-07,
+        "correlation": 0.9999999999999999,
+        "sign_agreement_share": 1.0,
+        "share_abs_error_gt_0_25pp": 0.0,
+        "share_abs_error_gt_0_50pp": 0.0,
+        "share_abs_error_gt_1_00pp": 0.0,
+        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+      },
       "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
@@ -91,6 +115,7 @@
       "monthly_return_observations": 239,
       "calendar_months_missing": [],
       "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "overlap_reconciliation": null,
       "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
@@ -129,6 +154,7 @@
       "monthly_return_observations": 146,
       "calendar_months_missing": [],
       "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "overlap_reconciliation": null,
       "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
@@ -167,6 +193,7 @@
       "monthly_return_observations": 263,
       "calendar_months_missing": [],
       "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "overlap_reconciliation": null,
       "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
