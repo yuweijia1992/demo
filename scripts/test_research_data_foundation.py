@@ -27,11 +27,15 @@ assert a["official_index_total_returns"][2]["status"]=="SUBSCRIPTION_REQUIRED_NO
 tri=a["csi_official_tri_candidate_acquisition"]
 assert tri["coverage_gate"]=="PASS_CANDIDATE_SERIES_COLLECTED"
 assert tri["publication_gate"]=="BLOCKED_RIGHTS_REVIEW"
+assert tri["rights_review_status"]=="BLOCKED_PENDING_WRITTEN_CONFIRMATION"
+assert tri["rights_review"]["written_confirmation_required"] is True
 assert tri["candidate_files_committed"] is False and tri["live_matrix_promoted"] is False
 assert set(tri["indexes"])=={"H00300","H00905","H00852","H00985"}
 assert all(v["status"]=="CANDIDATE_READY" and len(v["candidate_sha256"])==64 for v in tri["indexes"].values())
+assert all(v["monthly_sampling_quality"]=="PASS_CONSECUTIVE_MONTH_ENDS" and v["month_end_observations"]>=100 and v["monthly_return_observations"]==v["month_end_observations"]-1 and v["calendar_months_missing"]==[] and len(v["monthly_candidate_sha256"])==64 for v in tri["indexes"].values())
 assert len(a["source_file_sha256"])>=7
 assert "data/index-pit/cn/csi-tri-source-audit.json" in a["source_file_sha256"]
+assert "data/index-pit/cn/csi-tri-license-audit.md" in a["source_file_sha256"]
 assert "data/research/hang_seng_tri_license_audit.md" in a["source_file_sha256"]
 assert "data/research/index_data_acquisition_status.csv" in a["source_file_sha256"]
 print(json.dumps({"status":"PASS","common_observations":a["common_sample"]["common_observations"],
