@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Audit pinned monthly constituent snapshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/audit_external_constituent_snapshot_archive.py
           python scripts/test_external_constituent_snapshot_archive.py

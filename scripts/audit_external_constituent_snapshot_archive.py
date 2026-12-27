@@ -6,7 +6,7 @@ source commit, month coverage, hashes and quality flags only; it deliberately
 does not copy ticker/name rows into this public repository.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, re, time
+import csv, hashlib, io, json, os, re, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -32,14 +32,25 @@ INDEXES={
 }
 
 def get(url,timeout=25):
-    req=Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/vnd.github+json, text/csv, */*"})
+    headers={"User-Agent":USER_AGENT,"Accept":"application/vnd.github+json, text/csv, */*"}
+    # Actions supplies a short-lived token; use it for GitHub REST metadata calls
+    # to avoid the two unauthenticated requests being blocked by shared-IP limits.
+    if url.startswith(API+"/"):
+        token=os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"]=f"Bearer {token}"
+    req=Request(url,headers=headers)
     for attempt in range(3):
         try:
             with urlopen(req,timeout=timeout) as r:
                 return r.status,r.read()
         except HTTPError as e:
             if e.code==404:return 404,b""
-            if attempt==2: raise
+            if e.code==403 and e.headers.get("X-RateLimit-Remaining")=="0":
+                if attempt==2:
+                    raise RuntimeError("GitHub API rate limit exhausted; provide GITHUB_TOKEN to the audit job.") from e
+            elif attempt==2:
+                raise
         except (URLError,TimeoutError):
             if attempt==2: raise
         time.sleep(1.5*(attempt+1))
