@@ -12,7 +12,9 @@ on:
       - 'data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv'
       - 'data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt'
       - 'data/index-pit/source-notes/fja05680-sp500-source.md'
-      - '.github/workflows/build-us-index-membership-ledger.yml'
+      - 'data/index-pit/cn/csi-tri-source-audit.json'
+      - 'data/index-pit/cn/csi-tri-license-audit.md'
+      - 'data/research/index_data_acquisition_status.csv'
       - '.github/workflows/build-us-index-membership-ledger.yml'
 
 permissions:
