@@ -264,6 +264,7 @@ def main():
              ROOT / "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt",
              ROOT / "data/index-pit/source-notes/fja05680-sp500-source.md",
              ROOT / "data/index-pit/cn/csi-tri-source-audit.json",
+             ROOT / "data/index-pit/cn/csi-tri-license-audit.md",
              ROOT / "data/research/hang_seng_tri_license_audit.md",
              ROOT / "data/research/index_data_acquisition_status.csv"]
     result = {
@@ -283,11 +284,17 @@ def main():
             "endpoint": csi_tri.get("endpoint"),
             "coverage_gate": csi_tri.get("coverage_gate"),
             "publication_gate": csi_tri.get("publication_gate"),
+            "rights_review": csi_tri.get("rights_review", {}),
+            "rights_review_status": csi_tri.get("rights_review_status"),
             "generated_at_utc": csi_tri.get("generated_at_utc"),
             "candidate_files_committed": False,
             "live_matrix_promoted": False,
-            "indexes": {code: {k: item.get(k) for k in ("status", "rows", "start", "end", "candidate_sha256", "series_identity_check")}
-                        for code, item in csi_tri.get("indexes", {}).items()}
+            "indexes": {code: {k: item.get(k) for k in (
+                "status", "rows", "start", "end", "candidate_sha256", "series_identity_check",
+                "month_end_observations", "monthly_return_observations", "month_end_start",
+                "month_end_end", "monthly_candidate_sha256", "monthly_sampling_quality",
+                "calendar_months_missing"
+            )} for code, item in csi_tri.get("indexes", {}).items()}
         },
         "common_sample": {
             "status": "PASS_PROXY_SAMPLE_REPRODUCED", "source_matrix_rows": len(matrix),
