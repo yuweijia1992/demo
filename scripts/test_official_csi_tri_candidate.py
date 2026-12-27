@@ -20,7 +20,7 @@ assert audit.get("coverage_gate") in {
 }, audit.get("coverage_gate")
 assert audit.get("publication_gate") == "BLOCKED_RIGHTS_REVIEW", audit.get("publication_gate")
 policy = audit.get("public_data_policy", "").lower()
-assert "not committed" in policy and "not published" in policy
+assert "not committed" in policy and ("not published" in policy or "not committed or published" in policy), policy
 assert "endpoint" in audit and "csindex" in audit.get("endpoint", "").lower()
 
 summary = {}
