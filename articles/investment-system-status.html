@@ -209,7 +209,7 @@ async function load(){
   $('foundationCsiCandidate').textContent=fmt(csiReady)+' / '+fmt(Object.keys(csiIndexes).length)+' 条候选就绪';
   const overlap=csi.h00300_overlap_reconciliation||{};
   const overlapSummary=overlap.status==='COMPARISON_COMPLETE_REVIEW_REQUIRED'
-    ? '；沪深300重叠核验 '+fmt(overlap.overlap_observations)+'个月，相关系数 '+Number(overlap.correlation).toFixed(4)+'，MAE '+Number(overlap.mean_absolute_error_pp).toFixed(4)+'个百分点，P95绝对误差 '+Number(overlap.p95_absolute_error_pp).toFixed(4)+'个百分点（仅对照，不自动替换）'
+    ? '；沪深300重叠一致性对照 '+fmt(overlap.overlap_observations)+'个月，相关系数 '+Number(overlap.correlation).toFixed(4)+'，MAE '+Number(overlap.mean_absolute_error_pp).toFixed(7)+'个百分点，P95绝对误差 '+Number(overlap.p95_absolute_error_pp).toFixed(7)+'个百分点。两来源可能同源，非独立验证；不自动替换生产字段。'
     : '；沪深300生产矩阵重叠核验待生成';
   $('foundationCsiNote').textContent='官方中证指数接口已采集日线候选：'+Object.entries(csiIndexes).map(([code,x])=>code+' '+fmt(x.rows)+'日线 / '+fmt(x.month_end_observations||0)+'个月末点位（'+(x.start||'—')+'—'+(x.end||'—')+'）').join('；')+'。月末抽样QA '+Object.values(csiIndexes).map(x=>x.monthly_sampling_quality||'待核验').filter((x,i,a)=>a.indexOf(x)===i).join('/')+overlapSummary+'；发布闸门 '+(csi.publication_gate||'未知')+'，许可状态 '+(csi.rights_review_status||'未知')+'。候选CSV未提交/发布，也未并入正式月度矩阵。';
   const hsiItem=(q.official_index_total_returns||[]).find(x=>x.index==='恒生指数')||{},hsiMeta=hsiItem.provider_metadata||{};
