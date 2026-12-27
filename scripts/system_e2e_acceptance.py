@@ -129,8 +129,9 @@ plans_ok = set(blocks) == {"12", "24", "36"} and all(
     and set(b.get("allocations", {})) == {"42_equity", "45_equity", "52_equity"}
     for b in blocks.values()
 )
-add("fire_common_path_integrity", "PASS" if fire_ok and plans_ok else "FAIL",
-    f"matrix_sha_match={fire.get('matrix_sha256')==matrix_sha}; status={fire.get('status')}; blocks={sorted(blocks)}; paths_per_cell={cmp.get('paths_per_cell')}; common_paths={plans_ok}")
+legacy_fire_status = "PASS" if fire_ok and plans_ok else "WARN"
+add("legacy_raw_fire_common_path_integrity", legacy_fire_status,
+    f"current_raw_matrix_sha_match={fire.get('matrix_sha256')==matrix_sha}; status={fire.get('status')}; blocks={sorted(blocks)}; paths_per_cell={cmp.get('paths_per_cell')}; common_paths={plans_ok}; active_estimated_fire_layer_is_validated_separately")
 
 # 4A. Separate estimated/alternate-source data layer and its production outputs
 estimated_audit = load_json("data/investment-estimation-audit.json")
