@@ -235,11 +235,13 @@ overlap_ok = (
     and -1 <= h00300_overlap.get("correlation") <= 1
     and h00300_overlap.get("mean_absolute_error_pp", -1) >= 0
     and h00300_overlap.get("rmse_pp", -1) >= 0
+    and h00300_overlap.get("independence_assessment", "").startswith("NOT_PROVEN")
 )
 add("official_csi_h00300_overlap_comparison", "PASS" if overlap_ok else "FAIL",
     f"overlap={h00300_overlap.get('overlap_observations')}; range={h00300_overlap.get('overlap_start')}..{h00300_overlap.get('overlap_end')}; "
     f"corr={h00300_overlap.get('correlation')}; MAE_pp={h00300_overlap.get('mean_absolute_error_pp')}; "
     f"P95_abs_error_pp={h00300_overlap.get('p95_absolute_error_pp')}; max_abs_error_pp={h00300_overlap.get('max_absolute_error_pp')}; "
+    f"independence={h00300_overlap.get('independence_assessment')}; "
     f"source_matrix_sha256={h00300_overlap.get('source_matrix_sha256')}")
 
 hsi_item = next((x for x in foundation.get("official_index_total_returns", []) if x.get("index") == "恒生指数"), {})
