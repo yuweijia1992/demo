@@ -226,6 +226,22 @@ add("official_csi_tri_candidate_acquisition", "PASS" if csi_ready else "FAIL",
     f"candidates_committed={csi_acquisition.get('candidate_files_committed')}; "
     f"promoted={csi_acquisition.get('live_matrix_promoted')}")
 
+h00300_overlap = csi_acquisition.get("h00300_overlap_reconciliation", {})
+overlap_ok = (
+    h00300_overlap.get("status") == "COMPARISON_COMPLETE_REVIEW_REQUIRED"
+    and h00300_overlap.get("overlap_observations", 0) >= 200
+    and len(h00300_overlap.get("source_matrix_sha256", "")) == 64
+    and isinstance(h00300_overlap.get("correlation"), (int, float))
+    and -1 <= h00300_overlap.get("correlation") <= 1
+    and h00300_overlap.get("mean_absolute_error_pp", -1) >= 0
+    and h00300_overlap.get("rmse_pp", -1) >= 0
+)
+add("official_csi_h00300_overlap_comparison", "PASS" if overlap_ok else "FAIL",
+    f"overlap={h00300_overlap.get('overlap_observations')}; range={h00300_overlap.get('overlap_start')}..{h00300_overlap.get('overlap_end')}; "
+    f"corr={h00300_overlap.get('correlation')}; MAE_pp={h00300_overlap.get('mean_absolute_error_pp')}; "
+    f"P95_abs_error_pp={h00300_overlap.get('p95_absolute_error_pp')}; max_abs_error_pp={h00300_overlap.get('max_absolute_error_pp')}; "
+    f"source_matrix_sha256={h00300_overlap.get('source_matrix_sha256')}")
+
 hsi_item = next((x for x in foundation.get("official_index_total_returns", []) if x.get("index") == "恒生指数"), {})
 hsi_meta = hsi_item.get("provider_metadata", {})
 hsi_confirmed = (
