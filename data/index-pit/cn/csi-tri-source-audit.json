@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at_utc": "2026-12-27T08:16:32.259719+00:00",
+  "generated_at_utc": "2026-12-27T08:17:52.407171+00:00",
   "rights_review": {
     "status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
     "public_endpoint_access_is_not_a_redistribution_license": true,
@@ -75,7 +75,8 @@
         "share_abs_error_gt_0_25pp": 0.0,
         "share_abs_error_gt_0_50pp": 0.0,
         "share_abs_error_gt_1_00pp": 0.0,
-        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review.",
+        "independence_assessment": "NOT_PROVEN. Near-exact agreement establishes strong series consistency, but the official endpoint and existing archived series may share the same underlying provider history; this is not an independent third-party validation."
       },
       "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
