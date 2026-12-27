@@ -1,4 +1,5 @@
 name: Validate Investment System Status Dashboard
+# Re-run against the latest foundation audit after official CSI overlap evidence is refreshed.
 
 on:
   workflow_dispatch:
