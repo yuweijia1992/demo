@@ -201,8 +201,38 @@ estimated_fire_ok = (
 )
 add("estimated_fire_engine", "PASS" if estimated_fire_ok else "FAIL",
     f"status={estimated_fire.get('status')}; sample={estimated_fire.get('sample')}; blocks={sorted(estimated_blocks)}; common_paths={estimated_paths_ok}; matrix_sha_match={estimated_fire.get('matrix_sha256') == estimated_matrix_sha}")
+csi_acquisition = foundation.get("csi_official_tri_candidate_acquisition", {})
+csi_indexes = csi_acquisition.get("indexes", {})
+csi_ready = (
+    csi_acquisition.get("coverage_gate") == "PASS_CANDIDATE_SERIES_COLLECTED"
+    and csi_acquisition.get("publication_gate") == "BLOCKED_RIGHTS_REVIEW"
+    and csi_acquisition.get("candidate_files_committed") is False
+    and csi_acquisition.get("live_matrix_promoted") is False
+    and set(csi_indexes) == {"H00300", "H00905", "H00852", "H00985"}
+    and all(v.get("status") == "CANDIDATE_READY" and len(v.get("candidate_sha256", "")) == 64
+            for v in csi_indexes.values())
+)
+add("official_csi_tri_candidate_acquisition", "PASS" if csi_ready else "FAIL",
+    f"coverage={csi_acquisition.get('coverage_gate')}; publication={csi_acquisition.get('publication_gate')}; "
+    f"candidate_indexes={sorted(csi_indexes)}; candidates_committed={csi_acquisition.get('candidate_files_committed')}; "
+    f"promoted={csi_acquisition.get('live_matrix_promoted')}")
+
+hsi_item = next((x for x in foundation.get("official_index_total_returns", []) if x.get("index") == "恒生指数"), {})
+hsi_meta = hsi_item.get("provider_metadata", {})
+hsi_confirmed = (
+    hsi_item.get("status") == "SUBSCRIPTION_REQUIRED_NOT_ACQUIRED"
+    and hsi_item.get("observations", {}).get("count") == 0
+    and hsi_meta.get("launch_date") == "2004-10-11"
+    and hsi_meta.get("backdated_to") == "1990-01-02"
+    and hsi_meta.get("daily_close_data_available_from") == "2004-10-11"
+)
+add("official_hsi_tri_product_and_subscription_status", "PASS" if hsi_confirmed else "FAIL",
+    f"status={hsi_item.get('status')}; current_matrix_observations={hsi_item.get('observations', {}).get('count')}; "
+    f"launch={hsi_meta.get('launch_date')}; backdated_to={hsi_meta.get('backdated_to')}; "
+    f"daily_close_available_from={hsi_meta.get('daily_close_data_available_from')}")
+
 add("official_data_completeness", "WARN",
-    "Official HSI TRI and complete licensed historical constituent weights remain unavailable. The active dashboard uses a separately audited estimated/proxy layer; its outputs are operational model results, not official complete-index backtests.")
+    "Official HSI TRI product is confirmed but raw history is not acquired/subscribed; CSI H00905/H00852/H00985 daily candidates passed source/coverage QA but remain unlicensed and unpromoted. Complete licensed historical constituent weights and source-verified PIT financials are still unavailable. The active dashboard uses a separately audited estimated/proxy layer; its outputs are operational model results, not official complete-index backtests.")
 
 # 5. Website display and export wiring
 control = (ROOT / "articles/investment-control-center.html").read_text(encoding="utf-8")
@@ -246,6 +276,10 @@ report = {
         "data/investment-portfolio-backtest-estimated.json": digest("data/investment-portfolio-backtest-estimated.json"),
         "data/investment-portfolio-stress-fire-estimated.json": digest("data/investment-portfolio-stress-fire-estimated.json"),
         "data/research/portfolio-risk-dashboard-estimated.json": digest("data/research/portfolio-risk-dashboard-estimated.json"),
+        "data/research-data-foundation-audit.json": digest("data/research-data-foundation-audit.json"),
+        "data/index-pit/cn/csi-tri-source-audit.json": digest("data/index-pit/cn/csi-tri-source-audit.json"),
+        "data/research/hang_seng_tri_license_audit.md": digest("data/research/hang_seng_tri_license_audit.md"),
+        "data/research/index_data_acquisition_status.csv": digest("data/research/index_data_acquisition_status.csv"),
         "data/macro-dashboard.json": digest("data/macro-dashboard.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
