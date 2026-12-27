@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T08:13:28+00:00",
+  "generated_at_utc": "2026-12-27T08:17:06+00:00",
   "overall_status": "PARTIAL",
-  "checks_passed": 19,
+  "checks_passed": 20,
   "checks_warned": 3,
   "checks_failed": 0,
   "checks": [
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-27T08:13:24+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-27T08:17:02+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -85,6 +85,11 @@
       "name": "official_csi_tri_candidate_acquisition",
       "status": "PASS",
       "detail": "coverage=PASS_CANDIDATE_SERIES_COLLECTED; publication=BLOCKED_RIGHTS_REVIEW; rights_review=BLOCKED_PENDING_WRITTEN_CONFIRMATION; candidates=['H00300', 'H00852', 'H00905', 'H00985']; monthly_sampling={'H00300': 'PASS_CONSECUTIVE_MONTH_ENDS', 'H00905': 'PASS_CONSECUTIVE_MONTH_ENDS', 'H00852': 'PASS_CONSECUTIVE_MONTH_ENDS', 'H00985': 'PASS_CONSECUTIVE_MONTH_ENDS'}; candidates_committed=False; promoted=False"
+    },
+    {
+      "name": "official_csi_h00300_overlap_comparison",
+      "status": "PASS",
+      "detail": "overlap=248; range=2006-01..2026-08; corr=0.9999999999999999; MAE_pp=9.412162497788133e-08; P95_abs_error_pp=2.3922649825536234e-07; max_abs_error_pp=3.9348000013816886e-07; source_matrix_sha256=5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf"
     },
     {
       "name": "official_hsi_tri_product_and_subscription_status",
@@ -135,12 +140,12 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "5d82ab2364a78125c9a39059d841bb75c0ebec9ef6b10fb4eaefb33dafe35fb7",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "9d4edf7bdcf749cdcb0aef9d4e0daf357ccabfa6bd6f68ad1017627c3b0af6a9",
-    "data/investment-portfolio-backtest-estimated.json": "bed8a9443c43addc2c23ccc09a3ea826e6e9e08146bf68accf51391893b8e74e",
+    "data/investment-estimation-audit.json": "f10570ce39a713e8bea5cc30f6addef6e7395a19af6e4c311dc492ba01b77f34",
+    "data/investment-portfolio-backtest-estimated.json": "3d80f608600ca81da9e1f7ce3a7e92fd8693ef2dbb49737031f289e6208228c0",
     "data/investment-portfolio-stress-fire-estimated.json": "42b448543a6c0db8447c52b11f20c2386d9fff1bcfdb3cbd85eebb18fee36d5f",
-    "data/research/portfolio-risk-dashboard-estimated.json": "1c0bcaf95afe3a978ec3f36bfbe1fb85cd40ac1d20551f22218573b279b9ced1",
-    "data/research-data-foundation-audit.json": "6babbdf2e936528ef1f467058733c4b9813d7b16b5e93dd7fba92968ebd0c5a5",
-    "data/index-pit/cn/csi-tri-source-audit.json": "b9b727777f4cd518e83e77f91565aae6f98bdff7ff46aa620200907855cc06c7",
+    "data/research/portfolio-risk-dashboard-estimated.json": "dc183eea435a29b7cc0ae6d9b28c87ecbb5b48fd1e9c0163af7abe125dc205f7",
+    "data/research-data-foundation-audit.json": "ffbabedf1627e6b802de83fc6a0543699dee2fcf7b78c2fe328b002dcc146522",
+    "data/index-pit/cn/csi-tri-source-audit.json": "938a69ef49718359790a87f5aa7b2b28918a2b0c39a3e2142ce0783ba0514b99",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
