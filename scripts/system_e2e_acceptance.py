@@ -36,7 +36,7 @@ macro_ok = macro.get("status") == "ok" and not macro.get("errors")
 add("macro_source_snapshot", "PASS" if macro_ok else "FAIL",
     f"generated_at={macro.get('generated_at')}; source={macro.get('source')}; series={len(macro.get('series',{}))}; errors={macro.get('errors')}")
 macro_dates = [v.get("date") for v in macro.get("series", {}).values() if isinstance(v, dict) and v.get("date")]
-add("macro_observation_dates", "PASS" if macro_dates and all(re.match(r"^\\d{4}-\\d{2}-\\d{2}$", str(x)) or "/" in str(x) for x in macro_dates) else "FAIL",
+add("macro_observation_dates", "PASS" if macro_dates and all(re.match(r"^\d{4}-\d{2}-\d{2}$", str(x)) or "/" in str(x) for x in macro_dates) else "FAIL",
     f"dated_series={len(macro_dates)}; latest={max(macro_dates)}")
 
 # 2. Cleaning and common-sample reconstruction
