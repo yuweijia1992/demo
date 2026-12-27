@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_official_csi_tri_candidate.py"
+      - "scripts/test_official_csi_tri_candidate.py"
       - ".github/workflows/fetch-official-csi-tri.yml"
 permissions:
   contents: write
@@ -29,7 +30,8 @@ jobs:
           python scripts/fetch_official_csi_tri_candidate.py
           collector_status=$?
           set -e
-          python -m json.tool data/index-pit/cn/csi-tri-source-audit.json >/dev/null
+          python -m json.tool data/index-pit/csi-tri-source-audit.json >/dev/null
+          python scripts/test_official_csi_tri_candidate.py
           echo "Collector status: $collector_status (partial coverage is recorded in the audit; no partial series is promoted)";
           
       - name: Commit coverage and provenance audit only
