@@ -1,14 +1,14 @@
 {
-  "schema_version": "1.1.0",
-  "generated_at_utc": "2026-12-24T08:30:37Z",
-  "workflow_run_id": 51545950231,
-  "workflow_url": "https://github.com/yuweijia1992/demo/actions/runs/51545950231",
-  "provider": "China Securities Index Company (CSIndex)",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T08:03:05.316156+00:00",
+  "provider": "China Securities Index Co. (CSIndex) official public index performance endpoint",
   "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-  "method": "Official daily closing levels; explicit indexCode/startDate/endDate; no interpolation, forward fill or missing-as-zero. Returned index names must explicitly indicate 全收益 / Total Return.",
-  "coverage_gate": "PASS_CANDIDATE_SERIES_COLLECTED",
-  "publication_gate": "BLOCKED_RIGHTS_REVIEW",
-  "collected_indexes": 4,
+  "method": "Daily close level; monthly value must be sampled from the final available trading day of each month. No missing values are filled.",
+  "required_indexes": [
+    "H00905",
+    "H00852",
+    "H00985"
+  ],
   "indexes": {
     "H00300": {
       "index_code": "H00300",
@@ -20,17 +20,23 @@
         "CSI 300 Total Return Index"
       ],
       "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-      "rows": 5339,
+      "rows": 5341,
       "start": "2005-01-01",
-      "end": "2026-12-23",
+      "end": "2026-12-25",
       "duplicate_dates_removed": 0,
       "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00300-daily-candidate.csv",
+      "candidate_sha256": "f364b793ab8603e4a5c4324fd69a92431a58d94dad1baadffb0f346ed19152fa",
+      "response_chunks": 1,
+      "response_hashes": [
+        "01e578794395f212a3c14c3d4a6481f17176ff622d3f8e31005a0d921add030f"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20050101&endDate=20261227"
+      ],
+      "errors": [],
       "minimum_rows_required": 4000,
-      "status": "CANDIDATE_READY",
-      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00300-daily-candidate.csv (ephemeral runner only; not committed)",
-      "candidate_sha256": "58c3fb2ba4c896a345447249373565eeff989f2c25c90ff6fc1787e9acf882f0",
-      "response_sha256": "635270380e76866038f7525808d426b04e8c5f35a7ecf0ee949ece5d8a15fefb",
-      "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20050101&endDate=20261224"
+      "status": "CANDIDATE_READY"
     },
     "H00905": {
       "index_code": "H00905",
@@ -42,17 +48,23 @@
         "CSI Smallcap 500 Total Return Index"
       ],
       "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-      "rows": 4848,
+      "rows": 4850,
       "start": "2007-01-15",
-      "end": "2026-12-23",
+      "end": "2026-12-25",
       "duplicate_dates_removed": 0,
       "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv",
+      "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
+      "response_chunks": 1,
+      "response_hashes": [
+        "71c89ec45d95c69f5f65d5042878ff922524f4a255aeb2ed6fbca51869ce29ec"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20070115&endDate=20261227"
+      ],
+      "errors": [],
       "minimum_rows_required": 4000,
-      "status": "CANDIDATE_READY",
-      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv (ephemeral runner only; not committed)",
-      "candidate_sha256": "9342369264dc47e74ad4a5e58c93eaa5dbf5a9f4be060ffbc19589c6e5d38d5e",
-      "response_sha256": "6cefcd93c70566fa232470afdd82a39877ca95403172dd74b3fe8a82d27b35cd",
-      "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20070115&endDate=20261224"
+      "status": "CANDIDATE_READY"
     },
     "H00852": {
       "index_code": "H00852",
@@ -64,17 +76,23 @@
         "CSI 1000 Total Return Index"
       ],
       "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-      "rows": 2965,
+      "rows": 2967,
       "start": "2014-10-17",
-      "end": "2026-12-23",
+      "end": "2026-12-25",
       "duplicate_dates_removed": 0,
       "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv",
+      "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
+      "response_chunks": 1,
+      "response_hashes": [
+        "9a555c5458c94c239d301071acddfba58a5e02938b7f58e780a41dfb13634379"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20141017&endDate=20261227"
+      ],
+      "errors": [],
       "minimum_rows_required": 2500,
-      "status": "CANDIDATE_READY",
-      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv (ephemeral runner only; not committed)",
-      "candidate_sha256": "c21a96eb4a55454f2da7a9e3edad5a930d2ce9a456e588ef997a3dfb038e3cf1",
-      "response_sha256": "ff8d0cbd05cff1c58d338c6b35b4b96adb10dd28e80125fa85099567c05e2f07",
-      "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20141017&endDate=20261224"
+      "status": "CANDIDATE_READY"
     },
     "H00985": {
       "index_code": "H00985",
@@ -86,25 +104,32 @@
         "CSI All Share Total Return Index"
       ],
       "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-      "rows": 5339,
+      "rows": 5341,
       "start": "2005-01-01",
-      "end": "2026-12-23",
+      "end": "2026-12-25",
       "duplicate_dates_removed": 0,
       "chronological": true,
+      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv",
+      "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
+      "response_chunks": 1,
+      "response_hashes": [
+        "970f958dc9fe3fa0020b1c2674e4a8ed5e677fc3ccb1f50044411f093bd2be4c"
+      ],
+      "query_urls": [
+        "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20050101&endDate=20261227"
+      ],
+      "errors": [],
       "minimum_rows_required": 4500,
-      "status": "CANDIDATE_READY",
-      "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv (ephemeral runner only; not committed)",
-      "candidate_sha256": "edd88de96a07c33f3ae33b515c87b4a47ab78c4bfa9d42c6c59a1c86621bfcf7",
-      "response_sha256": "9894469bafaf4b1b61d094cab58866d94f449b5276a2d35285de7121b202788b",
-      "query_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20050101&endDate=20261224"
+      "status": "CANDIDATE_READY"
     }
   },
-  "public_data_policy": "Candidate CSVs are not committed or published. Only provenance, coverage and SHA256 evidence are persisted until an authorized data-use/redistribution basis is confirmed.",
-  "live_portfolio_integration": "BLOCKED_UNTIL_RIGHTS_AND_METHOD_REVIEW",
+  "coverage_gate": "PASS_CANDIDATE_SERIES_COLLECTED",
+  "publication_gate": "BLOCKED_RIGHTS_REVIEW",
+  "public_data_policy": "Candidate CSVs remain in the ephemeral runner and are not committed or published. Only this audit is committed unless CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after rights review.",
   "limitations": [
-    "A successful official endpoint fetch proves the provider source and returned series identity, not a licence to redistribute bulk historical observations.",
-    "The four candidate series are not yet inserted into investment-monthly.csv or any public web asset.",
-    "Before live integration, confirm the data-use terms, monthly end-of-period sampling, return-index methodology and overlap against existing source matrix.",
-    "Do not relabel ETF proxy data or price-index series as official total-return indexes."
+    "A successful official endpoint fetch establishes source and coverage, not a licence to redistribute bulk historical index levels.",
+    "Only the provider's returned index names can confirm that a code represents a total-return index; otherwise the series is rejected from the TRI universe.",
+    "This collector does not insert data into the live portfolio return matrix. A separate review must confirm naming, return-index methodology, history start and data-use rights.",
+    "No ETF proxy, price index, or reconstructed dividend yield is substituted for an official total-return index."
   ]
 }
