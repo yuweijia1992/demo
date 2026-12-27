@@ -31,6 +31,9 @@ assert tri["candidate_files_committed"] is False and tri["live_matrix_promoted"]
 assert set(tri["indexes"])=={"H00300","H00905","H00852","H00985"}
 assert all(v["status"]=="CANDIDATE_READY" and len(v["candidate_sha256"])==64 for v in tri["indexes"].values())
 assert len(a["source_file_sha256"])>=7
+assert "data/index-pit/cn/csi-tri-source-audit.json" in a["source_file_sha256"]
+assert "data/research/hang_seng_tri_license_audit.md" in a["source_file_sha256"]
+assert "data/research/index_data_acquisition_status.csv" in a["source_file_sha256"]
 print(json.dumps({"status":"PASS","common_observations":a["common_sample"]["common_observations"],
  "segments":a["common_sample"]["segments"],"pit_dated":a["point_in_time_financials"]["values_with_announcement_dates"],
  "pit_total":a["point_in_time_financials"]["annual_financial_metric_values"],
