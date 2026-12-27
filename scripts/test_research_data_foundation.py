@@ -33,6 +33,13 @@ assert tri["candidate_files_committed"] is False and tri["live_matrix_promoted"]
 assert set(tri["indexes"])=={"H00300","H00905","H00852","H00985"}
 assert all(v["status"]=="CANDIDATE_READY" and len(v["candidate_sha256"])==64 for v in tri["indexes"].values())
 assert all(v["monthly_sampling_quality"]=="PASS_CONSECUTIVE_MONTH_ENDS" and v["month_end_observations"]>=100 and v["monthly_return_observations"]==v["month_end_observations"]-1 and v["calendar_months_missing"]==[] and len(v["monthly_candidate_sha256"])==64 for v in tri["indexes"].values())
+overlap=tri["h00300_overlap_reconciliation"]
+assert overlap["status"]=="COMPARISON_COMPLETE_REVIEW_REQUIRED"
+assert overlap["overlap_observations"]>=200
+assert len(overlap["source_matrix_sha256"])==64
+assert -1<=overlap["correlation"]<=1
+assert overlap["mean_absolute_error_pp"]>=0 and overlap["rmse_pp"]>=0 and overlap["p95_absolute_error_pp"]>=0
+assert a["official_index_total_returns"][0]["overlap_reconciliation"]["overlap_observations"]==overlap["overlap_observations"]
 assert len(a["source_file_sha256"])>=7
 assert "data/index-pit/cn/csi-tri-source-audit.json" in a["source_file_sha256"]
 assert "data/index-pit/cn/csi-tri-license-audit.md" in a["source_file_sha256"]
