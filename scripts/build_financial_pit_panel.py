@@ -86,7 +86,8 @@ def collect_financial_observations(companies, report_map):
         code = company.get("primaryListingCode") or str(company.get("code", "")).split("/")[0].strip()
         cstats = {"annualRows": 0, "annualMetricValues": 0, "annualMetricWithAnnouncementDate": 0,
                   "annualMetricMissingAnnouncementDate": 0, "annualMetricsWithOfficialReportDate": 0,
-                  "annualMetricsWithProviderAnnouncementDate": 0, "ttmFields": 0,
+                  "annualMetricsWithProviderAnnouncementDate": 0, "annualMetricValuesOfficiallyVerified": 0,
+                  "officialVerificationEvidence": [], "ttmFields": 0,
                   "ttmFieldsWithKnownAt": 0, "financialSourceStatusPending": 0}
         report = report_map.get(code, {})
         for annual in company.get("annual", []):
@@ -110,8 +111,26 @@ def collect_financial_observations(companies, report_map):
                     cstats["annualMetricWithAnnouncementDate"] += 1
                 else:
                     cstats["annualMetricMissingAnnouncementDate"] += 1
+                verification = rec.get("officialVerification") or {}
                 if rec.get("sourceVerification") != "verified":
                     cstats["financialSourceStatusPending"] += 1
+                else:
+                    cstats["annualMetricValuesOfficiallyVerified"] += 1
+                    if verification:
+                        cstats["officialVerificationEvidence"].append({
+                            "fiscal_year": period_year,
+                            "metric": metric,
+                            "available_at": known_at,
+                            "availability_source": "official_issuer_report_index" if official and known_at == iso_date(official.get("announcementDate")) else "provider_announcement_field",
+                            "verification_document_title": verification.get("documentTitle"),
+                            "verification_document_url": verification.get("documentUrl"),
+                            "verification_announcement_date": verification.get("announcementDate"),
+                            "verification_page": verification.get("sourcePage"),
+                            "verification_basis": verification.get("verificationMethod"),
+                            "source_value": verification.get("sourceValue"),
+                            "source_unit": verification.get("reportedUnit"),
+                            "conversion_factor_to_stored_rmb": verification.get("conversionFactorToStoredRmb"),
+                        })
                 by_company[code][metric].append({
                     "value": value, "report_period": iso_date(item.get("reportDate")),
                     "fiscal_year": period_year, "available_at": known_at,
@@ -122,6 +141,7 @@ def collect_financial_observations(companies, report_map):
                     "mapping_status": rec.get("mappingStatus"),
                     "source_verification": rec.get("sourceVerification"),
                     "official_document_url": (official or {}).get("pdfUrl"),
+                    "official_verification": verification or None,
                 })
         ttm = company.get("ttm") or {}
         for key, rec in (ttm.get("fields") or {}).items():
@@ -183,7 +203,12 @@ def main():
         headers += [metric + suffix for suffix in (
             "_value", "_report_period", "_available_at", "_announcement_date_source", "_currency",
             "_reported_unit", "_source_provider", "_source_url", "_source_field",
-            "_source_verification", "_official_document_url")]
+            "_source_verification", "_official_document_url",
+            "_official_verification_status", "_official_verification_document_title",
+            "_official_verification_document_url", "_official_verification_announcement_date",
+            "_official_verification_page", "_official_verification_basis",
+            "_official_verification_source_value", "_official_verification_source_unit",
+            "_official_verification_conversion_factor_to_stored_rmb")]
     writer = None
     out = None
     if export_allowed:
@@ -211,6 +236,16 @@ def main():
                                 "currency", "reported_unit", "source_provider", "source_url",
                                 "source_field", "source_verification", "official_document_url"):
                         row[metric + "_" + key] = item.get(key)
+                    verification = item.get("official_verification") or {}
+                    row[metric + "_official_verification_status"] = verification.get("status")
+                    row[metric + "_official_verification_document_title"] = verification.get("documentTitle")
+                    row[metric + "_official_verification_document_url"] = verification.get("documentUrl")
+                    row[metric + "_official_verification_announcement_date"] = verification.get("announcementDate")
+                    row[metric + "_official_verification_page"] = verification.get("sourcePage")
+                    row[metric + "_official_verification_basis"] = verification.get("verificationMethod")
+                    row[metric + "_official_verification_source_value"] = verification.get("sourceValue")
+                    row[metric + "_official_verification_source_unit"] = verification.get("reportedUnit")
+                    row[metric + "_official_verification_conversion_factor_to_stored_rmb"] = verification.get("conversionFactorToStoredRmb")
                 if metric in {"revenue", "net_profit_parent", "total_assets", "parent_equity",
                               "operating_cash_flow", "capex"} and item is None:
                     all_core_dated = False
@@ -225,8 +260,10 @@ def main():
         if out:
             out.close()
 
+    pending_financial_values = sum(x["financialSourceStatusPending"] for x in company_audit.values())
+    verified_financial_values = total_ann_values - pending_financial_values
     audit = {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
         "generatedFrom": {"financialFile": str(FIN_PATH.relative_to(ROOT)),
                           "valuationFile": str(VAL_PATH.relative_to(ROOT)),
                           "officialReportIndex": str(REPORT_PATH.relative_to(ROOT)),
@@ -236,12 +273,15 @@ def main():
         "annualFinancialMetricValues": total_ann_values,
         "annualFinancialValuesWithAnnouncementDate": total_ann_values - missing_ann,
         "annualFinancialValuesMissingAnnouncementDate": missing_ann,
+        "annualFinancialValuesOfficiallyVerified": verified_financial_values,
+        "annualFinancialValuesSourceVerificationPending": pending_financial_values,
+        "officialVerificationTemporalBasis": "Verified metric values are retrospectively reconciled to the cited official report. PIT availability is still determined solely by the original fiscal-year issuer report announcement date; this reconciliation does not prove the vendor value vintage or absence of later restatements.",
         "companiesWithAtLeastOneOfficialAnnualReportLink2021To2025": sum(any(bool(v) for v in (r.get("annualReports") or {}).values()) or bool((r.get("annual2025") or {}).get("pdfUrl")) for r in report_map.values()),
         "companiesWithAnyPointInTimePanelRows": sum(v["rowsWithAnyPointInTimeFinancials"] > 0 for v in per_company.values()),
         "companiesWithNoPointInTimePanelRows": sum(v["valuationRows"] > 0 and v["rowsWithAnyPointInTimeFinancials"] == 0 for v in per_company.values()),
         "financialPointInTimeRule": "Only values with a parsed announcement date <= valuation observation date are eligible. Reporting period end is never used as availability date.",
         "valuationVintageLimitation": "Valuation observation dates are retained, but vendor backfill/revision vintage has not been independently proved; do not interpret as a complete historically-known valuation snapshot.",
-        "financialVerificationLimitation": "Provider-mapped values remain pending until reconciled to official issuer/exchange report pages and notes. A report link alone is not item-level verification.",
+        "financialVerificationLimitation": f"{verified_financial_values}/{total_ann_values} annual values are item-level cross-checked to cited official report pages; remaining values are pending. The Tencent pilot uses the retrospective five-year summary in its 2025 annual report and does not establish vendor vintage or absence of later restatements. A report link alone is not item-level verification.",
         "unitCurrencyRule": "Values remain in issuer-reported unit and currency; cross-company arithmetic is blocked where currency/unit is not explicit.",
         "publicPanelExport": "written" if export_allowed else "blocked_pending_explicit_redistribution_license_approval",
         "publicPanelPath": str(PANEL_PATH.relative_to(ROOT)) if export_allowed else None,

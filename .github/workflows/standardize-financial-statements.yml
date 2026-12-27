@@ -7,6 +7,7 @@ on:
       - 'scripts/standardize_financial_statements.py'
       - 'scripts/test_tencent_official_financial_reconciliation.py'
       - 'scripts/build_financial_pit_panel.py'
+      - 'scripts/test_financial_pit_panel.py'
       - 'data/valuation-model/issuer-report-index-49.json'
       - '.github/workflows/standardize-financial-statements.yml'
 
@@ -32,10 +33,12 @@ jobs:
         run: |
           python scripts/standardize_financial_statements.py
           python scripts/test_tencent_official_financial_reconciliation.py
-      - name: Build announcement-date point-in-time panel audit
+      - name: Build announcement-date point-in-time panel audit and verify official evidence
         env:
           PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED: ${{ vars.PUBLIC_DATA_REPUBLISH_LICENSE_APPROVED }}
-        run: python scripts/build_financial_pit_panel.py
+        run: |
+          python scripts/build_financial_pit_panel.py
+          python scripts/test_financial_pit_panel.py
       - name: Validate point-in-time audit
         run: |
           python - <<'PY'
@@ -64,6 +67,7 @@ jobs:
             python scripts/standardize_financial_statements.py
             python scripts/test_tencent_official_financial_reconciliation.py
             python scripts/build_financial_pit_panel.py
+            python scripts/test_financial_pit_panel.py
             python -c 'import json; p=json.load(open("data/financial-standardized/pit-panel-coverage-audit.json",encoding="utf-8")); assert p["companyCount"] == 49; assert p["valuationMonthlyObservations"] == 8942; print("Rebuilt PIT audit:", p["companyCount"], "companies,", p["valuationMonthlyObservations"], "observations")'
             git add data/financial-standardized/
             if git diff --cached --quiet; then
