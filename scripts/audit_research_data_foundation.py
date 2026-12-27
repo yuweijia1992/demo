@@ -69,6 +69,7 @@ def main():
     backtest = read_json("data/investment-portfolio-backtest.json")
     pit = read_json("data/financial-standardized/pit-panel-coverage-audit.json")
     hsi = read_json("data/index-pit/hk/hsi-monthly-roundup-audit.json")
+    csi_tri = read_json("data/index-pit/cn/csi-tri-source-audit.json")
     sec = read_json("data/index-pit/us/financial-facts-pit-audit.json")
     fsds = read_json("data/index-pit/us/sec-fsds-pilot-audit.json")
     licensing = read_json("data/a-share-v2/index-data-licensing-register.json")
@@ -121,17 +122,22 @@ def main():
          "observations": cov("sp500_total_return_cny_pct"), "evidence": "third_party_archived_official_index_series",
          "status": "PARTIAL", "limitation": "官方指数总回报定义的第三方归档序列，人民币回报另经USD/CNY换算；仍需独立官方源及再分发权复核。"},
         {"index": "恒生指数", "code": "HSIDV", "field": "hang_seng_total_return_cny_pct",
-         "observations": cov("hang_seng_total_return_cny_pct"), "evidence": "official_series_not_ingested",
-         "status": "BLOCKED", "limitation": "官方恒生总回报月度序列当前0条；2800.HK ETF代理单独存储，不能替代。"},
+         "observations": cov("hang_seng_total_return_cny_pct"), "evidence": "official_series_confirmed_subscription_required",
+         "status": "SUBSCRIPTION_REQUIRED_NOT_ACQUIRED",
+         "provider_metadata": {"launch_date": "2004-10-11", "backdated_to": "1990-01-02", "daily_close_data_available_from": "2004-10-11", "published_subscription_basis": "HKD 1,000 per consecutive 5 years"},
+         "limitation": "官方HSI Gross TRI已确认存在；Launch Date 2004-10-11、Backdated to 1990-01-02。官方日收盘订阅起点为2004-10-11，尚未取得数据与授权；项目矩阵仍为0条，2800.HK继续单独作为ETF代理。"},
         {"index": "中证500", "code": "H00905", "field": None,
-         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
-         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"},
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "official_provider_daily_candidate_collected_not_promoted",
+         "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED", "candidate_history": csi_tri.get("indexes", {}).get("H00905", {}),
+         "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"},
         {"index": "中证1000", "code": "H00852", "field": None,
-         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
-         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清，且只覆盖2020年以后。"},
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "official_provider_daily_candidate_collected_not_promoted",
+         "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED", "candidate_history": csi_tri.get("indexes", {}).get("H00852", {}),
+         "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"},
         {"index": "中证全指", "code": "H00985", "field": None,
-         "observations": {"count": 0, "start": None, "end": None}, "evidence": "not_ingested",
-         "status": "BLOCKED_LICENSE_AND_COVERAGE", "limitation": "候选公开采集数据再分发权未清；不得用其他全A代理冒充。"},
+         "observations": {"count": 0, "start": None, "end": None}, "evidence": "official_provider_daily_candidate_collected_not_promoted",
+         "status": "CANDIDATE_READY_RIGHTS_REVIEW_BLOCKED", "candidate_history": csi_tri.get("indexes", {}).get("H00985", {}),
+         "limitation": "中证指数官方接口已返回全收益候选日线；候选文件留在临时运行环境，未进入公开仓库或正式组合矩阵；尚待授权、月末采样和独立方法核验。"},
     ]
 
     # Historical index membership coverage: existing US datasets only.
@@ -269,6 +275,17 @@ def main():
             "portfolio_actual_return_matrix": "PASS_REPRODUCIBLE_PROXY_ONLY"
         },
         "official_index_total_returns": official_index_series,
+        "csi_official_tri_candidate_acquisition": {
+            "provider": csi_tri.get("provider"),
+            "endpoint": csi_tri.get("endpoint"),
+            "coverage_gate": csi_tri.get("coverage_gate"),
+            "publication_gate": csi_tri.get("publication_gate"),
+            "generated_at_utc": csi_tri.get("generated_at_utc"),
+            "candidate_files_committed": False,
+            "live_matrix_promoted": False,
+            "indexes": {code: {k: item.get(k) for k in ("status", "rows", "start", "end", "candidate_sha256", "series_identity_check")}
+                        for code, item in csi_tri.get("indexes", {}).items()}
+        },
         "common_sample": {
             "status": "PASS_PROXY_SAMPLE_REPRODUCED", "source_matrix_rows": len(matrix),
             "common_observations": len(months), "segments": len(segments),
@@ -280,8 +297,8 @@ def main():
         "portfolio_return_matrix": portfolio_layer,
         "source_file_sha256": {str(p.relative_to(ROOT)): sha(p) for p in files},
         "blocking_gaps": [
-            "Obtain licensed official HSI TRI monthly history and audit public/internal data-use rights.",
-            "Obtain authorized H00905, H00852 and H00985 price/TRI history with full backcast flags and source-level checksums.",
+            "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
+            "Complete independent monthly-end sampling and methodology QA for the collected H00905/H00852/H00985 official TRI daily candidates; written redistribution rights remain blocked and candidates are not promoted.",
             "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
             "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
             f"Independently verify every standardized financial metric against official filings; current {dated_values:,} dated values remain source-verification pending.",
