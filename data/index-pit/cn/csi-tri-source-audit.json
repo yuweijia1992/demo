@@ -1,6 +1,23 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T08:03:05.316156+00:00",
+  "schema_version": "1.1.0",
+  "generated_at_utc": "2026-12-27T08:09:07.167440+00:00",
+  "rights_review": {
+    "status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
+    "public_endpoint_access_is_not_a_redistribution_license": true,
+    "sse_official_fee_directory_url": "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/",
+    "sse_fee_directory_updated": "2026-11",
+    "sse_fee_directory_evidence": "The Shanghai Stock Exchange fee directory lists CSI Index Authorization and Data Service Fees and describes services including index authorization and index data.",
+    "provider_report_rights_example_url": "https://oss-ch.csindex.com.cn/home_research/20260320165037-2026%E5%B9%B42%E6%9C%88%E4%B8%AD%E8%AF%81ESG%E6%9C%88%E6%8A%A5.pdf",
+    "provider_report_rights_evidence": "An official CSIndex report states that its report and contained information are CSIndex intellectual property and prohibits reproduction without written permission; this is evidence of a conservative rights posture, not a substitute for API-specific terms.",
+    "written_confirmation_required": true,
+    "questions": [
+      "Confirm personal/internal research and backtesting use rights for these historical daily TRI levels.",
+      "Confirm private raw-data storage and retention rights.",
+      "Confirm public GitHub Pages display, public CSV download, and API redistribution rights separately.",
+      "Confirm whether derived monthly returns, charts, and portfolio performance summaries may be publicly disclosed.",
+      "Confirm the fee, historical revision policy, methodology version, and attribution requirements for each index."
+    ]
+  },
   "provider": "China Securities Index Co. (CSIndex) official public index performance endpoint",
   "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
   "method": "Daily close level; monthly value must be sampled from the final available trading day of each month. No missing values are filled.",
@@ -27,6 +44,16 @@
       "chronological": true,
       "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00300-daily-candidate.csv",
       "candidate_sha256": "f364b793ab8603e4a5c4324fd69a92431a58d94dad1baadffb0f346ed19152fa",
+      "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00300-month-end-candidate.csv",
+      "monthly_candidate_sha256": "21eb1fd7bb630f6ed59b379667565014ddf96961fdcbd9f9e6919fb92f231d57",
+      "month_end_observations": 264,
+      "month_end_start": "2005-01",
+      "month_end_end": "2026-12",
+      "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+      "monthly_return_observations": 263,
+      "calendar_months_missing": [],
+      "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
         "01e578794395f212a3c14c3d4a6481f17176ff622d3f8e31005a0d921add030f"
@@ -55,6 +82,16 @@
       "chronological": true,
       "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv",
       "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
+      "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-month-end-candidate.csv",
+      "monthly_candidate_sha256": "10cec3aea08b346a2f163f4f40fc6fb8a3e84a8ae098e1e1120079ceb93282b6",
+      "month_end_observations": 240,
+      "month_end_start": "2007-01",
+      "month_end_end": "2026-12",
+      "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+      "monthly_return_observations": 239,
+      "calendar_months_missing": [],
+      "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
         "71c89ec45d95c69f5f65d5042878ff922524f4a255aeb2ed6fbca51869ce29ec"
@@ -83,6 +120,16 @@
       "chronological": true,
       "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv",
       "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
+      "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-month-end-candidate.csv",
+      "monthly_candidate_sha256": "44f3971d845f7f25b8eeae9e32f4b590bde11f973e870b8ccc68387da6bc7c48",
+      "month_end_observations": 147,
+      "month_end_start": "2014-10",
+      "month_end_end": "2026-12",
+      "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+      "monthly_return_observations": 146,
+      "calendar_months_missing": [],
+      "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
         "9a555c5458c94c239d301071acddfba58a5e02938b7f58e780a41dfb13634379"
@@ -111,6 +158,16 @@
       "chronological": true,
       "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv",
       "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
+      "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-month-end-candidate.csv",
+      "monthly_candidate_sha256": "7f9b07defc794ed97b5454e785fbb0475d3c4292fbe600846cd4cff617d069e2",
+      "month_end_observations": 264,
+      "month_end_start": "2005-01",
+      "month_end_end": "2026-12",
+      "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+      "monthly_return_observations": 263,
+      "calendar_months_missing": [],
+      "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+      "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
       "response_chunks": 1,
       "response_hashes": [
         "970f958dc9fe3fa0020b1c2674e4a8ed5e677fc3ccb1f50044411f093bd2be4c"
@@ -125,7 +182,8 @@
   },
   "coverage_gate": "PASS_CANDIDATE_SERIES_COLLECTED",
   "publication_gate": "BLOCKED_RIGHTS_REVIEW",
-  "public_data_policy": "Candidate CSVs remain in the ephemeral runner and are not committed or published. Only this audit is committed unless CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after rights review.",
+  "public_data_policy": "Candidate daily and month-end CSVs remain in the ephemeral runner and are not committed or published. Public endpoint access is not treated as a redistribution licence; only this audit is committed unless written rights are confirmed and CSI_INDEX_REPUBLISH_LICENSE_APPROVED=YES is deliberately configured after review.",
+  "rights_review_status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
   "limitations": [
     "A successful official endpoint fetch establishes source and coverage, not a licence to redistribute bulk historical index levels.",
     "Only the provider's returned index names can confirm that a code represents a total-return index; otherwise the series is rejected from the TRI universe.",
