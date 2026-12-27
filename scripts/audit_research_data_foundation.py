@@ -114,10 +114,13 @@ def main():
     coverage = manifest.get("coverage_audit", {})
     def cov(field):
         return coverage.get(field, {"count": 0, "start": None, "end": None})
+    h00300_overlap = csi_tri.get("indexes", {}).get("H00300", {}).get("overlap_reconciliation", {})
     official_index_series = [
         {"index": "沪深300", "code": "H00300", "field": "csi300_total_return_pct",
-         "observations": cov("csi300_total_return_pct"), "evidence": "third_party_archived_official_series_reference",
-         "status": "PARTIAL_SOURCE_VERIFICATION", "limitation": "已有第三方归档月度序列及独立采集器79个月交叉核验；仓库并非直接从中证指数官方接口获取原始全历史文件，公开再分发权仍需核实。"},
+         "observations": cov("csi300_total_return_pct"), "evidence": "third_party_archived_official_series_reference_plus_official_endpoint_overlap_audit",
+         "status": "PARTIAL_SOURCE_VERIFICATION",
+         "overlap_reconciliation": h00300_overlap,
+         "limitation": "已有第三方归档月度序列与中证指数官方H00300全收益候选日线/月末收益进行重叠期差异审计；该审计不替代源文件授权、完整历史交付或指数方法版本核验，候选数据不自动替换生产序列。"},
         {"index": "标普500", "code": "^SP500TR", "field": "sp500_total_return_cny_pct",
          "observations": cov("sp500_total_return_cny_pct"), "evidence": "third_party_archived_official_index_series",
          "status": "PARTIAL", "limitation": "官方指数总回报定义的第三方归档序列，人民币回报另经USD/CNY换算；仍需独立官方源及再分发权复核。"},
@@ -294,7 +297,8 @@ def main():
                 "month_end_observations", "monthly_return_observations", "month_end_start",
                 "month_end_end", "monthly_candidate_sha256", "monthly_sampling_quality",
                 "calendar_months_missing"
-            )} for code, item in csi_tri.get("indexes", {}).items()}
+            )} for code, item in csi_tri.get("indexes", {}).items()},
+            "h00300_overlap_reconciliation": h00300_overlap
         },
         "common_sample": {
             "status": "PASS_PROXY_SAMPLE_REPRODUCED", "source_matrix_rows": len(matrix),
