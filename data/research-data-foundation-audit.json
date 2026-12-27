@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T08:08:54+00:00",
+  "generated_at": "2026-12-27T08:10:58+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -83,6 +83,16 @@
         "chronological": true,
         "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-daily-candidate.csv",
         "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
+        "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00905-month-end-candidate.csv",
+        "monthly_candidate_sha256": "10cec3aea08b346a2f163f4f40fc6fb8a3e84a8ae098e1e1120079ceb93282b6",
+        "month_end_observations": 240,
+        "month_end_start": "2007-01",
+        "month_end_end": "2026-12",
+        "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+        "monthly_return_observations": 239,
+        "calendar_months_missing": [],
+        "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
           "71c89ec45d95c69f5f65d5042878ff922524f4a255aeb2ed6fbca51869ce29ec"
@@ -124,6 +134,16 @@
         "chronological": true,
         "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-daily-candidate.csv",
         "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
+        "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00852-month-end-candidate.csv",
+        "monthly_candidate_sha256": "44f3971d845f7f25b8eeae9e32f4b590bde11f973e870b8ccc68387da6bc7c48",
+        "month_end_observations": 147,
+        "month_end_start": "2014-10",
+        "month_end_end": "2026-12",
+        "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+        "monthly_return_observations": 146,
+        "calendar_months_missing": [],
+        "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
           "9a555c5458c94c239d301071acddfba58a5e02938b7f58e780a41dfb13634379"
@@ -165,6 +185,16 @@
         "chronological": true,
         "candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-daily-candidate.csv",
         "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
+        "monthly_candidate_file": "data/index-pit/cn/csi-tri-candidate/h00985-month-end-candidate.csv",
+        "monthly_candidate_sha256": "7f9b07defc794ed97b5454e785fbb0475d3c4292fbe600846cd4cff617d069e2",
+        "month_end_observations": 264,
+        "month_end_start": "2005-01",
+        "month_end_end": "2026-12",
+        "month_end_sampling_method": "Last observed official trading-day close in each calendar month; no interpolation or forward fill.",
+        "monthly_return_observations": 263,
+        "calendar_months_missing": [],
+        "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
           "970f958dc9fe3fa0020b1c2674e4a8ed5e677fc3ccb1f50044411f093bd2be4c"
@@ -184,9 +214,25 @@
     "endpoint": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
     "coverage_gate": "PASS_CANDIDATE_SERIES_COLLECTED",
     "publication_gate": "BLOCKED_RIGHTS_REVIEW",
-    "rights_review": {},
-    "rights_review_status": null,
-    "generated_at_utc": "2026-12-27T08:03:05.316156+00:00",
+    "rights_review": {
+      "status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
+      "public_endpoint_access_is_not_a_redistribution_license": true,
+      "sse_official_fee_directory_url": "https://www.sse.com.cn/services/tradingservice/charge/ssecharge/",
+      "sse_fee_directory_updated": "2026-11",
+      "sse_fee_directory_evidence": "The Shanghai Stock Exchange fee directory lists CSI Index Authorization and Data Service Fees and describes services including index authorization and index data.",
+      "provider_report_rights_example_url": "https://oss-ch.csindex.com.cn/home_research/20260320165037-2026%E5%B9%B42%E6%9C%88%E4%B8%AD%E8%AF%81ESG%E6%9C%88%E6%8A%A5.pdf",
+      "provider_report_rights_evidence": "An official CSIndex report states that its report and contained information are CSIndex intellectual property and prohibits reproduction without written permission; this is evidence of a conservative rights posture, not a substitute for API-specific terms.",
+      "written_confirmation_required": true,
+      "questions": [
+        "Confirm personal/internal research and backtesting use rights for these historical daily TRI levels.",
+        "Confirm private raw-data storage and retention rights.",
+        "Confirm public GitHub Pages display, public CSV download, and API redistribution rights separately.",
+        "Confirm whether derived monthly returns, charts, and portfolio performance summaries may be publicly disclosed.",
+        "Confirm the fee, historical revision policy, methodology version, and attribution requirements for each index."
+      ]
+    },
+    "rights_review_status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
+    "generated_at_utc": "2026-12-27T08:09:07.167440+00:00",
     "candidate_files_committed": false,
     "live_matrix_promoted": false,
     "indexes": {
@@ -197,13 +243,13 @@
         "end": "2026-12-25",
         "candidate_sha256": "f364b793ab8603e4a5c4324fd69a92431a58d94dad1baadffb0f346ed19152fa",
         "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-        "month_end_observations": null,
-        "monthly_return_observations": null,
-        "month_end_start": null,
-        "month_end_end": null,
-        "monthly_candidate_sha256": null,
-        "monthly_sampling_quality": null,
-        "calendar_months_missing": null
+        "month_end_observations": 264,
+        "monthly_return_observations": 263,
+        "month_end_start": "2005-01",
+        "month_end_end": "2026-12",
+        "monthly_candidate_sha256": "21eb1fd7bb630f6ed59b379667565014ddf96961fdcbd9f9e6919fb92f231d57",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
+        "calendar_months_missing": []
       },
       "H00905": {
         "status": "CANDIDATE_READY",
@@ -212,13 +258,13 @@
         "end": "2026-12-25",
         "candidate_sha256": "407110c3d5a70b32406c8d48eedb64aba047921dfceb9933c46277fe225fa7b8",
         "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-        "month_end_observations": null,
-        "monthly_return_observations": null,
-        "month_end_start": null,
-        "month_end_end": null,
-        "monthly_candidate_sha256": null,
-        "monthly_sampling_quality": null,
-        "calendar_months_missing": null
+        "month_end_observations": 240,
+        "monthly_return_observations": 239,
+        "month_end_start": "2007-01",
+        "month_end_end": "2026-12",
+        "monthly_candidate_sha256": "10cec3aea08b346a2f163f4f40fc6fb8a3e84a8ae098e1e1120079ceb93282b6",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
+        "calendar_months_missing": []
       },
       "H00852": {
         "status": "CANDIDATE_READY",
@@ -227,13 +273,13 @@
         "end": "2026-12-25",
         "candidate_sha256": "3e0cac1183e8c000e1b2a19ab9a8bcc3bc01b4218d78819e92b17edf413d0fa2",
         "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-        "month_end_observations": null,
-        "monthly_return_observations": null,
-        "month_end_start": null,
-        "month_end_end": null,
-        "monthly_candidate_sha256": null,
-        "monthly_sampling_quality": null,
-        "calendar_months_missing": null
+        "month_end_observations": 147,
+        "monthly_return_observations": 146,
+        "month_end_start": "2014-10",
+        "month_end_end": "2026-12",
+        "monthly_candidate_sha256": "44f3971d845f7f25b8eeae9e32f4b590bde11f973e870b8ccc68387da6bc7c48",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
+        "calendar_months_missing": []
       },
       "H00985": {
         "status": "CANDIDATE_READY",
@@ -242,13 +288,13 @@
         "end": "2026-12-25",
         "candidate_sha256": "559db33cfc04802e7aa992f31f39df3a563afea39ca3d4fc08213b20edf30f0d",
         "series_identity_check": "PASS_TOTAL_RETURN_NAME",
-        "month_end_observations": null,
-        "monthly_return_observations": null,
-        "month_end_start": null,
-        "month_end_end": null,
-        "monthly_candidate_sha256": null,
-        "monthly_sampling_quality": null,
-        "calendar_months_missing": null
+        "month_end_observations": 264,
+        "monthly_return_observations": 263,
+        "month_end_start": "2005-01",
+        "month_end_end": "2026-12",
+        "monthly_candidate_sha256": "7f9b07defc794ed97b5454e785fbb0475d3c4292fbe600846cd4cff617d069e2",
+        "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
+        "calendar_months_missing": []
       }
     }
   },
@@ -389,13 +435,13 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "7ddeb8e8e80df18f88c74496970635d5d06e9f35092189ea98090c05fdc8ef2c",
+    "data/index-pit/normalized/membership-normalization-audit.json": "0395b4d0ddf6a7aecc327228a8250af8569dcab95b35bb0e3f57ae9d38ff3ec9",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709",
-    "data/index-pit/cn/csi-tri-source-audit.json": "fbcc9db3ea710e07aea118fc00ed30f0c67f8788e880a632cefb40feebcb1c78",
+    "data/index-pit/cn/csi-tri-source-audit.json": "b9b727777f4cd518e83e77f91565aae6f98bdff7ff46aa620200907855cc06c7",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
-    "data/research/index_data_acquisition_status.csv": "9123fdf5b9cdaa17dc75843b81e886283bf60f417521b28d6a61c83ce774dd7c"
+    "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5"
   },
   "blocking_gaps": [
     "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
