@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T08:15:17+00:00",
+  "generated_at": "2026-12-27T08:15:49+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -21,7 +21,30 @@
       },
       "evidence": "third_party_archived_official_series_reference_plus_official_endpoint_overlap_audit",
       "status": "PARTIAL_SOURCE_VERIFICATION",
-      "overlap_reconciliation": {},
+      "overlap_reconciliation": {
+        "status": "COMPARISON_COMPLETE_REVIEW_REQUIRED",
+        "source_matrix": "data/investment-monthly.csv",
+        "source_field": "csi300_total_return_pct",
+        "candidate_month_end_file": "data/index-pit/cn/csi-tri-candidate/h00300-month-end-candidate.csv",
+        "candidate_month_end_sha256": "21eb1fd7bb630f6ed59b379667565014ddf96961fdcbd9f9e6919fb92f231d57",
+        "source_matrix_sha256": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+        "overlap_observations": 248,
+        "overlap_start": "2006-01",
+        "overlap_end": "2026-08",
+        "return_unit": "percentage_points",
+        "candidate_minus_existing_bias_pp": -6.371814676399345e-10,
+        "mean_absolute_error_pp": 9.412162497788133e-08,
+        "median_absolute_error_pp": 7.160999970778903e-08,
+        "rmse_pp": 1.2260800613678127e-07,
+        "p95_absolute_error_pp": 2.3922649825536234e-07,
+        "max_absolute_error_pp": 3.9348000013816886e-07,
+        "correlation": 0.9999999999999999,
+        "sign_agreement_share": 1.0,
+        "share_abs_error_gt_0_25pp": 0.0,
+        "share_abs_error_gt_0_50pp": 0.0,
+        "share_abs_error_gt_1_00pp": 0.0,
+        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+      },
       "limitation": "已有第三方归档月度序列与中证指数官方H00300全收益候选日线/月末收益进行重叠期差异审计；该审计不替代源文件授权、完整历史交付或指数方法版本核验，候选数据不自动替换生产序列。"
     },
     {
@@ -93,6 +116,7 @@
         "monthly_return_observations": 239,
         "calendar_months_missing": [],
         "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "overlap_reconciliation": null,
         "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
@@ -144,6 +168,7 @@
         "monthly_return_observations": 146,
         "calendar_months_missing": [],
         "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "overlap_reconciliation": null,
         "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
@@ -195,6 +220,7 @@
         "monthly_return_observations": 263,
         "calendar_months_missing": [],
         "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
+        "overlap_reconciliation": null,
         "monthly_sampling_quality": "PASS_CONSECUTIVE_MONTH_ENDS",
         "response_chunks": 1,
         "response_hashes": [
@@ -233,7 +259,7 @@
       ]
     },
     "rights_review_status": "BLOCKED_PENDING_WRITTEN_CONFIRMATION",
-    "generated_at_utc": "2026-12-27T08:09:07.167440+00:00",
+    "generated_at_utc": "2026-12-27T08:15:03.495569+00:00",
     "candidate_files_committed": false,
     "live_matrix_promoted": false,
     "indexes": {
@@ -298,7 +324,30 @@
         "calendar_months_missing": []
       }
     },
-    "h00300_overlap_reconciliation": {}
+    "h00300_overlap_reconciliation": {
+      "status": "COMPARISON_COMPLETE_REVIEW_REQUIRED",
+      "source_matrix": "data/investment-monthly.csv",
+      "source_field": "csi300_total_return_pct",
+      "candidate_month_end_file": "data/index-pit/cn/csi-tri-candidate/h00300-month-end-candidate.csv",
+      "candidate_month_end_sha256": "21eb1fd7bb630f6ed59b379667565014ddf96961fdcbd9f9e6919fb92f231d57",
+      "source_matrix_sha256": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
+      "overlap_observations": 248,
+      "overlap_start": "2006-01",
+      "overlap_end": "2026-08",
+      "return_unit": "percentage_points",
+      "candidate_minus_existing_bias_pp": -6.371814676399345e-10,
+      "mean_absolute_error_pp": 9.412162497788133e-08,
+      "median_absolute_error_pp": 7.160999970778903e-08,
+      "rmse_pp": 1.2260800613678127e-07,
+      "p95_absolute_error_pp": 2.3922649825536234e-07,
+      "max_absolute_error_pp": 3.9348000013816886e-07,
+      "correlation": 0.9999999999999999,
+      "sign_agreement_share": 1.0,
+      "share_abs_error_gt_0_25pp": 0.0,
+      "share_abs_error_gt_0_50pp": 0.0,
+      "share_abs_error_gt_1_00pp": 0.0,
+      "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+    }
   },
   "common_sample": {
     "status": "PASS_PROXY_SAMPLE_REPRODUCED",
@@ -437,10 +486,10 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "d70a90fd94d145e4b1fc5d8942f03f19a58f5305bded498e7bf1497ca77e948d",
+    "data/index-pit/normalized/membership-normalization-audit.json": "ded967da2b1243bb73101f67f6b1c2dce21aa36bf8dd672cf4e63fdd3c1a3a6f",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709",
-    "data/index-pit/cn/csi-tri-source-audit.json": "b9b727777f4cd518e83e77f91565aae6f98bdff7ff46aa620200907855cc06c7",
+    "data/index-pit/cn/csi-tri-source-audit.json": "938a69ef49718359790a87f5aa7b2b28918a2b0c39a3e2142ce0783ba0514b99",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5"
