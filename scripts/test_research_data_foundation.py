@@ -40,6 +40,7 @@ assert len(overlap["source_matrix_sha256"])==64
 assert overlap["source_matrix_sha256"]==a["source_file_sha256"]["data/investment-monthly.csv"]
 assert -1<=overlap["correlation"]<=1
 assert overlap["mean_absolute_error_pp"]>=0 and overlap["rmse_pp"]>=0 and overlap["p95_absolute_error_pp"]>=0
+assert overlap["independence_assessment"].startswith("NOT_PROVEN")
 assert a["official_index_total_returns"][0]["overlap_reconciliation"]["overlap_observations"]==overlap["overlap_observations"]
 assert len(a["source_file_sha256"])>=7
 assert "data/index-pit/cn/csi-tri-source-audit.json" in a["source_file_sha256"]
