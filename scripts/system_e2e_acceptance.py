@@ -206,15 +206,23 @@ csi_indexes = csi_acquisition.get("indexes", {})
 csi_ready = (
     csi_acquisition.get("coverage_gate") == "PASS_CANDIDATE_SERIES_COLLECTED"
     and csi_acquisition.get("publication_gate") == "BLOCKED_RIGHTS_REVIEW"
+    and csi_acquisition.get("rights_review_status") == "BLOCKED_PENDING_WRITTEN_CONFIRMATION"
     and csi_acquisition.get("candidate_files_committed") is False
     and csi_acquisition.get("live_matrix_promoted") is False
     and set(csi_indexes) == {"H00300", "H00905", "H00852", "H00985"}
     and all(v.get("status") == "CANDIDATE_READY" and len(v.get("candidate_sha256", "")) == 64
+            and v.get("monthly_sampling_quality") == "PASS_CONSECUTIVE_MONTH_ENDS"
+            and v.get("month_end_observations", 0) >= 100
+            and v.get("monthly_return_observations") == v.get("month_end_observations", 0) - 1
+            and v.get("calendar_months_missing") == []
+            and len(v.get("monthly_candidate_sha256", "")) == 64
             for v in csi_indexes.values())
 )
 add("official_csi_tri_candidate_acquisition", "PASS" if csi_ready else "FAIL",
     f"coverage={csi_acquisition.get('coverage_gate')}; publication={csi_acquisition.get('publication_gate')}; "
-    f"candidate_indexes={sorted(csi_indexes)}; candidates_committed={csi_acquisition.get('candidate_files_committed')}; "
+    f"rights_review={csi_acquisition.get('rights_review_status')}; candidates={sorted(csi_indexes)}; "
+    f"monthly_sampling={ {k:v.get('monthly_sampling_quality') for k,v in csi_indexes.items()} }; "
+    f"candidates_committed={csi_acquisition.get('candidate_files_committed')}; "
     f"promoted={csi_acquisition.get('live_matrix_promoted')}")
 
 hsi_item = next((x for x in foundation.get("official_index_total_returns", []) if x.get("index") == "恒生指数"), {})
@@ -278,6 +286,7 @@ report = {
         "data/research/portfolio-risk-dashboard-estimated.json": digest("data/research/portfolio-risk-dashboard-estimated.json"),
         "data/research-data-foundation-audit.json": digest("data/research-data-foundation-audit.json"),
         "data/index-pit/cn/csi-tri-source-audit.json": digest("data/index-pit/cn/csi-tri-source-audit.json"),
+        "data/index-pit/cn/csi-tri-license-audit.md": digest("data/index-pit/cn/csi-tri-license-audit.md"),
         "data/research/hang_seng_tri_license_audit.md": digest("data/research/hang_seng_tri_license_audit.md"),
         "data/research/index_data_acquisition_status.csv": digest("data/research/index_data_acquisition_status.csv"),
         "data/macro-dashboard.json": digest("data/macro-dashboard.json"),
