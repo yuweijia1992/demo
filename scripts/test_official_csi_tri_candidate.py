@@ -50,6 +50,16 @@ for code in sorted(EXPECTED):
     assert item.get("monthly_return_observations") == item.get("month_end_observations") - 1, code
     assert item.get("calendar_months_missing") == [], code
     assert len(item.get("monthly_candidate_sha256", "")) == 64, code
+    if code == "H00300":
+        overlap = item.get("overlap_reconciliation", {})
+        assert overlap.get("status") == "COMPARISON_COMPLETE_REVIEW_REQUIRED", overlap
+        assert overlap.get("overlap_observations", 0) >= 200, overlap
+        assert len(overlap.get("source_matrix_sha256", "")) == 64, overlap
+        assert -1.0 <= float(overlap.get("correlation")) <= 1.0, overlap
+        for metric in ("mean_absolute_error_pp", "median_absolute_error_pp", "rmse_pp",
+                       "p95_absolute_error_pp", "max_absolute_error_pp"):
+            assert float(overlap.get(metric)) >= 0.0, (code, metric, overlap)
+        assert overlap.get("interpretation", "").lower().find("do not replace") >= 0, overlap
 
     rel = item.get("candidate_file")
     assert rel and rel.startswith("data/index-pit/cn/csi-tri-candidate/"), (code, rel)
@@ -97,7 +107,8 @@ for code in sorted(EXPECTED):
     )
     assert monthly_tracked.returncode != 0, f"Month-end candidate CSV unexpectedly tracked: {monthly_rel}"
     summary[code] = {"status": status, "rows": len(rows), "range": [rows[0]["date"], rows[-1]["date"]],
-                     "month_end_observations": len(monthly_rows), "monthly_return_observations": item["monthly_return_observations"]}
+                     "month_end_observations": len(monthly_rows), "monthly_return_observations": item["monthly_return_observations"],
+                     "overlap_reconciliation": item.get("overlap_reconciliation")}
 
 # A candidate collection is never a live matrix replacement. The workflow commits
 # the provenance audit only; a separate rights/method review is mandatory.
