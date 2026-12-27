@@ -127,6 +127,11 @@ if foundation_path.exists():
     need(all(x.get("status")=="CANDIDATE_READY" and len(x.get("candidate_sha256",""))==64 for x in tri_indexes.values()),"one or more official CSI candidate files failed source/coverage QA")
     need(all(x.get("monthly_sampling_quality")=="PASS_CONSECUTIVE_MONTH_ENDS" and x.get("month_end_observations",0)>=100 and x.get("monthly_return_observations")==x.get("month_end_observations",0)-1 and x.get("calendar_months_missing")==[] and len(x.get("monthly_candidate_sha256",""))==64 for x in tri_indexes.values()),"official CSI month-end sampling/return QA failed")
     need(tri.get("rights_review_status")=="BLOCKED_PENDING_WRITTEN_CONFIRMATION" and tri.get("rights_review",{}).get("written_confirmation_required") is True,"CSI written redistribution rights must remain explicitly pending")
+    overlap=tri.get("h00300_overlap_reconciliation",{})
+    need(overlap.get("status")=="COMPARISON_COMPLETE_REVIEW_REQUIRED","official H00300 overlap comparison has not completed")
+    need(overlap.get("overlap_observations",0)>=200,"H00300 overlap comparison unexpectedly short")
+    need(len(overlap.get("source_matrix_sha256",""))==64 and -1<=float(overlap.get("correlation"))<=1,"H00300 overlap source hash/correlation invalid")
+    need(float(overlap.get("mean_absolute_error_pp", -1))>=0 and float(overlap.get("rmse_pp",-1))>=0,"H00300 overlap error metrics invalid")
     source_hashes=foundation.get("source_file_sha256",{})
     for required_hash in ["data/index-pit/cn/csi-tri-source-audit.json","data/index-pit/cn/csi-tri-license-audit.md","data/research/hang_seng_tri_license_audit.md","data/research/index_data_acquisition_status.csv"]:
         need(required_hash in source_hashes,f"missing foundation source hash for {required_hash}")
