@@ -50,7 +50,7 @@ jobs:
           node-version: "22"
       - name: Install browser test runtime
         run: |
-          python -m pip install --disable-pip-version-check playwright
+          python -m pip install --disable-pip-version-check playwright numpy numba
           python -m playwright install --with-deps chromium
       - name: Reconcile the research data foundation
         run: python scripts/test_research_data_foundation.py
