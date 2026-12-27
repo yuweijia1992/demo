@@ -201,6 +201,7 @@ estimated_fire_ok = (
 )
 add("estimated_fire_engine", "PASS" if estimated_fire_ok else "FAIL",
     f"status={estimated_fire.get('status')}; sample={estimated_fire.get('sample')}; blocks={sorted(estimated_blocks)}; common_paths={estimated_paths_ok}; matrix_sha_match={estimated_fire.get('matrix_sha256') == estimated_matrix_sha}")
+foundation = load_json("data/research-data-foundation-audit.json")
 csi_acquisition = foundation.get("csi_official_tri_candidate_acquisition", {})
 csi_indexes = csi_acquisition.get("indexes", {})
 csi_ready = (
@@ -259,7 +260,6 @@ add("control_center_coverage_labels", "PASS" if label_ok else "FAIL",
     f"manifest_rows={manifest.get('row_count')}; page_updated={label_ok}")
 
 # 6. Consolidated known limitations
-foundation = load_json("data/research-data-foundation-audit.json")
 add("research_foundation_status", "WARN" if foundation.get("overall_status") == "PARTIAL" else "FAIL",
     f"overall={foundation.get('overall_status')}; common={foundation.get('common_sample',{}).get('common_observations')}; PIT={foundation.get('point_in_time_financials',{}).get('values_with_announcement_dates')}/{foundation.get('point_in_time_financials',{}).get('annual_financial_metric_values')}; membership={foundation.get('historical_index_constituents',{}).get('status')}; weights={foundation.get('historical_index_constituents',{}).get('normalized_schema',{}).get('weight_data_rows')}")
 for gap in foundation.get("blocking_gaps", []):
