@@ -7,6 +7,8 @@ samples contiguous blocks from the complete estimated common-month panel.
 """
 from __future__ import annotations
 import csv, json, math, random, statistics, hashlib
+import numpy as np
+from numba import njit
 from pathlib import Path
 from datetime import datetime
 
@@ -137,42 +139,148 @@ def bootstrap_fire(segments,w,cost_bps,initial,spend,block,paths=4000,seed=20261
   "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
   "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
   "median_minimum_real_balance_rmb":statistics.median(min_balances)}
+
+ASSET_KEYS=("a_broad","a_dividend","hk","us","bond","gold","cash")
+
+@njit(cache=False)
+def _simulate_paths_kernel(panel, path_indices, target, initial, base_spend,
+                           cost_bps, dynamic, first_year_shock,
+                           pre_factor, monthly_cpi_floor):
+    """Compiled monthly engine. The path count and all 600 monthly observations are retained."""
+    n_paths=path_indices.shape[0]
+    horizon=path_indices.shape[1]
+    n_assets=target.shape[0]
+    endings=np.zeros(n_paths,dtype=np.float64)
+    consumptions=np.zeros(n_paths,dtype=np.float64)
+    ruin_years=np.zeros(n_paths,dtype=np.int32)
+    cuts=np.zeros(n_paths,dtype=np.int32)
+    raises=np.zeros(n_paths,dtype=np.int32)
+    minimum_balances=np.zeros(n_paths,dtype=np.float64)
+    for p in range(n_paths):
+        nav=initial*pre_factor
+        current_spend=base_spend
+        wcur=target.copy()
+        total_consumed=0.0
+        min_nav=nav
+        for t in range(horizon):
+            if t>0 and t%12==0:
+                turnover=0.0
+                for j in range(n_assets):
+                    turnover+=abs(target[j]-wcur[j])
+                    wcur[j]=target[j]
+                turnover*=0.5
+                nav*=max(0.0,1.0-turnover*cost_bps/10000.0)
+
+            row_idx=path_indices[p,t]
+            cpi=panel[row_idx,n_assets]
+            if monthly_cpi_floor>=0.0 and t<60 and cpi<monthly_cpi_floor:
+                cpi=monthly_cpi_floor
+            nominal=0.0
+            for j in range(n_assets):
+                nominal+=wcur[j]*panel[row_idx,j]
+            if 1.0+cpi<=0.0:
+                real_return=-1.0
+            else:
+                real_return=(1.0+nominal)/(1.0+cpi)-1.0
+            nav*=max(0.0,1.0+real_return)
+            if 1.0+nominal>0.0:
+                for j in range(n_assets):
+                    wcur[j]=wcur[j]*(1.0+panel[row_idx,j])/(1.0+nominal)
+            if t==11 and first_year_shock>0.0:
+                nav*=1.0-first_year_shock
+            if nav<min_nav:
+                min_nav=nav
+
+            if (t+1)%12==0:
+                prewithdraw=nav
+                paid=min(current_spend,max(0.0,nav))
+                total_consumed+=paid
+                nav-=paid
+                if paid+1e-8<current_spend or nav<=1e-8:
+                    ruin_years[p]=(t+1)//12
+                    nav=0.0
+                    break
+                if dynamic and nav>0.0 and prewithdraw>0.0:
+                    withdrawal_rate=current_spend/prewithdraw
+                    if withdrawal_rate>0.035:
+                        next_spend=max(base_spend*0.75,current_spend*0.90)
+                        if next_spend<current_spend:
+                            cuts[p]+=1
+                        current_spend=next_spend
+                    elif withdrawal_rate<0.025:
+                        next_spend=min(base_spend*1.10,current_spend*1.05)
+                        if next_spend>current_spend:
+                            raises[p]+=1
+                        current_spend=next_spend
+        endings[p]=nav
+        consumptions[p]=total_consumed
+        minimum_balances[p]=min_nav
+    return endings,consumptions,ruin_years,cuts,raises,minimum_balances
+
+
+def _panel_and_date_index(segments):
+    all_rows=[r for seg in segments for r in seg]
+    panel=np.empty((len(all_rows),len(ASSET_KEYS)+1),dtype=np.float64)
+    date_index={}
+    for i,r in enumerate(all_rows):
+        date_index[r["date"]]=i
+        for j,k in enumerate(ASSET_KEYS):
+            panel[i,j]=float(r[k])
+        panel[i,len(ASSET_KEYS)]=float(r["cpi"])
+    return panel,date_index
+
+
+def _make_path_index_matrix(plans,eligible,date_index,horizon=600,prefix_rows=None):
+    prefix_rows=prefix_rows or []
+    prefix_count=len(prefix_rows)
+    path_indices=np.empty((len(plans),horizon),dtype=np.int32)
+    prefix_indices=np.fromiter((date_index[r["date"]] for r in prefix_rows),dtype=np.int32,count=prefix_count)
+    eligible_offsets=[date_index[seg[0]["date"]] for seg in eligible]
+    for p,chunks in enumerate(plans):
+        cursor=0
+        if prefix_count:
+            path_indices[p,:prefix_count]=prefix_indices
+            cursor=prefix_count
+        for seg_idx,start,take in chunks:
+            if seg_idx<0 or seg_idx>=len(eligible) or start<0 or take<=0 or start+take>len(eligible[seg_idx]):
+                raise RuntimeError("Invalid pre-generated FIRE path chunk.")
+            end=cursor+take
+            path_indices[p,cursor:end]=np.arange(start,start+take,dtype=np.int32)+eligible_offsets[seg_idx]
+            cursor=end
+        if cursor!=horizon:
+            raise RuntimeError(f"FIRE path plan has {cursor} months; expected {horizon}.")
+    return path_indices
+
+
+def _run_compiled_paths(segments,eligible,plans,w,initial,spend,cost_bps,
+                        dynamic=False,first_year_shock=0.0,pre_factor=1.0,
+                        inflation_floor_annual=None,prefix_rows=None,horizon=600):
+    panel,date_index=_panel_and_date_index(segments)
+    indices=_make_path_index_matrix(plans,eligible,date_index,horizon,prefix_rows)
+    target=np.asarray([float(w[k]) for k in ASSET_KEYS],dtype=np.float64)
+    floor=-1.0 if inflation_floor_annual is None else (1.0+inflation_floor_annual)**(1.0/12.0)-1.0
+    return _simulate_paths_kernel(panel,indices,target,float(initial),float(spend),
+        float(cost_bps),bool(dynamic),float(first_year_shock),float(pre_factor),float(floor))
+
+
 def fire_paths(segments,w,cost_bps,initial,spend,block,paths=1000,seed=20261209,inflation_floor_annual=None):
- eligible=[s for s in segments if len(s)>=block]
- if not eligible:return None
- rng=random.Random(seed+int(sum(w.values())*1000)+block+int(spend))
- ruin=0; ends=[]; years=[]
- for p in range(paths):
-  nav=initial; wcur=dict(w); seq=[]
-  while len(seq)<600:
-   s=rng.choice(eligible);i=rng.randrange(len(s)-block+1);seq.extend(s[i:i+block])
-  seq=seq[:600]; dead=None
-  for t,r in enumerate(seq,1):
-   rs={k:f(r[k]) for k in w}; cpi=f(r["cpi"])
-   if any(v is None for v in rs.values()) or cpi is None:continue
-   if t>1 and (t-1)%12==0:
-    turn=sum(abs(w[k]-wcur[k]) for k in w)/2
-    nav*=max(0,1-turn*cost_bps/10000);wcur=dict(w)
-   pr=sum(wcur[k]*rs[k] for k in w)
-   # Convert nominal portfolio return to real return. In the inflation stress,
-   # impose a 5% annual CPI floor for the first 60 months.
-   cpi_used=max(cpi,(1+inflation_floor_annual)**(1/12)-1) if inflation_floor_annual is not None and t<=60 else cpi
-   real_pr=(1+pr)/(1+cpi_used)-1
-   nav*=max(0,1+real_pr)
-   if 1+pr>0:wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
-   if t%12==0:
-    nav-=spend
-   if nav<=0:
-    dead=math.ceil(t/12);nav=0;break
-  if dead:ruin+=1;years.append(dead)
-  ends.append(nav)
- return {"paths":paths,"block_months":block,"initial_capital_rmb":initial,
-  "initial_annual_spending_rmb":spend,"withdrawal_method":"fixed real spending in today's RMB; withdrawn annually at year-end",
-  "inflation_stress_annual_floor":inflation_floor_annual,
-  "annual_rebalancing":True,"transaction_cost_bps_one_way":cost_bps,
-  "depletion_share":ruin/paths,"median_ending_real_capital_rmb":statistics.median(ends),
-  "ending_capital_p05_rmb":pct(ends,.05),"ending_capital_p95_rmb":pct(ends,.95),
-  "median_depletion_year":statistics.median(years) if years else None}
+    eligible=[s for s in segments if len(s)>=block]
+    if not eligible:return None
+    # Python's choice(seq) and randrange(len(seq)) use the same _randbelow sampling.
+    plan_seed=seed+int(sum(w.values())*1000)+block+int(spend)
+    plans=build_fire_path_plans(segments,block,paths,plan_seed,600)
+    endings,consumptions,ruin_years,cuts,raises,minimum_balances=_run_compiled_paths(
+        segments,eligible,plans,w,initial,spend,cost_bps,
+        inflation_floor_annual=inflation_floor_annual,horizon=600)
+    dead=[int(x) for x in ruin_years if x>0]
+    end_list=endings.tolist()
+    return {"paths":paths,"block_months":block,"initial_capital_rmb":initial,
+      "initial_annual_spending_rmb":spend,"withdrawal_method":"year-end fixed real spending in today's RMB",
+      "inflation_stress_annual_floor":inflation_floor_annual,
+      "annual_rebalancing":True,"transaction_cost_bps_one_way":cost_bps,
+      "depletion_share":len(dead)/paths,"median_ending_real_capital_rmb":statistics.median(end_list),
+      "ending_capital_p05_rmb":pct(end_list,.05),"ending_capital_p95_rmb":pct(end_list,.95),
+      "median_depletion_year":statistics.median(dead) if dead else None}
 
 def worst_60m_window(rows,w):
     """Select the contiguous 60-month real-return window with the lowest compounded portfolio result."""
@@ -208,106 +316,65 @@ def build_fire_path_plans(segments,block,paths,seed,horizon_months=600):
     return plans
 
 
+
 def fire_guardrail(segments,w,initial,spend,block,paths=10000,seed=20261209,
                    stress="none",dynamic=False,path_plans=None,first_year_shock_pct=0.0):
-    """50y FIRE simulation with explicit pre/post-retirement worst-60m sequence overlays."""
+    """50y FIRE simulation using compiled vector paths and the exact requested path count."""
     eligible=[s for s in segments if len(s)>=block]
     if not eligible:return None
     if not 0.0 <= float(first_year_shock_pct) < 1.0:
         raise ValueError("first_year_shock_pct must be in [0, 1).")
     worst,stress_meta=worst_60m_window([r for s in segments for r in s],w)
     pre_factor=stress_meta["real_growth_factor"] if stress in ("pre_retirement","pre_and_post") else 1.0
-    rng=random.Random(seed)
-    if path_plans is not None and len(path_plans)!=paths:
+    prefix_rows=worst if stress in ("post_retirement","pre_and_post") else None
+    prefix_count=60 if prefix_rows is not None else 0
+    if path_plans is None:
+        path_plans=build_fire_path_plans(segments,block,paths,seed,600-prefix_count)
+    if len(path_plans)!=paths:
         raise RuntimeError("Pre-generated FIRE path plan count does not match requested paths.")
-    ruined=0; endings=[]; ruin_years=[]; spend_cuts=0; spend_raises=0
-    consumptions=[]; cuts_per_path=[]; raises_per_path=[]
-    path_digest=hashlib.sha256()
-    segment_ids={id(seg):idx for idx,seg in enumerate(eligible)}
-    for path_idx in range(paths):
-        nav=initial*pre_factor
-        seq=[]
-        if stress in ("post_retirement","pre_and_post"):
-            seq.extend(worst)
-        if path_plans is None:
-            while len(seq)<600:
-                s=rng.choice(eligible); i=rng.randrange(len(s)-block+1)
-                path_digest.update(f"{segment_ids[id(s)]}:{i};".encode("ascii"))
-                seq.extend(s[i:i+block])
-        else:
-            for seg_idx,start,take in path_plans[path_idx]:
-                if seg_idx<0 or seg_idx>=len(eligible) or take<=0 or take>block:
-                    raise RuntimeError("Invalid pre-generated FIRE path chunk.")
-                path_digest.update(f"{seg_idx}:{start}:{take};".encode("ascii"))
-                seq.extend(eligible[seg_idx][start:start+take])
-        seq=seq[:600]
-        wcur=dict(w); current_spend=float(spend); dead=None
-        total_consumed=0.0; path_cuts=path_raises=0
-        for t,r in enumerate(seq,1):
-            rs={k:f(r[k]) for k in w}; cpi=f(r["cpi"])
-            if any(v is None for v in rs.values()) or cpi is None: continue
-            if t>1 and (t-1)%12==0:
-                turn=sum(abs(w[k]-wcur[k]) for k in w)/2
-                nav*=max(0,1-turn*10/10000); wcur=dict(w)
-            pr=sum(wcur[k]*rs[k] for k in w)
-            nav*=max(0,(1+pr)/(1+cpi))
-            if 1+pr>0: wcur={k:wcur[k]*(1+rs[k])/(1+pr) for k in w}
-            if t==12 and first_year_shock_pct>0:
-                # Apply the imposed one-off portfolio loss after the first 12 months
-                # of sampled returns and immediately before the first year-end withdrawal.
-                nav*=1.0-first_year_shock_pct
-            if t%12==0:
-                prewithdraw=nav
-                paid=min(current_spend,max(0.0,nav))
-                total_consumed+=paid
-                nav-=paid
-                if paid+1e-8<current_spend or nav<=1e-8:
-                    dead=math.ceil(t/12); nav=0; break
-                if dynamic and nav>0 and prewithdraw>0:
-                    wr=current_spend/prewithdraw
-                    if wr>0.035:
-                        nxt=max(spend*.75,current_spend*.90)
-                        if nxt<current_spend: path_cuts+=1
-                        current_spend=nxt
-                    elif wr<0.025:
-                        nxt=min(spend*1.10,current_spend*1.05)
-                        if nxt>current_spend: path_raises+=1
-                        current_spend=nxt
-        if dead: ruined+=1; ruin_years.append(dead)
-        endings.append(nav); consumptions.append(total_consumed)
-        spend_cuts+=path_cuts; spend_raises+=path_raises
-        cuts_per_path.append(path_cuts); raises_per_path.append(path_raises)
+    digest=hashlib.sha256()
+    for chunks in path_plans:
+        for seg_idx,start,take in chunks:
+            digest.update(f"{seg_idx}:{start}:{take};".encode("ascii"))
+    endings,consumptions,ruin_years,cuts,raises,minimum_balances=_run_compiled_paths(
+        segments,eligible,path_plans,w,initial,spend,10.0,
+        dynamic=dynamic,first_year_shock=first_year_shock_pct,
+        pre_factor=pre_factor,prefix_rows=prefix_rows,horizon=600)
+    dead=[int(x) for x in ruin_years if x>0]
+    consumption_list=consumptions.tolist()
+    ending_list=endings.tolist()
+    cut_list=cuts.tolist()
+    raise_list=raises.tolist()
     return {"paths":paths,"seed":seed,"block_months":block,"stress_sequence":stress,
       "dynamic_spending":dynamic,"first_year_shock_pct":first_year_shock_pct,
       "initial_capital_rmb":initial,"initial_annual_spending_rmb":spend,
-      "depletion_share":ruined/paths,"median_ending_real_capital_rmb":statistics.median(endings),
-      "ending_capital_p05_rmb":pct(endings,.05),"ending_capital_p95_rmb":pct(endings,.95),
-      "median_cumulative_real_consumption_rmb":statistics.median(consumptions),
-      "cumulative_real_consumption_p05_rmb":pct(consumptions,.05),
-      "cumulative_real_consumption_p95_rmb":pct(consumptions,.95),
-      "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumptions)[:max(1,math.ceil(paths*.05))]),
-      "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
-      "guardrail_rule":({"reduce_10pct_if_withdrawal_rate_above_3_5pct":"floor 75% of base real spending",
-                         "raise_5pct_if_withdrawal_rate_below_2_5pct":"cap 110% of base real spending",
+      "depletion_share":len(dead)/paths,"median_ending_real_capital_rmb":statistics.median(ending_list),
+      "ending_capital_p05_rmb":pct(ending_list,.05),"ending_capital_p95_rmb":pct(ending_list,.95),
+      "median_cumulative_real_consumption_rmb":statistics.median(consumption_list),
+      "cumulative_real_consumption_p05_rmb":pct(consumption_list,.05),
+      "cumulative_real_consumption_p95_rmb":pct(consumption_list,.95),
+      "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumption_list)[:max(1,math.ceil(paths*.05))]),
+      "median_depletion_year":statistics.median(dead) if dead else None,
+      "guardrail_rule":({"reduce_next_year_by":"10% when withdrawal / pre-withdrawal NAV > 3.5%",
+                         "raise_next_year_by":"5% when withdrawal / pre-withdrawal NAV < 2.5%",
+                         "floor":"75% of base real annual spending","cap":"110% of base real annual spending",
                          "measurement":"current annual real spending divided by portfolio value immediately before year-end withdrawal"}
                         if dynamic else None),
-      "guardrail_adjustment_counts":{"cuts":spend_cuts,"raises":spend_raises},
-      "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cuts_per_path),"raises":statistics.mean(raises_per_path)},
-      "bootstrap_path_sha256":path_digest.hexdigest(),
+      "guardrail_adjustment_counts":{"cuts":int(np.sum(cuts)),"raises":int(np.sum(raises))},
+      "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cut_list),"raises":statistics.mean(raise_list)},
+      "bootstrap_path_sha256":digest.hexdigest(),
       "pre_retirement_stress_factor":pre_factor,
       "worst_60m_window":stress_meta}
 
 
-def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
-                                 initial=4000000, base_spend=80000,
-                                 block_lengths=(12,24,36), paths=10000,
-                                 seed=20261220, cost_bps=10):
-    """Compare fixed/dynamic real spending using exactly the same sampled month paths
-    for every equity allocation within each block length.
-    """
-    eligible=[s for s in segments if len(s)>=min(block_lengths)]
-    if not eligible:
-        raise RuntimeError("No segment long enough for the requested bootstrap blocks.")
+
+
+def fire_comparison_common_paths(segments,equity_weights=(.42,.45,.52),
+                                 initial=4000000,base_spend=80000,
+                                 block_lengths=(12,24,36),paths=10000,
+                                 seed=20261220,cost_bps=10):
+    """Compare fixed/dynamic real spending on identical pre-generated 600-month paths."""
+    eligible_by_block={}
     result={
       "paths_per_cell":paths,"initial_capital_rmb":initial,
       "base_annual_real_spending_rmb":base_spend,
@@ -328,11 +395,13 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
     }
     for block in block_lengths:
         block_eligible=[s for s in segments if len(s)>=block]
+        if not block_eligible:
+            raise RuntimeError(f"No eligible historical segment for {block}-month blocks.")
         rng=random.Random(seed+block)
         plans=[]
         digest=hashlib.sha256()
         for _ in range(paths):
-            chunks=[]; remaining=600
+            chunks=[];remaining=600
             while remaining>0:
                 seg_idx=rng.randrange(len(block_eligible))
                 seg=block_eligible[seg_idx]
@@ -343,84 +412,41 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
                 remaining-=take
             plans.append(chunks)
         plan_hash=digest.hexdigest()
+        shared_indices=_make_path_index_matrix(plans,block_eligible,_panel_and_date_index(segments)[1],600)
+        panel,_=_panel_and_date_index(segments)
         block_out={"sample_plan_sha256":plan_hash,"allocations":{}}
         for eq in equity_weights:
             w=make_weights(eq)
             if abs(sum(w.values())-1)>1e-10:
                 raise RuntimeError(f"Allocation does not sum to 100%: {eq}")
+            key=f"{int(eq*100)}_equity"
+            block_out["allocations"].setdefault(key,{})
+            target=np.asarray([float(w[k]) for k in ASSET_KEYS],dtype=np.float64)
             for mode in ("fixed","dynamic"):
-                ending=[]; consumption=[]; ruin_years=[]
-                cuts=raises=0
-                cuts_per_path=[]; raises_per_path=[]
-                for chunks in plans:
-                    nav=float(initial); wcur=dict(w)
-                    annual_spend=float(base_spend)
-                    total_consumed=0.0; dead_year=None
-                    path_cuts=path_raises=0
-                    month_no=0
-                    for seg_idx,start,take in chunks:
-                        seg=block_eligible[seg_idx]
-                        for r in seg[start:start+take]:
-                            month_no+=1
-                            rs={k:r[k] for k in w}
-                            cpi=r["cpi"]
-                            if any(v is None for v in rs.values()) or cpi is None:
-                                raise RuntimeError("Unexpected missing return inside strict common sample.")
-                            if month_no>1 and (month_no-1)%12==0:
-                                turnover=sum(abs(w[k]-wcur[k]) for k in w)/2
-                                nav*=max(0.0,1-turnover*cost_bps/10000)
-                                wcur=dict(w)
-                            nominal=sum(wcur[k]*rs[k] for k in w)
-                            real=(1+nominal)/(1+cpi)-1
-                            nav*=max(0.0,1+real)
-                            if 1+nominal>0:
-                                wcur={k:wcur[k]*(1+rs[k])/(1+nominal) for k in w}
-                            if month_no%12==0:
-                                prewithdraw=nav
-                                paid=min(annual_spend,max(0.0,nav))
-                                total_consumed+=paid
-                                nav-=paid
-                                if paid+1e-8<annual_spend or nav<=1e-8:
-                                    # A fully paid withdrawal that leaves NAV at zero is depletion
-                                    # in this year, not one year later.
-                                    dead_year=month_no//12
-                                    nav=0.0
-                                    break
-                                if mode=="dynamic" and nav>0 and prewithdraw>0:
-                                    wr=annual_spend/prewithdraw
-                                    if wr>0.035:
-                                        nxt=max(base_spend*.75,annual_spend*.90)
-                                        if nxt<annual_spend: path_cuts+=1
-                                        annual_spend=nxt
-                                    elif wr<0.025:
-                                        nxt=min(base_spend*1.10,annual_spend*1.05)
-                                        if nxt>annual_spend: path_raises+=1
-                                        annual_spend=nxt
-                        if dead_year is not None:
-                            break
-                    ending.append(nav)
-                    consumption.append(total_consumed)
-                    cuts+=path_cuts; raises+=path_raises
-                    cuts_per_path.append(path_cuts); raises_per_path.append(path_raises)
-                    if dead_year is not None:
-                        ruin_years.append(dead_year)
-                key=f"{int(eq*100)}_equity"
-                block_out["allocations"].setdefault(key,{})[mode]={
+                endings,consumptions,ruin_years,cuts,raises,minimum_balances=_simulate_paths_kernel(
+                    panel,shared_indices,target,float(initial),float(base_spend),
+                    float(cost_bps),mode=="dynamic",0.0,1.0,-1.0)
+                dead=[int(x) for x in ruin_years if x>0]
+                ending_list=endings.tolist()
+                consumption_list=consumptions.tolist()
+                cut_list=cuts.tolist()
+                raise_list=raises.tolist()
+                block_out["allocations"][key][mode]={
                     "paths":paths,
-                    "depletion_share":len(ruin_years)/paths,
-                    "survival_share":1-len(ruin_years)/paths,
-                    "median_ending_real_wealth_rmb":statistics.median(ending),
-                    "ending_real_wealth_p05_rmb":pct(ending,.05),
-                    "ending_real_wealth_p95_rmb":pct(ending,.95),
-                    "median_cumulative_real_consumption_rmb":statistics.median(consumption),
-                    "cumulative_real_consumption_p05_rmb":pct(consumption,.05),
-                    "cumulative_real_consumption_p95_rmb":pct(consumption,.95),
-                    "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumption)[:max(1,math.ceil(paths*.05))]),
-                    "median_depletion_year":statistics.median(ruin_years) if ruin_years else None,
-                    "guardrail_adjustment_counts_total_across_paths":{"cuts":cuts,"raises":raises},
-                    "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cuts_per_path),"raises":statistics.mean(raises_per_path)},
-                    "depleted_paths":len(ruin_years),
-                    "surviving_paths":paths-len(ruin_years),
+                    "depletion_share":len(dead)/paths,
+                    "survival_share":1-len(dead)/paths,
+                    "median_ending_real_wealth_rmb":statistics.median(ending_list),
+                    "ending_real_wealth_p05_rmb":pct(ending_list,.05),
+                    "ending_real_wealth_p95_rmb":pct(ending_list,.95),
+                    "median_cumulative_real_consumption_rmb":statistics.median(consumption_list),
+                    "cumulative_real_consumption_p05_rmb":pct(consumption_list,.05),
+                    "cumulative_real_consumption_p95_rmb":pct(consumption_list,.95),
+                    "worst_5pct_lifetime_real_consumption_mean_rmb":statistics.mean(sorted(consumption_list)[:max(1,math.ceil(paths*.05))]),
+                    "median_depletion_year":statistics.median(dead) if dead else None,
+                    "guardrail_adjustment_counts_total_across_paths":{"cuts":int(np.sum(cuts)),"raises":int(np.sum(raises))},
+                    "guardrail_adjustments_mean_per_path":{"cuts":statistics.mean(cut_list),"raises":statistics.mean(raise_list)},
+                    "depleted_paths":len(dead),
+                    "surviving_paths":paths-len(dead),
                     "sample_plan_sha256":plan_hash
                 }
         block_out["same_paths_verified"]=len({
@@ -433,6 +459,8 @@ def fire_comparison_common_paths(segments, equity_weights=(.42,.45,.52),
         block_out["same_paths_across_allocations"]=True
         result["blocks"][str(block)]=block_out
     return result
+
+
 
 def main():
  with MATRIX.open(encoding="utf-8-sig",newline="") as fh: raw=list(csv.DictReader(fh))
