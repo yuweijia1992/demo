@@ -62,6 +62,7 @@ for code in sorted(EXPECTED):
                        "p95_absolute_error_pp", "max_absolute_error_pp"):
             assert float(overlap.get(metric)) >= 0.0, (code, metric, overlap)
         assert overlap.get("interpretation", "").lower().find("do not replace") >= 0, overlap
+        assert overlap.get("independence_assessment", "").startswith("NOT_PROVEN"), overlap
 
     rel = item.get("candidate_file")
     assert rel and rel.startswith("data/index-pit/cn/csi-tri-candidate/"), (code, rel)
