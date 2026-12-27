@@ -22,6 +22,11 @@ assert audit.get("publication_gate") == "BLOCKED_RIGHTS_REVIEW", audit.get("publ
 policy = audit.get("public_data_policy", "").lower()
 assert "not committed" in policy and ("not published" in policy or "not committed or published" in policy), policy
 assert "endpoint" in audit and "csindex" in audit.get("endpoint", "").lower()
+rights = audit.get("rights_review", {})
+assert rights.get("status") == "BLOCKED_PENDING_WRITTEN_CONFIRMATION"
+assert rights.get("public_endpoint_access_is_not_a_redistribution_license") is True
+assert rights.get("written_confirmation_required") is True
+assert audit.get("rights_review_status") == rights.get("status")
 
 summary = {}
 for code in sorted(EXPECTED):
@@ -40,6 +45,11 @@ for code in sorted(EXPECTED):
     assert item.get("start") and item.get("end"), code
     assert item.get("response_chunks", 0) >= 1, code
     assert all(len(x) == 64 for x in item.get("response_hashes", [])), code
+    assert item.get("monthly_sampling_quality") == "PASS_CONSECUTIVE_MONTH_ENDS", code
+    assert item.get("month_end_observations", 0) >= 100, code
+    assert item.get("monthly_return_observations") == item.get("month_end_observations") - 1, code
+    assert item.get("calendar_months_missing") == [], code
+    assert len(item.get("monthly_candidate_sha256", "")) == 64, code
 
     rel = item.get("candidate_file")
     assert rel and rel.startswith("data/index-pit/cn/csi-tri-candidate/"), (code, rel)
@@ -58,7 +68,36 @@ for code in sorted(EXPECTED):
         cwd=ROOT, capture_output=True, text=True
     )
     assert tracked.returncode != 0, f"Candidate CSV unexpectedly tracked: {rel}"
-    summary[code] = {"status": status, "rows": len(rows), "range": [rows[0]["date"], rows[-1]["date"]]}
+
+    monthly_rel = item.get("monthly_candidate_file")
+    assert monthly_rel and monthly_rel.startswith("data/index-pit/cn/csi-tri-candidate/"), (code, monthly_rel)
+    monthly = ROOT / monthly_rel
+    assert monthly.is_file(), (code, "month-end candidate file missing on runner")
+    monthly_raw = monthly.read_bytes()
+    assert hashlib.sha256(monthly_raw).hexdigest() == item["monthly_candidate_sha256"], code
+    with monthly.open(encoding="utf-8-sig", newline="") as f:
+        monthly_rows = list(csv.DictReader(f))
+    assert len(monthly_rows) == item["month_end_observations"], (code, len(monthly_rows), item["month_end_observations"])
+    months = [r["month"] for r in monthly_rows]
+    assert months == sorted(set(months)), code
+    assert monthly_rows[0]["month"] == item["month_end_start"] and monthly_rows[-1]["month"] == item["month_end_end"], code
+    for row in monthly_rows:
+        assert row["month_end_trade_date"].startswith(row["month"]), (code, row)
+        assert float(row["month_end_close"]) > 0, (code, row)
+        previous_month = row["previous_month"]
+        if previous_month:
+            assert row["return_pct"] != "", (code, row)
+            expected_return = (float(row["month_end_close"]) / float(row["previous_month_end_close"]) - 1.0) * 100.0
+            assert abs(float(row["return_pct"]) - expected_return) < 1e-8, (code, row)
+        else:
+            assert row["return_pct"] == "", (code, row)
+    monthly_tracked = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", monthly_rel],
+        cwd=ROOT, capture_output=True, text=True
+    )
+    assert monthly_tracked.returncode != 0, f"Month-end candidate CSV unexpectedly tracked: {monthly_rel}"
+    summary[code] = {"status": status, "rows": len(rows), "range": [rows[0]["date"], rows[-1]["date"]],
+                     "month_end_observations": len(monthly_rows), "monthly_return_observations": item["monthly_return_observations"]}
 
 # A candidate collection is never a live matrix replacement. The workflow commits
 # the provenance audit only; a separate rights/method review is mandatory.
@@ -72,5 +111,7 @@ print(json.dumps({
     "publication_gate": audit["publication_gate"],
     "indexes": summary,
     "candidate_files_tracked": False,
+    "month_end_candidate_files_tracked": False,
+    "rights_review": rights.get("status"),
     "live_matrix_promoted": False,
 }, ensure_ascii=False, indent=2))
