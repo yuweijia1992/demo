@@ -8,7 +8,7 @@ commits only a coverage/hash audit unless a redistribution licence is explicitly
 approved by the repository owner.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, os, time
+import csv, hashlib, io, json, os, time, math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
@@ -129,6 +129,114 @@ def build_month_end_candidate(index_code, ordered, request_url):
         "monthly_return_policy": "Return is calculated only when the immediately preceding calendar month has a month-end observation; otherwise return_pct is blank.",
     }
 
+
+def percentile(values, p):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    pos = (len(ordered) - 1) * p
+    lo = int(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return ordered[lo]
+    return ordered[lo] * (hi - pos) + ordered[hi] * (pos - lo)
+
+def audit_h00300_overlap(month_end_candidate):
+    """Compare official candidate monthly TRI returns with the existing raw matrix field.
+
+    This is a comparison-only audit. It does not overwrite or promote either series.
+    """
+    source_path = ROOT / "data/investment-monthly.csv"
+    result = {
+        "status": "NOT_RUN",
+        "source_matrix": "data/investment-monthly.csv",
+        "source_field": "csi300_total_return_pct",
+        "candidate_month_end_file": month_end_candidate["monthly_candidate_file"],
+        "candidate_month_end_sha256": month_end_candidate["monthly_candidate_sha256"],
+        "source_matrix_sha256": None,
+        "overlap_observations": 0,
+        "overlap_start": None,
+        "overlap_end": None,
+        "return_unit": "percentage_points",
+        "candidate_minus_existing_bias_pp": None,
+        "mean_absolute_error_pp": None,
+        "median_absolute_error_pp": None,
+        "rmse_pp": None,
+        "p95_absolute_error_pp": None,
+        "max_absolute_error_pp": None,
+        "correlation": None,
+        "sign_agreement_share": None,
+        "share_abs_error_gt_0_25pp": None,
+        "share_abs_error_gt_0_50pp": None,
+        "share_abs_error_gt_1_00pp": None,
+        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+    }
+    if not source_path.exists():
+        result["status"] = "SOURCE_MATRIX_MISSING"
+        return result
+
+    result["source_matrix_sha256"] = sha256_bytes(source_path.read_bytes())
+    candidate_path = ROOT / month_end_candidate["monthly_candidate_file"]
+    with candidate_path.open(encoding="utf-8-sig", newline="") as f:
+        candidate_rows = list(csv.DictReader(f))
+    candidate = {}
+    for row in candidate_rows:
+        value = row.get("return_pct", "")
+        if value is None or str(value).strip() == "":
+            continue
+        try:
+            candidate[row["month"]] = float(value)
+        except (TypeError, ValueError):
+            continue
+
+    paired = []
+    with source_path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            month = str(row.get("date") or "").strip()[:7]
+            raw_value = row.get("csi300_total_return_pct")
+            if month not in candidate or raw_value is None or str(raw_value).strip() == "":
+                continue
+            try:
+                existing = float(str(raw_value).replace(",", ""))
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(existing):
+                paired.append((month, candidate[month], existing))
+
+    if not paired:
+        result["status"] = "NO_OVERLAP"
+        return result
+
+    paired.sort(key=lambda item: item[0])
+    candidate_returns = [item[1] for item in paired]
+    existing_returns = [item[2] for item in paired]
+    diffs = [a - b for a, b in zip(candidate_returns, existing_returns)]
+    abs_diffs = [abs(x) for x in diffs]
+    mean_candidate = sum(candidate_returns) / len(candidate_returns)
+    mean_existing = sum(existing_returns) / len(existing_returns)
+    cov = sum((a - mean_candidate) * (b - mean_existing) for a, b in zip(candidate_returns, existing_returns))
+    var_a = sum((a - mean_candidate) ** 2 for a in candidate_returns)
+    var_b = sum((b - mean_existing) ** 2 for b in existing_returns)
+    corr = cov / math.sqrt(var_a * var_b) if var_a > 0 and var_b > 0 else None
+    result.update({
+        "status": "COMPARISON_COMPLETE_REVIEW_REQUIRED" if len(paired) >= 100 else "INSUFFICIENT_OVERLAP",
+        "overlap_observations": len(paired),
+        "overlap_start": paired[0][0],
+        "overlap_end": paired[-1][0],
+        "candidate_minus_existing_bias_pp": sum(diffs) / len(diffs),
+        "mean_absolute_error_pp": sum(abs_diffs) / len(abs_diffs),
+        "median_absolute_error_pp": percentile(abs_diffs, 0.50),
+        "rmse_pp": math.sqrt(sum(x * x for x in diffs) / len(diffs)),
+        "p95_absolute_error_pp": percentile(abs_diffs, 0.95),
+        "max_absolute_error_pp": max(abs_diffs),
+        "correlation": corr,
+        "sign_agreement_share": sum(1 for a, b in zip(candidate_returns, existing_returns) if (a > 0) == (b > 0)) / len(paired),
+        "share_abs_error_gt_0_25pp": sum(x > 0.25 for x in abs_diffs) / len(abs_diffs),
+        "share_abs_error_gt_0_50pp": sum(x > 0.50 for x in abs_diffs) / len(abs_diffs),
+        "share_abs_error_gt_1_00pp": sum(x > 1.00 for x in abs_diffs) / len(abs_diffs),
+    })
+    return result
+
 def fetch_index(index_code, spec, end_date):
     start = date.fromisoformat(spec["start"])
     records = {}
@@ -175,6 +283,7 @@ def fetch_index(index_code, spec, end_date):
         w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader(); w.writerows(ordered)
     body = local_path.read_bytes()
     month_end = build_month_end_candidate(index_code, ordered, urls[-1] if urls else BASE)
+    overlap_reconciliation = audit_h00300_overlap(month_end) if index_code == "H00300" else None
     monthly_ready = (
         month_end["month_end_observations"] >= 100
         and month_end["monthly_return_observations"] == month_end["month_end_observations"] - 1
@@ -187,6 +296,7 @@ def fetch_index(index_code, spec, end_date):
         "duplicate_dates_removed":duplicate_dates,"chronological":list(records)==sorted(records),
         "candidate_file":str(local_path.relative_to(ROOT)),"candidate_sha256":sha256_bytes(body),
         **month_end,
+        "overlap_reconciliation": overlap_reconciliation,
         "monthly_sampling_quality":"PASS_CONSECUTIVE_MONTH_ENDS" if monthly_ready else "REVIEW_MONTH_END_SAMPLING",
         "response_chunks":len(response_hashes),"response_hashes":response_hashes[:50],
         "query_urls":urls[:20],"errors":errors,
