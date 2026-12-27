@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T08:05:08+00:00",
+  "generated_at": "2026-12-27T08:06:21+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -359,9 +359,12 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "75a6c9c37cda4bfd3b4bade8afffb690d1c03453cf8e33c67cd8f360cf039e19",
+    "data/index-pit/normalized/membership-normalization-audit.json": "5d24dc352871e8032b84b29d8b91ab58bee27a6be6486b6167e32a48fa880988",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
-    "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709"
+    "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709",
+    "data/index-pit/cn/csi-tri-source-audit.json": "fbcc9db3ea710e07aea118fc00ed30f0c67f8788e880a632cefb40feebcb1c78",
+    "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
+    "data/research/index_data_acquisition_status.csv": "3a46b8f40935e70684d888d25de66a7be6e8f2446ffed4a6ca9727eea23819ed"
   },
   "blocking_gaps": [
     "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
