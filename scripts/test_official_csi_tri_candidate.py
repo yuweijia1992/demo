@@ -55,6 +55,8 @@ for code in sorted(EXPECTED):
         assert overlap.get("status") == "COMPARISON_COMPLETE_REVIEW_REQUIRED", overlap
         assert overlap.get("overlap_observations", 0) >= 200, overlap
         assert len(overlap.get("source_matrix_sha256", "")) == 64, overlap
+        source_matrix = ROOT / "data/investment-monthly.csv"
+        assert hashlib.sha256(source_matrix.read_bytes()).hexdigest() == overlap["source_matrix_sha256"], overlap
         assert -1.0 <= float(overlap.get("correlation")) <= 1.0, overlap
         for metric in ("mean_absolute_error_pp", "median_absolute_error_pp", "rmse_pp",
                        "p95_absolute_error_pp", "max_absolute_error_pp"):
