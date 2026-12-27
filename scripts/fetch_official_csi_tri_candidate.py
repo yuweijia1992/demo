@@ -169,7 +169,8 @@ def audit_h00300_overlap(month_end_candidate):
         "share_abs_error_gt_0_25pp": None,
         "share_abs_error_gt_0_50pp": None,
         "share_abs_error_gt_1_00pp": None,
-        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review."
+        "interpretation": "Comparison only; do not replace raw monthly return values without source and methodology review.",
+        "independence_assessment": "NOT_PROVEN. Near-exact agreement establishes strong series consistency, but the official endpoint and existing archived series may share the same underlying provider history; this is not an independent third-party validation."
     }
     if not source_path.exists():
         result["status"] = "SOURCE_MATRIX_MISSING"
