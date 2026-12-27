@@ -101,3 +101,15 @@ Investment Research Project
 - Reuters .HSIDV / Bloomberg HSIRH仍是待恒生确认的vendor代码，不是该可用性文件中的官方产品代码。
 
 当前官方联系信息以恒生数据与分析页面为准：+852 2877 0704，info@hsi.com.hk；服务时间为香港时间周一至周五08:45–18:00（公众假期除外）。数据订阅页面将历史数据订阅与数据传播许可分列，采购时必须分别核对内部研究和公开展示许可。
+
+## 8. 官方TRI存在性、回溯起点与订阅范围核验（2026-12-27）
+
+本次重新核对恒生指数公司官方资料后，需把“官方指数不存在/未导入”与“数据产品存在但项目未订阅”区分开：
+
+1. 恒生官方《Total Return Index Series》说明，Gross TRI将成分股申报的税前现金股息计入并假设再投资；Net TRI则使用扣除相关税项后的净股息。官方方法说明：https://www.hsi.com.hk/content/dam/wpb/hsil/index/brochure/en_hk/totalreturn/totalreturn.pdf
+2. 同一官方手册列示：HSI Gross TRI的Launch Date为2004-10-11，Backdated to为1990-01-02。1990至2004-10-10属于官方回溯历史，不应描述成当时已实时发布的可投资记录。
+3. 恒生《Notes on Data Availability》（Effective on 2025-11-07）将HSI Gross TRI的Daily Close data可用起点列为2004-10-11，并在表头注明HK$1,000 / consecutive 5 years；Net TRI的Daily Close data可用起点为2009-02-25。数据产品存在及历史可订购区间已有官方证据，但具体报价、最小订购区间、历史修订和许可范围仍须书面询价。官方文件：https://www.hsi.com.hk/static/uploads/contents/en/products/data_subscription/pdf_eng.pdf
+4. 当前项目的官方HSI TRI可用数据条数仍为0：不是因为指数不存在，而是尚未取得/订阅原始历史数据，也未获得可公开发布原始点位的授权。Index360或公开factsheet的图表/相对表现展示不等同于可复算的完整日频指数点位文件。
+5. 在获取数据后，必须把两个日期字段分别保存：`launch_date=2004-10-11` 与 `backdated_to=1990-01-02`；2006-01至2004-10-10属于回溯段，2004-10-11以后才是该TRI series的发布起点。若实际可交付历史、修订规则或授权覆盖范围与此不同，以订购合同及交付样本为准。
+
+**更新后的准确状态：** `OFFICIAL_SERIES_CONFIRMED_SUBSCRIPTION_REQUIRED`。官方HSI Gross TRI确实存在且有明确方法，但项目尚未订阅，现阶段仍不得进入正式组合矩阵；2800.HK保持独立代理身份。
