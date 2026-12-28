@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-25T09:19:36.757919+00:00",
+  "generated_at": "2026-12-28T10:07:12.894504+00:00",
   "vix": {
     "status": "DOWNLOADED_AND_TRANSFORMED",
     "source": "Cboe",
@@ -10,7 +10,7 @@
     "end": "2026-12-24",
     "monthly_signal_rows": 443,
     "signals_file": "data/contrarian/vix-monthly-signals.json",
-    "signals_sha256": "6da1a3705110fdaa7fa926bb524e7534305adcec4cea7f2d9bf37beb551d51be"
+    "signals_sha256": "5a07774271e3837fda8a8f5316d16b549a629e258d5420d110d236b8019904f4"
   },
   "margin": {
     "status": "BLOCKED_NO_TOKEN"
