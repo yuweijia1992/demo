@@ -2,15 +2,15 @@
   "status": "OK",
   "source": "Eastmoney Data Center RPT_VALUEANALYSIS_DET",
   "source_url": "https://data.eastmoney.com/gzfx/detail/",
-  "retrieved_at_utc": "2026-12-25T15:45:20.726756+00:00",
-  "as_of_date": "2026-12-25",
+  "retrieved_at_utc": "2026-12-28T19:05:02.358992+00:00",
+  "as_of_date": "2026-12-28",
   "rows": 5585,
   "unique_codes": 5585,
   "duplicate_codes": 0,
   "provider_rows": 5585,
   "date_attempts": [
     {
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "status": "OK",
       "reported_count": 5585,
       "pages": 2,
@@ -18,9 +18,9 @@
     }
   ],
   "raw_file": "data/a-share-valuation-v2/raw/all-a-share-eastmoney-datacenter-raw.json",
-  "raw_sha256": "7d791190bc4e774a7ada9355f8c286a77f19d42fcf8d6d62c3161f10f3aae20b",
+  "raw_sha256": "e163163fa8cf0aaa35ebb9a8ebffe73af30bc74d19047588ad7b63cb75f99064",
   "output_file": "data/a-share-valuation-v2/all-a-share-current-snapshot.csv",
-  "output_sha256": "afd681bdee68277d906d6bff246d6f85c027e168c75e9329d6407d4db3870452",
+  "output_sha256": "daa6e0013adf03d764a81a9d56ead973969fff88efd3146876dd1a29ae6ac881",
   "limitations": [
     "这是当日横截面快照，不是历史估值序列或公告时点(PIT)数据库。",
     "PE_TTM/PB_MRQ/PS_TTM严格沿用数据源字段；亏损/无效值保持空或来源原值。",
