@@ -1,12 +1,12 @@
 {
-  "snapshot_date": "2026-12-28",
+  "snapshot_date": "2026-12-29",
   "status": "OK",
   "errors": {},
   "legulegu_l1": {
     "rows": 31,
     "unique_codes": 31,
     "raw_file": "data/a-share-valuation-v2/raw/sw-industry-current-level1.csv",
-    "raw_sha256": "dcf26bd5f05245f9404283f6f429dc91aa7e4026948c8cd774442b89a663603d"
+    "raw_sha256": "69b3773e43b63dd43f1fa5faa48c8a2b657782ad949a59948d7daf12e8d58909"
   },
   "sws_aggregation": {
     "classification_source": "SWSResearch official SW2021 XLS",
@@ -17,8 +17,8 @@
     "classification_code_sha256": "fa9768a6d2e013f24fbd51a0018758d917ff8e3109a01a603abe2130546a851e",
     "classification_stock_sha256": "d04a74b3037dd7bf885d33d50d69e1498e92a1708ebd816015e6c3e5e0fddb1a",
     "download_tls_mode": {
-      "classification_code": "unverified_tls_fallback",
-      "stock_assignment": "unverified_tls_fallback"
+      "classification_code": "cached_last_good_after_download_error: <HTTPError 504: 'Gateway Time-out'> | URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')) | <HTTPError 504: 'Gateway Time-out'>",
+      "stock_assignment": "cached_last_good_after_download_error: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')) | URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)')) | <HTTPError 504: 'Gateway Time-out'>"
     },
     "official_current_assignments": 5869,
     "matched_to_spot_snapshot": 5585,
@@ -32,7 +32,7 @@
     "method": "Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."
   },
   "aggregated_output": "data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
-  "aggregated_output_sha256": "84194554793d0501bcd9ba68cde141dbddc9842cdb7bd3c3d6b68e97dc962c9e",
-  "legulegu_output_sha256": "0c9350d4c38ff6fb0de195fb61b4856cfa91cb5bc1687d3910f184e911fb3ac9",
-  "generated_at_utc": "2026-12-28T20:00:33.439184+00:00"
+  "aggregated_output_sha256": "87d08c0b10eff017f1127e656a8c58145ee460951aec5c0fe5d2de42b506db04",
+  "legulegu_output_sha256": "1950e6bf1042f67714e7bd542aa4ba122244c2d945362a80c461d2513154d347",
+  "generated_at_utc": "2026-12-29T17:15:17.618106+00:00"
 }
