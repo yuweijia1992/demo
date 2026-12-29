@@ -1,17 +1,17 @@
 {
   "status": "OK",
-  "generated_at_utc": "2026-12-28T21:10:34.430120+00:00",
+  "generated_at_utc": "2026-12-29T18:18:19.920245+00:00",
   "rows": 5582,
   "unique_codes": 5582,
   "current_spot_universe": 5585,
-  "filtered_not_current_or_non_a_share": 315,
+  "filtered_not_current_or_non_a_share": 316,
   "financial_sector_rows_fcf_not_comparable": 121,
   "summary": {
     "report": "RPT_LICO_FN_CPD",
     "filter_field": "REPORTDATE",
     "date": "2026-09-30",
-    "rows": 5897,
-    "provider_count": 5897,
+    "rows": 5898,
+    "provider_count": 5898,
     "pages": 12,
     "attempts": []
   },
@@ -19,8 +19,8 @@
     "report": "RPT_DMSK_FN_BALANCE",
     "filter_field": "REPORT_DATE",
     "date": "2026-09-30",
-    "rows": 5594,
-    "provider_count": 5594,
+    "rows": 5595,
+    "provider_count": 5595,
     "pages": 12,
     "attempts": []
   },
@@ -28,8 +28,8 @@
     "report": "RPT_DMSK_FN_CASHFLOW",
     "filter_field": "REPORT_DATE",
     "date": "2026-09-30",
-    "rows": 5594,
-    "provider_count": 5594,
+    "rows": 5595,
+    "provider_count": 5595,
     "pages": 12,
     "attempts": []
   },
@@ -40,19 +40,19 @@
   "raw_files": [
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json",
-      "sha256": "b600282ab04d05acfb8c8c9222850f09e4da8f62f2fe568e2729645dc1a139a6"
+      "sha256": "49ab6cfddc155053808bc9a4b9a7670e286bb64401a86d4dc3f3a4b187c9bcbb"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-balance-sheet-2026-09-30.json",
-      "sha256": "1f998a9b86a751252e717d8a48e1d93b523f482ef0b97e84f1bfdbb72b80a631"
+      "sha256": "066eb2afbe1986d15df44436b59d7b1457d524de5ecd120495633592542e7529"
     },
     {
       "path": "data/a-share-valuation-v2/raw/all-a-share-cash-flow-2026-09-30.json",
-      "sha256": "e29a5438c893c232d39100c844bb86ef259c136f6450dc047fde4d5729b85a55"
+      "sha256": "446bb4ebbbf85108f3a83fa08ba34a9327f8511f065b3e1b3ee1990bafd0aa41"
     }
   ],
   "output_file": "data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
-  "output_sha256": "1f54092ba9b8e8897767c78bdff8a3e9fb1c04b7404d2a71a12a7cb39a463a7d",
+  "output_sha256": "a0b873101d1f4c6cbab8e5716c6602e0a03f71789eaeb439ca3224d9c97fa4ef",
   "limitations": [
     "Latest-report cross-section only; not historical point-in-time financial data.",
     "Revenue, parent net profit, operating cash flow and capex are cumulative year-to-date amounts for the report period, not single-quarter values.",
