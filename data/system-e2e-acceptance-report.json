@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-27T08:20:00+00:00",
+  "generated_at_utc": "2026-12-31T05:27:41+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 20,
   "checks_warned": 3,
@@ -14,12 +14,12 @@
     {
       "name": "macro_source_snapshot",
       "status": "PASS",
-      "detail": "generated_at=2026-12-25T06:32:16+00:00; source=Federal Reserve Bank of St. Louis FRED public CSV graph endpoint; series=15; errors={}"
+      "detail": "generated_at=2026-12-31T05:10:30+00:00; source=Federal Reserve Bank of St. Louis FRED public CSV graph endpoint; series=15; errors={}"
     },
     {
       "name": "macro_observation_dates",
       "status": "PASS",
-      "detail": "dated_series=15; latest=2026-12-24"
+      "detail": "dated_series=15; latest=2026-12-30"
     },
     {
       "name": "source_and_output_hashes",
@@ -39,22 +39,22 @@
     {
       "name": "all_a_share_valuation_snapshot",
       "status": "PASS",
-      "detail": "as_of=2026-12-25; rows=5585; audit_rows=5585; output_sha_match=True"
+      "detail": "as_of=2026-12-30; rows=5585; audit_rows=5585; output_sha_match=True"
     },
     {
       "name": "all_a_share_financial_quality",
       "status": "PASS",
-      "detail": "generated_at=2026-12-25T17:23:46.400267+00:00; rows=5582; unique_codes=5582; sha_match=True"
+      "detail": "generated_at=2026-12-31T05:10:08.506567+00:00; rows=5582; unique_codes=5582; sha_match=True"
     },
     {
       "name": "sw_industry_valuation",
       "status": "PASS",
-      "detail": "date=2026-12-25; rows=499; sha_match=True"
+      "detail": "date=2026-12-31; rows=499; sha_match=True"
     },
     {
       "name": "pit_financial_date_reconciliation",
       "status": "PASS",
-      "detail": "companies=49; dated=4612/4612; missing_dates=0; source_verification_pending=4612"
+      "detail": "companies=49; dated=4612/4612; missing_dates=0; source_verification_pending=4577"
     },
     {
       "name": "legacy_raw_fire_common_path_integrity",
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-27T08:19:56+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-31T05:27:37+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -140,16 +140,16 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "5d82ab2364a78125c9a39059d841bb75c0ebec9ef6b10fb4eaefb33dafe35fb7",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "52a7b120e45fa525a89e41aae44d63a12bc981bebb1ff47183c49c278b7ef11f",
-    "data/investment-portfolio-backtest-estimated.json": "0c0c96d601c64c566e7ccbfc038efbb06e485166001abc7a036c17ac7ba1378f",
+    "data/investment-estimation-audit.json": "8726cdbae9fc7b3276b6937cb133a9e6de9b64819f1b29b9a0cefaf722b1bbf3",
+    "data/investment-portfolio-backtest-estimated.json": "262a11f79e3fb8f4c9af424a3a3e6a0d2ea0560ecd9a567aea080202f42b4c49",
     "data/investment-portfolio-stress-fire-estimated.json": "42b448543a6c0db8447c52b11f20c2386d9fff1bcfdb3cbd85eebb18fee36d5f",
-    "data/research/portfolio-risk-dashboard-estimated.json": "407090a36e4ffb565276f3aa9ba8bcf31307427ffd527659ba5ab79bc09d86cb",
-    "data/research-data-foundation-audit.json": "91e16df909caac65ab6889e658adaa580767e357cc16131906a050ed23d7ea2f",
+    "data/research/portfolio-risk-dashboard-estimated.json": "0caf74d0e57c346fe82cc402f5471169b5912b550cbcad3cd2471a92164eda56",
+    "data/research-data-foundation-audit.json": "55ec4d7b94d81c79877848d9bdb0958a6c3ff7a221cf414931f8a651745f773e",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
-    "data/macro-dashboard.json": "c9c02ab9d44fc9e37798f4eea5bf51ae735ddf569b943835a52f58639a535851"
+    "data/macro-dashboard.json": "4871d7a118859f095f2af2802410db87908ad0959be66228a0de44c7e9b0f84a"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
