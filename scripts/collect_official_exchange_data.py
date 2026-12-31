@@ -6,6 +6,8 @@ Every source row is retained with its exchange/date; no synthetic values are fil
 """
 from __future__ import annotations
 import io, json, time, hashlib, random, csv, re
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import local
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -35,18 +37,27 @@ ETF_SSE_CODES = {"510300","510500","510050","512100","588000"}
 MARGIN_START = date(2010,3,31)
 S = requests.Session()
 S.headers.update({"User-Agent":UA})
+_THREAD_LOCAL = local()
 
-def get_json(url, params, referer):
+def thread_session():
+    if not hasattr(_THREAD_LOCAL, "session"):
+        session = requests.Session()
+        session.headers.update({"User-Agent":UA})
+        _THREAD_LOCAL.session = session
+    return _THREAD_LOCAL.session
+
+def get_json(url, params, referer, session=None):
     last=None
+    client=session or S
     for attempt in range(6):
         try:
-            r=S.get(url,params=params,headers={"Referer":referer},timeout=45)
+            r=client.get(url,params=params,headers={"Referer":referer},timeout=45)
             r.raise_for_status()
             return r.json()
         except Exception as exc:
             last=exc
             if attempt==5: break
-            time.sleep(min(30,2**attempt)+random.random())
+            time.sleep(min(20,2**attempt)+random.random()*.5)
     raise RuntimeError(f"GET failed after retries: {url}: {last}")
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -116,20 +127,39 @@ def sse_margin():
     raise ValueError("SSE margin summary returned no parsable historical rows; probes="+json.dumps(diagnostics,ensure_ascii=False)[:3000])
 
 def szse_margin_day(day):
+    """Fetch one SZSE market-wide daily record and normalize official source units."""
     url="https://www.szse.cn/api/report/ShowReport/data"
     params={"SHOWTYPE":"JSON","CATALOGID":"1837_xxpl","txtDate":day,
       "tab1PAGENO":"1","random":str(random.random())}
-    data=get_json(url,params,"https://www.szse.cn/disclosure/margin/object/index.html")
-    arr=data[0].get("data",[]) if isinstance(data,list) and data else []
-    if not arr: return None
-    cols=arr[0].get("data",[])
-    if len(cols)<6: raise ValueError(f"SZSE margin columns unexpected {day}: {cols}")
-    vals=[float(str(v or "0").replace(",","").strip() or 0) for v in cols[:6]]
-    # SZSE 1837_xxpl market summary values are native CNY yuan; do not scale.
-    return {"date":day,"szse_financing_buy_cny":vals[0],
-      "szse_financing_balance_cny":vals[1],"szse_short_sell_cny":vals[2],
-      "szse_short_volume":vals[3],"szse_short_balance_cny":vals[4],
-      "szse_total_margin_balance_cny":vals[5],"szse_source_unit":"CNY"}
+    data=get_json(url,params,"https://www.szse.cn/disclosure/margin/object/index.html",
+                  session=thread_session())
+    blocks=data if isinstance(data,list) else []
+    arr=blocks[0].get("data",[]) if blocks and isinstance(blocks[0],dict) else []
+    if not arr:
+        return None
+    row=arr[0]
+    if not isinstance(row,dict):
+        raise ValueError(f"SZSE margin row is not an object on {day}: {type(row).__name__}")
+    required=("jrrzmr","jrrzye","jrrjmc","jrrjyl","jrrjye","jrrzrjye")
+    missing=[key for key in required if key not in row]
+    if missing:
+        raise ValueError(f"SZSE margin fields missing on {day}: {missing}; keys={list(row.keys())}")
+    def number(key):
+        raw=str(row.get(key) or "0").replace(",","").replace("&nbsp;","").strip()
+        try:
+            return float(raw or 0)
+        except ValueError:
+            raise ValueError(f"SZSE non-numeric field {key} on {day}: {raw!r}")
+    # SZSE endpoint displays money and shares in 100-million units.
+    scale=100_000_000
+    return {"date":day,"szse_financing_buy_cny":number("jrrzmr")*scale,
+      "szse_financing_balance_cny":number("jrrzye")*scale,
+      "szse_short_sell_volume":number("jrrjmc")*scale,
+      "szse_short_volume":number("jrrjyl")*scale,
+      "szse_short_balance_cny":number("jrrjye")*scale,
+      "szse_total_margin_balance_cny":number("jrrzrjye")*scale,
+      "szse_source_unit":"100m_CNY_and_shares",
+      "szse_source_endpoint":"SZSE 1837_xxpl daily market summary"}
 
 def collect_margin():
     sse=sse_margin()
@@ -143,17 +173,27 @@ def collect_margin():
     out=[v for k,v in old_rows.items() if k<cutoff]; failures=[]
     # SSE dates are used as a confirmed exchange trading-day calendar. Re-fetch a 10-day overlap.
     todo=[row for row in sse if row["date"]>=cutoff]
-    for i,row in enumerate(todo):
+    def collect_one(row):
         try:
             z=szse_margin_day(row["date"])
-            if z:
-                out.append({**row,**z,
-                  "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
-                  "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]})
-            else:
-                failures.append({"date":row["date"],"error":"SZSE returned an empty response; date is not assumed to be zero"})
-        except Exception as e: failures.append({"date":row["date"],"error":str(e)})
-        if i%25==0: time.sleep(.15)
+            if not z:
+                return None,{"date":row["date"],"error":"SZSE returned an empty response; date is not assumed to be zero"}
+            merged={**row,**z,
+              "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
+              "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]}
+            return merged,None
+        except Exception as exc:
+            return None,{"date":row["date"],"error":str(exc)}
+    # Bounded parallelism avoids thousands of serial daily requests while retaining
+    # an explicit date join and recording every missing/failed observation.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures=[pool.submit(collect_one,row) for row in todo]
+        for i,future in enumerate(as_completed(futures),1):
+            merged,error=future.result()
+            if merged is not None: out.append(merged)
+            if error is not None: failures.append(error)
+            if i%200==0:
+                print(f"SZSE margin dates processed: {i}/{len(todo)}; matched={len(out)}; gaps={len(failures)}",flush=True)
     out=sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
     return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
       "unmatched_dates":[x["date"] for x in failures],
@@ -164,7 +204,7 @@ def sse_etf_day(day):
     p={"isPagination":"false","pageHelp.pageSize":"10000","pageHelp.pageNo":"1",
       "pageHelp.beginPage":"1","pageHelp.cacheSize":"1","pageHelp.endPage":"1",
       "sqlId":"COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L","STAT_DATE":day}
-    d=get_json(url,p,"https://www.sse.com.cn/market/funddata/volumn/etfvolumn/")
+    d=get_json(url,p,"https://www.sse.com.cn/market/funddata/volumn/etfvolumn/",session=thread_session())
     out=[]
     if d is None: return out
     if not isinstance(d,dict): raise ValueError(f"Unexpected SSE ETF response type: {type(d).__name__}")
@@ -236,48 +276,77 @@ def collect_etf():
     old_path=OUT/"official-etf-shares-daily.json"
     old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
     old_rows={(x["date"],x["code"]):x for x in old.get("rows",[])}
-    latest=max((k[0] for k in old_rows),default=None)
-    cutoff=(date.fromisoformat(latest)-timedelta(days=10)) if latest else min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
-    # Rebuild the full public SSE archive whenever any target ETF begins after
-    # its documented public-data floor. The API has historical coverage from 2012.
-    sh_codes=ETF_SSE_CODES
-    old_first={code:min((k[0] for k in old_rows if k[1]==code),default=None) for code in ETF_SSE_CODES}
-    old_sse=[x for x in old_rows.values() if x.get("exchange")=="SSE"]
-    rebuild_sse=(any(not old_first[code] or old_first[code]>ETF_OFFICIAL_STARTS[code] for code in ETF_SSE_CODES)
-      or any(not x.get("source_endpoint") or not x.get("source_unit") for x in old_sse))
-    sse_floor=min(date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
-    sse_rows=[] if rebuild_sse else [{**x,"source_unit":x.get("source_unit","10k_shares"),
+    old_sse=[{**x,"source_unit":x.get("source_unit","10k_shares"),
       "source_endpoint":x.get("source_endpoint","SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L")}
-      for x in old_rows.values() if x["exchange"]=="SSE" and x["date"]<cutoff.isoformat()]
-    d=sse_floor if rebuild_sse else cutoff
+      for x in old_rows.values() if x.get("exchange")=="SSE"]
+
+    # Use 510050's observed trading dates as the exchange calendar. Query only
+    # missing ETF/date pairs plus the recent tail, rather than replaying 2012-now.
+    calendar=sorted({x["date"] for x in old_sse if x.get("code")=="510050"})
+    if not calendar:
+        calendar=sorted({x["date"] for x in old_sse})
+    existing={(x["date"],x["code"]) for x in old_sse}
+    missing_days=set()
+    for day in calendar:
+        for code in ETF_SSE_CODES:
+            if day>=ETF_OFFICIAL_STARTS[code] and (day,code) not in existing:
+                missing_days.add(day)
+
+    latest=max((x["date"] for x in old_sse),default=None)
+    tail_start=(date.fromisoformat(latest)-timedelta(days=10)) if latest else min(
+        date.fromisoformat(ETF_OFFICIAL_STARTS[c]) for c in ETF_SSE_CODES)
+    tail_start=max(tail_start,TODAY-timedelta(days=10))
+    d=tail_start
     while d<=TODAY:
         if d.weekday()<5:
-            try:sse_rows.extend(x for x in sse_etf_day(d.isoformat()) if x["code"] in sh_codes)
-            except Exception as e:
-                # Do not silently advance a failed date: stop and surface the gap.
-                raise RuntimeError(f"SSE ETF query failed at {d}: {e}") from e
-            time.sleep(.08)
+            day=d.isoformat()
+            if any(day>=ETF_OFFICIAL_STARTS[c] and (day,c) not in existing for c in ETF_SSE_CODES):
+                missing_days.add(day)
         d+=timedelta(days=1)
-    # The first import used an unpaginated endpoint. If SZSE history is clearly
-    # incomplete, rebuild this ETF from the project start instead of preserving gaps.
-    existing_sz=[x for x in old_rows.values() if x["exchange"]=="SZSE"]
-    first_sz=min((x["date"] for x in existing_sz),default=None)
-    rebuild_szse=(not first_sz or first_sz>ETF_OFFICIAL_STARTS["159915"]
-      or any(not x.get("source_endpoint") or not x.get("source_unit") for x in existing_sz))
-    sz_rows=[] if rebuild_szse else [x for x in existing_sz if x["date"]<cutoff.isoformat()]
-    d=SZSE_ETF_START if rebuild_szse else cutoff
+
+    new_sse=[]; sse_failures=[]
+    def fetch_sse_day(day):
+        try:
+            return sse_etf_day(day),None
+        except Exception as exc:
+            return [],{"date":day,"error":str(exc)}
+    ordered_days=sorted(missing_days)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures=[pool.submit(fetch_sse_day,day) for day in ordered_days]
+        for i,future in enumerate(as_completed(futures),1):
+            rows,error=future.result()
+            new_sse.extend(rows)
+            if error: sse_failures.append(error)
+            if i%200==0:
+                print(f"SSE ETF missing dates processed: {i}/{len(ordered_days)}; new_rows={len(new_sse)}; errors={len(sse_failures)}",flush=True)
+
+    sse_map={(x["date"],x["code"]):x for x in old_sse}
+    for x in new_sse:
+        sse_map[(x["date"],x["code"])]=x
+    sse_rows=list(sse_map.values())
+
+    # Preserve SZSE official history and only refresh the latest 10-day overlap.
+    existing_sz=[x for x in old_rows.values() if x.get("exchange")=="SZSE"]
+    latest_sz=max((x["date"] for x in existing_sz),default=None)
+    cutoff_sz=(date.fromisoformat(latest_sz)-timedelta(days=10)) if latest_sz else SZSE_ETF_START
+    sz_rows=[x for x in existing_sz if x["date"]<cutoff_sz.isoformat()]
+    d=max(SZSE_ETF_START,cutoff_sz)
     while d<=TODAY:
         e=min(TODAY,d+timedelta(days=179))
         sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
-        d=e+timedelta(days=1); time.sleep(.8)
-    rows=sse_rows+sz_rows
-    dedup={(x["date"],x["code"]):x for x in rows}
+        d=e+timedelta(days=1)
+        time.sleep(.2)
+
+    dedup={(x["date"],x["code"]):x for x in sse_rows+sz_rows}
     rows=sorted(dedup.values(),key=lambda x:(x["date"],x["code"]))
-    if not rows: raise ValueError("No ETF share observations returned")
+    if not rows:
+        raise ValueError("No ETF share observations returned")
     return {"rows":rows,"count":len(rows),"codes":sorted({x["code"] for x in rows}),
       "start":rows[0]["date"],"end":rows[-1]["date"],
       "listing_dates":ETF_LISTING_DATES,"official_data_available_from":ETF_OFFICIAL_STARTS,
-      "history_limits":{"159915":"SZSE official archive starts 2016-08-03; 2012-01-04 to 2016-08-02 is only available as separately labeled third-party estimate, excluded from official series."}}
+      "collection":{"sse_trading_calendar_days":len(calendar),"sse_missing_days_queried":len(ordered_days),
+        "sse_new_rows":len(new_sse),"sse_failed_days":sse_failures},
+      "history_limits":{"159915":"SZSE official archive is rolling-history; any pre-archive estimates stay in a separate estimated file, excluded from the official series."}}
 
 def write(name,payload):
     b=(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
