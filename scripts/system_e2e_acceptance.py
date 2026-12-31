@@ -302,6 +302,19 @@ add("separate_szse_margin_residual_proxy", "PASS" if proxy_ok else "FAIL",
     f"tier={proxy_margin.get('data_tier')}; official={proxy_margin.get('is_official')}; "
     f"strategy_eligible={proxy_margin.get('strategy_eligible')}; flagged={proxy_summary.get('flagged_rows')}; "
     f"short_volume_fields_null={proxy_summary.get('volume_fields_remain_null')}")
+source_refresh = proxy_summary.get("source_refresh", {})
+refresh_states = {k: v.get("status") for k, v in source_refresh.items() if isinstance(v, dict)}
+refresh_valid = (
+    set(refresh_states) >= {"sse", "eastmoney"}
+    and all(v in {"FRESH", "REUSED_VERIFIED_CACHE"} for v in refresh_states.values())
+    and all(source_refresh[k].get("rows", 0) >= 3000 for k in ("sse", "eastmoney"))
+)
+refresh_status = "PASS" if refresh_valid else ("WARN" if not source_refresh else "FAIL")
+add("margin_source_refresh_provenance", refresh_status,
+    f"source_states={refresh_states}; "
+    f"SSE_last={source_refresh.get('sse', {}).get('last')}; "
+    f"Eastmoney_last={source_refresh.get('eastmoney', {}).get('last')}; "
+    f"cache_policy={source_refresh.get('cache_policy', 'not recorded')}")
 
 szse_summary = exchange_summary.get("official_margin", {}).get("szse", {})
 szse_status = szse_summary.get("status")
