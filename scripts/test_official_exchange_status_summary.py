@@ -6,10 +6,16 @@ r=subprocess.run([sys.executable,"scripts/build_official_exchange_status_summary
 if r.returncode: raise SystemExit(r.stdout+"\n"+r.stderr)
 p=ROOT/"data/contrarian/official-exchange-status-summary.json"
 d=json.loads(p.read_text(encoding="utf-8"))
-assert d["overall_status"]=="PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED"
+szse = d["official_margin"]["szse"]
+if szse["status"] == "COMPLETE":
+    assert d["overall_status"] == "PASS_OFFICIAL_SSE_SZSE_AND_PROXY_VALIDATED"
+    assert szse["matched_official_rows"] >= 3000
+    assert szse["daily_paired_market_rows"] >= 3000
+else:
+    assert d["overall_status"] == "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED"
+    assert szse["status"] == "NOT_COMPLETE"
+    assert szse["daily_paired_market_rows"] < 3000
 assert d["official_margin"]["sse"]["rows"]>=3000 and d["official_margin"]["sse"]["is_official"] is True
-assert d["official_margin"]["szse"]["status"]=="NOT_COMPLETE"
-assert d["official_margin"]["szse"]["daily_paired_market_rows"]==0
 assert d["official_margin"]["bulk_alignment"]["safe_to_align"] is False
 assert d["official_margin"]["bulk_alignment"]["same_position_matches"]==7
 assert d["official_margin"]["bulk_alignment"]["same_position_mismatches"]==2
