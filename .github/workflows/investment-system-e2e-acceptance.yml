@@ -65,7 +65,6 @@ jobs:
       - name: Validate official SSE history, ETF archive and separately labelled SZSE proxy
         run: |
           python scripts/validate_margin_estimated_proxy.py
-          python scripts/repair_official_etf_share_metadata.py
           python scripts/validate_official_etf_shares.py
           python scripts/test_official_exchange_status_summary.py
       - name: Reconcile the research data foundation
