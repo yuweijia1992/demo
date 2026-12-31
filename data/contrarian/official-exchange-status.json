@@ -1,32 +1,26 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T06:44:37.433725+00:00",
+  "generated_at": "2026-12-31T07:33:56.598397+00:00",
   "sources": {
     "margin": "SSE queryMargin.do official date-range summary + SZSE 1837_xxpl tab1 market-wide report",
     "etf": "SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
     "rights": "Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"
   },
   "margin": {
-    "status": "FAILED",
-    "error": "SSE queryMargin.do contained no parsable official summary rows"
+    "status": "PARTIAL_WITH_DATE_GAPS",
+    "rows": 111,
+    "sse_rows": 4070,
+    "start": "2010-03-31",
+    "end": "2010-09-08",
+    "failed_dates": 3959
+  },
+  "margin_file": {
+    "file": "data/contrarian/official-margin-daily.json",
+    "sha256": "72bd33b344aeda1c56f7ff7d4809a6b590d835e121ea364ec7ba2736680b722f",
+    "bytes": 2199175
   },
   "etf": {
-    "status": "SUCCESS",
-    "rows": 16931,
-    "codes": [
-      "159915",
-      "510050",
-      "510300",
-      "510500",
-      "512100",
-      "588000"
-    ],
-    "start": "2012-01-04",
-    "end": "2026-12-30"
-  },
-  "etf_file": {
-    "file": "data/contrarian/official-etf-shares-daily.json",
-    "sha256": "92f3b5777b1673594e12ba095372f5f6a373f3805f24bb735920fabc4c26b29c",
-    "bytes": 4645678
+    "status": "FAILED",
+    "error": "SZSE ETF 159915 2026-12-20..2026-12-31 page 1 failed: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2026-12-31&tab1PAGENO=1&random=0.2782671836092525 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
   }
 }

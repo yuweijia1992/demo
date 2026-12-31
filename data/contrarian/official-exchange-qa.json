@@ -1,17 +1,23 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T06:45:29.290216+00:00",
+  "generated_at": "2026-12-31T08:50:08.369590+00:00",
+  "listing_date_sources": {
+    "512100": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf"
+  },
   "checks": {
     "margin_unique_date": true,
-    "margin_exchange_pair_and_sum": false,
+    "margin_exchange_pair_and_sum": true,
     "margin_date_coverage_at_least_99_9pct": false,
     "etf_unique_date_code": true,
     "etf_positive_shares_and_exchange_mapping": true,
     "etf_trading_day_coverage_at_least_98pct": false,
-    "etf_first_observation_matches_each_official_archive_floor": false,
+    "etf_first_observation_matches_each_official_archive_floor": true,
     "no_etf_observations_before_fund_listing": true,
     "chronological_order": true,
     "source_attribution": true,
+    "margin_proxy_separate_from_official": true,
+    "margin_proxy_does_not_invent_short_volumes": true,
+    "margin_proxy_estimated_components_nonnegative_or_null": true,
     "eastmoney_free_full_history_crosscheck_available": true,
     "ths_free_recent_margin_crosscheck_available": true,
     "ths_and_eastmoney_overlap_matches_within_5bps": false,
@@ -23,59 +29,59 @@
   },
   "overall": "FAILED",
   "margin": {
-    "rows": 0,
-    "sse_source_rows": 4060,
-    "matched_coverage": 0.0,
+    "rows": 111,
+    "sse_source_rows": 4070,
+    "matched_coverage": 0.02727272727272727,
     "duplicate_dates": 0,
     "bad_rows": 0,
-    "unmatched_exchange_dates": 4060,
+    "unmatched_exchange_dates": 3959,
     "failure_examples": [
       {
-        "date": "2010-03-31",
-        "error": "SZSE margin columns unexpected 2010-03-31: []"
+        "date": "2010-09-09",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-09&tab1PAGENO=1&random=0.5368537936325689 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-01",
-        "error": "SZSE margin columns unexpected 2010-04-01: []"
+        "date": "2010-09-10",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-10&tab1PAGENO=1&random=0.7868099308719776 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-02",
-        "error": "SZSE margin columns unexpected 2010-04-02: []"
+        "date": "2010-09-13",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-13&tab1PAGENO=1&random=0.1651727532531676 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-06",
-        "error": "SZSE margin columns unexpected 2010-04-06: []"
+        "date": "2010-09-14",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-14&tab1PAGENO=1&random=0.24312529400738236 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-07",
-        "error": "SZSE margin columns unexpected 2010-04-07: []"
+        "date": "2010-09-15",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-15&tab1PAGENO=1&random=0.7640941710026742 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-08",
-        "error": "SZSE margin columns unexpected 2010-04-08: []"
+        "date": "2010-09-16",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-16&tab1PAGENO=1&random=0.8716343247645765 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-09",
-        "error": "SZSE margin columns unexpected 2010-04-09: []"
+        "date": "2010-09-17",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-17&tab1PAGENO=1&random=0.3237286288662736 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-12",
-        "error": "SZSE margin columns unexpected 2010-04-12: []"
+        "date": "2010-09-20",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-20&tab1PAGENO=1&random=0.4997552699806418 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-13",
-        "error": "SZSE margin columns unexpected 2010-04-13: []"
+        "date": "2010-09-21",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-21&tab1PAGENO=1&random=0.25326234808752335 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2010-04-14",
-        "error": "SZSE margin columns unexpected 2010-04-14: []"
+        "date": "2010-09-27",
+        "error": "SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2010-09-27&tab1PAGENO=1&random=0.16167250842892533 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       }
     ],
-    "start": null,
-    "end": null,
+    "start": "2010-03-31",
+    "end": "2010-09-08",
     "expected_start": "2010-03-31",
-    "history_start_pass": false,
-    "sha256": "c1aca4d7e8e6b0601f9ec70d0be7c174898a6a4229748ac4b1ccc985b2bbed6a"
+    "history_start_pass": true,
+    "sha256": "72bd33b344aeda1c56f7ff7d4809a6b590d835e121ea364ec7ba2736680b722f"
   },
   "etf": {
     "rows": 16931,
@@ -98,47 +104,47 @@
         "last": "2026-12-30",
         "official_archive_floor": "2016-12-08",
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 2434
+        "expected_trading_days": 2444
       },
       "510050": {
         "rows": 3639,
         "first": "2012-01-04",
         "last": "2026-12-30",
         "official_archive_floor": "2012-01-01",
-        "trading_day_coverage": 1.0,
-        "expected_trading_days": 3631
+        "trading_day_coverage": 0.9994507003570448,
+        "expected_trading_days": 3641
       },
       "510300": {
         "rows": 3546,
         "first": "2012-05-28",
         "last": "2026-12-30",
         "official_archive_floor": "2012-05-28",
-        "trading_day_coverage": 1.0,
-        "expected_trading_days": 3538
+        "trading_day_coverage": 0.9994363021420518,
+        "expected_trading_days": 3548
       },
       "510500": {
         "rows": 3351,
         "first": "2013-03-15",
         "last": "2026-12-30",
         "official_archive_floor": "2013-03-15",
-        "trading_day_coverage": 1.0,
-        "expected_trading_days": 3343
+        "trading_day_coverage": 0.9994035192365046,
+        "expected_trading_days": 3353
       },
       "512100": {
         "rows": 2466,
         "first": "2016-11-04",
         "last": "2026-12-30",
         "official_archive_floor": "2015-05-29",
-        "trading_day_coverage": 0.8753561253561254,
-        "expected_trading_days": 2808
+        "trading_day_coverage": 0.8750887154009936,
+        "expected_trading_days": 2818
       },
       "588000": {
         "rows": 1485,
         "first": "2020-11-16",
         "last": "2026-12-30",
         "official_archive_floor": "2020-11-16",
-        "trading_day_coverage": 1.0,
-        "expected_trading_days": 1477
+        "trading_day_coverage": 0.9986550100874243,
+        "expected_trading_days": 1487
       }
     },
     "per_code_first_day_checks": {
@@ -164,8 +170,8 @@
       },
       "512100": {
         "observed_first": "2016-11-04",
-        "expected_first_market_day": "2015-05-29",
-        "pass": false
+        "expected_first_market_day": "2016-11-04",
+        "pass": true
       },
       "588000": {
         "observed_first": "2020-11-16",
@@ -195,9 +201,9 @@
         "calendar_days_before_official_archive": 0
       },
       "512100": {
-        "listing_date": "2015-05-29",
+        "listing_date": "2016-11-04",
         "official_archive_floor": "2015-05-29",
-        "calendar_days_before_official_archive": 0
+        "calendar_days_before_official_archive": -525
       },
       "588000": {
         "listing_date": "2020-11-16",
@@ -207,6 +213,20 @@
     },
     "sha256": "92f3b5777b1673594e12ba095372f5f6a373f3805f24bb735920fabc4c26b29c"
   },
+  "margin_proxy": {
+    "rows": 4070,
+    "status": "SUCCESS",
+    "data_tier": "third_party_derived_estimate",
+    "is_official": false,
+    "strategy_eligible": false,
+    "first": "2010-03-31",
+    "last": "2026-12-30",
+    "duplicate_dates": 0,
+    "reconciled_rows": 4070,
+    "flagged_rows": 0,
+    "volumes_left_null": true,
+    "sha256": "cac05f316c0bdd6793dc7c01aff22215f08e1c1a882adbb436df6e42069c1eda"
+  },
   "cross_checks": {
     "eastmoney_margin": {
       "status": "SUCCESS",
@@ -215,7 +235,7 @@
       "last": "2026-12-30",
       "duplicate_dates": 0,
       "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-      "report_sha256": "7c3aca59568b908f9bd8dcb198ca3e394898a1fe484e15a1e8e017850cbe2c91"
+      "report_sha256": "f21924ffa0d4498265e27196df90678745d2d8790535ed6b695e1706403c8195"
     },
     "ths_vs_eastmoney": {
       "overlap_count": 10,
@@ -298,15 +318,15 @@
       "rows": 10,
       "official_overlap_count": 0,
       "max_abs_difference_pct": null,
-      "report_sha256": "882b5a9dba7fd91b74cfc2f6636402170d5ecaecf6119fcea181c64e762e3b46",
+      "report_sha256": "93c7c61aafa2f0e8d2a94a449a99e9015a2500ca3dc753744c7361e3352f0d1a",
       "raw_page_sha256": [
-        "58e5b71c12342ea7d9f15932d96c748e7a4395ccde449bfa9c49f063c5b88b68"
+        "7d35841ff9f86f48878a6fcf3b738415585d466da4b7b46af58abb41945d440c"
       ]
     },
     "etf_archive": {
       "status": "SUCCESS",
       "raw_csv_sha256": "4dc5f38dc7f89453d11e3b937c4db4e07a4604066eb84e866d3656548befbade",
-      "report_sha256": "bd975fd13bb2016705fbb16914edc99265c5f2706773ce1f472616345ddc2ee4",
+      "report_sha256": "b534090e7b94d5d02014577557fca6698add92b523dd92545d0631c5c07d9c1a",
       "159915": {
         "rows": 1113,
         "first": "2012-01-04",
@@ -320,14 +340,14 @@
       "estimated_159915_first": "2012-01-04",
       "estimated_159915_last": "2016-08-02",
       "estimated_to_official_archive_gap_days": 127,
-      "estimated_dataset_sha256": "bef945c4d5a9f70b6fa24ef4ee42fca576738eac4f9a2fff3883964d23907a43",
+      "estimated_dataset_sha256": "5b2fb2659bca1a9f2dec33ddd2e47c98274486afbb4639c34be19efb7451a3b3",
       "estimated_dataset_separate": true,
       "official_series_contains_estimated": false,
       "510300_official_overlap_count": 1020,
       "510300_max_abs_difference_shares": 1.9073486328125e-06
     }
   },
-  "core_checks_passed": 7,
+  "core_checks_passed": 9,
   "core_checks_total": 11,
   "cross_check_warnings": [
     "ths_and_eastmoney_overlap_matches_within_5bps"
