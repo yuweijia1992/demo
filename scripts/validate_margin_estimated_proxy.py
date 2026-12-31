@@ -118,6 +118,7 @@ def main():
     input_sources = proxy.get("input_sources", {})
     report.update({
         "status": "PASS",
+        "source_refresh": proxy.get("source_refresh", {}),
         "proxy": {
             "rows": len(rows),
             "first": min(dates) if dates else None,
