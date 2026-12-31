@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Refresh execution note: scheduled/manual runs should always be based on the current main head.
 """Collect VIX history and optional Tushare margin/ETF observations.
 
 Raw source files stay in the ephemeral runner. Only non-reconstructable monthly
