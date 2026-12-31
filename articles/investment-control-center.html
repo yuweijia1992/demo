@@ -229,8 +229,8 @@ async function loadContrarianSignals(){
   const etfRows=etf.rows||[],eDate=etfRows.reduce((m,x)=>String(x.date)>m?String(x.date):m,'');
   const counts={};etfRows.forEach(x=>counts[x.code]=(counts[x.code]||0)+1);
   const m=qa.margin||{},qchecks=qa.checks||{},failed=Object.keys(qchecks).filter(k=>qchecks[k]!==true);
-  const pct=x=>Number.isFinite(Number(x))?(Number(x).toFixed(1)+'%'):'暂无';
-  const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
+  const pct=x=>(x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))?(Number(x).toFixed(1)+'%'):'暂无';
+  const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(last.z_1y!==null&&last.z_1y!==undefined&&Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
   const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；覆盖代码 '+Object.keys(counts).sort().join('、')+'。份额变化不等于净申购额。';
   const officialDetail='官方合并融资记录 '+Number(m.rows||0).toLocaleString('zh-CN')+' 条；覆盖率 '+pct(Number(m.matched_coverage||0)*100)+'；官方状态 '+(official.margin?.status||'未知')+'。';
   const proxyDetail=eLast.date?'第三方东方财富交叉核验：'+eLast.date+'，融资余额 '+(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元；仅作代理核验，不是交易所官方合并序列。':'第三方融资余额数据暂不可用。';
