@@ -57,6 +57,7 @@ jobs:
           git add data/contrarian/eastmoney-margin-crosscheck.json
           git add data/contrarian/market-margin-estimated-proxy.json
           git add data/contrarian/market-margin-estimated-proxy-audit.json
+          git add data/contrarian/market-margin-proxy-refresh-audit.json
           git add data/contrarian/market-margin-estimated-proxy-qa.json
           git add data/contrarian/official-etf-shares-qa.json
           git add data/contrarian/official-etf-shares-daily.json
