@@ -270,11 +270,11 @@ def build_margin_proxy(east):
             else:
                 flags.append("negative_residual_financing_buy")
 
-        if szse_financing < -1.0:
+        if szse_financing < 0:
             flags.append("negative_residual_financing_balance")
-        if szse_short < -1.0:
+        if szse_short < 0:
             flags.append("negative_residual_short_balance")
-        if szse_total < -1.0:
+        if szse_total < 0:
             flags.append("negative_residual_total_margin_balance")
         if abs(sse_total - sse_financing - sse_short) > max(2.0, sse_total * 1e-9):
             flags.append("sse_source_total_not_reconciled")
@@ -296,10 +296,10 @@ def build_margin_proxy(east):
             "source_method": "Eastmoney aggregate minus same-date SSE official series",
             "eastmoney_financing_balance_cny": east_financing,
             "eastmoney_total_margin_balance_cny": east_total,
-            "szse_financing_balance_cny_est": szse_financing if szse_financing >= -1.0 else None,
+            "szse_financing_balance_cny_est": szse_financing if szse_financing >= 0 else None,
             "szse_financing_buy_cny_est": szse_buy,
-            "szse_short_balance_cny_est": szse_short if szse_short >= -1.0 else None,
-            "szse_total_margin_balance_cny_est": szse_total if szse_total >= -1.0 else None,
+            "szse_short_balance_cny_est": szse_short if szse_short >= 0 else None,
+            "szse_total_margin_balance_cny_est": szse_total if szse_total >= 0 else None,
             "szse_short_volume_est": None,
             "szse_short_sell_volume_est": None,
             "component_reconciliation_error_cny": component_error,
