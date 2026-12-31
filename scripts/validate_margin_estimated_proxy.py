@@ -76,7 +76,7 @@ def main():
             value = row.get(field)
             if value is not None:
                 try:
-                    if float(value) < -1.0:
+                    if float(value) < 0:
                         bad_fields.append([day, field, value])
                 except (TypeError, ValueError):
                     bad_fields.append([day, field, value])
@@ -102,7 +102,7 @@ def main():
 
             for field, value in expected.items():
                 observed = row.get(field)
-                wanted = value if value is None or value >= -1.0 else None
+                wanted = value if value is None or value >= 0 else None
                 if wanted is None:
                     if observed is not None:
                         bad_formula.append([day, field, "expected null for negative residual", observed])
