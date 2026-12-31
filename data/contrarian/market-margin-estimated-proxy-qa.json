@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T08:39:06.364137+00:00",
-  "status": "PASS",
+  "generated_at": "2026-12-31T10:21:16.110442+00:00",
+  "status": "FAILED",
   "checks": {
     "sse_official_history_minimum_3000_rows": true,
     "eastmoney_crosscheck_minimum_3000_rows": true,
@@ -12,7 +12,7 @@
     "proxy_tier_not_official_or_strategy_eligible": true,
     "proxy_estimated_values_nonnegative_or_null": true,
     "short_volume_fields_left_null": true,
-    "proxy_sse_hash_matches_input": true,
+    "proxy_sse_hash_matches_input": false,
     "proxy_eastmoney_raw_hash_present": true,
     "valid_dates": true
   },
@@ -46,8 +46,8 @@
     "sha256": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9"
   },
   "source_hashes": {
-    "sse_file_sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
-    "eastmoney_file_sha256": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205",
+    "sse_file_sha256": "4a2e22fad2a2ddcbfa1331e42fe2b183af6e78478ed9ab878f1c125c4099243d",
+    "eastmoney_file_sha256": "df3d6153c7ddc2493d1109bfbfb2fd308e5f5fb2985a9a719b44fcbc88490155",
     "proxy_input_sse_sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
     "proxy_input_eastmoney_raw_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996"
   },
