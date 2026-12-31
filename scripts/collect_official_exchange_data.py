@@ -7,7 +7,7 @@ Every source row is retained with its exchange/date; no synthetic values are fil
 from __future__ import annotations
 import io, json, time, hashlib, random, csv, re
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from threading import local
+from threading import local, Lock
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -59,6 +59,37 @@ def get_json(url, params, referer, session=None):
             if attempt==5: break
             time.sleep(min(20,2**attempt)+random.random()*.5)
     raise RuntimeError(f"GET failed after retries: {url}: {last}")
+
+_SZSE_RATE_LOCK = Lock()
+_SZSE_NEXT_REQUEST_AT = 0.0
+SZSE_MIN_REQUEST_GAP_SECONDS = 0.55
+
+def get_szse_json(url, params, referer, session=None):
+    """Rate-limited SZSE daily request; retry once per date without burst traffic."""
+    global _SZSE_NEXT_REQUEST_AT
+    client = session or S
+    last = None
+    for attempt in range(2):
+        with _SZSE_RATE_LOCK:
+            wait = _SZSE_NEXT_REQUEST_AT - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            _SZSE_NEXT_REQUEST_AT = time.monotonic() + SZSE_MIN_REQUEST_GAP_SECONDS
+        try:
+            response = client.get(
+                url,
+                params=params,
+                headers={"Referer": referer},
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except Exception as exc:
+            last = exc
+            if attempt == 0:
+                time.sleep(1.0 + random.random() * 0.5)
+    raise RuntimeError(f"SZSE GET failed after rate-limited retries: {url}: {last}")
+
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
@@ -249,7 +280,7 @@ def szse_margin_day(day):
         "tab1PAGENO": "1",
         "random": str(random.random()),
     }
-    payload = get_json(
+    payload = get_szse_json(
         url, params,
         "https://www.szse.cn/disclosure/margin/object/index.html",
         session=thread_session(),
@@ -396,6 +427,19 @@ def collect_margin():
     sse = sse_margin()
     if not sse:
         raise ValueError("SSE margin endpoint returned an empty historical series")
+    write("sse-margin-daily.json", {
+        "schema_version": "1.0",
+        "source": "SSE commonSoaQuery RZRQ_HZ_INFO official margin summary",
+        "source_unit": "CNY_and_shares",
+        "data_tier": "official_exchange",
+        "is_official": True,
+        "strategy_eligible": False,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "row_count": len(sse),
+        "start": sse[0]["date"],
+        "end": sse[-1]["date"],
+        "rows": sse,
+    })
 
     old_path = OUT / "official-margin-daily.json"
     progress_path = OUT / "official-margin-progress.json"
@@ -441,7 +485,7 @@ def collect_margin():
     batch_size = 100
     for batch_start in range(0, len(todo), batch_size):
         batch = todo[batch_start:batch_start + batch_size]
-        with ThreadPoolExecutor(max_workers=12) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             futures = [pool.submit(collect_one, row) for row in batch]
             for future in as_completed(futures):
                 merged, error = future.result()
