@@ -84,7 +84,7 @@ def main():
   x.get("source_endpoint") and x.get("source_unit")=="10k_shares" for x in er)
  chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
  # Use the market-wide margin calendar plus explicit unmatched dates.
-  calendar=sorted(set(md) | {str(x.get('date')) for x in margin_gaps if x.get('date')})
+ calendar=sorted(set(md) | {str(x.get('date')) for x in margin_gaps if x.get('date')})
  official_floors=etf.get("official_data_available_from",ETF_OFFICIAL_STARTS)
  coverage={}; first_checks={}; listing_gaps={}
  for code in sorted(ETF_LISTING_DATES):
