@@ -45,10 +45,22 @@ def main():
   try:
    date.fromisoformat(str(x.get("date","")))
    sse=float(x["sse_financing_balance_cny"]); sz=float(x["szse_financing_balance_cny"])
-   if not (0<sse<5e12 and 0<=sz<5e12): raise ValueError("implausible balance"); # A source-reported 0.00 is a valid observed value, not a missing date.
+   if not (0<sse<5e12 and 0<sz<5e12): raise ValueError("implausible exchange financing balance")
+   if x.get("szse_source_unit")!="100m_CNY_and_100m_shares":
+    raise ValueError("SZSE source unit missing or not normalized from 亿元/亿股")
+   sz_short=float(x["szse_short_balance_cny"])
+   sz_total=float(x["szse_total_margin_balance_cny"])
+   if min(float(x["szse_financing_buy_cny"]),float(x["szse_short_sell_volume"]),
+          float(x["szse_short_volume"]),sz_short)<0:
+    raise ValueError("negative SZSE exchange field")
+   if abs(sz_total-sz-sz_short)>max(2_000_000,sz_total*1e-6):
+    raise ValueError("SZSE total does not reconcile to financing plus short balance")
    expected=sse+sz
    if abs(float(x.get("market_financing_balance_cny",0))-expected)>max(1,expected*1e-8):
     raise ValueError("market sum mismatch")
+   expected_total=float(x["sse_total_margin_balance_cny"])+sz_total
+   if abs(float(x.get("market_total_margin_balance_cny",0))-expected_total)>max(1,expected_total*1e-8):
+    raise ValueError("market total margin balance sum mismatch")
   except Exception as exc: margin_bad.append([x.get("date"),str(exc)])
  margin_gaps=margin.get("failures",[])
  sse_rows=margin.get("sse_rows") or 0
