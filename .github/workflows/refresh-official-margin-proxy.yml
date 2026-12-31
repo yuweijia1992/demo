@@ -1,0 +1,59 @@
+name: Refresh audited margin proxy and ETF share QA
+on:
+  schedule:
+    - cron: "20 2 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-official-margin-proxy.yml"
+permissions:
+  contents: write
+concurrency:
+  group: official-margin-proxy-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip requests openpyxl beautifulsoup4
+      - name: Preflight
+        run: |
+          python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/collect_margin_proxy_inputs.py scripts/validate_margin_estimated_proxy.py scripts/validate_official_etf_shares.py
+      - name: Collect SSE official and separately labelled margin residual estimate
+        run: python scripts/collect_margin_proxy_inputs.py
+      - name: Independently validate derived margin proxy
+        run: python scripts/validate_margin_estimated_proxy.py
+      - name: Independently validate official ETF share archive
+        run: python scripts/validate_official_etf_shares.py
+      - name: Commit audited source and QA files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contrarian/sse-margin-daily.json
+          git add data/contrarian/eastmoney-margin-crosscheck.json
+          git add data/contrarian/market-margin-estimated-proxy.json
+          git add data/contrarian/market-margin-estimated-proxy-audit.json
+          git add data/contrarian/market-margin-estimated-proxy-qa.json
+          git add data/contrarian/official-etf-shares-qa.json
+          if git diff --cached --quiet; then
+            echo "No audited source or QA changes."
+            exit 0
+          fi
+          git commit -m "Refresh audited margin residual proxy and official ETF share QA"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase -X ours origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
