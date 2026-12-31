@@ -233,8 +233,14 @@ async function loadContrarianSignals(){
   const crossWarnings=Array.isArray(qa.cross_check_warnings)?qa.cross_check_warnings:failed;
   const pct=x=>(x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))?(Number(x).toFixed(1)+'%'):'暂无';
   const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(last.z_1y!==null&&last.z_1y!==undefined&&Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
-  const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；覆盖代码 '+Object.keys(counts).sort().join('、')+'。份额变化不等于净申购额。';
-  const officialDetail='官方合并融资记录 '+Number(m.rows||0).toLocaleString('zh-CN')+' 条；覆盖率 '+pct(Number(m.matched_coverage||0)*100)+'；官方状态 '+(official.margin?.status||'未知')+'。';
+  const codeCoverage=qa.etf?.per_code_coverage||{};
+  const etfBreakdown=Object.keys(counts).sort().map(code=>{
+   const c=codeCoverage[code]||{};
+   return code+' '+counts[code].toLocaleString('zh-CN')+'条 / '+pct(Number(c.trading_day_coverage||0)*100)+'（'+(c.first||'暂无')+'—'+(c.last||'暂无')+'）';
+  }).join('；');
+  const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；分代码覆盖：'+(etfBreakdown||'暂无')+'。份额变化不等于净申购额。';
+  const marginGaps=Number(m.unmatched_exchange_dates||0);
+  const officialDetail='官方合并融资记录 '+Number(m.rows||0).toLocaleString('zh-CN')+' 条；覆盖率 '+pct(Number(m.matched_coverage||0)*100)+'；未匹配日期 '+marginGaps+'；官方状态 '+(official.margin?.status||'未知')+'。';
   const proxyDetail=eLast.date?'第三方东方财富交叉核验：'+eLast.date+'，融资余额 '+(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元；仅作代理核验，不是交易所官方合并序列。':'第三方融资余额数据暂不可用。';
   host.replaceChildren(
    metric('VIX月度压力状态',last.regime||'暂无',String(last.month||'无月份')+'；'+vixDetail),
