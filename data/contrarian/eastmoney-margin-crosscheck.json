@@ -1,7 +1,7 @@
 {
   "source": "东方财富数据中心公开融资融券历史汇总接口",
   "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
-  "retrieved_at_utc": "2026-12-17T09:00:41.150811+00:00",
+  "retrieved_at_utc": "2026-12-31T06:45:07.216579+00:00",
   "data_tier": "third_party_cross_check",
   "rows": [
     {
@@ -40603,27 +40603,127 @@
       "index_close": 3995.2034,
       "data_tier": "third_party_cross_check",
       "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-17",
+      "eastmoney_financing_balance_cny": 2203982720614.0,
+      "eastmoney_financing_buy_cny": 140337924591.0,
+      "eastmoney_financing_repay_cny": 136972525696.0,
+      "eastmoney_total_margin_balance_cny": 2232893321881.0,
+      "index_close": 3992.5415,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-18",
+      "eastmoney_financing_balance_cny": 2197484183304.0,
+      "eastmoney_financing_buy_cny": 133247437597.0,
+      "eastmoney_financing_repay_cny": 139745974907.0,
+      "eastmoney_total_margin_balance_cny": 2226040664216.0,
+      "index_close": 3990.6961,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-21",
+      "eastmoney_financing_balance_cny": 2202816744610.0,
+      "eastmoney_financing_buy_cny": 139905957127.0,
+      "eastmoney_financing_repay_cny": 134573395821.0,
+      "eastmoney_total_margin_balance_cny": 2231553385873.0,
+      "index_close": 3987.4563,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-22",
+      "eastmoney_financing_balance_cny": 2194145066323.0,
+      "eastmoney_financing_buy_cny": 138856948058.0,
+      "eastmoney_financing_repay_cny": 147528626345.0,
+      "eastmoney_total_margin_balance_cny": 2223137435239.0,
+      "index_close": 3956.5488,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-23",
+      "eastmoney_financing_balance_cny": 2185291585821.0,
+      "eastmoney_financing_buy_cny": 123458792358.0,
+      "eastmoney_financing_repay_cny": 132312272860.0,
+      "eastmoney_total_margin_balance_cny": 2214277421177.0,
+      "index_close": 3929.449,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-24",
+      "eastmoney_financing_balance_cny": 2184552759094.0,
+      "eastmoney_financing_buy_cny": 115292903151.0,
+      "eastmoney_financing_repay_cny": 116031729878.0,
+      "eastmoney_total_margin_balance_cny": 2213744022220.0,
+      "index_close": 3929.4973,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-25",
+      "eastmoney_financing_balance_cny": 2164517360878.0,
+      "eastmoney_financing_buy_cny": 111202493668.0,
+      "eastmoney_financing_repay_cny": 131237891884.0,
+      "eastmoney_total_margin_balance_cny": 2193837709154.0,
+      "index_close": 3902.8422,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-28",
+      "eastmoney_financing_balance_cny": 2160006812639.0,
+      "eastmoney_financing_buy_cny": 102344738743.0,
+      "eastmoney_financing_repay_cny": 106855286982.0,
+      "eastmoney_total_margin_balance_cny": 2189405784483.0,
+      "index_close": 3899.9587,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-29",
+      "eastmoney_financing_balance_cny": 2159132159279.0,
+      "eastmoney_financing_buy_cny": 113303328562.0,
+      "eastmoney_financing_repay_cny": 114177981922.0,
+      "eastmoney_total_margin_balance_cny": 2188839881130.0,
+      "index_close": 3912.0072,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
+    },
+    {
+      "date": "2026-12-30",
+      "eastmoney_financing_balance_cny": 2151016509806.0,
+      "eastmoney_financing_buy_cny": 118247456242.0,
+      "eastmoney_financing_repay_cny": 126363105715.0,
+      "eastmoney_total_margin_balance_cny": 2180934705067.0,
+      "index_close": 3950.5201,
+      "data_tier": "third_party_cross_check",
+      "source_unit": "CNY"
     }
   ],
   "page_sha256": [
-    "541b0c22789d7b946adc47b5df6488a9c62e0605b1ed339be1b2142a10be2fd0",
-    "55fe944edc75adc39ff82666408efcdd2bd1a32ca56570ee73c95c147a583fff",
-    "63ace78ec55dc7f72dccc073b02067e7a43ae20cced2b7c7296a0b97db9e9d48",
-    "a7498baa8708bdb2076bba1e9f368be0dcb95a8b3d294f042febf479b3392fb9",
-    "903e7933c5de18fcb7ae3a9d9ad0724b8dc95c2fe3d6ed16c626ce2bf12e0ddf",
-    "2748db30870af034ace48425ca6f568d5e1822e9f1e01544c763f12e3024a02d",
-    "20cce7acdb843f8b868ad57e14528f1abe0ceef9897de6fd4bc9360848087898",
-    "849624b66810fcde87eec1d6f0b52c681c413310b5a9a002b05b0ecaad1eb2fc",
-    "337a1de7bf52a771a3e620c3fe8b776b1184864fdca7382702b7194d4a64b6e4"
+    "2c57ad6cdc542815c22524e79a8a90b542b33ba5199407d511a606dd26591341",
+    "5736972372e60c0f6d8763c9bc2c6e115611f64c7efe71c09ca7897b39a3e1c1",
+    "6322db2b719845c99667cae5dcb755c2c3dd3f5b87416ea7da5f095e95a05e97",
+    "3bff4125193e9748f8ac824151a87bf6f2f1ddad2cd80f06e172762680a6965f",
+    "e391a3640d1d110caf1754c884397256768494ac03ada86b0c5a43f332300b6d",
+    "19f11d5edb5c527b87e0d543a69ee3825e852c332ec669f175ad13a95cc897ec",
+    "82db99544911a259c70bc9ef335608ef645a0c9bedefc64687e8861ecbf2e816",
+    "013eaa0310159209df417d6621241e3ff3fcc724b348ea5dbd86384ca6942c0d",
+    "4b1973fdf5e021e6405c3d8812c236d8f8efcc1a370c54293b159c42d43108b8"
   ],
   "status": "SUCCESS",
   "report_name": "RPTA_RZRQ_LSHJ",
-  "row_count": 4060,
+  "row_count": 4070,
   "first_date": "2010-03-31",
-  "last_date": "2026-12-16",
+  "last_date": "2026-12-30",
   "pages_requested": 9,
-  "raw_payload_sha256": "3498161b2997443b15e611305a0f46bf45b28979699c53b1737c8d203d6c69e5",
-  "raw_payload_bytes": 3104630,
+  "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
+  "raw_payload_bytes": 3112431,
   "duplicate_dates": 0,
   "official_overlap_count": 0,
   "official_comparisons": [],
