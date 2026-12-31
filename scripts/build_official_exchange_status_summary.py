@@ -100,6 +100,7 @@ def main():
             "data_tier": proxy.get("data_tier"), "is_official": proxy.get("is_official"),
             "strategy_eligible": proxy.get("strategy_eligible"),
             "source_method": proxy.get("source_method"),
+            "source_refresh": proxy.get("source_refresh", {}),
             "volume_fields_remain_null": all(
                 x.get("szse_short_volume_est") is None and x.get("szse_short_sell_volume_est") is None
                 for x in proxy_rows
