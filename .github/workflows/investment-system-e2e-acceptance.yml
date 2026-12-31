@@ -78,7 +78,6 @@ jobs:
       - name: Build estimated portfolio backtest
         run: python scripts/build_estimated_portfolio_backtest.py
       - name: Build estimated 50-year FIRE model
-        if: ${{ hashFiles('data/investment-portfolio-stress-fire-estimated.json') == '' }}
         run: python scripts/build_estimated_fire_simulation.py
       - name: Validate estimated portfolio and FIRE outputs
         run: python scripts/test_estimated_portfolio_outputs.py
