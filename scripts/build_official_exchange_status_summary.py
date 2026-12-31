@@ -51,6 +51,7 @@ def main():
     proxy_pass = proxy_qa.get("status") == "PASS" and bool(proxy_checks) and all(proxy_checks.values())
     etf_pass = etf_qa.get("status") == "PASS" and bool(etf_checks) and all(etf_checks.values())
     bulk_sample = bulk.get("sample_validation", {})
+    szse_complete = len(official_szse_rows) >= len(sse_rows) and len(sse_rows) >= 3000 and len(paired_rows) >= 3000
     safe_bulk = bool(bulk_sample.get("ascending_alignment_safe") or bulk_sample.get("descending_alignment_safe"))
     if safe_bulk:
         raise RuntimeError("Bulk alignment audit unexpectedly reports safe; require manual code review before promotion.")
@@ -58,7 +59,7 @@ def main():
     out = {
         "schema_version": "1.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
+        "overall_status": "PASS_OFFICIAL_SSE_SZSE_AND_PROXY_VALIDATED" if szse_complete else "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
         "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
         "official_margin": {
             "sse": {
