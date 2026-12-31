@@ -31,7 +31,7 @@ ETF_LISTING_DATES = {
 }
 ETF_OFFICIAL_STARTS = {
   "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
-  "159915":SZSE_ETF_START.isoformat(),"512100":"2015-05-29","588000":"2020-11-16"
+  "159915":"2016-12-08","512100":"2015-05-29","588000":"2020-11-16"
 }
 ETF_SSE_CODES = {"510300","510500","510050","512100","588000"}
 MARGIN_START = date(2010,3,31)
@@ -346,7 +346,7 @@ def collect_etf():
       "listing_dates":ETF_LISTING_DATES,"official_data_available_from":ETF_OFFICIAL_STARTS,
       "collection":{"sse_trading_calendar_days":len(calendar),"sse_missing_days_queried":len(ordered_days),
         "sse_new_rows":len(new_sse),"sse_failed_days":sse_failures},
-      "history_limits":{"159915":"SZSE official archive is rolling-history; any pre-archive estimates stay in a separate estimated file, excluded from the official series."}}
+      "history_limits":{"159915":"Current committed official observation history begins 2016-12-08. SZSE endpoint is a rolling-history source; 2016-08-03 to 2016-12-07 and pre-2016-08 estimates are not included in the official series."}}
 
 def write(name,payload):
     b=(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
