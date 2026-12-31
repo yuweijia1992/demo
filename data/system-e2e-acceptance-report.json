@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-31T08:14:36+00:00",
+  "generated_at_utc": "2026-12-31T08:23:56+00:00",
   "overall_status": "PARTIAL",
-  "checks_passed": 21,
-  "checks_warned": 2,
+  "checks_passed": 25,
+  "checks_warned": 4,
   "checks_failed": 0,
   "checks": [
     {
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T08:14:31+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-31T08:23:51+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -95,6 +95,36 @@
       "name": "official_hsi_tri_product_and_subscription_status",
       "status": "PASS",
       "detail": "status=SUBSCRIPTION_REQUIRED_NOT_ACQUIRED; current_matrix_observations=0; launch=2004-10-11; backdated_to=1990-01-02; daily_close_available_from=2004-10-11"
+    },
+    {
+      "name": "official_sse_margin_history",
+      "status": "PASS",
+      "detail": "rows=4070; range=2010-03-31..2026-12-30; tier=official_exchange; is_official=True; strategy_eligible=False; ordered_unique=True"
+    },
+    {
+      "name": "separate_szse_margin_residual_proxy",
+      "status": "PASS",
+      "detail": "rows=4070; qa=PASS; checks_passed=12/12; tier=third_party_derived_estimate; official=False; strategy_eligible=False; flagged=0; short_volume_fields_null=True"
+    },
+    {
+      "name": "margin_source_refresh_provenance",
+      "status": "WARN",
+      "detail": "source_states={}; SSE_last=None; Eastmoney_last=None; cache_policy=not recorded"
+    },
+    {
+      "name": "official_szse_margin_history_completeness",
+      "status": "WARN",
+      "detail": "status=NOT_COMPLETE; paired_official_market_rows=0; checkpoint_rows=59; pending_dates=3670; No undated bulk-array alignment or third-party residual is promoted to official SZSE data."
+    },
+    {
+      "name": "official_etf_shares_history",
+      "status": "PASS",
+      "detail": "rows=16931; qa=PASS; checks_passed=9/9; warnings=0; codes=['159915', '510050', '510300', '510500', '512100', '588000']; 512100_archive_start=2016-11-04"
+    },
+    {
+      "name": "official_vs_estimated_exchange_tier_summary",
+      "status": "PASS",
+      "detail": "summary_status=PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED; SSE=PASS; SZSE=NOT_COMPLETE; residual_proxy=PASS; official_ETF=PASS"
     },
     {
       "name": "official_data_completeness",
@@ -124,6 +154,8 @@
   ],
   "failed_checks": [],
   "known_blockers": [
+    "margin_source_refresh_provenance",
+    "official_szse_margin_history_completeness",
     "official_data_completeness",
     "research_foundation_status",
     "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
@@ -139,16 +171,22 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "8727f0654ced10c027c21e60ee53756b0c0374edc52311e109f289e7414fae77",
-    "data/investment-portfolio-backtest-estimated.json": "38938c228477c23e97fc195b59506d3e67687e151f434f6a6c194e59bafeac8d",
+    "data/investment-estimation-audit.json": "892ee08a0a93944eb0f94c7dbf3900c4acea0ff848350cdc98ba0a19770a1095",
+    "data/investment-portfolio-backtest-estimated.json": "a6e315d0ca111a480cede22848d35feb900819edd1bc568020325cd98ee28d34",
     "data/investment-portfolio-stress-fire-estimated.json": "2883142e8be4f28aec2fbf31828886ced41118b2bf6c185302553fda35ea525d",
-    "data/research/portfolio-risk-dashboard-estimated.json": "2878bec9a7c605f19b9736c4a75e572e2090abe2b02282d3f2703236d457a2db",
-    "data/research-data-foundation-audit.json": "98782b04ea7db207b7cfdecdd861164bb58d7be50d7313330732361cf5d44f7a",
+    "data/research/portfolio-risk-dashboard-estimated.json": "c09ecf67b4e7ae963d6b2150cabad003f7a72465bcec15e058bbd9978cfd3eeb",
+    "data/research-data-foundation-audit.json": "7cba6d174506fef09c01bdd5207efefad562c1686e5c84765ed9e18ef8bc6e5e",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
-    "data/macro-dashboard.json": "ac58326e05258ceb0d93228374377e54d78e429ad05ba0c902817730bece6e8c"
+    "data/macro-dashboard.json": "ac58326e05258ceb0d93228374377e54d78e429ad05ba0c902817730bece6e8c",
+    "data/contrarian/sse-margin-daily.json": "475f93f7a4aabda7fd5cadd89e7d81796de296cd7425064a38e63c8268c98eed",
+    "data/contrarian/market-margin-estimated-proxy.json": "5bc44728943541b929bb21e6bfe6c3a11d64c5aa2545ce14e13a85a8436c4f67",
+    "data/contrarian/market-margin-estimated-proxy-qa.json": "1aca003257dfbef78ae0c2ef6cdec1ef587b36d93cd6ee583e875d3a95e127f5",
+    "data/contrarian/official-etf-shares-daily.json": "c460913978cf6116a64157ba64e0a6882cd03ea04b7884c4fe0b6015f1627235",
+    "data/contrarian/official-etf-shares-qa.json": "7b355c5699be2835de1e179a1c390730d7a628111d52de133b71aa68de5be491",
+    "data/contrarian/official-exchange-status-summary.json": "17929a7676ce4e9572b8d0e78157918b477c496ac22ee0bd7c8522dd2d9cee15"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
