@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T08:03:29.901069+00:00",
+  "generated_at": "2026-12-31T08:17:32.265654+00:00",
   "status": "SUCCESS",
   "data_tier": "third_party_derived_estimate",
   "is_official": false,
@@ -14,7 +14,7 @@
   ],
   "input_sources": {
     "sse_file": "data/contrarian/sse-margin-daily.json",
-    "sse_sha256": "475f93f7a4aabda7fd5cadd89e7d81796de296cd7425064a38e63c8268c98eed",
+    "sse_sha256": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c",
     "eastmoney_source": "东方财富数据中心公开融资融券历史汇总接口",
     "eastmoney_raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
     "eastmoney_report_name": "RPTA_RZRQ_LSHJ"
@@ -29,6 +29,26 @@
   "flagged_rows": 0,
   "component_reconciliation_max_abs_error_cny": 0.0,
   "notes": "Use only as a separately labelled historical proxy. Never merge with official-margin-daily.json or treat it as evidence of official SZSE coverage.",
-  "proxy_file_sha256": "5bc44728943541b929bb21e6bfe6c3a11d64c5aa2545ce14e13a85a8436c4f67",
-  "sse_file_sha256": "475f93f7a4aabda7fd5cadd89e7d81796de296cd7425064a38e63c8268c98eed"
+  "source_refresh": {
+    "generated_at_utc": "2026-12-31T08:16:54.580643+00:00",
+    "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
+    "sse": {
+      "status": "FRESH",
+      "rows": 4070,
+      "first": "2010-03-31",
+      "last": "2026-12-30",
+      "file_sha256": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c"
+    },
+    "eastmoney": {
+      "status": "FRESH",
+      "rows": 4070,
+      "first": "2010-03-31",
+      "last": "2026-12-30",
+      "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
+      "file_sha256": "26fb6933a74fbe88d755d8a0293c42d2bfdae825969b3b9f433c0c9c4e31dc53"
+    }
+  },
+  "proxy_file_sha256": "0c8f7a9a0a124df1308586ffffcde4d23f89aba85f7c779c5f387549d3d3a746",
+  "sse_file_sha256": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c",
+  "eastmoney_file_sha256": "26fb6933a74fbe88d755d8a0293c42d2bfdae825969b3b9f433c0c9c4e31dc53"
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-31T08:03:30.318324+00:00",
+  "generated_at_utc": "2026-12-31T08:17:33.034925+00:00",
   "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
-  "methodology": "Keep official exchange observations, third-party cross-checks, and arithmetic residual estimates in separate fields. A successful proxy QA does not convert residual estimates into official SZSE observations.",
+  "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
   "official_margin": {
     "sse": {
       "status": "PASS",
@@ -11,57 +11,89 @@
       "end": "2026-12-30",
       "data_tier": "official_exchange",
       "is_official": true,
-      "sha256": "a054bee7904cf006fc78875a44865e905216daea"
+      "strategy_eligible": false,
+      "sha256": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c"
     },
     "szse": {
       "status": "NOT_COMPLETE",
+      "matched_official_rows": 0,
+      "sse_calendar_rows": 4070,
       "daily_paired_market_rows": 0,
-      "legacy_file_rows": 0,
-      "sse_calendar_rows": 4060,
+      "legacy_official_file_rows": 0,
       "legacy_failures": 4060,
       "progress_checkpoint_rows": 59,
       "progress_checkpoint_failures": 341,
-      "progress_checkpoint_pending_dates": 3670,
-      "note": "官方深交所同日配对汇总未达到可用覆盖门槛。未取得日期的字段保持缺失，不补0。"
+      "progress_checkpoint_pending": 3670,
+      "source_status": "Official SZSE history is incomplete; unmatched dates are missing, not zeros.",
+      "sha256": "c1aca4d7e8e6b0601f9ec70d0be7c174898a6a4229748ac4b1ccc985b2bbed6a",
+      "progress_sha256": "3582476321feb87b8568ab680b1ff0b362aa717bbe350b4795b4bab1f61b97f5"
     },
     "bulk_alignment": {
-      "status": "REJECTED_UNSAFE_POSITIONAL_ALIGNMENT",
+      "status": "REJECT_POSITIONAL_DATE_ALIGNMENT",
       "sse_calendar_rows": 4070,
       "szse_bulk_rows": 4070,
       "sample_count": 9,
       "same_position_matches": 7,
       "same_position_mismatches": 2,
-      "date_field_present": false,
       "safe_to_align": false,
-      "raw_bulk_sha256": "1eae35d1d8fb021841139495da85b143932f4792687781d39fdf208a645abba9",
-      "diagnostic_file": "data/contrarian/szse-margin-bulk-alignment-audit.json"
+      "sha256": "d84a6fdba9227d66fda10300339b0d36a5619c1f0a0bb0a9bc9806973340bee7"
     }
   },
-  "market_margin_residual_estimate": {
+  "margin_residual_estimate": {
     "status": "PASS",
     "rows": 4070,
-    "start": "2010-03-31",
-    "end": "2026-12-30",
+    "first": "2010-03-31",
+    "last": "2026-12-30",
+    "same_date_overlap_rows": 4070,
     "component_reconciled_rows": 4070,
     "flagged_rows": 0,
     "data_tier": "third_party_derived_estimate",
     "is_official": false,
     "strategy_eligible": false,
-    "method": "东方财富全市场两融汇总减去同日上交所官方两融汇总；深交所金额由残差估算，不是直接观测。",
+    "source_method": "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; SZSE is inferred as a residual, not represented as an official SZSE observation.",
+    "source_refresh": {
+      "generated_at_utc": "2026-12-31T08:16:54.580643+00:00",
+      "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
+      "sse": {
+        "status": "FRESH",
+        "rows": 4070,
+        "first": "2010-03-31",
+        "last": "2026-12-30",
+        "file_sha256": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c"
+      },
+      "eastmoney": {
+        "status": "FRESH",
+        "rows": 4070,
+        "first": "2010-03-31",
+        "last": "2026-12-30",
+        "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
+        "file_sha256": "26fb6933a74fbe88d755d8a0293c42d2bfdae825969b3b9f433c0c9c4e31dc53"
+      }
+    },
+    "volume_fields_remain_null": true,
     "qa_status": "PASS",
-    "qa_sha256": "6e72a0891709209901a6ecb54f7cf420c8166b4c",
-    "source_file_sha256": "79eec39a5864a2287cac1682cb832dc743e80d48",
-    "limitations": [
-      "4070行通过的是日期、公式、单位、非负/空值、数据层级和来源哈希校验，不等于独立证实东方财富市场总额等于两所官方汇总。",
-      "残差可能含口径差异、披露时点差异或第三方汇总误差。",
-      "融券成交量和融券余量没有从残差推算，始终为空。"
-    ]
+    "qa_checks": {
+      "sse_official_history_minimum_3000_rows": true,
+      "eastmoney_crosscheck_minimum_3000_rows": true,
+      "proxy_minimum_3000_rows": true,
+      "proxy_unique_dates": true,
+      "proxy_chronological_order": true,
+      "proxy_only_same_date_source_joins": true,
+      "proxy_tier_not_official_or_strategy_eligible": true,
+      "proxy_estimated_values_nonnegative_or_null": true,
+      "short_volume_fields_left_null": true,
+      "proxy_sse_hash_matches_input": true,
+      "proxy_eastmoney_raw_hash_present": true,
+      "valid_dates": true
+    },
+    "source_sha256": "0c8f7a9a0a124df1308586ffffcde4d23f89aba85f7c779c5f387549d3d3a746",
+    "qa_sha256": "e48175696442ad022694f8353de470d7239ea74a7b7ed9c63a88721f4740a151",
+    "eastmoney_sha256": "26fb6933a74fbe88d755d8a0293c42d2bfdae825969b3b9f433c0c9c4e31dc53",
+    "eastmoney_rows": 4070
   },
   "official_etf_shares": {
     "status": "PASS",
     "rows": 16931,
-    "start": "2012-01-04",
-    "end": "2026-12-30",
     "codes": [
       "159915",
       "510050",
@@ -70,63 +102,101 @@
       "512100",
       "588000"
     ],
-    "all_six_codes_trading_day_coverage": 1,
-    "qa_status": "PASS",
-    "qa_sha256": "6c3249fe65a6193160d2629050398f56e221273f",
-    "source_file_sha256": "17ffabf57ad76ee45b4b9f7a20f9bb4ae6f6f45e",
+    "first": "2012-01-04",
+    "last": "2026-12-30",
     "per_code_coverage": {
       "159915": {
         "rows": 2444,
         "first": "2016-12-08",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2016-12-08",
+        "expected_first_trading_day": "2016-12-08",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 2442,
+        "exchange": "SZSE"
       },
       "510050": {
         "rows": 3639,
         "first": "2012-01-04",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2012-01-01",
+        "expected_first_trading_day": "2012-01-04",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3639,
+        "exchange": "SSE"
       },
       "510300": {
         "rows": 3546,
         "first": "2012-05-28",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2012-05-28",
+        "expected_first_trading_day": "2012-05-28",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3546,
+        "exchange": "SSE"
       },
       "510500": {
         "rows": 3351,
         "first": "2013-03-15",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2013-03-15",
+        "expected_first_trading_day": "2013-03-15",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 3351,
+        "exchange": "SSE"
       },
       "512100": {
         "rows": 2466,
         "first": "2016-11-04",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2016-11-04",
+        "expected_first_trading_day": "2016-11-04",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 2466,
+        "exchange": "SSE"
       },
       "588000": {
         "rows": 1485,
         "first": "2020-11-16",
         "last": "2026-12-30",
-        "coverage": 1
+        "verified_official_archive_floor": "2020-11-16",
+        "expected_first_trading_day": "2020-11-16",
+        "first_day_pass": true,
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 1485,
+        "exchange": "SSE"
       }
     },
-    "512100_metadata_repair": {
-      "status": "REPAIRED",
-      "previous_archive_floor": "2015-05-29",
-      "verified_archive_floor": "2016-11-04",
-      "observations_changed": false,
-      "evidence_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf"
-    }
+    "metadata_mismatches": {},
+    "qa_status": "PASS",
+    "source_sha256": "c3e5007c0bd01c2ada31030ce76d592fe331b9bcb17a2279c2eab6e61e622b1e",
+    "qa_sha256": "4da22fa5a9349a28b35946ae68eb67a2a8794e844552c80f5cc3816fc1a62de9"
   },
-  "source_hashes": {
-    "sse_margin_file": "a054bee7904cf006fc78875a44865e905216daea",
-    "eastmoney_margin_file": "f1b8ee8ea972ce7a613aea8c91a0f18a4407502b",
-    "margin_proxy_file": "79eec39a5864a2287cac1682cb832dc743e80d48",
-    "margin_proxy_qa_file": "6e72a0891709209901a6ecb54f7cf420c8166b4c",
-    "official_etf_shares_file": "17ffabf57ad76ee45b4b9f7a20f9bb4ae6f6f45e",
-    "official_etf_shares_qa_file": "6c3249fe65a6193160d2629050398f56e221273f",
-    "szse_bulk_alignment_raw": "1eae35d1d8fb021841139495da85b143932f4792687781d39fdf208a645abba9"
+  "source_hashes_sha256": {
+    "sse": "3de9f6ac023ed6675e756ad84439d0fffb1a28510f373112e6fadba4aad4f06c",
+    "official_margin": "c1aca4d7e8e6b0601f9ec70d0be7c174898a6a4229748ac4b1ccc985b2bbed6a",
+    "progress": "3582476321feb87b8568ab680b1ff0b362aa717bbe350b4795b4bab1f61b97f5",
+    "eastmoney": "26fb6933a74fbe88d755d8a0293c42d2bfdae825969b3b9f433c0c9c4e31dc53",
+    "proxy": "0c8f7a9a0a124df1308586ffffcde4d23f89aba85f7c779c5f387549d3d3a746",
+    "proxy_qa": "e48175696442ad022694f8353de470d7239ea74a7b7ed9c63a88721f4740a151",
+    "etf": "c3e5007c0bd01c2ada31030ce76d592fe331b9bcb17a2279c2eab6e61e622b1e",
+    "etf_qa": "4da22fa5a9349a28b35946ae68eb67a2a8794e844552c80f5cc3816fc1a62de9",
+    "bulk_alignment": "d84a6fdba9227d66fda10300339b0d36a5619c1f0a0bb0a9bc9806973340bee7"
+  },
+  "source_file_bytes": {
+    "sse": 2044179,
+    "official_margin": 495540,
+    "progress": 228514,
+    "eastmoney": 1503352,
+    "proxy": 3134587,
+    "proxy_qa": 2326,
+    "etf": 4646356,
+    "etf_qa": 3778,
+    "bulk_alignment": 2338
   }
 }
