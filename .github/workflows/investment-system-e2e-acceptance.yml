@@ -7,6 +7,15 @@ on:
     branches: [main]
     paths:
       - "scripts/system_e2e_acceptance.py"
+      - "scripts/collect_official_exchange_data.py"
+      - "scripts/collect_margin_proxy_inputs.py"
+      - "scripts/repair_official_etf_share_metadata.py"
+      - "scripts/validate_margin_estimated_proxy.py"
+      - "scripts/validate_official_etf_shares.py"
+      - "scripts/build_official_exchange_status_summary.py"
+      - "scripts/test_official_exchange_status_summary.py"
+      - ".github/workflows/official-exchange-data.yml"
+      - ".github/workflows/refresh-official-margin-proxy.yml"
       - "scripts/browser_e2e_investment_control_center.py"
       - "scripts/audit_research_data_foundation.py"
       - "scripts/test_research_data_foundation.py"
@@ -32,7 +41,7 @@ permissions:
 
 concurrency:
   group: investment-system-e2e-estimated-layer-v3
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   acceptance:
@@ -53,6 +62,12 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check playwright numpy numba
           python -m playwright install --with-deps chromium
+      - name: Validate official SSE history, ETF archive and separately labelled SZSE proxy
+        run: |
+          python scripts/validate_margin_estimated_proxy.py
+          python scripts/repair_official_etf_share_metadata.py
+          python scripts/validate_official_etf_shares.py
+          python scripts/test_official_exchange_status_summary.py
       - name: Reconcile the research data foundation
         run: python scripts/test_research_data_foundation.py
       - name: Validate 50-year FIRE output and shared paths
@@ -98,6 +113,7 @@ jobs:
             git fetch origin main
             git reset --mixed origin/main
             git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/research/portfolio-risk-dashboard-estimated.json data/research/asset-correlation-matrix-estimated.csv data/research/portfolio-nav-monthly-estimated.csv data/research/portfolio-stress-scenarios-estimated.csv data/research-data-foundation-audit.json data/system-e2e-acceptance-report.json
+            git add data/contrarian/market-margin-estimated-proxy-qa.json data/contrarian/official-etf-shares-qa.json data/contrarian/official-etf-shares-daily.json data/contrarian/official-exchange-status-summary.json
             if git diff --cached --quiet; then
               echo "No estimated outputs changed."
               exit 0
@@ -126,6 +142,10 @@ jobs:
             data/research/portfolio-nav-monthly-estimated.csv
             data/research/portfolio-stress-scenarios-estimated.csv
             data/research-data-foundation-audit.json
+            data/contrarian/market-margin-estimated-proxy-qa.json
+            data/contrarian/official-etf-shares-qa.json
+            data/contrarian/official-etf-shares-daily.json
+            data/contrarian/official-exchange-status-summary.json
             /tmp/investment-e2e-http.log
           if-no-files-found: warn
           retention-days: 30
