@@ -16,6 +16,14 @@ def load(name):
     raw = path.read_bytes()
     return json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest(), len(raw)
 
+def count_items_or_value(value):
+    """Checkpoint fields may be a numeric counter or a list, depending on schema version."""
+    if isinstance(value, (list, tuple, set, dict)):
+        return len(value)
+    if isinstance(value, (int, float)):
+        return int(value)
+    return 0
+
 def main():
     names = {
         "sse": "sse-margin-daily.json",
@@ -77,7 +85,7 @@ def main():
                 "legacy_failures": len(official.get("failures", []) or []),
                 "progress_checkpoint_rows": len(progress.get("rows", []) or []),
                 "progress_checkpoint_failures": len(progress.get("failures", []) or []),
-                "progress_checkpoint_pending": len(progress.get("pending_dates", []) or []),
+                "progress_checkpoint_pending": count_items_or_value(progress.get("pending_dates", 0)),
                 "source_status": "Official SZSE history is incomplete; unmatched dates are missing, not zeros.",
                 "sha256": hashes["official_margin"], "progress_sha256": hashes["progress"],
             },
