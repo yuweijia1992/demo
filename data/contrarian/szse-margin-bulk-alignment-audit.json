@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-31T07:25:55.348275+00:00",
+  "source": "SZSE official ShowReport/data endpoint, CATALOGID=1837_xxpl, TABKEY=tab1; cross-checked against same-date daily queries",
+  "sse_calendar": {
+    "rows": 4070,
+    "unique_dates": 4070,
+    "start": "2010-03-31",
+    "end": "2026-12-30",
+    "source_payload_sha256": "c5481369da4e9b91e4944c819c525eadfcd6953f070cf6cf70cfd52a3846bb49"
+  },
+  "szse_bulk": {
+    "rows": 4070,
+    "source_payload_sha256": "1eae35d1d8fb021841139495da85b143932f4792687781d39fdf208a645abba9",
+    "row_keys": [
+      "jrrzmr",
+      "jrrzye",
+      "jrrjmc",
+      "jrrjyl",
+      "jrrjye",
+      "jrrzrjye"
+    ],
+    "date_field_present": false
+  },
+  "sample_validation": {
+    "sample_count": 9,
+    "same_position_matches": 7,
+    "same_position_mismatches": 2,
+    "ascending_alignment_safe": false,
+    "descending_alignment_safe": false,
+    "mismatches": [
+      {
+        "date": "2012-05-08",
+        "sse_calendar_index": 508,
+        "daily_values_100m": [
+          9.85,
+          157.17,
+          0.28,
+          0.79,
+          5.3,
+          162.47
+        ],
+        "bulk_value_at_same_index_100m": [
+          25.41,
+          266.8,
+          0.98,
+          2.09,
+          10.69,
+          277.49
+        ],
+        "identical_bulk_positions": [
+          599
+        ]
+      },
+      {
+        "date": "2014-06-13",
+        "sse_calendar_index": 1017,
+        "daily_values_100m": [
+          82.01,
+          1332.62,
+          1.28,
+          2.96,
+          12.22,
+          1344.85
+        ],
+        "bulk_value_at_same_index_100m": [
+          815.92,
+          5839.54,
+          4.73,
+          3.71,
+          31.23,
+          5870.77
+        ],
+        "identical_bulk_positions": [
+          882
+        ]
+      }
+    ]
+  },
+  "decision": "REJECT_POSITIONAL_DATE_ALIGNMENT",
+  "permitted_use": "Undated bulk values may be retained only as diagnostic source evidence; do not join to SSE dates by array position.",
+  "recovery_requirements": [
+    "Obtain an explicit date field or provider-maintained date-to-row key.",
+    "Otherwise query each trading day and verify exact source date, units, and component reconciliation.",
+    "Never fill failed days with zero or infer dates from a small set of matching values."
+  ]
+}
