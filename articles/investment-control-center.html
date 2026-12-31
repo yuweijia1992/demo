@@ -28,7 +28,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="#holdings">持仓</a><a href="#allocation">全球配置</a><a href="#rebalance">年度再平衡</a><a href="#macro">宏观监控</a><a href="#contrarian">市场情绪</a><a href="#risk">风险</a><a href="investment-decision-engine.html">估值与决策引擎</a><a href="#simulator">提款模拟</a><a href="#audit">数据审计</a><a href="investment-system-status.html">系统状态审计</a><a href="investment-lab.html">投资实验室</a></nav><button id="themeToggle" class="theme-btn" aria-label="切换深色模式">◐</button></div></header>
 <main class="wrap">
-<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.2</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
+<section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.3</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
 <section class="section" id="holdings"><h2>01 / 录入实际持仓</h2><p class="sub">金额按人民币计。数据仅保存在当前浏览器本地；建议定期导出备份。</p>
 <div class="fields">
 <div><label for="capital">组合总资产（元）</label><input id="capital" type="number" min="0" step="1000" value="4000000"></div>
@@ -70,12 +70,12 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">数据质量说明</h3><div id="contrarianNotes" class="note">读取中…</div></div>
 <div class="actions"><a class="btn" href="../data/contrarian/vix-monthly-signals.json" target="_blank" rel="noopener">VIX月度信号</a><a class="btn" href="../data/contrarian/official-exchange-qa.json" target="_blank" rel="noopener">交易所数据QA</a><a class="btn" href="../data/contrarian/eastmoney-margin-crosscheck.json" target="_blank" rel="noopener">融资余额第三方交叉核验</a><a class="btn" href="https://github.com/yuweijia1992/demo/actions/workflows/official-exchange-data.yml" target="_blank" rel="noopener">官方数据采集运行记录</a></div>
 </section>
-<section class="section" id="risk"><h2>05 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
+<section class="section" id="risk"><h2>06 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
 <div class="panel"><span class="pill">温和压力</span><h3>股票 -20%</h3><p class="note">债券 -3% · 黄金 -5% · 现金 0%</p><strong id="stress1">—</strong></div>
 <div class="panel"><span class="pill">严重压力</span><h3>股票 -40%</h3><p class="note">债券 -5% · 黄金 -10% · 现金 0%</p><strong id="stress2">—</strong></div>
 <div class="panel"><span class="pill">极端压力</span><h3>股票 -50%</h3><p class="note">债券 -10% · 黄金 -15% · 现金 0%</p><strong id="stress3">—</strong></div>
 </div><div class="status" id="riskStatus">先录入持仓，再运行风险检查。</div><p class="note">完整录入实际持仓时按实际权重计算；未完整录入时按目标权重估算。静态冲击不代表资产相关性在危机中保持稳定。股债可能同时下跌，汇率、流动性、产品跟踪误差和租金上涨也会改变真实结果。</p></section>
-<section class="section" id="simulator"><h2>06 / 50年提款模拟</h2><p class="sub">确定性情景计算：先施加初始冲击，再于每年年初提款，最后按年度收益率增长。结果不是成功概率；不包含税务、临时大额支出或未来收入。</p>
+<section class="section" id="simulator"><h2>07 / 50年提款模拟</h2><p class="sub">确定性情景计算：先施加初始冲击，再于每年年初提款，最后按年度收益率增长。结果不是成功概率；不包含税务、临时大额支出或未来收入。</p>
 <div class="fields">
 <div><label for="simCapital">起始资产（元）</label><input id="simCapital" type="number" value="4000000" step="10000"></div>
 <div><label for="simSpend">首年支出（元）</label><input id="simSpend" type="number" value="80000" step="1000"></div>
@@ -98,7 +98,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
  <p class="note" id="fireComparisonFootnote" style="margin-top:12px">结果以今日人民币计。估计层使用H00922历史回溯、早期恒生价格与股息率模型、2800.HK ETF代理、Shiller标普人民币代理及511990现金ETF补缺；不等同于官方完整指数历史。动态消费规则：提款率高于3.5%时次年减少10%，低于2.5%时次年增加5%；消费下限为基准的75%，上限为110%。</p>
  <div class="actions"><a class="btn" href="../data/investment-portfolio-stress-fire-estimated.json" target="_blank" rel="noopener">查看完整模拟JSON</a><a class="btn secondary" href="https://github.com/yuweijia1992/demo/actions/workflows/build-fire-simulation.yml" target="_blank" rel="noopener">查看模拟运行记录</a></div>
 </div></section>
-<section class="section" id="audit"><h2>07 / 数据质量与研究状态</h2><p class="sub">以下状态来自网站现有数据清单，不等同于全部资产已完成正式回测。</p><div class="audit">
+<section class="section" id="audit"><h2>08 / 数据质量与研究状态</h2><p class="sub">以下状态来自网站现有数据清单，不等同于全部资产已完成正式回测。</p><div class="audit">
 <article><span class="pill">月度矩阵</span><h3>2006-01 至 2026-11</h3><p class="note">251个统一月份；字段覆盖情况因资产而异，不能把矩阵行数理解为每条序列均完整。</p></article>
 <article><span class="pill">债券</span><h3>中债财富候选序列</h3><p class="note">主矩阵250个月；产品代码公开交叉核验，接口映射与数据授权仍待书面确认。</p></article>
 <article><span class="pill">港股</span><h3>2800.HK代理</h3><p class="note">人民币总回报代理226个月（2008-02至2026-10）；非恒生官方Gross TRI。</p></article>
@@ -107,8 +107,8 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <article><span class="pill">正式回测</span><h3>仍待复核</h3><p class="note">旧版100路径结果已降级；年度再平衡和初始冲击时序已修正，500路径运行结果需以新manifest核验后方可发布。</p></article>
 </div><div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">当前关键缺口</h3><ul class="note"><li>恒生官方全收益指数历史序列及再分发许可。</li><li>人民币对冲海外债券的长期可比序列。</li><li>中国全市场、红利、港股等统一口径的完整总回报与估值历史。</li><li>宏观指标实时接入、来源时间戳与失败告警。</li><li>可投资产品费用、税务和账户可买性核验。</li></ul><div class="actions"><a class="btn" href="../data/investment-monthly-manifest.json">查看月度矩阵Manifest</a><a class="btn" href="../data/research/monthly_coverage_audit.csv">查看月份覆盖审计</a><a class="btn" href="../data/research/index_data_acquisition_status.csv">查看数据获取状态</a><a class="btn" href="equity-allocation-sensitivity.html">查看配置回测研究</a><a class="btn" href="portfolio-final-plan.html">查看组合政策方案</a></div></div>
 </section>
-<section class="section"><h2>08 / 执行纪律</h2><div class="grid3"><div class="panel"><h3>每月</h3><p class="note">更新资产市值、支出、现金覆盖年限；检查数据更新时间与异常值。</p></div><div class="panel"><h3>每季度</h3><p class="note">检查地区与行业集中度、汇率敞口、利率风险、产品跟踪误差与流动性。</p></div><div class="panel"><h3>每年</h3><p class="note">按批准的政策权重再平衡；复核支出预算、通胀假设、风险承受力和数据质量。</p></div></div><p class="note" style="margin-top:14px">纪律建议：先用新增现金流和分红修正偏离，再考虑卖出；不要因单一宏观指标或短期涨跌改变长期配置。若组合回撤达到10%/15%/20%，触发风险复核而非机械止损。</p></section>
-</main><footer class="wrap">余暮投资实验室 · 投资控制台 V2.1 · 研究工具，不构成投资建议。</footer>
+<section class="section"><h2>09 / 执行纪律</h2><div class="grid3"><div class="panel"><h3>每月</h3><p class="note">更新资产市值、支出、现金覆盖年限；检查数据更新时间与异常值。</p></div><div class="panel"><h3>每季度</h3><p class="note">检查地区与行业集中度、汇率敞口、利率风险、产品跟踪误差与流动性。</p></div><div class="panel"><h3>每年</h3><p class="note">按批准的政策权重再平衡；复核支出预算、通胀假设、风险承受力和数据质量。</p></div></div><p class="note" style="margin-top:14px">纪律建议：先用新增现金流和分红修正偏离，再考虑卖出；不要因单一宏观指标或短期涨跌改变长期配置。若组合回撤达到10%/15%/20%，触发风险复核而非机械止损。</p></section>
+</main><footer class="wrap">余暮投资实验室 · 投资控制台 V2.3 · 研究工具，不构成投资建议。</footer>
 <script src="../script.js"></script>
 <script>
 const $=id=>document.getElementById(id), money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'), pct=n=>(n*100).toFixed(2)+'%', ids=['equity','bond','gold','cash'], names=['股票','债券','黄金','现金'];
