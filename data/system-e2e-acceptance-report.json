@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-31T05:30:29+00:00",
+  "generated_at_utc": "2026-12-31T06:30:37+00:00",
   "overall_status": "PARTIAL",
-  "checks_passed": 20,
-  "checks_warned": 3,
+  "checks_passed": 21,
+  "checks_warned": 2,
   "checks_failed": 0,
   "checks": [
     {
@@ -58,8 +58,8 @@
     },
     {
       "name": "legacy_raw_fire_common_path_integrity",
-      "status": "WARN",
-      "detail": "current_raw_matrix_sha_match=False; status=PASS_COMMON_SAMPLE_PROXY; blocks=['12', '24', '36']; paths_per_cell=10000; common_paths=True; active_estimated_fire_layer_is_validated_separately"
+      "status": "PASS",
+      "detail": "current_raw_matrix_sha_match=True; status=PASS_COMMON_SAMPLE_PROXY; blocks=['12', '24', '36']; paths_per_cell=10000; common_paths=True; active_estimated_fire_layer_is_validated_separately"
     },
     {
       "name": "estimated_monthly_matrix",
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T05:30:24+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-31T06:30:33+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -124,7 +124,6 @@
   ],
   "failed_checks": [],
   "known_blockers": [
-    "legacy_raw_fire_common_path_integrity",
     "official_data_completeness",
     "research_foundation_status",
     "Acquire the confirmed official HSI Gross TRI subscription for 2006 onward (provider launch 2004-10-11; backdated to 1990-01-02) and confirm internal/public data-use rights.",
@@ -138,13 +137,13 @@
   "source_hashes": {
     "data/investment-monthly.csv": "5ae99a493520acbb5a8f7f52a0f3377d5e998cdd5fa6e2696cb3057c5ffe4fdf",
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
-    "data/investment-portfolio-stress-fire.json": "5d82ab2364a78125c9a39059d841bb75c0ebec9ef6b10fb4eaefb33dafe35fb7",
+    "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "c3ad2e57a19faa9cca6e166ba510e64952275d207e149b86eaf1f34e23ab8a17",
-    "data/investment-portfolio-backtest-estimated.json": "5ddb803b810ac8d101c76c9f72079cb05fcfae6d8160c6b81da0e9ba9307cda5",
-    "data/investment-portfolio-stress-fire-estimated.json": "42b448543a6c0db8447c52b11f20c2386d9fff1bcfdb3cbd85eebb18fee36d5f",
-    "data/research/portfolio-risk-dashboard-estimated.json": "4da9022a843e4cddab692920beaccb2a06ca5184006dd1af58b2ff0bc2dca078",
-    "data/research-data-foundation-audit.json": "235c369573ee900074a462c95515a9df7981aba45ddfd4e85a3fc74f7757794c",
+    "data/investment-estimation-audit.json": "56b96ed154ad788db033b9591085d0386ba068e634027efadd6722593a650fd8",
+    "data/investment-portfolio-backtest-estimated.json": "78a431c6fd4363f9e8b081d6be424075256dbae8eae4752603c12a12ed14d760",
+    "data/investment-portfolio-stress-fire-estimated.json": "2883142e8be4f28aec2fbf31828886ced41118b2bf6c185302553fda35ea525d",
+    "data/research/portfolio-risk-dashboard-estimated.json": "e4b35ef51cd63bc7f1ca2c6630bfdea2cc3aea96539db8862929d8900b07069c",
+    "data/research-data-foundation-audit.json": "c879f227ed83e569f642118c902a664d795a0b99cabce9604063c2bdb4f0c95a",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
