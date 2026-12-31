@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-31T08:31:01.067261+00:00",
+  "generated_at_utc": "2026-12-31T08:39:06.612993+00:00",
   "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
   "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
   "official_margin": {
@@ -87,7 +87,7 @@
       "valid_dates": true
     },
     "source_sha256": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9",
-    "qa_sha256": "0cbf2b85961ebb5ac64cefb2397f9b3040533bd4f9ad4b8e6e2f8dce28cd471f",
+    "qa_sha256": "c3defdfc2f168ee9cdda00536852973a61fdfa06f480978e83dfe95706dd4b97",
     "eastmoney_sha256": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205",
     "eastmoney_rows": 4070
   },
@@ -174,8 +174,8 @@
     },
     "metadata_mismatches": {},
     "qa_status": "PASS",
-    "source_sha256": "307c35ff9944f21182c73072d2f89202578ba7149d914bbb76eef1eda14033c9",
-    "qa_sha256": "013f8391bb02a519c6b8dc6dc7a580cba3c1f009d71b554282c92871ffb8bc79"
+    "source_sha256": "a82973fc35212fb14bd21ce55a15a2175b16df477503d57f0ac7c2e833f3f214",
+    "qa_sha256": "23e13cfeb1e2e12dcd02c12d69896af500074f4bf97c1684a3f3bad1f83a5c14"
   },
   "source_hashes_sha256": {
     "sse": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
@@ -183,9 +183,9 @@
     "progress": "3582476321feb87b8568ab680b1ff0b362aa717bbe350b4795b4bab1f61b97f5",
     "eastmoney": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205",
     "proxy": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9",
-    "proxy_qa": "0cbf2b85961ebb5ac64cefb2397f9b3040533bd4f9ad4b8e6e2f8dce28cd471f",
-    "etf": "307c35ff9944f21182c73072d2f89202578ba7149d914bbb76eef1eda14033c9",
-    "etf_qa": "013f8391bb02a519c6b8dc6dc7a580cba3c1f009d71b554282c92871ffb8bc79",
+    "proxy_qa": "c3defdfc2f168ee9cdda00536852973a61fdfa06f480978e83dfe95706dd4b97",
+    "etf": "a82973fc35212fb14bd21ce55a15a2175b16df477503d57f0ac7c2e833f3f214",
+    "etf_qa": "23e13cfeb1e2e12dcd02c12d69896af500074f4bf97c1684a3f3bad1f83a5c14",
     "bulk_alignment": "d84a6fdba9227d66fda10300339b0d36a5619c1f0a0bb0a9bc9806973340bee7"
   },
   "source_file_bytes": {
