@@ -191,6 +191,142 @@ def etf_archive():
     except Exception as e:
         result["error"]=str(e)
     return result
+def build_margin_proxy(east):
+    """Derive an explicitly non-official SZSE proxy from Eastmoney market totals minus SSE official rows."""
+    sse_path = DATA / "sse-margin-daily.json"
+    result = {
+        "schema_version": "1.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": "MISSING_INPUT",
+        "data_tier": "third_party_derived_estimate",
+        "is_official": False,
+        "strategy_eligible": False,
+        "source_method": (
+            "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; "
+            "SZSE is inferred as a residual, not represented as an official SZSE observation."
+        ),
+        "source_limitations": [
+            "Eastmoney is a third-party source, not an exchange publication.",
+            "SZSE components are arithmetic residual estimates, not directly observed SZSE rows.",
+            "Short-sale and short-position volumes cannot be derived and remain null.",
+            "Negative or inconsistent residuals are flagged and are not clipped to zero.",
+        ],
+        "rows": [],
+    }
+    if not sse_path.exists():
+        result["error"] = "sse-margin-daily.json is missing"
+        return result
+
+    sse_raw = sse_path.read_bytes()
+    sse_obj = json.loads(sse_raw.decode("utf-8"))
+    sse_rows = sse_obj.get("rows", [])
+    east_rows = east.get("rows", [])
+    result["input_sources"] = {
+        "sse_file": "data/contrarian/sse-margin-daily.json",
+        "sse_sha256": sha(sse_raw),
+        "eastmoney_source": east.get("source"),
+        "eastmoney_raw_payload_sha256": east.get("raw_payload_sha256"),
+        "eastmoney_report_name": east.get("report_name"),
+    }
+    if east.get("status") != "SUCCESS" or not east_rows or not sse_rows:
+        result["error"] = "Eastmoney or SSE official input has no usable historical rows"
+        return result
+
+    sse_by_date = {str(x.get("date")): x for x in sse_rows if x.get("date")}
+    invalid_rows = 0
+    reconciled_rows = 0
+    max_reconciliation_error = 0.0
+
+    for e in east_rows:
+        day = str(e.get("date") or "")
+        official_sse = sse_by_date.get(day)
+        if official_sse is None:
+            continue
+        flags = []
+        try:
+            east_financing = float(e["eastmoney_financing_balance_cny"])
+            east_total_raw = e.get("eastmoney_total_margin_balance_cny")
+            if east_total_raw is None:
+                raise ValueError("Eastmoney total margin balance is missing")
+            east_total = float(east_total_raw)
+            sse_financing = float(official_sse["sse_financing_balance_cny"])
+            sse_short = float(official_sse["sse_short_balance_cny"])
+            sse_total = float(official_sse["sse_total_margin_balance_cny"])
+        except (KeyError, TypeError, ValueError):
+            invalid_rows += 1
+            continue
+
+        szse_financing = east_financing - sse_financing
+        szse_total = east_total - sse_total
+        szse_short = (east_total - east_financing) - sse_short
+
+        east_buy = e.get("eastmoney_financing_buy_cny")
+        sse_buy = official_sse.get("sse_financing_buy_cny")
+        szse_buy = None
+        if east_buy is not None and sse_buy is not None:
+            candidate_buy = float(east_buy) - float(sse_buy)
+            if candidate_buy >= 0:
+                szse_buy = candidate_buy
+            else:
+                flags.append("negative_residual_financing_buy")
+
+        if szse_financing < -1.0:
+            flags.append("negative_residual_financing_balance")
+        if szse_short < -1.0:
+            flags.append("negative_residual_short_balance")
+        if szse_total < -1.0:
+            flags.append("negative_residual_total_margin_balance")
+        if abs(sse_total - sse_financing - sse_short) > max(2.0, sse_total * 1e-9):
+            flags.append("sse_source_total_not_reconciled")
+        if east_total < east_financing:
+            flags.append("eastmoney_total_below_financing_balance")
+
+        component_error = abs(szse_total - szse_financing - szse_short)
+        if not flags:
+            reconciled_rows += 1
+            max_reconciliation_error = max(max_reconciliation_error, component_error)
+        else:
+            invalid_rows += 1
+
+        result["rows"].append({
+            "date": day,
+            "data_tier": "third_party_derived_estimate",
+            "is_official": False,
+            "strategy_eligible": False,
+            "source_method": "Eastmoney aggregate minus same-date SSE official series",
+            "eastmoney_financing_balance_cny": east_financing,
+            "eastmoney_total_margin_balance_cny": east_total,
+            "szse_financing_balance_cny_est": szse_financing if szse_financing >= -1.0 else None,
+            "szse_financing_buy_cny_est": szse_buy,
+            "szse_short_balance_cny_est": szse_short if szse_short >= -1.0 else None,
+            "szse_total_margin_balance_cny_est": szse_total if szse_total >= -1.0 else None,
+            "szse_short_volume_est": None,
+            "szse_short_sell_volume_est": None,
+            "component_reconciliation_error_cny": component_error,
+            "quality_status": "ESTIMATE_RECONCILED" if not flags else "ESTIMATE_FLAGGED",
+            "quality_flags": flags,
+        })
+
+    result["rows"].sort(key=lambda x: x["date"])
+    dates = [x["date"] for x in result["rows"]]
+    result.update({
+        "status": "SUCCESS" if result["rows"] else "FAILED",
+        "row_count": len(result["rows"]),
+        "first_date": dates[0] if dates else None,
+        "last_date": dates[-1] if dates else None,
+        "sse_source_rows": len(sse_rows),
+        "eastmoney_source_rows": len(east_rows),
+        "same_date_overlap_rows": len(result["rows"]),
+        "component_reconciled_rows": reconciled_rows,
+        "flagged_rows": invalid_rows,
+        "component_reconciliation_max_abs_error_cny": max_reconciliation_error,
+        "notes": (
+            "Use only as a separately labelled historical proxy. Never merge with official-margin-daily.json "
+            "or treat it as evidence of official SZSE coverage."
+        ),
+    })
+    return result
+
 def main():
     east=eastmoney_margin(); ths=ths_margin(); etf=etf_archive()
     estimated_rows=etf.pop("estimated_history_rows",[])
@@ -201,6 +337,11 @@ def main():
     h0=save("eastmoney-margin-crosscheck.json",east)
     h1=save("margin-third-party-crosscheck.json",ths)
     h2=save("etf-third-party-archive-audit.json",etf)
+    proxy=build_margin_proxy(east)
+    hp=save("market-margin-estimated-proxy.json",proxy)
+    proxy_audit={k:v for k,v in proxy.items() if k!="rows"}
+    proxy_audit["sha256"]=hp
+    hproxy=save("market-margin-estimated-proxy-audit.json",proxy_audit)
     print(json.dumps({"eastmoney_margin":{"status":east["status"],"rows":east.get("row_count"),
       "first":east.get("first_date"),"last":east.get("last_date"),
       "raw_payload_sha256":east.get("raw_payload_sha256"),"report_sha256":h0},
@@ -209,6 +350,11 @@ def main():
       "etf":{"status":etf["status"],"selected_codes":etf.get("selected_codes"),
       "510300_overlap":etf.get("510300_official_overlap_count"),
       "raw_csv_sha256":etf.get("raw_csv_sha256"),"report_sha256":h2,
-      "estimated_159915_rows":len(estimated_rows),"estimated_file_sha256":he}},ensure_ascii=False,indent=2))
+      "estimated_159915_rows":len(estimated_rows),"estimated_file_sha256":he},
+      "margin_estimated_proxy":{"status":proxy.get("status"),"rows":proxy.get("row_count"),
+      "first":proxy.get("first_date"),"last":proxy.get("last_date"),
+      "reconciled_rows":proxy.get("component_reconciled_rows"),
+      "flagged_rows":proxy.get("flagged_rows"),"file_sha256":hp,"audit_sha256":hproxy}},
+      ensure_ascii=False,indent=2))
     if east["status"]!="SUCCESS" or ths["status"]!="SUCCESS" or etf["status"]!="SUCCESS": raise SystemExit(1)
 if __name__=="__main__": main()
