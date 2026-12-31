@@ -8,6 +8,8 @@ on:
       - "scripts/collect_official_exchange_data.py"
       - "scripts/validate_official_exchange_data.py"
       - "scripts/collect_free_crosschecks.py"
+      - "scripts/collect_margin_proxy_inputs.py"
+      - "scripts/validate_margin_estimated_proxy.py"
       - ".github/workflows/official-exchange-data.yml"
 
 permissions:
@@ -65,7 +67,7 @@ jobs:
         run: python -m pip install --upgrade pip requests openpyxl beautifulsoup4
       - name: Preflight compile collector and QA
         run: |
-          python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py
+          python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py scripts/collect_margin_proxy_inputs.py scripts/validate_margin_estimated_proxy.py scripts/collect_margin_proxy_inputs.py scripts/validate_margin_estimated_proxy.py
       - name: Collect official exchange history
         id: collector
         shell: bash
@@ -84,15 +86,26 @@ jobs:
           rc=$?
           echo "crosscheck_rc=$rc" >> "$GITHUB_OUTPUT"
           set -e
+      - name: Independently validate margin estimate proxy
+        if: always()
+        run: |
+          if [ -f data/contrarian/market-margin-estimated-proxy.json ]; then
+            python scripts/validate_margin_estimated_proxy.py
+          else
+            echo "::warning::Margin estimate proxy file not generated."
+          fi
       - name: Syntax check and independent QA
         run: |
           python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py
-          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json sse-margin-daily.json etf-estimated-history.json eastmoney-margin-crosscheck.json margin-third-party-crosscheck.json etf-third-party-archive-audit.json market-margin-estimated-proxy.json market-margin-estimated-proxy-audit.json; do
+          for name in official-exchange-status.json official-margin-daily.json official-etf-shares-daily.json sse-margin-daily.json etf-estimated-history.json eastmoney-margin-crosscheck.json margin-third-party-crosscheck.json etf-third-party-archive-audit.json market-margin-estimated-proxy.json market-margin-estimated-proxy-audit.json market-margin-estimated-proxy-qa.json; do
             if [ -f "data/contrarian/$name" ]; then
               python -m json.tool "data/contrarian/$name" >/dev/null
               echo "$name valid JSON"
             fi
           done
+          if [ -f data/contrarian/market-margin-estimated-proxy.json ]; then
+            python scripts/validate_margin_estimated_proxy.py
+          fi
           if [ -f data/contrarian/official-margin-daily.json ] && [ -f data/contrarian/official-etf-shares-daily.json ]; then
             python scripts/validate_official_exchange_data.py
           else
