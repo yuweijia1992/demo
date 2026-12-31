@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-31T08:01:16.094051+00:00",
+  "status": "SUCCESS",
+  "data_tier": "third_party_derived_estimate",
+  "is_official": false,
+  "strategy_eligible": false,
+  "source_method": "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; SZSE is inferred as a residual, not represented as an official SZSE observation.",
+  "source_limitations": [
+    "Eastmoney is a third-party source, not an exchange publication.",
+    "SZSE components are arithmetic residual estimates, not directly observed SZSE rows.",
+    "Short-sale and short-position volumes cannot be derived and remain null.",
+    "Negative or inconsistent residuals are flagged and are not clipped to zero."
+  ],
+  "input_sources": {
+    "sse_file": "data/contrarian/sse-margin-daily.json",
+    "sse_sha256": "84262d259b14d511bab9562636f5772ec056bb71e118a3dfd9ced1b0e9be2a6e",
+    "eastmoney_source": "东方财富数据中心公开融资融券历史汇总接口",
+    "eastmoney_raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
+    "eastmoney_report_name": "RPTA_RZRQ_LSHJ"
+  },
+  "row_count": 4070,
+  "first_date": "2010-03-31",
+  "last_date": "2026-12-30",
+  "sse_source_rows": 4070,
+  "eastmoney_source_rows": 4070,
+  "same_date_overlap_rows": 4070,
+  "component_reconciled_rows": 4070,
+  "flagged_rows": 0,
+  "component_reconciliation_max_abs_error_cny": 0.0,
+  "notes": "Use only as a separately labelled historical proxy. Never merge with official-margin-daily.json or treat it as evidence of official SZSE coverage.",
+  "proxy_file_sha256": "32b3ab3fae9cf5c27c715ea840cc1d042f96de562b050c88fe4b43f360498141",
+  "sse_file_sha256": "84262d259b14d511bab9562636f5772ec056bb71e118a3dfd9ced1b0e9be2a6e"
+}
