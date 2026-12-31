@@ -31,7 +31,7 @@ ETF_LISTING_DATES = {
 }
 ETF_OFFICIAL_STARTS = {
   "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
-  "159915":"2016-12-08","512100":"2015-05-29","588000":"2020-11-16"
+  "159915":"2016-12-08","512100":"2016-11-04","588000":"2020-11-16"
 }
 ETF_SSE_CODES = {"510300","510500","510050","512100","588000"}
 MARGIN_START = date(2010,3,31)
@@ -438,10 +438,10 @@ def collect_margin():
             return None, {"date": row["date"], "error": str(exc)}
 
     processed = 0
-    batch_size = 200
+    batch_size = 100
     for batch_start in range(0, len(todo), batch_size):
         batch = todo[batch_start:batch_start + batch_size]
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=12) as pool:
             futures = [pool.submit(collect_one, row) for row in batch]
             for future in as_completed(futures):
                 merged, error = future.result()
