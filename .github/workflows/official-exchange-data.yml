@@ -28,6 +28,9 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install --upgrade pip requests openpyxl beautifulsoup4
+      - name: Preflight compile collector and QA
+        run: |
+          python -m py_compile scripts/collect_official_exchange_data.py scripts/collect_free_crosschecks.py scripts/validate_official_exchange_data.py
       - name: Collect official exchange history
         id: collector
         shell: bash
