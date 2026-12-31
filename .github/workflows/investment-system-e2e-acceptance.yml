@@ -1,4 +1,5 @@
 name: Investment system end-to-end acceptance
+# End-to-end acceptance rerun after the compiled FIRE engine was rebuilt and committed.
 
 on:
   workflow_dispatch:
