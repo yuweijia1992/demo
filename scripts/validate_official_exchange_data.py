@@ -128,7 +128,7 @@ def main():
  proxy_tier_ok=bool(proxy_rows) and proxy.get("data_tier")=="third_party_derived_estimate" and proxy.get("is_official") is False and proxy.get("strategy_eligible") is False and all(x.get("data_tier")=="third_party_derived_estimate" and x.get("is_official") is False and x.get("strategy_eligible") is False for x in proxy_rows)
  proxy_volumes_unfilled=all(x.get("szse_short_volume_est") is None and x.get("szse_short_sell_volume_est") is None for x in proxy_rows)
  proxy_numeric_ok=all(
-  all(x.get(k) is None or float(x.get(k))>=-1.0 for k in (
+  all(x.get(k) is None or float(x.get(k))>=0 for k in (
    "szse_financing_balance_cny_est","szse_financing_buy_cny_est",
    "szse_short_balance_cny_est","szse_total_margin_balance_cny_est"))
   for x in proxy_rows
