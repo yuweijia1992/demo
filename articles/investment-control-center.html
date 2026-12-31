@@ -253,6 +253,9 @@ async function loadContrarianSignals(){
   const mismatchCount=Number(bulk.same_position_mismatches||0);
   const bulkDetail='深交所批量历史无日期字段；9点抽样同位置匹配 '+Number(bulk.same_position_matches||0)+'/9，错位 '+mismatchCount+' 点。因此拒绝按数组位置配交易日，不能视为官方历史完整数据。';
   const summaryStatus=exchangeSummary.overall_status||'未生成';
+  const sourceRefresh=exchangeSummary.margin_residual_estimate?.source_refresh||marginProxy.source_refresh||{};
+  const sseRefresh=sourceRefresh.sse||{},eastRefresh=sourceRefresh.eastmoney||{};
+  const refreshDetail='上交所：'+(sseRefresh.status||'暂无记录')+'（'+(sseRefresh.last||'无数据日期')+'）；东方财富：'+(eastRefresh.status||'暂无记录')+'（'+(eastRefresh.last||'无数据日期')+'）；刷新时间 '+(sourceRefresh.generated_at_utc||'未知')+'。REUSED_VERIFIED_CACHE表示使用通过来源、日期与覆盖门槛的已验证缓存，不代表本次重新抓取。';
   host.replaceChildren(
    metric('VIX月度压力状态',last.regime||'暂无',String(last.month||'无月份')+'；'+vixDetail),
    metric('官方ETF份额独立QA',etfQa.status||'未运行',etfRows.length.toLocaleString('zh-CN')+'条、'+Object.keys(counts).length+'只ETF；'+etfDetail),
@@ -261,6 +264,7 @@ async function loadContrarianSignals(){
    metric('深交所批量日期对齐审计',bulk.status||'未核验',bulkDetail),
    metric('融资融券差额估计代理',proxyLast&&proxyLast.szse_financing_balance_cny_est!==null?(Number(proxyLast.szse_financing_balance_cny_est)/1e8).toFixed(2)+'亿元':'暂无',proxyDetail),
    metric('融资余额第三方参照',eLast.date?(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',eastDetail),
+   metric('两融来源刷新状态',(sseRefresh.status||'未知')+' / '+(eastRefresh.status||'未知'),refreshDetail),
    metric('资金数据统一状态',summaryStatus,'汇总生成时间 '+(exchangeSummary.generated_at_utc||'未知')+'；官方、第三方和估计层分开保存，不把估计数并入正式策略数据。')
   );
   status.textContent='已读取 · VIX '+(vix.generated_at||'')+' · ETF最新 '+(eDate||'未知')+' · 上交所两融最新 '+(sseLast?.date||'未知');
