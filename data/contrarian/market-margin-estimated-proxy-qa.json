@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T08:01:16.232961+00:00",
+  "generated_at": "2026-12-31T08:03:30.038148+00:00",
   "status": "PASS",
   "checks": {
     "sse_official_history_minimum_3000_rows": true,
@@ -24,12 +24,12 @@
     "flagged_rows": 0,
     "strategy_eligible": false,
     "data_tier": "third_party_derived_estimate",
-    "sha256": "32b3ab3fae9cf5c27c715ea840cc1d042f96de562b050c88fe4b43f360498141"
+    "sha256": "5bc44728943541b929bb21e6bfe6c3a11d64c5aa2545ce14e13a85a8436c4f67"
   },
   "source_hashes": {
-    "sse_file_sha256": "84262d259b14d511bab9562636f5772ec056bb71e118a3dfd9ced1b0e9be2a6e",
-    "eastmoney_file_sha256": "b5039a31215e5e499ca64bc908e6f7c8921a593ec00303c0d01f4697612229f0",
-    "proxy_input_sse_sha256": "84262d259b14d511bab9562636f5772ec056bb71e118a3dfd9ced1b0e9be2a6e",
+    "sse_file_sha256": "475f93f7a4aabda7fd5cadd89e7d81796de296cd7425064a38e63c8268c98eed",
+    "eastmoney_file_sha256": "a167a35d606542307b2b31f1e5675f9780a45a7cedae6023e166395974954017",
+    "proxy_input_sse_sha256": "475f93f7a4aabda7fd5cadd89e7d81796de296cd7425064a38e63c8268c98eed",
     "proxy_input_eastmoney_raw_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996"
   },
   "diagnostics": {
