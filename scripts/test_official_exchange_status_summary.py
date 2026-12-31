@@ -15,6 +15,8 @@ else:
     assert d["overall_status"] == "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED"
     assert szse["status"] == "NOT_COMPLETE"
     assert szse["daily_paired_market_rows"] < 3000
+assert isinstance(szse.get("progress_checkpoint_pending"), int)
+assert 0 <= szse["progress_checkpoint_pending"] <= szse["sse_calendar_rows"]
 assert d["official_margin"]["sse"]["rows"]>=3000 and d["official_margin"]["sse"]["is_official"] is True
 assert d["official_margin"]["bulk_alignment"]["safe_to_align"] is False
 assert d["official_margin"]["bulk_alignment"]["same_position_matches"]==7
