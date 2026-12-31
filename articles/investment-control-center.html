@@ -26,7 +26,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 @media(max-width:800px){.grid,.grid3,.fields,.audit{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:0 18px}.grid,.grid3,.fields,.audit{grid-template-columns:1fr}.top{padding-top:38px}.section{padding:30px 0}}
 </style></head>
 <body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="#holdings">持仓</a><a href="#allocation">全球配置</a><a href="#rebalance">年度再平衡</a><a href="#macro">宏观监控</a><a href="#risk">风险</a><a href="investment-decision-engine.html">估值与决策引擎</a><a href="#simulator">提款模拟</a><a href="#audit">数据审计</a><a href="investment-system-status.html">系统状态审计</a><a href="investment-lab.html">投资实验室</a></nav><button id="themeToggle" class="theme-btn" aria-label="切换深色模式">◐</button></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html">余暮<span> / Y.M.</span></a><nav><a href="#holdings">持仓</a><a href="#allocation">全球配置</a><a href="#rebalance">年度再平衡</a><a href="#macro">宏观监控</a><a href="#contrarian">市场情绪</a><a href="#risk">风险</a><a href="investment-decision-engine.html">估值与决策引擎</a><a href="#simulator">提款模拟</a><a href="#audit">数据审计</a><a href="investment-system-status.html">系统状态审计</a><a href="investment-lab.html">投资实验室</a></nav><button id="themeToggle" class="theme-btn" aria-label="切换深色模式">◐</button></div></header>
 <main class="wrap">
 <section class="top"><div class="eyebrow">Y.M. INVESTMENT CONTROL CENTER · V2.2</div><h1>让投资决策，<br>有数据、有边界、有记录。</h1><p class="lead">这是400万元长期投资系统的日常控制台。录入真实持仓后，自动计算目标金额、配置偏离和再平衡参考；提款模拟使用明确的假设参数。它不会读取券商账户，不提供实时行情，也不会自动下单。</p><div class="nav"><a href="#holdings">01 持仓与配置</a><a href="#risk">02 风险检查</a><a href="#simulator">03 50年提款</a><a href="#audit">04 数据审计</a><a href="equity-allocation-sensitivity.html">历史配置回测</a><a href="investment-decision-engine.html">估值监控 / 风险引擎 / 每日决策</a></div><div class="status warn"><b>状态：研究与执行工具，不是已批准投资指令。</b> 52/28/10/10仅作为当前研究基准；正式比例须以完整回测、产品尽调和风险审查为准。</div></section>
 <section class="section" id="holdings"><h2>01 / 录入实际持仓</h2><p class="sub">金额按人民币计。数据仅保存在当前浏览器本地；建议定期导出备份。</p>
@@ -63,6 +63,12 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <div class="grid" id="macroCards" style="margin-top:14px"><div class="panel">正在读取宏观数据…</div></div>
 <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">自动警报</h3><div id="macroAlerts" class="note">读取中…</div></div>
 <p class="note" id="macroFootnote">数据源：Federal Reserve Bank of St. Louis FRED。DXY使用广义贸易加权美元指数DTWEXBGS，不是ICE DXY；CPI当前展示指数水平，不冒充同比通胀。宏观警报仅提示复核，不触发买卖操作。</p>
+</section>
+<section class="section" id="contrarian"><h2>05 / 市场情绪与资金流</h2><p class="sub">独立展示VIX月度压力状态、ETF份额和融资余额数据质量。官方交易所数据、第三方交叉核验、估算数据分层呈现，不把缺失值当作零。</p>
+<div class="actions"><button id="contrarianRefreshBtn">刷新情绪与资金数据</button><span class="pill" id="contrarianUpdateStatus">等待数据</span></div>
+<div class="grid3" id="contrarianCards" style="margin-top:14px"><div class="panel">正在读取情绪与资金数据…</div></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">数据质量说明</h3><div id="contrarianNotes" class="note">读取中…</div></div>
+<div class="actions"><a class="btn" href="../data/contrarian/vix-monthly-signals.json" target="_blank" rel="noopener">VIX月度信号</a><a class="btn" href="../data/contrarian/official-exchange-qa.json" target="_blank" rel="noopener">交易所数据QA</a><a class="btn" href="../data/contrarian/eastmoney-margin-crosscheck.json" target="_blank" rel="noopener">融资余额第三方交叉核验</a><a class="btn" href="https://github.com/yuweijia1992/demo/actions/workflows/official-exchange-data.yml" target="_blank" rel="noopener">官方数据采集运行记录</a></div>
 </section>
 <section class="section" id="risk"><h2>05 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
 <div class="panel"><span class="pill">温和压力</span><h3>股票 -20%</h3><p class="note">债券 -3% · 黄金 -5% · 现金 0%</p><strong id="stress1">—</strong></div>
@@ -205,4 +211,40 @@ async function loadFireComparison(){
 }
 $('fireBlock').addEventListener('change',renderFireComparison);
 $('simBtn').onclick=simulate;load();calculate();simulate();loadFireComparison();
+</script><script>
+async function loadContrarianSignals(){
+ const status=document.getElementById('contrarianUpdateStatus'),host=document.getElementById('contrarianCards'),notes=document.getElementById('contrarianNotes');
+ const get=async p=>{const r=await fetch(p+'?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(p+' HTTP '+r.status);return r.json()};
+ const metric=(title,value,detail)=>{const a=document.createElement('article');a.className='panel';const h=document.createElement('h3');h.textContent=title;h.style.margin='0 0 8px';const b=document.createElement('strong');b.textContent=value;b.style.fontSize='22px';const p=document.createElement('p');p.className='note';p.textContent=detail;a.append(h,b,p);return a};
+ status.textContent='正在读取…';
+ try{
+  const [vix,official,qa,east,etf]=await Promise.all([
+   get('../data/contrarian/vix-monthly-signals.json'),
+   get('../data/contrarian/official-exchange-status.json'),
+   get('../data/contrarian/official-exchange-qa.json'),
+   get('../data/contrarian/eastmoney-margin-crosscheck.json'),
+   get('../data/contrarian/official-etf-shares-daily.json')
+  ]);
+  const last=(vix.rows||[]).slice(-1)[0]||{},erows=east.rows||[],eLast=erows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-1)[0]||{};
+  const etfRows=etf.rows||[],eDate=etfRows.reduce((m,x)=>String(x.date)>m?String(x.date):m,'');
+  const counts={};etfRows.forEach(x=>counts[x.code]=(counts[x.code]||0)+1);
+  const m=qa.margin||{},qchecks=qa.checks||{},failed=Object.keys(qchecks).filter(k=>qchecks[k]!==true);
+  const pct=x=>Number.isFinite(Number(x))?(Number(x).toFixed(1)+'%'):'暂无';
+  const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
+  const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；覆盖代码 '+Object.keys(counts).sort().join('、')+'。份额变化不等于净申购额。';
+  const officialDetail='官方合并融资记录 '+Number(m.rows||0).toLocaleString('zh-CN')+' 条；覆盖率 '+pct(Number(m.matched_coverage||0)*100)+'；官方状态 '+(official.margin?.status||'未知')+'。';
+  const proxyDetail=eLast.date?'第三方东方财富交叉核验：'+eLast.date+'，融资余额 '+(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元；仅作代理核验，不是交易所官方合并序列。':'第三方融资余额数据暂不可用。';
+  host.replaceChildren(
+   metric('VIX月度压力状态',last.regime||'暂无',String(last.month||'无月份')+'；'+vixDetail),
+   metric('ETF份额历史',etfRows.length.toLocaleString('zh-CN')+' 条',etfDetail),
+   metric('官方融资融券数据',Number(m.rows||0).toLocaleString('zh-CN')+' 条',officialDetail),
+   metric('融资余额第三方代理',eLast.date?(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',proxyDetail),
+   metric('独立QA状态',qa.overall||'未运行','未通过检查 '+failed.length+' 项；QA生成时间 '+(qa.generated_at||'未知')+'。')
+  );
+  status.textContent='已读取 · VIX '+(vix.generated_at||'')+' · ETF最新 '+(eDate||'未知');
+  notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。官方交易所状态文件生成时间：'+(official.generated_at||'未知')+'。独立QA状态：'+(qa.overall||'未知')+'；未通过项目：'+(failed.length?failed.join('、'):'无')+'。东方财富融资历史属于第三方交叉核验，不可替代官方交易所数据；任何缺失日均保持缺失，不填0。ETF估算历史单独存储，不混入官方份额序列。';
+ }catch(e){status.textContent='数据读取失败：'+e.message;host.replaceChildren(metric('市场情绪与资金数据','暂不可用','未能读取全部必要数据文件；请查看GitHub Actions和原始QA文件。'));notes.textContent='读取错误：'+e.message+'。本页面不会用旧数据静默覆盖失败状态。'}
+}
+document.getElementById('contrarianRefreshBtn')?.addEventListener('click',loadContrarianSignals);
+loadContrarianSignals();
 </script></body></html>
