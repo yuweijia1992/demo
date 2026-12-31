@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-31T08:26:24.105193+00:00",
+  "generated_at_utc": "2026-12-31T08:24:52.057244+00:00",
   "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
   "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
   "official_margin": {
@@ -12,7 +12,7 @@
       "data_tier": "official_exchange",
       "is_official": true,
       "strategy_eligible": false,
-      "sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705"
+      "sha256": "9cbb60eabb45f9ddfaf5dc114e7675fbc5e9582412362bff8bf0f06f254a0d44"
     },
     "szse": {
       "status": "NOT_COMPLETE",
@@ -52,14 +52,14 @@
     "strategy_eligible": false,
     "source_method": "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; SZSE is inferred as a residual, not represented as an official SZSE observation.",
     "source_refresh": {
-      "generated_at_utc": "2026-12-31T08:25:06.629018+00:00",
+      "generated_at_utc": "2026-12-31T08:18:13.468347+00:00",
       "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
       "sse": {
         "status": "FRESH",
         "rows": 4070,
         "first": "2010-03-31",
         "last": "2026-12-30",
-        "file_sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705"
+        "file_sha256": "9cbb60eabb45f9ddfaf5dc114e7675fbc5e9582412362bff8bf0f06f254a0d44"
       },
       "eastmoney": {
         "status": "FRESH",
@@ -67,7 +67,7 @@
         "first": "2010-03-31",
         "last": "2026-12-30",
         "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-        "file_sha256": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205"
+        "file_sha256": "4dec55e1d69ec82e5794c19ae3ac5c7b37d7b7fff86af5c6773283a58118d8dd"
       }
     },
     "volume_fields_remain_null": true,
@@ -86,9 +86,9 @@
       "proxy_eastmoney_raw_hash_present": true,
       "valid_dates": true
     },
-    "source_sha256": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9",
-    "qa_sha256": "1c1628a5d727f09779f046504e3418d0c9167672d3656dbee2efe2d0e770a999",
-    "eastmoney_sha256": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205",
+    "source_sha256": "dd6bfa31818096fef7884a0f3f0fd9e016a6f58cf5b10f33e83c894b295f3bbd",
+    "qa_sha256": "ef95f3333b9c98bc4cd4fe657f4614b5d3ba30d69df13195041939e2fcbccdbe",
+    "eastmoney_sha256": "4dec55e1d69ec82e5794c19ae3ac5c7b37d7b7fff86af5c6773283a58118d8dd",
     "eastmoney_rows": 4070
   },
   "official_etf_shares": {
@@ -174,18 +174,18 @@
     },
     "metadata_mismatches": {},
     "qa_status": "PASS",
-    "source_sha256": "307c35ff9944f21182c73072d2f89202578ba7149d914bbb76eef1eda14033c9",
-    "qa_sha256": "334a2737b777f335850c3fecc298e78229c05136658d3ceb1838128688698ee0"
+    "source_sha256": "a82973fc35212fb14bd21ce55a15a2175b16df477503d57f0ac7c2e833f3f214",
+    "qa_sha256": "ac54c001f70a94c5d7c08a5f23e07b6bcfc8c48dcb3de8b3dfabebaeb19c312e"
   },
   "source_hashes_sha256": {
-    "sse": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
+    "sse": "9cbb60eabb45f9ddfaf5dc114e7675fbc5e9582412362bff8bf0f06f254a0d44",
     "official_margin": "c1aca4d7e8e6b0601f9ec70d0be7c174898a6a4229748ac4b1ccc985b2bbed6a",
     "progress": "3582476321feb87b8568ab680b1ff0b362aa717bbe350b4795b4bab1f61b97f5",
-    "eastmoney": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205",
-    "proxy": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9",
-    "proxy_qa": "1c1628a5d727f09779f046504e3418d0c9167672d3656dbee2efe2d0e770a999",
-    "etf": "307c35ff9944f21182c73072d2f89202578ba7149d914bbb76eef1eda14033c9",
-    "etf_qa": "334a2737b777f335850c3fecc298e78229c05136658d3ceb1838128688698ee0",
+    "eastmoney": "4dec55e1d69ec82e5794c19ae3ac5c7b37d7b7fff86af5c6773283a58118d8dd",
+    "proxy": "dd6bfa31818096fef7884a0f3f0fd9e016a6f58cf5b10f33e83c894b295f3bbd",
+    "proxy_qa": "ef95f3333b9c98bc4cd4fe657f4614b5d3ba30d69df13195041939e2fcbccdbe",
+    "etf": "a82973fc35212fb14bd21ce55a15a2175b16df477503d57f0ac7c2e833f3f214",
+    "etf_qa": "ac54c001f70a94c5d7c08a5f23e07b6bcfc8c48dcb3de8b3dfabebaeb19c312e",
     "bulk_alignment": "d84a6fdba9227d66fda10300339b0d36a5619c1f0a0bb0a9bc9806973340bee7"
   },
   "source_file_bytes": {
