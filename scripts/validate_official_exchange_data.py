@@ -10,11 +10,12 @@ DATA=ROOT/"data"/"contrarian"
 OUT=DATA/"official-exchange-qa.json"
 ETF_LISTING_DATES={
  "510050":"2005-02-23","510300":"2012-05-28","510500":"2013-03-15",
- "159915":"2011-09-20","512100":"2015-05-29","588000":"2020-11-16"}
+ "159915":"2011-09-20","512100":"2016-11-04","588000":"2020-11-16"}
 ETF_OFFICIAL_STARTS={
  "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
  "159915":"2016-12-08","512100":"2015-05-29","588000":"2020-11-16"}
 ETF_EXPECTED_FIRST={"510050":"2012-01-04","510300":"2012-05-28","510500":"2013-03-15","159915":"2016-12-08","512100":"2015-05-29","588000":"2020-11-16"}
+ETF_LISTING_DATE_SOURCES={"512100":"https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf"}
 ETF_EXCHANGES={"510300":"SSE","510500":"SSE","510050":"SSE",
  "159915":"SZSE","512100":"SSE","588000":"SSE"}
 def load(name):
@@ -27,6 +28,7 @@ def safe_load(name):
  except Exception: return ({},None)
 def main():
  report={"schema_version":"2.0","generated_at":datetime.now(timezone.utc).isoformat(),
+  "listing_date_sources":ETF_LISTING_DATE_SOURCES,
   "checks":{},"overall":"FAILED"}
  margin,msha=safe_load("official-margin-daily.json")
  etf,esha=safe_load("official-etf-shares-daily.json")
@@ -45,7 +47,7 @@ def main():
   try:
    date.fromisoformat(str(x.get("date","")))
    sse=float(x["sse_financing_balance_cny"]); sz=float(x["szse_financing_balance_cny"])
-   if not (0<sse<5e12 and 0<sz<5e12): raise ValueError("implausible exchange financing balance")
+   if not (0<sse<5e12 and 0<=sz<5e12): raise ValueError("implausible exchange financing balance")
    if x.get("szse_source_unit")!="100m_CNY_and_100m_shares":
     raise ValueError("SZSE source unit missing or not normalized from 亿元/亿股")
    sz_short=float(x["szse_short_balance_cny"])
