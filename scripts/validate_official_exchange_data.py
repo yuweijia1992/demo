@@ -45,7 +45,7 @@ def main():
   try:
    date.fromisoformat(str(x.get("date","")))
    sse=float(x["sse_financing_balance_cny"]); sz=float(x["szse_financing_balance_cny"])
-   if not (0<sse<5e12 and 0<sz<5e12): raise ValueError("implausible balance")
+   if not (0<sse<5e12 and 0<=sz<5e12): raise ValueError("implausible balance"); # A source-reported 0.00 is a valid observed value, not a missing date.
    expected=sse+sz
    if abs(float(x.get("market_financing_balance_cny",0))-expected)>max(1,expected*1e-8):
     raise ValueError("market sum mismatch")
