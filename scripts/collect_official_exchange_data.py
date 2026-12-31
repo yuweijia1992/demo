@@ -276,15 +276,29 @@ def szse_margin_day(day):
     params = {
         "SHOWTYPE": "JSON",
         "CATALOGID": "1837_xxpl",
+        "TABKEY": "tab1",
         "txtDate": day,
         "tab1PAGENO": "1",
         "random": str(random.random()),
     }
-    payload = get_szse_json(
-        url, params,
-        "https://www.szse.cn/disclosure/margin/object/index.html",
-        session=thread_session(),
-    )
+    payload = None
+    endpoint_errors = []
+    # Request the market-wide summary explicitly, not per-security tab2 detail.
+    for endpoint in (url, "https://www.szse.cn/api/report/ShowReport"):
+        try:
+            payload = get_szse_json(
+                endpoint, params,
+                "https://www.szse.cn/disclosure/margin/margin/index.html",
+                session=thread_session(),
+            )
+            break
+        except Exception as exc:
+            endpoint_errors.append(f"{endpoint}: {exc}")
+    if payload is None:
+        raise RuntimeError(
+            f"All official SZSE market-summary endpoints failed for {day}: "
+            + " | ".join(endpoint_errors)
+        )
 
     direct_aliases = {
         "financing_buy": ("jrrzmr", "融资买入额(元)", "融资买入额"),
