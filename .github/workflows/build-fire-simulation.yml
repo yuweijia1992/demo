@@ -6,14 +6,16 @@ on:
     paths:
       - "scripts/build_portfolio_stress_fire.py"
       - "scripts/test_fire_simulation.py"
+      - "scripts/build_estimated_fire_simulation.py"
+      - "scripts/test_estimated_portfolio_outputs.py"
       - ".github/workflows/build-fire-simulation.yml"
       - "data/investment-monthly.csv"
+      - "data/investment-monthly-estimated.csv"
 permissions:
   contents: write
-# Sole writer of data/investment-portfolio-stress-fire.json.
-# Monthly refresh publishes the source matrix; this workflow consumes it.
-# This revision explicitly rebuilds FIRE after the December 24 matrix refresh.
-# Queue a fresh run from the latest main-branch matrix after monthly refresh publication.
+# Sole writer of both raw and estimated 50-year FIRE output files.
+# Rebuild both research layers whenever either source matrix or builder changes.
+# Estimated outputs remain explicitly labelled as proxy research, never official TRI results.
 concurrency:
   group: investment-lab-fire-build-v2
   cancel-in-progress: false
@@ -26,8 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile simulation
-        run: python -m py_compile scripts/build_portfolio_stress_fire.py
+      - name: Install numerical dependencies
+        run: python -m pip install --upgrade pip numpy numba
+      - name: Compile simulation engines
+        run: python -m py_compile scripts/build_portfolio_stress_fire.py scripts/test_fire_simulation.py scripts/build_estimated_fire_simulation.py scripts/test_estimated_portfolio_outputs.py
       - name: Rebuild 50-year FIRE scenarios
         env:
           PYTHONUNBUFFERED: "1"
@@ -36,11 +40,19 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: python -u scripts/test_fire_simulation.py
+      - name: Rebuild estimated/proxy 50-year FIRE comparisons
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u scripts/build_estimated_fire_simulation.py
+      - name: Validate estimated/proxy FIRE comparisons
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u scripts/test_estimated_portfolio_outputs.py
       - name: Commit reproducible outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/investment-portfolio-stress-fire.json
+          git add data/investment-portfolio-stress-fire.json data/investment-portfolio-stress-fire-estimated.json
           if git diff --cached --quiet; then
             echo "No FIRE output changes."
           else
