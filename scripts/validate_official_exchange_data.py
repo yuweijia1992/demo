@@ -89,7 +89,15 @@ def main():
  chronology_ok=(md==sorted(md)) and (keys==sorted(keys))
  # Use the market-wide margin calendar plus explicit unmatched dates.
  calendar=sorted(set(md) | {str(x.get('date')) for x in margin_gaps if x.get('date')})
- official_floors=etf.get("official_data_available_from",ETF_OFFICIAL_STARTS)
+ file_official_floors=etf.get("official_data_available_from",{})
+ floor_metadata_mismatches={
+  code:{"reported":file_official_floors.get(code),"verified":floor}
+  for code,floor in ETF_OFFICIAL_STARTS.items()
+  if file_official_floors.get(code)!=floor
+ }
+ # Use the verified exchange archive registry for coverage calculations. A stale
+ # metadata label in an old output file must not distort measured row coverage.
+ official_floors=ETF_OFFICIAL_STARTS
  coverage={}; first_checks={}; listing_gaps={}
  for code in sorted(ETF_LISTING_DATES):
   dates=sorted(d for d,k in keys if k==code)
@@ -170,7 +178,11 @@ def main():
   "etf":{"rows":len(er),"codes_seen":sorted(seen),"duplicate_date_code_keys":len(dup_e),
    "bad_rows":len(bad_e),"prelisting_rows":len(prelisting),"source_metadata_present":source_ok,
    "per_code_coverage":coverage,"per_code_first_day_checks":first_checks,
-   "listing_date_vs_official_archive_gap":listing_gaps,"sha256":esha},
+   "listing_date_vs_official_archive_gap":listing_gaps,
+   "reported_official_archive_floors":file_official_floors,
+   "verified_official_archive_floors":official_floors,
+   "floor_metadata_mismatches":floor_metadata_mismatches,
+   "sha256":esha},
   "margin_proxy":{"rows":len(proxy_rows),"status":proxy.get("status"),
    "data_tier":proxy.get("data_tier"),"is_official":proxy.get("is_official"),
    "strategy_eligible":proxy.get("strategy_eligible"),
@@ -233,6 +245,8 @@ def main():
  cross_check_warnings=[k for k,v in report["checks"].items() if k not in core_check_names and v is not True]
  report["core_checks_passed"]=sum(report["checks"].get(k) is True for k in core_check_names)
  report["core_checks_total"]=len(core_check_names)
+ if floor_metadata_mismatches:
+  cross_check_warnings.append("etf_official_archive_floor_metadata_stale_in_source_file")
  report["cross_check_warnings"]=cross_check_warnings
  report["overall"]="PASS" if core_pass and not cross_check_warnings else ("PASS_WITH_CROSSCHECK_WARNINGS" if core_pass else "FAILED")
  OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
