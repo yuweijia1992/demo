@@ -229,6 +229,8 @@ async function loadContrarianSignals(){
   const etfRows=etf.rows||[],eDate=etfRows.reduce((m,x)=>String(x.date)>m?String(x.date):m,'');
   const counts={};etfRows.forEach(x=>counts[x.code]=(counts[x.code]||0)+1);
   const m=qa.margin||{},qchecks=qa.checks||{},failed=Object.keys(qchecks).filter(k=>qchecks[k]!==true);
+  const coreSummary=Number.isFinite(Number(qa.core_checks_passed))&&Number.isFinite(Number(qa.core_checks_total))?'核心检查 '+qa.core_checks_passed+'/'+qa.core_checks_total:'核心检查状态未提供';
+  const crossWarnings=Array.isArray(qa.cross_check_warnings)?qa.cross_check_warnings:failed;
   const pct=x=>(x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))?(Number(x).toFixed(1)+'%'):'暂无';
   const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(last.z_1y!==null&&last.z_1y!==undefined&&Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
   const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；覆盖代码 '+Object.keys(counts).sort().join('、')+'。份额变化不等于净申购额。';
@@ -239,10 +241,10 @@ async function loadContrarianSignals(){
    metric('ETF份额历史',etfRows.length.toLocaleString('zh-CN')+' 条',etfDetail),
    metric('官方融资融券数据',Number(m.rows||0).toLocaleString('zh-CN')+' 条',officialDetail),
    metric('融资余额第三方代理',eLast.date?(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',proxyDetail),
-   metric('独立QA状态',qa.overall||'未运行','未通过检查 '+failed.length+' 项；QA生成时间 '+(qa.generated_at||'未知')+'。')
+   metric('独立QA状态',qa.overall||'未运行',coreSummary+'；交叉核验警告 '+crossWarnings.length+' 项；QA生成时间 '+(qa.generated_at||'未知')+'。')
   );
   status.textContent='已读取 · VIX '+(vix.generated_at||'')+' · ETF最新 '+(eDate||'未知');
-  notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。官方交易所状态文件生成时间：'+(official.generated_at||'未知')+'。独立QA状态：'+(qa.overall||'未知')+'；未通过项目：'+(failed.length?failed.join('、'):'无')+'。东方财富融资历史属于第三方交叉核验，不可替代官方交易所数据；任何缺失日均保持缺失，不填0。ETF估算历史单独存储，不混入官方份额序列。';
+  notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。官方交易所状态文件生成时间：'+(official.generated_at||'未知')+'。独立QA状态：'+(qa.overall||'未知')+'；'+coreSummary+'；第三方交叉核验提示：'+(crossWarnings.length?crossWarnings.join('、'):'无')+'。交叉核验不替代官方来源，差异不会被隐藏；任何缺失日均保持缺失，不填0。ETF估算历史单独存储，不混入官方份额序列。';
  }catch(e){status.textContent='数据读取失败：'+e.message;host.replaceChildren(metric('市场情绪与资金数据','暂不可用','未能读取全部必要数据文件；请查看GitHub Actions和原始QA文件。'));notes.textContent='读取错误：'+e.message+'。本页面不会用旧数据静默覆盖失败状态。'}
 }
 $('contrarianRefreshBtn').addEventListener('click',loadContrarianSignals);
