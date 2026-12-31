@@ -83,7 +83,7 @@ def main() -> None:
         if not x.get("source_endpoint") or x.get("source_unit") != "10k_shares" or x.get("unit") != "shares":
             unsourced.append([day, code])
 
-    by_code = {code: sorted(x for x in rows if x.get("code") == code) for code in codes}
+    by_code = {\n        code: sorted(\n            (x for x in rows if x.get("code") == code),\n            key=lambda row: (str(row.get("date", "")), str(row.get("code", ""))),\n        )\n        for code in codes\n    }
     calendar = sorted({str(x.get("date")) for x in rows if x.get("code") == "510050"})
     per_code = {}
     for code in sorted(codes):
