@@ -63,68 +63,111 @@ def get_json(url, params, referer, session=None):
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def sse_margin():
-    # SSE's public page exposes this market-wide summary without authentication.
-    # Probe both documented date encodings, then the unfiltered endpoint; never
-    # treat an empty response as a valid zero series.
-    url="https://query.sse.com.cn/commonSoaQuery.do"
-    candidates=[
-      {"sqlId":"RZRQ_HZ_INFO","isPagination":"false",
-       "beginDate":MARGIN_START.isoformat(),"endDate":TODAY.isoformat()},
-      {"sqlId":"RZRQ_HZ_INFO","isPagination":"false",
-       "beginDate":MARGIN_START.strftime("%Y%m%d"),"endDate":TODAY.strftime("%Y%m%d")},
-      {"sqlId":"RZRQ_HZ_INFO","isPagination":"false"}
-    ]
-    diagnostics=[]
-    for params in candidates:
-        data=get_json(url,params,"https://www.sse.com.cn/market/othersdata/margin/detail/")
-        if data is None:
-            diagnostics.append({"params":params,"type":"null"})
-            continue
-        if isinstance(data,list):
-            rows=data
-        elif isinstance(data,dict):
-            rows=data.get("result") or data.get("data") or (data.get("pageHelp") or {}).get("data") or []
-            if isinstance(rows,dict):
-                rows=rows.get("data") or rows.get("result") or []
+    """Fetch the SSE official market-wide margin history using its range endpoint."""
+    url = "https://query.sse.com.cn/marketdata/tradedata/queryMargin.do"
+    params = {
+        "isPagination": "true",
+        "beginDate": MARGIN_START.strftime("%Y%m%d"),
+        "endDate": TODAY.strftime("%Y%m%d"),
+        "tabType": "",
+        "stockCode": "",
+        "pageHelp.pageSize": "5000",
+        "pageHelp.pageNo": "1",
+        "pageHelp.beginPage": "1",
+        "pageHelp.cacheSize": "1",
+        "pageHelp.endPage": "5",
+    }
+    payload = get_json(url, params, "https://www.sse.com.cn/")
+    rows = payload.get("result") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(
+            "SSE queryMargin.do returned no history; "
+            f"response_type={type(payload).__name__}; "
+            f"keys={list(payload.keys()) if isinstance(payload, dict) else 'n/a'}"
+        )
+
+    def number(value, label, required=True):
+        if value is None:
+            if required:
+                raise ValueError(f"SSE margin missing {label}")
+            return 0.0
+        raw = str(value).replace(",", "").replace("&nbsp;", "").strip()
+        if raw in ("", "-", "--", "—", "null", "None"):
+            if required:
+                raise ValueError(f"SSE margin blank {label}: {raw!r}")
+            return 0.0
+        try:
+            out = float(raw)
+        except ValueError:
+            raise ValueError(f"SSE margin non-numeric {label}: {raw!r}")
+        if not (out >= 0 and out < 1e15):
+            raise ValueError(f"SSE margin implausible {label}: {out}")
+        return out
+
+    out = []
+    for idx, row in enumerate(rows):
+        if isinstance(row, dict):
+            date_value = row.get("信用交易日期") or row.get("tradeDate") or row.get("date")
+            bal = row.get("融资余额")
+            buy = row.get("融资买入额")
+            short_vol = row.get("融券余量")
+            short_bal = row.get("融券余量金额")
+            short_sell = row.get("融券卖出量")
+            total = row.get("融资融券余额")
+        elif isinstance(row, (list, tuple)) and len(row) >= 13:
+            # SSE official queryMargin.do result layout, verified against
+            # the exchange summary endpoint's public column order.
+            date_value = row[1]
+            short_sell = row[3]
+            short_vol = row[4]
+            short_bal = row[5]
+            buy = row[8]
+            total = row[9]
+            bal = row[10]
         else:
-            rows=[]
-        out=[]
-        for x in rows:
-            if isinstance(x,dict):
-                dt=str(x.get("信用交易日期",x.get("opDate",x.get("tradingDate",x.get("date","")))))[:10]
-                bal=x.get("融资余额(元)",x.get("rzye",x.get("financingBalance")))
-                buy=x.get("融资买入额(元)",x.get("rzmre",x.get("financingBuy")))
-                short_bal=x.get("融券余量金额(元)",x.get("rqylje",x.get("shortBalance")))
-                short_vol=x.get("融券余量",x.get("rqyl",x.get("shortVolume")))
-                total=x.get("融资融券余额(元)",x.get("rzrqye",x.get("rzrqjyzl",x.get("marginBalance"))))
-            elif isinstance(x,(list,tuple)) and len(x)>=5:
-                dt=str(x[0])[:10]; bal,buy,short_vol,short_bal=x[1:5]
-                total=x[6] if len(x)>6 else None
-            else:
-                continue
-            if len(dt)==8 and dt.isdigit():
-                dt=dt[:4]+"-"+dt[4:6]+"-"+dt[6:8]
-            try:
-                if len(dt)!=10 or bal in (None,""): continue
-                bal=float(str(bal).replace(",",""))
-                buy=float(str(buy or 0).replace(",",""))
-                short_bal=float(str(short_bal or 0).replace(",",""))
-                short_vol=float(str(short_vol or 0).replace(",",""))
-                total=float(str(total).replace(",","")) if total not in (None,"") else bal+short_bal
-                out.append({"date":dt,"sse_financing_balance_cny":bal,"sse_financing_buy_cny":buy,
-                  "sse_short_balance_cny":short_bal,"sse_short_sell_volume":short_vol,
-                  "sse_total_margin_balance_cny":total})
-            except (ValueError,TypeError):
-                continue
-        diagnostics.append({"params":params,"rows":len(out),
-          "response_keys":list(data.keys()) if isinstance(data,dict) else type(data).__name__,
-          "pageHelp":data.get("pageHelp") if isinstance(data,dict) else None})
-        if out:
-            # Deduplicate by date and apply the requested history floor.
-            out=[x for x in out if x["date"]>=MARGIN_START.isoformat()]
-            if out:
-                return sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
-    raise ValueError("SSE margin summary returned no parsable historical rows; probes="+json.dumps(diagnostics,ensure_ascii=False)[:3000])
+            raise ValueError(
+                f"SSE margin row layout changed at row {idx}: "
+                f"type={type(row).__name__}, len={len(row) if hasattr(row, '__len__') else 'n/a'}"
+            )
+
+        dt = str(date_value or "").strip().replace("/", "-")[:10]
+        if len(dt) == 8 and dt.isdigit():
+            dt = f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}"
+        if len(dt) != 10 or dt < MARGIN_START.isoformat():
+            continue
+
+        financing_balance = number(bal, "financing_balance")
+        financing_buy = number(buy, "financing_buy")
+        short_balance = number(short_bal, "short_balance")
+        short_volume = number(short_vol, "short_volume", required=False)
+        short_sell_volume = number(short_sell, "short_sell_volume", required=False)
+        total_balance = number(total, "total_margin_balance")
+        if financing_balance <= 0 or total_balance <= 0:
+            raise ValueError(f"SSE margin balance is not positive on {dt}")
+        if abs(total_balance - financing_balance - short_balance) > max(2.0, total_balance * 1e-9):
+            raise ValueError(f"SSE total margin balance does not reconcile on {dt}")
+
+        out.append({
+            "date": dt,
+            "sse_financing_balance_cny": financing_balance,
+            "sse_financing_buy_cny": financing_buy,
+            "sse_short_balance_cny": short_balance,
+            "sse_short_volume": short_volume,
+            "sse_short_sell_volume": short_sell_volume,
+            "sse_total_margin_balance_cny": total_balance,
+            "sse_source_unit": "CNY_and_shares",
+            "sse_source_endpoint": "SSE queryMargin.do official date-range summary",
+        })
+
+    deduped = sorted(
+        {row["date"]: row for row in out}.values(),
+        key=lambda row: row["date"],
+    )
+    if not deduped:
+        raise ValueError("SSE queryMargin.do contained no parsable official summary rows")
+    if len(deduped) != len(out):
+        raise ValueError("SSE queryMargin.do returned duplicate trading dates")
+    return deduped
 
 def szse_margin_day(day):
     """Fetch SZSE market-wide daily summary and normalize 亿元/亿股 to units.
@@ -532,7 +575,7 @@ def write(name,payload):
 
 def main():
     status={"schema_version":"1.0","generated_at":datetime.now(timezone.utc).isoformat(),
-      "sources":{"margin":"SSE commonSoaQuery RZRQ_HZ_INFO + SZSE 1837_xxpl market-wide report",
+      "sources":{"margin":"SSE queryMargin.do official date-range summary + SZSE 1837_xxpl tab1 market-wide report",
       "etf":"SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
       "rights":"Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"}}
     try:
