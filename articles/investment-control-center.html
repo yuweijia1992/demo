@@ -68,7 +68,7 @@ footer{padding:30px 0;color:var(--muted);font-size:11px}
 <div class="actions"><button id="contrarianRefreshBtn">刷新情绪与资金数据</button><span class="pill" id="contrarianUpdateStatus">等待数据</span></div>
 <div class="grid3" id="contrarianCards" style="margin-top:14px"><div class="panel">正在读取情绪与资金数据…</div></div>
 <div class="panel" style="margin-top:14px"><h3 style="margin:0 0 8px">数据质量说明</h3><div id="contrarianNotes" class="note">读取中…</div></div>
-<div class="actions"><a class="btn" href="../data/contrarian/vix-monthly-signals.json" target="_blank" rel="noopener">VIX月度信号</a><a class="btn" href="../data/contrarian/official-exchange-qa.json" target="_blank" rel="noopener">交易所数据QA</a><a class="btn" href="../data/contrarian/eastmoney-margin-crosscheck.json" target="_blank" rel="noopener">融资余额第三方交叉核验</a><a class="btn" href="https://github.com/yuweijia1992/demo/actions/workflows/official-exchange-data.yml" target="_blank" rel="noopener">官方数据采集运行记录</a></div>
+<div class="actions"><a class="btn" href="../data/contrarian/vix-monthly-signals.json" target="_blank" rel="noopener">VIX月度信号</a><a class="btn" href="../data/contrarian/official-exchange-status-summary.json" target="_blank" rel="noopener">资金数据统一状态摘要</a><a class="btn" href="../data/contrarian/official-etf-shares-qa.json" target="_blank" rel="noopener">ETF份额独立QA</a><a class="btn" href="../data/contrarian/market-margin-estimated-proxy-qa.json" target="_blank" rel="noopener">融资残差估计QA</a><a class="btn" href="../data/contrarian/szse-margin-bulk-alignment-audit.json" target="_blank" rel="noopener">深交所批量日期对齐审计</a><a class="btn" href="../data/contrarian/official-exchange-qa.json" target="_blank" rel="noopener">沪深合并官方QA</a><a class="btn" href="../data/contrarian/eastmoney-margin-crosscheck.json" target="_blank" rel="noopener">融资余额第三方交叉核验</a><a class="btn" href="https://github.com/yuweijia1992/demo/actions/workflows/refresh-official-margin-proxy.yml" target="_blank" rel="noopener">资金估计与ETF数据工作流</a><a class="btn" href="https://github.com/yuweijia1992/demo/actions/workflows/official-exchange-data.yml" target="_blank" rel="noopener">官方数据采集运行记录</a></div>
 </section>
 <section class="section" id="risk"><h2>06 / 风险检查</h2><p class="sub">用透明的静态冲击假设检查组合承受力。它不是预测，也不是历史最大回撤。</p><div class="grid3">
 <div class="panel"><span class="pill">温和压力</span><h3>股票 -20%</h3><p class="note">债券 -3% · 黄金 -5% · 现金 0%</p><strong id="stress1">—</strong></div>
@@ -218,46 +218,53 @@ async function loadContrarianSignals(){
  const metric=(title,value,detail)=>{const a=document.createElement('article');a.className='panel';const h=document.createElement('h3');h.textContent=title;h.style.margin='0 0 8px';const b=document.createElement('strong');b.textContent=value;b.style.fontSize='22px';const p=document.createElement('p');p.className='note';p.textContent=detail;a.append(h,b,p);return a};
  status.textContent='正在读取…';
  try{
-  const [vix,official,qa,east,etf,sseMargin,marginProxy]=await Promise.all([
+  const [vix,official,legacyQa,east,etf,sseMargin,marginProxy,marginProxyQa,etfQa,exchangeSummary]=await Promise.all([
    get('../data/contrarian/vix-monthly-signals.json'),
    get('../data/contrarian/official-exchange-status.json'),
    get('../data/contrarian/official-exchange-qa.json'),
    get('../data/contrarian/eastmoney-margin-crosscheck.json'),
    get('../data/contrarian/official-etf-shares-daily.json'),
    get('../data/contrarian/sse-margin-daily.json').catch(()=>({status:'NOT_AVAILABLE',rows:[]})),
-   get('../data/contrarian/market-margin-estimated-proxy.json').catch(()=>({status:'NOT_AVAILABLE',rows:[]}))
+   get('../data/contrarian/market-margin-estimated-proxy.json').catch(()=>({status:'NOT_AVAILABLE',rows:[]})),
+   get('../data/contrarian/market-margin-estimated-proxy-qa.json').catch(()=>({status:'NOT_AVAILABLE',checks:{}})),
+   get('../data/contrarian/official-etf-shares-qa.json').catch(()=>({status:'NOT_AVAILABLE',per_code_coverage:{}})),
+   get('../data/contrarian/official-exchange-status-summary.json').catch(()=>({overall_status:'NOT_AVAILABLE'}))
   ]);
   const last=(vix.rows||[]).slice(-1)[0]||{},erows=east.rows||[],eLast=erows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-1)[0]||{};
   const etfRows=etf.rows||[],eDate=etfRows.reduce((m,x)=>String(x.date)>m?String(x.date):m,'');
   const sseRows=sseMargin.rows||[],sseLast=sseRows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-1)[0]||null;
   const proxyRows=marginProxy.rows||[],proxyLast=proxyRows.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-1)[0]||null;
   const counts={};etfRows.forEach(x=>counts[x.code]=(counts[x.code]||0)+1);
-  const m=qa.margin||{},qchecks=qa.checks||{},failed=Object.keys(qchecks).filter(k=>qchecks[k]!==true);
-  const coreSummary=Number.isFinite(Number(qa.core_checks_passed))&&Number.isFinite(Number(qa.core_checks_total))?'核心检查 '+qa.core_checks_passed+'/'+qa.core_checks_total:'核心检查状态未提供';
-  const crossWarnings=Array.isArray(qa.cross_check_warnings)?qa.cross_check_warnings:failed;
   const pct=x=>(x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))?(Number(x).toFixed(1)+'%'):'暂无';
   const vixDetail='1年分位 '+pct(last.pct_1y)+'；5年分位 '+pct(last.pct_5y)+'；Z分数 '+(last.z_1y!==null&&last.z_1y!==undefined&&Number.isFinite(Number(last.z_1y))?Number(last.z_1y).toFixed(2):'暂无')+'。月度特征，不是实时VIX。';
-  const codeCoverage=qa.etf?.per_code_coverage||{};
+  const officialEtfCoverage=etfQa.per_code_coverage||exchangeSummary.official_etf_shares?.per_code_coverage||{};
   const etfBreakdown=Object.keys(counts).sort().map(code=>{
-   const c=codeCoverage[code]||{};
+   const c=officialEtfCoverage[code]||{};
    return code+' '+counts[code].toLocaleString('zh-CN')+'条 / '+pct(Number(c.trading_day_coverage||0)*100)+'（'+(c.first||'暂无')+'—'+(c.last||'暂无')+'）';
   }).join('；');
-  const etfDetail='官方序列 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；分代码覆盖：'+(etfBreakdown||'暂无')+'。份额变化不等于净申购额。';
-  const marginGaps=Number(m.unmatched_exchange_dates||0);
-  const officialDetail='沪深两市官方合并融资记录 '+Number(m.rows||0).toLocaleString('zh-CN')+' 条；覆盖率 '+pct(Number(m.matched_coverage||0)*100)+'；未匹配日期 '+marginGaps+'；旧合并序列独立QA状态 '+(qa.overall||'未知')+'。在双所日期级回补并通过QA前，不作为完整沪深合计。';
-  const proxyDetail=eLast.date?'第三方东方财富交叉核验：'+eLast.date+'，融资余额 '+(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元；仅作代理核验，不是交易所官方合并序列。':'第三方融资余额数据暂不可用。';
+  const etfDetail='官方份额记录 '+etfRows.length.toLocaleString('zh-CN')+' 条；最新日期 '+(eDate||'暂无')+'；独立QA '+(etfQa.status||'未知')+'；分代码覆盖：'+(etfBreakdown||'暂无')+'。份额变化不等于净申购额。';
+  const legacyMargin=exchangeSummary.official_margin||{},szse=legacyMargin.szse||{},bulk=legacyMargin.bulk_alignment||{};
+  const officialDetail='沪深两市官方同日配对记录 '+Number(szse.daily_paired_market_rows||0).toLocaleString('zh-CN')+' 条；当前状态 '+(szse.status||'未知')+'；旧全量回补失败 '+Number(szse.legacy_failures||0).toLocaleString('zh-CN')+' 日；未匹配日期不补0。';
   const sseDetail=sseLast?'上交所官方记录 '+sseRows.length.toLocaleString('zh-CN')+' 条；最新 '+sseLast.date+'；融资余额 '+(Number(sseLast.sse_financing_balance_cny)/1e8).toFixed(2)+' 亿元；融券余额 '+(Number(sseLast.sse_short_balance_cny)/1e8).toFixed(2)+' 亿元；仅代表上交所。':'上交所官方两融历史暂不可用。';
+  const proxyQaChecks=marginProxyQa.checks||{};
+  const proxyQaPass=marginProxyQa.status==='PASS'&&Object.keys(proxyQaChecks).length>0&&Object.values(proxyQaChecks).every(Boolean);
+  const proxyDetail=proxyLast?'残差估计 '+proxyRows.length.toLocaleString('zh-CN')+' 行；最新 '+proxyLast.date+'；同日公式勾稽 '+Number(marginProxy.component_reconciled_rows||0).toLocaleString('zh-CN')+' 行；异常 '+Number(marginProxy.flagged_rows||0)+' 行；独立QA '+(proxyQaPass?'PASS':'未通过')+'。来源是东方财富市场总额减去上交所官方数，并非深交所实测值。':'残差估计数据暂不可用。';
+  const eastDetail=eLast.date?'第三方东方财富交叉核验：'+eLast.date+'，市场融资余额 '+(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元；仅作第三方参照。':'第三方融资余额数据暂不可用。';
+  const mismatchCount=Number(bulk.same_position_mismatches||0);
+  const bulkDetail='深交所批量历史无日期字段；9点抽样同位置匹配 '+Number(bulk.same_position_matches||0)+'/9，错位 '+mismatchCount+' 点。因此拒绝按数组位置配交易日，不能视为官方历史完整数据。';
+  const summaryStatus=exchangeSummary.overall_status||'未生成';
   host.replaceChildren(
    metric('VIX月度压力状态',last.regime||'暂无',String(last.month||'无月份')+'；'+vixDetail),
-   metric('ETF份额历史',etfRows.length.toLocaleString('zh-CN')+' 条',etfDetail),
+   metric('官方ETF份额独立QA',etfQa.status||'未运行',etfRows.length.toLocaleString('zh-CN')+'条、'+Object.keys(counts).length+'只ETF；'+etfDetail),
    metric('上交所官方两融历史',sseLast?(Number(sseLast.sse_total_margin_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',sseDetail),
-   metric('官方融资融券数据',Number(m.rows||0).toLocaleString('zh-CN')+' 条',officialDetail),
-   metric('融资融券差额估算代理',proxyLast&&proxyLast.szse_financing_balance_cny_est!==null?(Number(proxyLast.szse_financing_balance_cny_est)/1e8).toFixed(2)+'亿元':'暂无',proxyRows.length+' 条；'+(proxyLast?.date||'暂无日期')+'；来源为东方财富全市场数据减上交所官方数据，非交易所实测；融券数量不估算。'),
-   metric('融资余额第三方代理',eLast.date?(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',proxyDetail),
-   metric('独立QA状态',qa.overall||'未运行',coreSummary+'；交叉核验警告 '+crossWarnings.length+' 项；QA生成时间 '+(qa.generated_at||'未知')+'。')
+   metric('沪深两市官方合计',Number(szse.daily_paired_market_rows||0).toLocaleString('zh-CN')+' 条',officialDetail),
+   metric('深交所批量日期对齐审计',bulk.status||'未核验',bulkDetail),
+   metric('融资融券差额估计代理',proxyLast&&proxyLast.szse_financing_balance_cny_est!==null?(Number(proxyLast.szse_financing_balance_cny_est)/1e8).toFixed(2)+'亿元':'暂无',proxyDetail),
+   metric('融资余额第三方参照',eLast.date?(Number(eLast.eastmoney_financing_balance_cny)/1e8).toFixed(2)+'亿元':'暂无',eastDetail),
+   metric('资金数据统一状态',summaryStatus,'汇总生成时间 '+(exchangeSummary.generated_at_utc||'未知')+'；官方、第三方和估计层分开保存，不把估计数并入正式策略数据。')
   );
   status.textContent='已读取 · VIX '+(vix.generated_at||'')+' · ETF最新 '+(eDate||'未知')+' · 上交所两融最新 '+(sseLast?.date||'未知');
-  notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。官方交易所状态文件生成时间：'+(official.generated_at||'未知')+'。独立QA状态：'+(qa.overall||'未知')+'；'+coreSummary+'；第三方交叉核验提示：'+(crossWarnings.length?crossWarnings.join('、'):'无')+'。上交所官方两融历史：'+sseRows.length+'条，最新'+(sseLast?.date||'暂无日期')+'，仅代表上交所。融资融券差额估算代理：'+(marginProxy.status||'未生成')+'，'+proxyRows.length+'条，明确不是官方序列，策略资格为否。交叉核验不替代官方来源，差异不会被隐藏；任何缺失日均保持缺失，不填0。ETF估算历史单独存储，不混入官方份额序列。';
+  notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。上交所官方两融：'+sseRows.length+'条，最新'+(sseLast?.date||'暂无日期')+'，仅代表上交所。深交所官方日级配对尚未完整；批量历史因日期错位抽样验证未通过，拒绝按数组位置匹配。残差估计独立QA：'+(proxyQaPass?'PASS':'未通过')+'，'+proxyRows.length+'条、异常'+Number(marginProxy.flagged_rows||0)+'条；它不是官方数据且策略资格为否。ETF份额独立QA：'+(etfQa.status||'未知')+'；512100历史起点按官方资料修正为2016-11-04。老式沪深合并QA状态：'+(legacyQa.overall||'未知')+'。缺失数据保持缺失，不填0、不把残差估计用作官方交易所值。';
  }catch(e){status.textContent='数据读取失败：'+e.message;host.replaceChildren(metric('市场情绪与资金数据','暂不可用','未能读取全部必要数据文件；请查看GitHub Actions和原始QA文件。'));notes.textContent='读取错误：'+e.message+'。本页面不会用旧数据静默覆盖失败状态。'}
 }
 $('contrarianRefreshBtn').addEventListener('click',loadContrarianSignals);
