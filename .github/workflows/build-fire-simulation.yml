@@ -17,7 +17,7 @@ permissions:
 # Rebuild both research layers whenever either source matrix or builder changes.
 # Estimated outputs remain explicitly labelled as proxy research, never official TRI results.
 concurrency:
-  group: investment-lab-fire-build-v2
+  group: investment-lab-fire-build-v3
   cancel-in-progress: false
 jobs:
   build:
