@@ -31,6 +31,20 @@ assert len(d["official_etf_shares"]["codes"])==6
 assert d["official_etf_shares"]["per_code_coverage"]["512100"]["first"]=="2016-11-04"
 assert d["official_etf_shares"]["per_code_coverage"]["512100"]["verified_official_archive_floor"]=="2016-11-04"
 assert all(len(v)==64 for v in d["source_hashes_sha256"].values())
+expected_sources = {
+ "sse": "sse-margin-daily.json",
+ "official_margin": "official-margin-daily.json",
+ "progress": "official-margin-progress.json",
+ "eastmoney": "eastmoney-margin-crosscheck.json",
+ "proxy": "market-margin-estimated-proxy.json",
+ "proxy_qa": "market-margin-estimated-proxy-qa.json",
+ "etf": "official-etf-shares-daily.json",
+ "etf_qa": "official-etf-shares-qa.json",
+ "bulk_alignment": "szse-margin-bulk-alignment-audit.json",
+}
+for key, filename in expected_sources.items():
+    actual = hashlib.sha256((ROOT / "data" / "contrarian" / filename).read_bytes()).hexdigest()
+    assert d["source_hashes_sha256"][key] == actual, f"source SHA256 mismatch for {filename}"
 print(json.dumps({"status":"PASS","sse_official_rows":d["official_margin"]["sse"]["rows"],
  "official_szse_paired_rows":d["official_margin"]["szse"]["daily_paired_market_rows"],
  "margin_residual_rows":d["margin_residual_estimate"]["rows"],
