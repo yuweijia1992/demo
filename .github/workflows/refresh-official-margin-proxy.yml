@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/refresh-official-margin-proxy.yml"
+      - "scripts/validate_official_etf_shares.py"
+      - "scripts/collect_margin_proxy_inputs.py"
+      - "scripts/validate_margin_estimated_proxy.py"
+      - "scripts/collect_free_crosschecks.py"
+      - "scripts/collect_official_exchange_data.py"
 permissions:
   contents: write
 concurrency:
