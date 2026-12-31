@@ -302,7 +302,10 @@ add("separate_szse_margin_residual_proxy", "PASS" if proxy_ok else "FAIL",
     f"tier={proxy_margin.get('data_tier')}; official={proxy_margin.get('is_official')}; "
     f"strategy_eligible={proxy_margin.get('strategy_eligible')}; flagged={proxy_summary.get('flagged_rows')}; "
     f"short_volume_fields_null={proxy_summary.get('volume_fields_remain_null')}")
-source_refresh = proxy_summary.get("source_refresh", {})
+source_refresh = (
+    exchange_summary.get("margin_residual_estimate", {}).get("source_refresh")
+    or proxy_summary.get("source_refresh", {})
+)
 refresh_states = {k: v.get("status") for k, v in source_refresh.items() if isinstance(v, dict)}
 refresh_valid = (
     set(refresh_states) >= {"sse", "eastmoney"}
