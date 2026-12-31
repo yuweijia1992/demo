@@ -245,6 +245,6 @@ async function loadContrarianSignals(){
   notes.textContent='VIX信号生成时间：'+(vix.generated_at||'未知')+'。官方交易所状态文件生成时间：'+(official.generated_at||'未知')+'。独立QA状态：'+(qa.overall||'未知')+'；未通过项目：'+(failed.length?failed.join('、'):'无')+'。东方财富融资历史属于第三方交叉核验，不可替代官方交易所数据；任何缺失日均保持缺失，不填0。ETF估算历史单独存储，不混入官方份额序列。';
  }catch(e){status.textContent='数据读取失败：'+e.message;host.replaceChildren(metric('市场情绪与资金数据','暂不可用','未能读取全部必要数据文件；请查看GitHub Actions和原始QA文件。'));notes.textContent='读取错误：'+e.message+'。本页面不会用旧数据静默覆盖失败状态。'}
 }
-document.getElementById('contrarianRefreshBtn')?.addEventListener('click',loadContrarianSignals);
+$('contrarianRefreshBtn').addEventListener('click',loadContrarianSignals);
 loadContrarianSignals();
 </script></body></html>
