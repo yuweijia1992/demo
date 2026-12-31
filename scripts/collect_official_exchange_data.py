@@ -27,7 +27,7 @@ SSE_ETF_START = date(2012,1,1)
 SZSE_ETF_START = max(date(2016,8,3), date(TODAY.year-10,TODAY.month,TODAY.day))
 ETF_LISTING_DATES = {
   "510050":"2005-02-23","510300":"2012-05-28","510500":"2013-03-15",
-  "159915":"2011-09-20","512100":"2015-05-29","588000":"2020-11-16"
+  "159915":"2011-09-20","512100":"2016-11-04","588000":"2020-11-16"
 }
 ETF_OFFICIAL_STARTS = {
   "510050":"2012-01-01","510300":"2012-05-28","510500":"2013-03-15",
@@ -351,7 +351,9 @@ def szse_margin_day(day):
                 if source_day.isdigit() and source_day != day.replace("-", ""):
                     raise ValueError(f"SZSE response date mismatch: requested {day}, got {source_date}")
             fin_buy, fin_balance, short_sell, short_volume, short_balance, total_balance = nums
-            if fin_balance <= 0 or total_balance <= 0 or total_balance < fin_balance:
+            # A present source row with all-zero balances is an observed zero,
+            # not a missing observation (e.g. at the beginning of the margin-trading series).
+            if fin_balance < 0 or total_balance < 0 or total_balance + 1e-9 < fin_balance:
                 raise ValueError(
                     f"SZSE summary balances are implausible on {day}: "
                     f"financing={fin_balance}, total={total_balance}"
