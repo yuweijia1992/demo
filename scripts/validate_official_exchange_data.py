@@ -36,7 +36,9 @@ def main():
  estimated,estsha=safe_load("etf-estimated-history.json")
  ths,thsha=safe_load("margin-third-party-crosscheck.json")
  archive,arsha=safe_load("etf-third-party-archive-audit.json")
+ proxy,proxysha=safe_load("market-margin-estimated-proxy.json")
  mr=margin.get("rows",[]); er=etf.get("rows",[])
+ proxy_rows=proxy.get("rows",[])
  estimated_rows=estimated.get("rows",[])
  estimated_separate=bool(estimated_rows) and estimated.get("strategy_eligible") is False and all(x.get("data_tier")=="estimated" and x.get("strategy_eligible") is False for x in estimated_rows)
  official_contains_estimated=any(x.get("data_tier")=="estimated" or x.get("quality")=="estimated" for x in er)
@@ -121,6 +123,19 @@ def main():
  east_duplicates=len(east_dates)-len(set(east_dates))
  east_first=min(east_dates) if east_dates else None
  east_ok=east.get("status")=="SUCCESS" and len(east_rows)>=3000 and east_first=="2010-03-31" and east_duplicates==0 and bool(east.get("raw_payload_sha256"))
+ proxy_dates=[str(x.get("date","")) for x in proxy_rows]
+ proxy_duplicate_dates=len(proxy_dates)-len(set(proxy_dates))
+ proxy_tier_ok=bool(proxy_rows) and proxy.get("data_tier")=="third_party_derived_estimate" and proxy.get("is_official") is False and proxy.get("strategy_eligible") is False and all(x.get("data_tier")=="third_party_derived_estimate" and x.get("is_official") is False and x.get("strategy_eligible") is False for x in proxy_rows)
+ proxy_volumes_unfilled=all(x.get("szse_short_volume_est") is None and x.get("szse_short_sell_volume_est") is None for x in proxy_rows)
+ proxy_numeric_ok=all(
+  all(x.get(k) is None or float(x.get(k))>=-1.0 for k in (
+   "szse_financing_balance_cny_est","szse_financing_buy_cny_est",
+   "szse_short_balance_cny_est","szse_total_margin_balance_cny_est"))
+  for x in proxy_rows
+ )
+ proxy_reconciled=sum(1 for x in proxy_rows if x.get("quality_status")=="ESTIMATE_RECONCILED")
+ proxy_flagged=sum(1 for x in proxy_rows if x.get("quality_status")=="ESTIMATE_FLAGGED")
+
  ths_rows=ths.get("rows",[])
  ths_ok=ths.get("status")=="SUCCESS" and len(ths_rows)>0
  east_by_date={x.get("date"):x for x in east_rows}
@@ -156,6 +171,13 @@ def main():
    "bad_rows":len(bad_e),"prelisting_rows":len(prelisting),"source_metadata_present":source_ok,
    "per_code_coverage":coverage,"per_code_first_day_checks":first_checks,
    "listing_date_vs_official_archive_gap":listing_gaps,"sha256":esha},
+  "margin_proxy":{"rows":len(proxy_rows),"status":proxy.get("status"),
+   "data_tier":proxy.get("data_tier"),"is_official":proxy.get("is_official"),
+   "strategy_eligible":proxy.get("strategy_eligible"),
+   "first":min(proxy_dates) if proxy_dates else None,"last":max(proxy_dates) if proxy_dates else None,
+   "duplicate_dates":proxy_duplicate_dates,"reconciled_rows":proxy_reconciled,
+   "flagged_rows":proxy_flagged,"volumes_left_null":proxy_volumes_unfilled,
+   "sha256":proxysha},
   "cross_checks":{
    "eastmoney_margin":{"status":east.get("status"),"rows":len(east_rows),
     "first":east_first,"last":max(east_dates) if east_dates else None,
@@ -187,6 +209,9 @@ def main():
    "no_etf_observations_before_fund_listing":no_prelisting,
    "chronological_order":chronology_ok,
    "source_attribution":source_ok,
+   "margin_proxy_separate_from_official":proxy_tier_ok and not any(x.get("data_tier")=="third_party_derived_estimate" for x in mr),
+   "margin_proxy_does_not_invent_short_volumes":proxy_volumes_unfilled,
+   "margin_proxy_estimated_components_nonnegative_or_null":proxy_numeric_ok,
    "eastmoney_free_full_history_crosscheck_available":east_ok,
    "ths_free_recent_margin_crosscheck_available":ths_ok,
    "ths_and_eastmoney_overlap_matches_within_5bps":len(ths_east_diffs)>0 and ths_east_max_pct is not None and ths_east_max_pct<=0.0005,
