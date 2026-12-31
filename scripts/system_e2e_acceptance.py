@@ -257,6 +257,94 @@ add("official_hsi_tri_product_and_subscription_status", "PASS" if hsi_confirmed 
     f"status={hsi_item.get('status')}; current_matrix_observations={hsi_item.get('observations', {}).get('count')}; "
     f"launch={hsi_meta.get('launch_date')}; backdated_to={hsi_meta.get('backdated_to')}; "
     f"daily_close_available_from={hsi_meta.get('daily_close_data_available_from')}")
+# 4B. Exchange margin and ETF source tiers (official observations vs third-party estimates)
+exchange_summary = load_json("data/contrarian/official-exchange-status-summary.json")
+sse_margin = load_json("data/contrarian/sse-margin-daily.json")
+proxy_margin = load_json("data/contrarian/market-margin-estimated-proxy.json")
+proxy_qa = load_json("data/contrarian/market-margin-estimated-proxy-qa.json")
+etf_source = load_json("data/contrarian/official-etf-shares-daily.json")
+etf_qa = load_json("data/contrarian/official-etf-shares-qa.json")
+
+sse_rows = sse_margin.get("rows", [])
+sse_dates = [str(x.get("date", "")) for x in sse_rows]
+sse_ok = (
+    len(sse_rows) >= 3000
+    and sse_margin.get("data_tier") == "official_exchange"
+    and sse_margin.get("is_official") is True
+    and sse_margin.get("strategy_eligible") is False
+    and sse_dates == sorted(set(sse_dates))
+    and sse_dates[0] == "2010-03-31"
+    and sse_dates[-1] >= "2026-12-29"
+)
+add("official_sse_margin_history", "PASS" if sse_ok else "FAIL",
+    f"rows={len(sse_rows)}; range={min(sse_dates) if sse_dates else None}..{max(sse_dates) if sse_dates else None}; "
+    f"tier={sse_margin.get('data_tier')}; is_official={sse_margin.get('is_official')}; "
+    f"strategy_eligible={sse_margin.get('strategy_eligible')}; ordered_unique={sse_dates == sorted(set(sse_dates))}")
+
+proxy_rows = proxy_margin.get("rows", [])
+proxy_checks = proxy_qa.get("checks", {})
+proxy_summary = exchange_summary.get("margin_residual_estimate", {})
+proxy_ok = (
+    proxy_qa.get("status") == "PASS"
+    and bool(proxy_checks) and all(proxy_checks.values())
+    and len(proxy_rows) >= 3000
+    and proxy_summary.get("status") == "PASS"
+    and proxy_margin.get("data_tier") == "third_party_derived_estimate"
+    and proxy_margin.get("is_official") is False
+    and proxy_margin.get("strategy_eligible") is False
+    and proxy_summary.get("is_official") is False
+    and proxy_summary.get("strategy_eligible") is False
+    and proxy_summary.get("flagged_rows") == 0
+    and proxy_summary.get("volume_fields_remain_null") is True
+)
+add("separate_szse_margin_residual_proxy", "PASS" if proxy_ok else "FAIL",
+    f"rows={len(proxy_rows)}; qa={proxy_qa.get('status')}; checks_passed={sum(v is True for v in proxy_checks.values())}/{len(proxy_checks)}; "
+    f"tier={proxy_margin.get('data_tier')}; official={proxy_margin.get('is_official')}; "
+    f"strategy_eligible={proxy_margin.get('strategy_eligible')}; flagged={proxy_summary.get('flagged_rows')}; "
+    f"short_volume_fields_null={proxy_summary.get('volume_fields_remain_null')}")
+
+szse_summary = exchange_summary.get("official_margin", {}).get("szse", {})
+szse_status = szse_summary.get("status")
+szse_paired = szse_summary.get("daily_paired_market_rows", 0)
+if szse_status == "COMPLETE" and szse_paired >= 3000:
+    szse_check_status = "PASS"
+elif szse_status == "NOT_COMPLETE" and szse_paired < 3000:
+    szse_check_status = "WARN"
+else:
+    szse_check_status = "FAIL"
+add("official_szse_margin_history_completeness", szse_check_status,
+    f"status={szse_status}; paired_official_market_rows={szse_paired}; "
+    f"checkpoint_rows={szse_summary.get('progress_checkpoint_rows')}; "
+    f"pending_dates={szse_summary.get('progress_checkpoint_pending')}; "
+    "No undated bulk-array alignment or third-party residual is promoted to official SZSE data.")
+
+etf_rows = etf_source.get("rows", [])
+etf_checks = etf_qa.get("checks", {})
+etf_coverage = etf_qa.get("per_code_coverage", {})
+etf_summary = exchange_summary.get("official_etf_shares", {})
+etf_ok = (
+    etf_qa.get("status") == "PASS"
+    and bool(etf_checks) and all(etf_checks.values())
+    and not etf_qa.get("warnings")
+    and len(etf_rows) >= 15000
+    and etf_summary.get("status") == "PASS"
+    and set(etf_summary.get("codes", [])) == {"159915", "510050", "510300", "510500", "512100", "588000"}
+    and all(v.get("trading_day_coverage", 0) >= 0.98 for v in etf_coverage.values())
+    and etf_source.get("official_data_available_from", {}).get("512100") == "2016-11-04"
+)
+add("official_etf_shares_history", "PASS" if etf_ok else "FAIL",
+    f"rows={len(etf_rows)}; qa={etf_qa.get('status')}; checks_passed={sum(v is True for v in etf_checks.values())}/{len(etf_checks)}; "
+    f"warnings={len(etf_qa.get('warnings', []))}; codes={etf_summary.get('codes')}; "
+    f"512100_archive_start={etf_source.get('official_data_available_from', {}).get('512100')}")
+
+summary_status = exchange_summary.get("overall_status")
+summary_consistent = (
+    (summary_status == "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED" and szse_status == "NOT_COMPLETE")
+    or (summary_status == "PASS_OFFICIAL_SSE_SZSE_AND_PROXY_VALIDATED" and szse_status == "COMPLETE")
+)
+add("official_vs_estimated_exchange_tier_summary", "PASS" if summary_consistent and proxy_ok and etf_ok else "FAIL",
+    f"summary_status={summary_status}; SSE={exchange_summary.get('official_margin', {}).get('sse', {}).get('status')}; "
+    f"SZSE={szse_status}; residual_proxy={proxy_summary.get('status')}; official_ETF={etf_summary.get('status')}")
 
 add("official_data_completeness", "WARN",
     "Official HSI TRI product is confirmed but raw history is not acquired/subscribed; CSI H00905/H00852/H00985 daily candidates passed source/coverage QA but remain unlicensed and unpromoted. Complete licensed historical constituent weights and source-verified PIT financials are still unavailable. The active dashboard uses a separately audited estimated/proxy layer; its outputs are operational model results, not official complete-index backtests.")
@@ -308,6 +396,12 @@ report = {
         "data/research/hang_seng_tri_license_audit.md": digest("data/research/hang_seng_tri_license_audit.md"),
         "data/research/index_data_acquisition_status.csv": digest("data/research/index_data_acquisition_status.csv"),
         "data/macro-dashboard.json": digest("data/macro-dashboard.json"),
+        "data/contrarian/sse-margin-daily.json": digest("data/contrarian/sse-margin-daily.json"),
+        "data/contrarian/market-margin-estimated-proxy.json": digest("data/contrarian/market-margin-estimated-proxy.json"),
+        "data/contrarian/market-margin-estimated-proxy-qa.json": digest("data/contrarian/market-margin-estimated-proxy-qa.json"),
+        "data/contrarian/official-etf-shares-daily.json": digest("data/contrarian/official-etf-shares-daily.json"),
+        "data/contrarian/official-etf-shares-qa.json": digest("data/contrarian/official-etf-shares-qa.json"),
+        "data/contrarian/official-exchange-status-summary.json": digest("data/contrarian/official-exchange-status-summary.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
