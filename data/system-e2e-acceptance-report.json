@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-31T06:41:53+00:00",
+  "generated_at_utc": "2026-12-31T07:00:57+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 21,
   "checks_warned": 2,
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T06:41:48+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2026-12-31T07:00:53+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -139,11 +139,11 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "2be5ad59b902fc63a0b26c5e26a54a58fc15188275a7993e145f46e655af6ef7",
-    "data/investment-portfolio-backtest-estimated.json": "0941fe6c9693c4aaab666f3ee72e3487ca5e19c37a63d65a531edeb873192103",
+    "data/investment-estimation-audit.json": "f83e6310210ffb246952caa6a92d34a92da431faf7ad39e99bbc87c413bd381b",
+    "data/investment-portfolio-backtest-estimated.json": "c9d0ec3a215ec1efd036b0521ab664d0fc83b437734aa3414638f41e67af3854",
     "data/investment-portfolio-stress-fire-estimated.json": "2883142e8be4f28aec2fbf31828886ced41118b2bf6c185302553fda35ea525d",
-    "data/research/portfolio-risk-dashboard-estimated.json": "c7fe1b342c269bd9ad77beb08c502aec0c202f83db6bc4de7db07adfad90ada6",
-    "data/research-data-foundation-audit.json": "7cf89fb6a4c4f9a5c3687bb6111e32f433a8399854ba0e4feeb57fb8566d466b",
+    "data/research/portfolio-risk-dashboard-estimated.json": "bb2c37d73e1af3964b8ace1adaa08d0b6ba61773095c7650369466b329ec6ac6",
+    "data/research-data-foundation-audit.json": "2e496411c5d5048d393bb91df1c3b0003023d1cc7f96bb08dcbc4c824ad897da",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
