@@ -127,77 +127,255 @@ def sse_margin():
     raise ValueError("SSE margin summary returned no parsable historical rows; probes="+json.dumps(diagnostics,ensure_ascii=False)[:3000])
 
 def szse_margin_day(day):
-    """Fetch one SZSE market-wide daily record and normalize official source units."""
-    url="https://www.szse.cn/api/report/ShowReport/data"
-    params={"SHOWTYPE":"JSON","CATALOGID":"1837_xxpl","txtDate":day,
-      "tab1PAGENO":"1","random":str(random.random())}
-    data=get_json(url,params,"https://www.szse.cn/disclosure/margin/object/index.html",
-                  session=thread_session())
-    blocks=data if isinstance(data,list) else []
-    arr=blocks[0].get("data",[]) if blocks and isinstance(blocks[0],dict) else []
-    if not arr:
-        return None
-    row=arr[0]
-    if not isinstance(row,dict):
-        raise ValueError(f"SZSE margin row is not an object on {day}: {type(row).__name__}")
-    required=("jrrzmr","jrrzye","jrrjmc","jrrjyl","jrrjye","jrrzrjye")
-    missing=[key for key in required if key not in row]
-    if missing:
-        raise ValueError(f"SZSE margin fields missing on {day}: {missing}; keys={list(row.keys())}")
-    def number(key):
-        raw=str(row.get(key) or "0").replace(",","").replace("&nbsp;","").strip()
+    """Fetch SZSE market-wide daily summary and normalize 亿元/亿股 to units.
+
+    The tab-1 summary row is a six-value array, not a dict keyed by display
+    labels. Direct named-field responses are also accepted for API variants.
+    Unknown or empty responses remain missing observations, never zeros.
+    """
+    url = "https://www.szse.cn/api/report/ShowReport/data"
+    params = {
+        "SHOWTYPE": "JSON",
+        "CATALOGID": "1837_xxpl",
+        "txtDate": day,
+        "tab1PAGENO": "1",
+        "random": str(random.random()),
+    }
+    payload = get_json(
+        url, params,
+        "https://www.szse.cn/disclosure/margin/object/index.html",
+        session=thread_session(),
+    )
+
+    direct_aliases = {
+        "financing_buy": ("jrrzmr", "融资买入额(元)", "融资买入额"),
+        "financing_balance": ("jrrzye", "融资余额(元)", "融资余额"),
+        "short_sell_volume": ("jrrjmc", "融券卖出量(股/份)", "融券卖出量"),
+        "short_volume": ("jrrjyl", "融券余量(股/份)", "融券余量"),
+        "short_balance": ("jrrjye", "融券余额(元)", "融券余额"),
+        "total_balance": ("jrrzrjye", "融资融券余额(元)", "融资融券余额"),
+    }
+
+    def has_direct_fields(obj):
+        return isinstance(obj, dict) and all(
+            any(alias in obj for alias in aliases)
+            for aliases in direct_aliases.values()
+        )
+
+    candidates = []
+    def add_candidate(obj):
+        if isinstance(obj, dict):
+            if has_direct_fields(obj):
+                candidates.append(("direct_named_fields", obj))
+                return
+            nested = obj.get("data")
+            if isinstance(nested, dict) and has_direct_fields(nested):
+                candidates.append(("nested_named_fields", nested))
+            elif isinstance(nested, list):
+                for item in nested:
+                    if isinstance(item, dict):
+                        if has_direct_fields(item):
+                            candidates.append(("block_row_named_fields", item))
+                        elif isinstance(item.get("data"), list):
+                            candidates.append(("block_row_data_array", item["data"]))
+                    elif isinstance(item, list):
+                        candidates.append(("block_row_array", item))
+                if len(nested) >= 6 and not candidates and all(
+                    not isinstance(v, (dict, list)) for v in nested[:6]
+                ):
+                    candidates.append(("block_data_array", nested))
+        elif isinstance(obj, list):
+            if len(obj) >= 6 and all(not isinstance(v, (dict, list)) for v in obj[:6]):
+                candidates.append(("direct_six_value_array", obj))
+            else:
+                for item in obj:
+                    add_candidate(item)
+
+    add_candidate(payload)
+    if not candidates:
+        raise ValueError(
+            f"SZSE margin response has no recognized summary row for {day}; "
+            f"type={type(payload).__name__}; keys="
+            f"{list(payload.keys()) if isinstance(payload, dict) else 'n/a'}"
+        )
+
+    aliases_order = [
+        "financing_buy", "financing_balance", "short_sell_volume",
+        "short_volume", "short_balance", "total_balance",
+    ]
+
+    def clean_number(value, label):
+        if value is None:
+            raise ValueError(f"SZSE margin missing {label} on {day}")
+        raw = str(value).replace(",", "").replace("&nbsp;", "").strip()
+        raw = raw.replace("亿元", "").replace("亿股", "").replace("亿份", "")
+        if raw in ("", "-", "--", "—", "N/A", "null", "None"):
+            raise ValueError(f"SZSE margin blank {label} on {day}: {raw!r}")
         try:
-            return float(raw or 0)
+            number = float(raw)
         except ValueError:
-            raise ValueError(f"SZSE non-numeric field {key} on {day}: {raw!r}")
-    # SZSE endpoint displays money and shares in 100-million units.
-    scale=100_000_000
-    return {"date":day,"szse_financing_buy_cny":number("jrrzmr")*scale,
-      "szse_financing_balance_cny":number("jrrzye")*scale,
-      "szse_short_sell_volume":number("jrrjmc")*scale,
-      "szse_short_volume":number("jrrjyl")*scale,
-      "szse_short_balance_cny":number("jrrjye")*scale,
-      "szse_total_margin_balance_cny":number("jrrzrjye")*scale,
-      "szse_source_unit":"100m_CNY_and_shares",
-      "szse_source_endpoint":"SZSE 1837_xxpl daily market summary"}
+            raise ValueError(f"SZSE margin non-numeric {label} on {day}: {raw!r}")
+        if not (number >= 0 and number < 1e7):
+            raise ValueError(f"SZSE margin implausible {label} on {day}: {number}")
+        return number
+
+    parsed = None
+    last_error = "no six-column row"
+    for shape, row in candidates:
+        try:
+            if isinstance(row, dict):
+                values = [
+                    next(row[key] for key in direct_aliases[field] if key in row)
+                    for field in aliases_order
+                ]
+                source_date = next(
+                    (row[key] for key in ("date", "trade_date", "jyrq", "信用交易日期") if row.get(key)),
+                    None,
+                )
+            else:
+                values = list(row[:6])
+                source_date = None
+            if len(values) < 6:
+                continue
+            nums = [clean_number(value, field) for value, field in zip(values, aliases_order)]
+            if source_date:
+                source_day = str(source_date).replace("-", "")[:8]
+                if source_day.isdigit() and source_day != day.replace("-", ""):
+                    raise ValueError(f"SZSE response date mismatch: requested {day}, got {source_date}")
+            fin_buy, fin_balance, short_sell, short_volume, short_balance, total_balance = nums
+            if fin_balance <= 0 or total_balance <= 0 or total_balance < fin_balance:
+                raise ValueError(
+                    f"SZSE summary balances are implausible on {day}: "
+                    f"financing={fin_balance}, total={total_balance}"
+                )
+            scale = 100_000_000
+            parsed = {
+                "date": day,
+                "szse_financing_buy_cny": fin_buy * scale,
+                "szse_financing_balance_cny": fin_balance * scale,
+                "szse_short_sell_volume": short_sell * scale,
+                "szse_short_volume": short_volume * scale,
+                "szse_short_balance_cny": short_balance * scale,
+                "szse_total_margin_balance_cny": total_balance * scale,
+                "szse_source_unit": "100m_CNY_and_100m_shares",
+                "szse_source_endpoint": "SZSE 1837_xxpl tab1 market-wide daily summary",
+                "szse_response_shape": shape,
+            }
+            tolerance = 0.02 * scale
+            if abs(
+                parsed["szse_total_margin_balance_cny"]
+                - parsed["szse_financing_balance_cny"]
+                - parsed["szse_short_balance_cny"]
+            ) > tolerance:
+                raise ValueError(
+                    f"SZSE total does not reconcile to financing + short balance on {day}"
+                )
+            break
+        except (ValueError, StopIteration) as exc:
+            parsed = None
+            last_error = str(exc)
+
+    if parsed is None:
+        raise ValueError(
+            f"SZSE margin response could not be normalized for {day}; "
+            f"candidate_shapes={[item[0] for item in candidates]}; last_error={last_error}"
+        )
+    return parsed
 
 def collect_margin():
-    sse=sse_margin()
+    sse = sse_margin()
     if not sse:
         raise ValueError("SSE margin endpoint returned an empty historical series")
-    old_path=OUT/"official-margin-daily.json"
-    old=json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows":[]}
-    old_rows={x["date"]:x for x in old.get("rows",[])}
-    latest=max(old_rows) if old_rows else None
-    cutoff=(date.fromisoformat(latest)-timedelta(days=10)).isoformat() if latest else MARGIN_START.isoformat()
-    out=[v for k,v in old_rows.items() if k<cutoff]; failures=[]
-    # SSE dates are used as a confirmed exchange trading-day calendar. Re-fetch a 10-day overlap.
-    todo=[row for row in sse if row["date"]>=cutoff]
+
+    old_path = OUT / "official-margin-daily.json"
+    progress_path = OUT / "official-margin-progress.json"
+    old = json.loads(old_path.read_text(encoding="utf-8")) if old_path.exists() else {"rows": []}
+    progress = json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {"rows": []}
+
+    old_rows = {x["date"]: x for x in old.get("rows", []) if x.get("date")}
+    for row in progress.get("rows", []):
+        if row.get("date"):
+            old_rows[row["date"]] = row
+
+    latest = max(old_rows) if old_rows else None
+    cutoff = (
+        (date.fromisoformat(latest) - timedelta(days=10)).isoformat()
+        if latest else MARGIN_START.isoformat()
+    )
+    out = {key: value for key, value in old_rows.items() if key < cutoff}
+    todo = [
+        row for row in sse
+        if row["date"] not in old_rows or row["date"] >= cutoff
+    ]
+    failures = []
+    newly_collected = {}
+
     def collect_one(row):
         try:
-            z=szse_margin_day(row["date"])
-            if not z:
-                return None,{"date":row["date"],"error":"SZSE returned an empty response; date is not assumed to be zero"}
-            merged={**row,**z,
-              "market_financing_balance_cny":row["sse_financing_balance_cny"]+z["szse_financing_balance_cny"],
-              "market_total_margin_balance_cny":row["sse_total_margin_balance_cny"]+z["szse_total_margin_balance_cny"]}
-            return merged,None
+            szse = szse_margin_day(row["date"])
+            merged = {
+                **row,
+                **szse,
+                "market_financing_balance_cny": (
+                    row["sse_financing_balance_cny"] + szse["szse_financing_balance_cny"]
+                ),
+                "market_total_margin_balance_cny": (
+                    row["sse_total_margin_balance_cny"] + szse["szse_total_margin_balance_cny"]
+                ),
+            }
+            return merged, None
         except Exception as exc:
-            return None,{"date":row["date"],"error":str(exc)}
-    # Bounded parallelism avoids thousands of serial daily requests while retaining
-    # an explicit date join and recording every missing/failed observation.
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures=[pool.submit(collect_one,row) for row in todo]
-        for i,future in enumerate(as_completed(futures),1):
-            merged,error=future.result()
-            if merged is not None: out.append(merged)
-            if error is not None: failures.append(error)
-            if i%200==0:
-                print(f"SZSE margin dates processed: {i}/{len(todo)}; matched={len(out)}; gaps={len(failures)}",flush=True)
-    out=sorted({x["date"]:x for x in out}.values(),key=lambda z:z["date"])
-    return {"rows":out,"sse_rows":len(sse),"matched_rows":len(out),"failures":failures,
-      "unmatched_dates":[x["date"] for x in failures],
-      "start":out[0]["date"] if out else None,"end":out[-1]["date"] if out else None}
+            return None, {"date": row["date"], "error": str(exc)}
+
+    processed = 0
+    batch_size = 200
+    for batch_start in range(0, len(todo), batch_size):
+        batch = todo[batch_start:batch_start + batch_size]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = [pool.submit(collect_one, row) for row in batch]
+            for future in as_completed(futures):
+                merged, error = future.result()
+                if merged is not None:
+                    newly_collected[merged["date"]] = merged
+                if error is not None:
+                    failures.append(error)
+                processed += 1
+
+        checkpoint_rows = {**out, **newly_collected}
+        write("official-margin-progress.json", {
+            "schema_version": "1.0",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "source": "SSE confirmed market trading calendar + SZSE official daily market-wide summary",
+            "status": "PARTIAL_CHECKPOINT",
+            "sse_rows": len(sse),
+            "processed_in_this_run": processed,
+            "pending_dates": max(0, len(todo) - processed),
+            "rows": sorted(checkpoint_rows.values(), key=lambda item: item["date"]),
+            "failures": failures,
+        })
+        print(
+            f"SZSE margin checkpoint: {processed}/{len(todo)} dates; "
+            f"matched={len(checkpoint_rows)}; gaps={len(failures)}",
+            flush=True,
+        )
+
+    all_rows = {**out, **newly_collected}
+    rows = sorted(all_rows.values(), key=lambda item: item["date"])
+    if not failures and len(rows) == len(sse) and progress_path.exists():
+        progress_path.unlink()
+
+    return {
+        "rows": rows,
+        "sse_rows": len(sse),
+        "matched_rows": len(rows),
+        "failures": failures,
+        "unmatched_dates": [item["date"] for item in failures],
+        "start": rows[0]["date"] if rows else None,
+        "end": rows[-1]["date"] if rows else None,
+        "checkpoint_file": (
+            "data/contrarian/official-margin-progress.json" if progress_path.exists() else None
+        ),
+    }
 
 def sse_etf_day(day):
     url="https://query.sse.com.cn/commonQuery.do"
