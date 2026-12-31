@@ -80,7 +80,7 @@ def get_szse_json(url, params, referer, session=None):
                 url,
                 params=params,
                 headers={"Referer": referer},
-                timeout=30,
+                timeout=10,  # fail fast on unresponsive dates; retries/checkpoints preserve gaps
             )
             response.raise_for_status()
             return response.json()
@@ -485,7 +485,7 @@ def collect_margin():
     batch_size = 100
     for batch_start in range(0, len(todo), batch_size):
         batch = todo[batch_start:batch_start + batch_size]
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=16) as pool:
             futures = [pool.submit(collect_one, row) for row in batch]
             for future in as_completed(futures):
                 merged, error = future.result()
