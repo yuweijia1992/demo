@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T09:37:14+00:00",
+  "generated_at_utc": "2027-01-01T09:43:43+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 26,
   "checks_warned": 3,
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2027-01-01T09:37:08+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2027-01-01T09:43:38+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -170,22 +170,22 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "291f1ee8cac8da4119768b8dcd9e6989cc7c41b71addc5009a55ae9fa83a11ca",
-    "data/investment-portfolio-backtest-estimated.json": "954d867df15561d10a8f0781d845d9d8839ed5a7f0c3bdf1c48607d024005e98",
-    "data/investment-portfolio-stress-fire-estimated.json": "9a17d862dd163165954b838121f103467feca294fecd6d02fd60e0c7ac79d106",
-    "data/research/portfolio-risk-dashboard-estimated.json": "ef65b7fe7cfbb918ccd4392862fffeda7caf3538dd98efbe702c4cf30e6b021e",
-    "data/research-data-foundation-audit.json": "2b7ba11a237311978cbf4bd64d8a323c1e7723707014e860cebf181d0dae2dfa",
+    "data/investment-estimation-audit.json": "2bf9ffca358288b4d0e06daa83dfc302ef136d2484c01726602402b8bb95e387",
+    "data/investment-portfolio-backtest-estimated.json": "f8a349e60ed504565ff4f8d9a7636f828ad755d062ebc112d6a020ba4b3e4631",
+    "data/investment-portfolio-stress-fire-estimated.json": "b99fc7cce31f1dc0bb0b7d39a246a1ecc43d02ccd38b796b80f24b7e508efc94",
+    "data/research/portfolio-risk-dashboard-estimated.json": "3e8a3fc0c7724bc5832dfb53c21e8b0cf885311c433c5912ecb295893d777ccb",
+    "data/research-data-foundation-audit.json": "8d976cdf7fce28bcb2485f449d2da77455c31ee5e022617580b482954c14793a",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
     "data/macro-dashboard.json": "f11adf6adeb2df088788d60d1c776b6eb2a86e668ff5a79b6858cbc1915c9ead",
-    "data/contrarian/sse-margin-daily.json": "8562ad91f528f38a285f6a9f450b59a2e5e8c433ad40c46d889646d21c72babb",
-    "data/contrarian/market-margin-estimated-proxy.json": "72c35babcd28fb8950585a40e0c7955272c31018e93fceda6f832f3c3c199be7",
-    "data/contrarian/market-margin-estimated-proxy-qa.json": "ac4d2394c2fa67f8b2095a50e4111f5c6ef5a670175e5254168f5472c29ae0a1",
+    "data/contrarian/sse-margin-daily.json": "33bafbd9a079904d1c750c234b99685330e154526c6c39b50f92d4fb08063aab",
+    "data/contrarian/market-margin-estimated-proxy.json": "c991cb09bf75329d3c06f6d9e94e0817b43dfeba608ab4d563c550e4f153f2a1",
+    "data/contrarian/market-margin-estimated-proxy-qa.json": "aab2d8555ac872f7aa312c2750f9107c338d2ae06c00a028e9090c1420512d5a",
     "data/contrarian/official-etf-shares-daily.json": "3aa8481acd35883ef38eacccd5eaf6abce768640da3c54685bd4a8325c7660bd",
-    "data/contrarian/official-etf-shares-qa.json": "1e5ba6a130d57d31b7ae5edcb006f5fda0494d2a0fc8db68207c2caf3ebfa40a",
-    "data/contrarian/official-exchange-status-summary.json": "ac27d7050a3af8a96013bad1d2a5503cb40d30fa00380225d6c941a340668d76"
+    "data/contrarian/official-etf-shares-qa.json": "aa5b8e922f82fbc287122e74ac34462e6d0db49d7b3e44b36d2c81616c05cd40",
+    "data/contrarian/official-exchange-status-summary.json": "2f032591103dd963467c1e63c254cd4004e3a2f94660b4e45abeb789741348cb"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
