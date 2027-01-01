@@ -169310,9 +169310,59 @@
       "unit": "shares",
       "source_unit": "10k_shares",
       "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-31",
+      "code": "510050",
+      "name": "50ETF",
+      "shares": 27312966800.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-31",
+      "code": "510300",
+      "name": "300ETF",
+      "shares": 71850187700.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-31",
+      "code": "510500",
+      "name": "500ETF",
+      "shares": 14482968600.000002,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-31",
+      "code": "512100",
+      "name": "1000ETF",
+      "shares": 31615217599.999996,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
+    },
+    {
+      "date": "2026-12-31",
+      "code": "588000",
+      "name": "科创50",
+      "shares": 107447668200.0,
+      "exchange": "SSE",
+      "unit": "shares",
+      "source_unit": "10k_shares",
+      "source_endpoint": "SSE COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L"
     }
   ],
-  "count": 16931,
+  "count": 16936,
   "codes": [
     "159915",
     "510050",
@@ -169322,7 +169372,7 @@
     "588000"
   ],
   "start": "2012-01-04",
-  "end": "2026-12-30",
+  "end": "2026-12-31",
   "listing_dates": {
     "510050": "2005-02-23",
     "510300": "2012-05-28",
@@ -169340,26 +169390,16 @@
     "588000": "2020-11-16"
   },
   "collection": {
-    "sse_trading_calendar_days": 3631,
-    "sse_missing_days_queried": 359,
-    "sse_new_rows": 1090,
-    "sse_failed_days": []
+    "sse_trading_calendar_days": 3639,
+    "sse_missing_days_queried": 2,
+    "sse_new_rows": 5,
+    "sse_failed_days": [],
+    "szse_refresh_status": "CACHED_PREVIOUS_OFFICIAL_ARCHIVE_NETWORK_OR_SOURCE_ERROR",
+    "szse_refresh_error": "SZSE ETF 159915 2026-12-20..2027-01-01 page 1 failed: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2027-01-01&tab1PAGENO=1&random=0.646725775970974 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "szse_cached_rows_reused": 2444,
+    "szse_new_rows": 0
   },
   "history_limits": {
     "159915": "Current committed official observation history begins 2016-12-08. SZSE endpoint is a rolling-history source; 2016-08-03 to 2016-12-07 and pre-2016-08 estimates are not included in the official series."
-  },
-  "metadata_repair_audit": {
-    "generated_at_utc": "2027-01-01T09:04:24.846011+00:00",
-    "code": "512100",
-    "verified_listing_date": "2016-11-04",
-    "verified_official_archive_start": "2016-11-04",
-    "previous_listing_date": "2016-11-04",
-    "previous_official_archive_start": "2016-11-04",
-    "evidence_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf",
-    "observations_unchanged": true,
-    "observation_count": 2466,
-    "first_observation": "2016-11-04",
-    "last_observation": "2026-12-30",
-    "note": "Metadata-only correction; no historical share observations were created, removed, or modified."
   }
 }

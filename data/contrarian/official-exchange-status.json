@@ -1,26 +1,46 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T07:33:56.598397+00:00",
+  "generated_at": "2027-01-01T09:05:34.797075+00:00",
   "sources": {
     "margin": "SSE queryMargin.do official date-range summary + SZSE 1837_xxpl tab1 market-wide report",
     "etf": "SSE historical STAT_DATE endpoint + SZSE official scsj_fund_jjgm JSON report",
     "rights": "Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"
   },
   "margin": {
-    "status": "PARTIAL_WITH_DATE_GAPS",
-    "rows": 111,
-    "sse_rows": 4070,
+    "status": "PARTIAL_NETWORK_BLOCKED",
+    "rows": 316,
+    "sse_rows": 4071,
     "start": "2010-03-31",
-    "end": "2010-09-08",
-    "failed_dates": 3959
+    "end": "2011-07-18",
+    "failed_dates": 21,
+    "pending_dates": 3734,
+    "network_blocked": true
   },
   "margin_file": {
     "file": "data/contrarian/official-margin-daily.json",
-    "sha256": "72bd33b344aeda1c56f7ff7d4809a6b590d835e121ea364ec7ba2736680b722f",
-    "bytes": 2199175
+    "sha256": "02e71f343e2a2002751a02c3ccd25150aca3b8cea5e856e7be256b5ca451ea8e",
+    "bytes": 356662
   },
   "etf": {
-    "status": "FAILED",
-    "error": "SZSE ETF 159915 2026-12-20..2026-12-31 page 1 failed: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2026-12-31&tab1PAGENO=1&random=0.2782671836092525 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    "status": "SUCCESS",
+    "rows": 16936,
+    "codes": [
+      "159915",
+      "510050",
+      "510300",
+      "510500",
+      "512100",
+      "588000"
+    ],
+    "start": "2012-01-04",
+    "end": "2026-12-31",
+    "szse_refresh_status": "CACHED_PREVIOUS_OFFICIAL_ARCHIVE_NETWORK_OR_SOURCE_ERROR",
+    "szse_cached_rows_reused": 2444,
+    "szse_refresh_error": "SZSE ETF 159915 2026-12-20..2027-01-01 page 1 failed: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2027-01-01&tab1PAGENO=1&random=0.646725775970974 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+  },
+  "etf_file": {
+    "file": "data/contrarian/official-etf-shares-daily.json",
+    "sha256": "5cdb754e08badfc34628ebf2ebc9a0e23760d533236e4485323bf1539793b637",
+    "bytes": 4647717
   }
 }
