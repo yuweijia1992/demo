@@ -75,7 +75,9 @@ jobs:
           python scripts/validate_margin_estimated_proxy.py
           python scripts/validate_official_etf_shares.py
       - name: Reconcile the research data foundation
-        run: python scripts/test_research_data_foundation.py
+        run: |
+          python scripts/audit_research_data_foundation.py
+          python scripts/test_research_data_foundation.py
       - name: Validate 50-year FIRE output and shared paths
         run: python scripts/test_fire_simulation.py
       - name: Validate monthly matrix, full FIRE reproducibility and research pages
