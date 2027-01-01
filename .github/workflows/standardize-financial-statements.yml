@@ -45,7 +45,12 @@ jobs:
           import json
           p=json.load(open("data/financial-standardized/pit-panel-coverage-audit.json",encoding="utf-8"))
           assert p["companyCount"] == 49, p["companyCount"]
-          assert p["financialPointInTimeRule"].startswith("Only values with a parsed announcement date")
+          assert p["annualFinancialValuesWithOfficialReportDate"] == 4427
+          assert p["annualFinancialValuesWithProviderOnlyDateUnverified"] == 185
+          assert p["annualFinancialValuesProviderDateMismatchesOfficial"] == 3505
+          assert p["annualFinancialValuesWithAnnouncementDate"] == 4427
+          assert p["annualFinancialValuesMissingAnnouncementDate"] == 185
+          assert p["financialPointInTimeRule"].startswith("Only values with an official issuer report index announcement date")
           assert p["publicPanelExport"] in ("written","blocked_pending_explicit_redistribution_license_approval")
           print("PASS: announcement-date PIT panel audit generated for 49 companies")
           PY
