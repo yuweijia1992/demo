@@ -53,8 +53,22 @@ def parse(code, raw):
     if sheet.nrows < 2 or sheet.ncols < 10:
         raise ValueError(f"Unexpected workbook dimensions {sheet.nrows}x{sheet.ncols}")
     headers = [str(x).strip() for x in sheet.row_values(0)[:10]]
-    if headers != EXPECTED_HEADERS:
-        raise ValueError(f"Unexpected headers: {headers}")
+    normalized_headers = ["".join(x.split()).lower() for x in headers]
+    # CSIndex's official workbook uses bilingual Chinese/English headers.
+    # Validate the Chinese field identity and the English field mnemonic while
+    # allowing the provider to add/remove spacing in the English translation.
+    expected_prefixes = [
+        ("日期", "date"), ("指数代码", "indexcode"), ("指数名称", "indexname"),
+        ("指数英文名称", "indexname(eng)"), ("成份券代码", "constituentcode"),
+        ("成份券名称", "constituentname"), ("成份券英文名称", "constituentname(eng)"),
+        ("交易所", "exchange"), ("交易所英文名称", "exchange(eng)"),
+        ("权重(%)", "weight"),
+    ]
+    if len(headers) != 10 or any(
+        not normalized_headers[i].startswith(cn) or en not in normalized_headers[i]
+        for i, (cn, en) in enumerate(expected_prefixes)
+    ):
+        raise ValueError(f"Unexpected CSIndex bilingual headers: {headers}")
     dates, codes, weights, bad_weights = set(), set(), [], []
     for ridx in range(1, sheet.nrows):
         row = sheet.row_values(ridx)
