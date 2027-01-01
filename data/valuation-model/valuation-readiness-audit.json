@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T10:14:37+00:00",
+  "generated_at": "2027-01-01T10:26:55+00:00",
   "status": "PASS_READINESS_AUDIT_PARTIAL_COVERAGE",
   "company_count": 49,
   "ready_companies": 0,
   "blocked_companies": 49,
   "gate_pass_counts": {
     "official_report_content": 0,
-    "financial_statements": 0,
+    "financial_statements": 3,
     "roic": 0,
     "net_debt": 0,
     "current_fully_diluted_shares": 0,
@@ -61,11 +61,11 @@
       "name": "伊利股份",
       "industry": "乳制品与营养",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
-        "financial_statements": false,
+        "financial_statements": true,
         "roic": false,
         "net_debt": false,
         "current_fully_diluted_shares": false,
@@ -73,11 +73,10 @@
         "cost_of_capital": false,
         "bear_base_bull_value": false
       },
-      "passed_gates": 0,
+      "passed_gates": 1,
       "required_gates": 8,
       "missing_gates": [
         "official_report_content",
-        "financial_statements",
         "roic",
         "net_debt",
         "current_fully_diluted_shares",
@@ -85,15 +84,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "partial_official_pdf_crosscheck",
+      "manual_verified_field_count": 44,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002714.SZ",
       "name": "牧原股份",
       "industry": "生猪养殖",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -117,15 +117,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "603288.SH",
       "name": "海天味业",
       "industry": "调味品",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -149,15 +150,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600398.SH",
       "name": "海澜之家",
       "industry": "大众服装",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -181,19 +183,20 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "02313.HK",
       "name": "申洲国际",
       "industry": "纺织制造与运动服装供应链",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
-        "financial_statements": false,
+        "financial_statements": true,
         "roic": false,
         "net_debt": false,
         "current_fully_diluted_shares": false,
@@ -201,11 +204,10 @@
         "cost_of_capital": false,
         "bear_base_bull_value": false
       },
-      "passed_gates": 0,
+      "passed_gates": 1,
       "required_gates": 8,
       "missing_gates": [
         "official_report_content",
-        "financial_statements",
         "roic",
         "net_debt",
         "current_fully_diluted_shares",
@@ -213,15 +215,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "partial_official_pdf_crosscheck",
+      "manual_verified_field_count": 44,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600690.SH",
       "name": "海尔智家",
       "industry": "家电与全球品牌",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -245,19 +248,20 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "000333.SZ",
       "name": "美的集团",
       "industry": "家电、工业技术与自动化",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
-        "financial_statements": false,
+        "financial_statements": true,
         "roic": false,
         "net_debt": false,
         "current_fully_diluted_shares": false,
@@ -265,11 +269,10 @@
         "cost_of_capital": false,
         "bear_base_bull_value": false
       },
-      "passed_gates": 0,
+      "passed_gates": 1,
       "required_gates": 8,
       "missing_gates": [
         "official_report_content",
-        "financial_statements",
         "roic",
         "net_debt",
         "current_fully_diluted_shares",
@@ -277,15 +280,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "partial_official_pdf_crosscheck",
+      "manual_verified_field_count": 50,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "000651.SZ",
       "name": "格力电器",
       "industry": "空调与家电",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -309,15 +313,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002594.SZ",
       "name": "比亚迪",
       "industry": "新能源汽车与汽车产业链",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -341,15 +346,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600066.SH",
       "name": "宇通客车",
       "industry": "客车与商用交通",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -373,15 +379,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601816.SH",
       "name": "京沪高铁",
       "industry": "铁路客运基础设施",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -405,15 +412,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002352.SZ",
       "name": "顺丰控股",
       "industry": "快递与综合物流",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -437,15 +445,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601919.SH",
       "name": "中远海控",
       "industry": "集装箱航运",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -469,15 +478,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300760.SZ",
       "name": "迈瑞医疗",
       "industry": "医疗器械",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -501,15 +511,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600276.SH",
       "name": "恒瑞医药",
       "industry": "创新药与制药",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -533,15 +544,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "603259.SH",
       "name": "药明康德",
       "industry": "医药研发与生产服务",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -565,15 +577,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300015.SZ",
       "name": "爱尔眼科",
       "industry": "眼科医疗服务",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -597,15 +610,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600511.SH",
       "name": "国药股份",
       "industry": "医药流通",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -629,15 +643,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600900.SH",
       "name": "长江电力",
       "industry": "大型水电运营",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -661,15 +676,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600674.SH",
       "name": "川投能源",
       "industry": "水电投资与电力资产",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -693,15 +709,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601985.SH",
       "name": "中国核电",
       "industry": "核电运营",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -725,15 +742,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601088.SH",
       "name": "中国神华",
       "industry": "煤炭、电力、铁路与港口",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -757,15 +775,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600406.SH",
       "name": "国电南瑞",
       "industry": "电网自动化与电力设备",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -789,15 +808,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600941.SH / 00941.HK",
       "name": "中国移动",
       "industry": "通信网络、云与算力",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -821,15 +841,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601728.SH / 00728.HK",
       "name": "中国电信",
       "industry": "通信、云与政企数字化",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -853,15 +874,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601668.SH",
       "name": "中国建筑",
       "industry": "建筑工程与基础设施",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -885,15 +907,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "00700.HK",
       "name": "腾讯控股",
       "industry": "社交、游戏、广告与云",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -917,15 +940,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "09988.HK / BABA",
       "name": "阿里巴巴",
       "industry": "电商、云与数字平台",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -949,15 +973,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "688981.SH / 00981.HK",
       "name": "中芯国际",
       "industry": "晶圆代工",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -981,15 +1006,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002371.SZ",
       "name": "北方华创",
       "industry": "半导体设备",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1013,15 +1039,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "688041.SH",
       "name": "海光信息",
       "industry": "CPU与加速计算芯片",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1045,15 +1072,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300308.SZ",
       "name": "中际旭创",
       "industry": "光通信与高速光模块",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1077,15 +1105,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300750.SZ / 03750.HK",
       "name": "宁德时代",
       "industry": "动力电池与储能",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1109,15 +1138,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300274.SZ",
       "name": "阳光电源",
       "industry": "逆变器与储能系统",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1141,15 +1171,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300124.SZ",
       "name": "汇川技术",
       "industry": "工业自动化与电驱",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1173,15 +1204,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600036.SH / 03968.HK",
       "name": "招商银行",
       "industry": "零售银行与财富管理",
       "model_type": "bank_pb_roe",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1205,15 +1237,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601398.SH",
       "name": "工商银行",
       "industry": "大型商业银行",
       "model_type": "bank_pb_roe",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1237,15 +1270,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601318.SH / 02318.HK",
       "name": "中国平安",
       "industry": "保险与综合金融",
       "model_type": "insurance_ev",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1269,15 +1303,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601601.SH / 02601.HK",
       "name": "中国太保",
       "industry": "寿险与财险",
       "model_type": "insurance_ev",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1301,15 +1336,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600030.SH / 06030.HK",
       "name": "中信证券",
       "industry": "证券与资本市场",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1333,15 +1369,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "300059.SZ",
       "name": "东方财富",
       "industry": "互联网证券与金融信息",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1365,15 +1402,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "09618.HK / JD",
       "name": "京东集团",
       "industry": "电商、零售与物流",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1397,15 +1435,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "601888.SH",
       "name": "中国中免",
       "industry": "免税零售与旅游消费",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1429,15 +1468,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600754.SH",
       "name": "锦江酒店",
       "industry": "酒店运营与管理",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1461,15 +1501,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002027.SZ",
       "name": "分众传媒",
       "industry": "楼宇广告",
       "model_type": "normalized_cycle",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1493,15 +1534,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "09626.HK / BILI",
       "name": "哔哩哔哩",
       "industry": "视频社区与内容",
       "model_type": "growth_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1525,15 +1567,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "002607.SZ",
       "name": "中公教育",
       "industry": "职业培训与考试服务",
       "model_type": "quality_earnings_fcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1557,15 +1600,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "000598.SZ",
       "name": "兴蓉环境",
       "industry": "水务与环保运营",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1589,15 +1633,16 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     },
     {
       "code": "600323.SH",
       "name": "瀚蓝环境",
       "industry": "固废处理与环保运营",
       "model_type": "cashflow_dcf",
-      "valuation_output_status": null,
+      "valuation_output_status": "blocked_no_verified_per_share_fair_value",
       "status": "BLOCKED",
       "gates": {
         "official_report_content": false,
@@ -1621,8 +1666,9 @@
         "cost_of_capital",
         "bear_base_bull_value"
       ],
-      "source_status": null,
-      "notes": "A report URL or provider field alone does not satisfy item-level verification."
+      "source_status": "pending",
+      "manual_verified_field_count": 0,
+      "notes": "Evidence is joined by issuer code from the verification register. A report URL or provider row count alone does not satisfy item-level verification."
     }
   ],
   "policy": "READY requires every issuer-level evidence gate. Missing or unverified fields remain blocked; no missing value is estimated into a verified fair value.",
