@@ -6,6 +6,9 @@ on:
     paths:
       - 'scripts/audit_external_constituent_snapshot_archive.py'
       - 'scripts/test_external_constituent_snapshot_archive.py'
+      - 'scripts/audit_current_csi_weights.py'
+      - 'scripts/test_current_csi_weights.py'
+      - 'scripts/build_research_evidence_closure.py'
       - '.github/workflows/audit-external-constituent-snapshots.yml'
   schedule:
     - cron: "41 4 25 * *"
@@ -28,17 +31,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install XLS reader
+        run: python -m pip install xlrd
       - name: Audit pinned monthly constituent snapshots
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/audit_external_constituent_snapshot_archive.py
           python scripts/test_external_constituent_snapshot_archive.py
+      - name: Audit official current CSI constituent weights without publishing raw rows
+        run: |
+          python scripts/audit_current_csi_weights.py
+          python scripts/test_current_csi_weights.py
+      - name: Rebuild consolidated China-HK and financial source evidence audit
+        run: |
+          python scripts/build_research_evidence_closure.py
+          python scripts/test_research_evidence_closure.py
       - name: Commit source coverage audit only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/index-pit/normalized/china-hk-membership-candidate-audit.json
+          git add data/index-pit/normalized/china-hk-membership-candidate-audit.json data/index-pit/normalized/current-csi-weights-audit.json data/index-pit/normalized/china-hk-financial-evidence-audit.json data/financial-standardized/financial-verification-queue-audit.json data/financial-standardized/financial-verification-queue.csv data/contrarian/official-margin-daily.json data/contrarian/official-szse-margin-calibration-audit.json
           if git diff --cached --quiet; then
             echo "No candidate archive audit changes."
           else
