@@ -44,11 +44,11 @@ jobs:
       - name: Commit proxy evidence
         if: always()
         run: |
-          git add data/contrarian/sse-margin-daily.json data/contrarian/eastmoney-margin-crosscheck.json data/contrarian/market-margin-estimated-proxy*.json
+          git add -A data/contrarian/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Refresh SSE official margin history and separate margin proxy"
-          git pull --rebase -X ours origin main
+          git pull --rebase --autostash -X ours origin main
           git push
 
   collect:
@@ -115,11 +115,11 @@ jobs:
       - name: Commit audit evidence and status
         if: always()
         run: |
-          git add data/contrarian/official-*.json data/contrarian/sse-margin-daily.json data/contrarian/eastmoney-margin-crosscheck.json data/contrarian/etf-estimated-history.json data/contrarian/margin-third-party-crosscheck.json data/contrarian/etf-third-party-archive-audit.json data/contrarian/market-margin-estimated-proxy*.json
+          git add -A data/contrarian/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Update official exchange data and audit evidence"
-          git pull --rebase -X ours origin main
+          git pull --rebase --autostash -X ours origin main
           git push
       - name: Report collector result
         if: always() && steps.collector.outputs.collector_rc != '0'
