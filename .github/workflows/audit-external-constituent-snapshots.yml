@@ -8,6 +8,9 @@ on:
       - 'scripts/test_external_constituent_snapshot_archive.py'
       - 'scripts/audit_current_csi_weights.py'
       - 'scripts/test_current_csi_weights.py'
+      - 'scripts/test_research_evidence_closure.py'
+      - 'scripts/build_financial_pit_panel.py'
+      - 'scripts/test_financial_pit_panel.py'
       - 'scripts/build_research_evidence_closure.py'
       - '.github/workflows/audit-external-constituent-snapshots.yml'
   schedule:
