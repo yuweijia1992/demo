@@ -86,9 +86,11 @@ def collect_financial_observations(companies, report_map):
         code = company.get("primaryListingCode") or str(company.get("code", "")).split("/")[0].strip()
         cstats = {"annualRows": 0, "annualMetricValues": 0, "annualMetricWithAnnouncementDate": 0,
                   "annualMetricMissingAnnouncementDate": 0, "annualMetricsWithOfficialReportDate": 0,
-                  "annualMetricsWithProviderAnnouncementDate": 0, "annualMetricValuesOfficiallyVerified": 0,
-                  "officialVerificationEvidence": [], "ttmFields": 0,
-                  "ttmFieldsWithKnownAt": 0, "financialSourceStatusPending": 0}
+                  "annualMetricsWithProviderAnnouncementDate": 0, "annualMetricProviderDateMatchesOfficial": 0,
+                  "annualMetricProviderDateMismatchesOfficial": 0, "annualMetricProviderDateMissing": 0,
+                  "annualMetricValuesOfficiallyVerified": 0, "officialVerificationEvidence": [],
+                  "ttmFields": 0, "ttmFieldsWithKnownAt": 0,
+                  "ttmFieldsMissingOfficialReportDates": 0, "financialSourceStatusPending": 0}
         report = report_map.get(code, {})
         for annual in company.get("annual", []):
             cstats["annualRows"] += 1
@@ -100,16 +102,26 @@ def collect_financial_observations(companies, report_map):
                 if value is None:
                     continue
                 cstats["annualMetricValues"] += 1
-                known_at = iso_date(item.get("announcementDate"))
+                provider_known_at = iso_date(item.get("announcementDate"))
                 official = (report.get("annualReports") or {}).get(str(period_year)) or (report.get("annual2025") if period_year == 2025 else None)
-                if official and iso_date(official.get("announcementDate")):
-                    known_at = iso_date(official.get("announcementDate"))
+                official_known_at = iso_date((official or {}).get("announcementDate"))
+                # Only a date resolved to the issuer's official filing index is
+                # allowed to drive historical PIT availability. Provider dates
+                # are retained for audit but are not trusted as release dates.
+                known_at = official_known_at
+                if official_known_at:
                     cstats["annualMetricsWithOfficialReportDate"] += 1
-                elif known_at:
-                    cstats["annualMetricsWithProviderAnnouncementDate"] += 1
-                if known_at:
+                    if provider_known_at:
+                        if provider_known_at == official_known_at:
+                            cstats["annualMetricProviderDateMatchesOfficial"] += 1
+                        else:
+                            cstats["annualMetricProviderDateMismatchesOfficial"] += 1
+                    else:
+                        cstats["annualMetricProviderDateMissing"] += 1
                     cstats["annualMetricWithAnnouncementDate"] += 1
                 else:
+                    if provider_known_at:
+                        cstats["annualMetricsWithProviderAnnouncementDate"] += 1
                     cstats["annualMetricMissingAnnouncementDate"] += 1
                 verification = rec.get("officialVerification") or {}
                 if rec.get("sourceVerification") != "verified":
@@ -121,7 +133,7 @@ def collect_financial_observations(companies, report_map):
                             "fiscal_year": period_year,
                             "metric": metric,
                             "available_at": known_at,
-                            "availability_source": "official_issuer_report_index" if official and known_at == iso_date(official.get("announcementDate")) else "provider_announcement_field",
+                            "availability_source": "official_issuer_report_index" if official_known_at else "unavailable_provider_date_not_accepted",
                             "verification_document_title": verification.get("documentTitle"),
                             "verification_document_url": verification.get("documentUrl"),
                             "verification_announcement_date": verification.get("announcementDate"),
@@ -134,7 +146,8 @@ def collect_financial_observations(companies, report_map):
                 by_company[code][metric].append({
                     "value": value, "report_period": iso_date(item.get("reportDate")),
                     "fiscal_year": period_year, "available_at": known_at,
-                    "announcement_date_source": "official_issuer_report_index" if official and known_at == iso_date(official.get("announcementDate")) else "provider_announcement_field",
+                    "announcement_date_source": "official_issuer_report_index" if official_known_at else "provider_announcement_date_unverified",
+                    "provider_announcement_date": provider_known_at,
                     "currency": item.get("currency"), "reported_unit": item.get("reportedUnit"),
                     "source_provider": item.get("provider"), "source_url": item.get("sourceUrl"),
                     "source_field": rec.get("sourceField"), "raw_value": rec.get("rawValue"),
@@ -144,24 +157,32 @@ def collect_financial_observations(companies, report_map):
                     "official_verification": verification or None,
                 })
         ttm = company.get("ttm") or {}
+        annual_2025 = (report.get("annualReports") or {}).get("2025") or report.get("annual2025") or {}
+        q3_2026 = report.get("quarterly2026Q3") or {}
+        ttm_official_dates = [iso_date(annual_2025.get("announcementDate")), iso_date(q3_2026.get("announcementDate"))]
+        ttm_official_dates = [x for x in ttm_official_dates if x]
+        ttm_known_at = max(ttm_official_dates) if len(ttm_official_dates) == 2 else None
         for key, rec in (ttm.get("fields") or {}).items():
             value = finite_number(rec.get("value"))
             if value is None:
                 continue
             cstats["ttmFields"] += 1
-            known_at = iso_date(ttm.get("knownAt"))
+            known_at = ttm_known_at
             if known_at:
                 cstats["ttmFieldsWithKnownAt"] += 1
+            else:
+                cstats["ttmFieldsMissingOfficialReportDates"] += 1
             metric = "ttm_" + key
             by_company[code][metric].append({
                 "value": value, "report_period": ttm.get("asOf"), "fiscal_year": "TTM",
                 "available_at": known_at,
-                "announcement_date_source": "max_of_ttm_source_announcements" if known_at else "missing_source_announcement_dates",
+                "announcement_date_source": "official_2025_annual_plus_2026_q3_report_index" if known_at else "unavailable_official_annual_or_q3_report_date",
                 "currency": company.get("marketCurrency"), "reported_unit": None,
                 "source_provider": "derived_from_standardized_financial_statements", "source_url": None,
                 "source_field": key, "raw_value": None, "mapping_status": "formula_derived",
                 "source_verification": "pending_official_report_crosscheck",
-                "official_document_url": None, "formula": rec.get("formula"), "inputs": rec.get("inputs"),
+                "official_document_url": q3_2026.get("pdfUrl") if known_at else None,
+                "formula": rec.get("formula"), "inputs": rec.get("inputs"),
             })
         for metric in list(by_company[code]):
             by_company[code][metric].sort(key=lambda x: (
@@ -201,7 +222,7 @@ def main():
     metric_names = sorted({m for code_map in observations.values() for m in code_map})
     for metric in metric_names:
         headers += [metric + suffix for suffix in (
-            "_value", "_report_period", "_available_at", "_announcement_date_source", "_currency",
+            "_value", "_report_period", "_available_at", "_announcement_date_source", "_provider_announcement_date", "_currency",
             "_reported_unit", "_source_provider", "_source_url", "_source_field",
             "_source_verification", "_official_document_url",
             "_official_verification_status", "_official_verification_document_title",
@@ -232,7 +253,7 @@ def main():
                 item = latest_available(observations.get(code, {}).get(metric, []), as_of)
                 if item:
                     used += 1
-                    for key in ("value", "report_period", "available_at", "announcement_date_source",
+                    for key in ("value", "report_period", "available_at", "announcement_date_source", "provider_announcement_date",
                                 "currency", "reported_unit", "source_provider", "source_url",
                                 "source_field", "source_verification", "official_document_url"):
                         row[metric + "_" + key] = item.get(key)
@@ -273,13 +294,20 @@ def main():
         "annualFinancialMetricValues": total_ann_values,
         "annualFinancialValuesWithAnnouncementDate": total_ann_values - missing_ann,
         "annualFinancialValuesMissingAnnouncementDate": missing_ann,
+        "annualFinancialValuesWithOfficialReportDate": sum(x["annualMetricsWithOfficialReportDate"] for x in company_audit.values()),
+        "annualFinancialValuesWithProviderOnlyDateUnverified": sum(x["annualMetricsWithProviderAnnouncementDate"] for x in company_audit.values()),
+        "annualFinancialValuesProviderDateMatchesOfficial": sum(x["annualMetricProviderDateMatchesOfficial"] for x in company_audit.values()),
+        "annualFinancialValuesProviderDateMismatchesOfficial": sum(x["annualMetricProviderDateMismatchesOfficial"] for x in company_audit.values()),
+        "annualFinancialValuesWithoutProviderDateButWithOfficialReportDate": sum(x["annualMetricProviderDateMissing"] for x in company_audit.values()),
+        "ttmFieldsWithOfficialReportDates": sum(x["ttmFieldsWithKnownAt"] for x in company_audit.values()),
+        "ttmFieldsMissingOfficialReportDates": sum(x["ttmFieldsMissingOfficialReportDates"] for x in company_audit.values()),
         "annualFinancialValuesOfficiallyVerified": verified_financial_values,
         "annualFinancialValuesSourceVerificationPending": pending_financial_values,
         "officialVerificationTemporalBasis": "Verified metric values are retrospectively reconciled to the cited official report. PIT availability is still determined solely by the original fiscal-year issuer report announcement date; this reconciliation does not prove the vendor value vintage or absence of later restatements.",
         "companiesWithAtLeastOneOfficialAnnualReportLink2021To2025": sum(any(bool(v) for v in (r.get("annualReports") or {}).values()) or bool((r.get("annual2025") or {}).get("pdfUrl")) for r in report_map.values()),
         "companiesWithAnyPointInTimePanelRows": sum(v["rowsWithAnyPointInTimeFinancials"] > 0 for v in per_company.values()),
         "companiesWithNoPointInTimePanelRows": sum(v["valuationRows"] > 0 and v["rowsWithAnyPointInTimeFinancials"] == 0 for v in per_company.values()),
-        "financialPointInTimeRule": "Only values with a parsed announcement date <= valuation observation date are eligible. Reporting period end is never used as availability date.",
+        "financialPointInTimeRule": "Only values with an official issuer report index announcement date <= valuation observation date are eligible. Third-party provider dates are retained for audit but never used as PIT availability when official report dates are missing. Reporting period end is never used as availability date.",
         "valuationVintageLimitation": "Valuation observation dates are retained, but vendor backfill/revision vintage has not been independently proved; do not interpret as a complete historically-known valuation snapshot.",
         "financialVerificationLimitation": f"{verified_financial_values}/{total_ann_values} annual values are item-level cross-checked to cited official report pages; remaining values are pending. The Tencent pilot uses the retrospective five-year summary in its 2025 annual report and does not establish vendor vintage or absence of later restatements. A report link alone is not item-level verification.",
         "unitCurrencyRule": "Values remain in issuer-reported unit and currency; cross-company arithmetic is blocked where currency/unit is not explicit.",
