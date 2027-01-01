@@ -273,7 +273,7 @@ def build_financial_queue():
                 section_obj = annual.get(section) or {}
                 rec = ((section_obj.get("fields") or {}).get(field) or {})
                 value = finite(rec.get("value"))
-                if value is None or rec.get("sourceVerification") == "verified":
+                if value is None:
                     continue
                 provider_date = normalize_date(section_obj.get("announcementDate"))
                 official_date = normalize_date((annual_report or {}).get("announcementDate"))
@@ -304,6 +304,8 @@ def build_financial_queue():
                         })
                 else:
                     date_audit["no_provider_or_official_date"] += 1
+                if rec.get("sourceVerification") == "verified":
+                    continue
                 queue.append({
                     "company": company.get("name"),
                     "code": code,
@@ -386,6 +388,7 @@ def build_financial_queue():
 
 def build_foundation_audit(membership, queue_summary, calibration, merged):
     pit, _ = read_json(F / "pit-panel-coverage-audit.json")
+    date_audit, date_audit_hash = read_json(F / "financial-announcement-date-audit.json")
     std, std_hash = read_json(F / "standardization-audit.json")
     manifest, _ = read_json(R / "latest_manifest.json")
     raw_cov, _ = read_json(R / "coverage_audit.json")
@@ -452,8 +455,17 @@ def build_foundation_audit(membership, queue_summary, calibration, merged):
             "verification_queue_matches_pending": queue_summary.get("queue_matches_pit_pending_count"),
             "financial_values_verified_by_report_link_alone": False,
             "valuation_vintage_verified": False,
+            "announcement_date_audit": {
+                "metric_values": date_audit.get("metric_values"),
+                "official_report_index_dates": date_audit.get("official_report_index_dates"),
+                "provider_date_matches_official": date_audit.get("provider_dates_matching_official"),
+                "provider_date_mismatches_official": date_audit.get("provider_dates_mismatching_official"),
+                "provider_only_unverified_dates": date_audit.get("provider_only_dates_without_official_report_link"),
+                "strict_pit_date_rule": date_audit.get("strict_pit_date_rule"),
+                "mismatch_samples": date_audit.get("mismatch_samples", [])[:10]
+            },
             "pit_rule": pit.get("financialPointInTimeRule"),
-            "remaining_limitation": "All values still require line-item comparison against original issuer reports; date availability does not prove source value correctness or vendor vintage."
+            "remaining_limitation": "All values still require line-item comparison against original issuer reports; a matched announcement date does not prove source value correctness or vendor vintage."
         },
         "raw_financial_archive_coverage": {
             "master_companies": raw_cov.get("scope", {}).get("master_companies"),
@@ -466,6 +478,7 @@ def build_foundation_audit(membership, queue_summary, calibration, merged):
             "membership_candidate_audit_sha256": candidate_hash,
             "financial_standardization_audit_sha256": std_hash,
             "financial_archive_sha256": manifest.get("sha256"),
+            "financial_announcement_date_audit_sha256": date_audit_hash,
             "official_report_index_records": len(report_index.get("records", []))
         },
         "next_gates": [
