@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T11:52:16.963855+00:00",
-  "status": "FAILED",
+  "generated_at": "2027-01-01T05:57:18.412032+00:00",
+  "status": "PASS",
   "checks": {
     "sse_official_history_minimum_3000_rows": true,
     "eastmoney_crosscheck_minimum_3000_rows": true,
@@ -12,19 +12,19 @@
     "proxy_tier_not_official_or_strategy_eligible": true,
     "proxy_estimated_values_nonnegative_or_null": true,
     "short_volume_fields_left_null": true,
-    "proxy_sse_hash_matches_input": false,
+    "proxy_sse_hash_matches_input": true,
     "proxy_eastmoney_raw_hash_present": true,
     "valid_dates": true
   },
   "source_refresh": {
-    "generated_at_utc": "2026-12-31T08:25:06.629018+00:00",
+    "generated_at_utc": "2027-01-01T05:57:01.143049+00:00",
     "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
     "sse": {
       "status": "FRESH",
-      "rows": 4070,
+      "rows": 4071,
       "first": "2010-03-31",
-      "last": "2026-12-30",
-      "file_sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705"
+      "last": "2026-12-31",
+      "file_sha256": "8e92092ce3b6dda1b13e185bd6de11512c051ed83686fe96d194ee8e33c81b22"
     },
     "eastmoney": {
       "status": "FRESH",
@@ -32,7 +32,7 @@
       "first": "2010-03-31",
       "last": "2026-12-30",
       "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-      "file_sha256": "7f16997a8f84fc7bd561ab8a213bc4c7fdcbac7a515b5cedb81a9a4f99da7205"
+      "file_sha256": "2f87a7fad86bf41890c119aec785b0e9cc9740409c17bbf019f64ebf539a5d9c"
     }
   },
   "proxy": {
@@ -43,12 +43,12 @@
     "flagged_rows": 0,
     "strategy_eligible": false,
     "data_tier": "third_party_derived_estimate",
-    "sha256": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9"
+    "sha256": "c1b8f5a5d48b1af4adc569b22f6bfce13f43482e0a62d62cd4f46826d60c7953"
   },
   "source_hashes": {
-    "sse_file_sha256": "b71691628cc303a4aa561025745d33e8f09ee055b6349cfb8b115ed23035a992",
-    "eastmoney_file_sha256": "df3d6153c7ddc2493d1109bfbfb2fd308e5f5fb2985a9a719b44fcbc88490155",
-    "proxy_input_sse_sha256": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
+    "sse_file_sha256": "8e92092ce3b6dda1b13e185bd6de11512c051ed83686fe96d194ee8e33c81b22",
+    "eastmoney_file_sha256": "2f87a7fad86bf41890c119aec785b0e9cc9740409c17bbf019f64ebf539a5d9c",
+    "proxy_input_sse_sha256": "8e92092ce3b6dda1b13e185bd6de11512c051ed83686fe96d194ee8e33c81b22",
     "proxy_input_eastmoney_raw_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996"
   },
   "diagnostics": {

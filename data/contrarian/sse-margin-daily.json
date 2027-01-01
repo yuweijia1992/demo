@@ -5,10 +5,10 @@
   "data_tier": "official_exchange",
   "is_official": true,
   "strategy_eligible": false,
-  "generated_at": "2026-12-31T10:22:16.562509+00:00",
-  "row_count": 4070,
+  "generated_at": "2027-01-01T05:57:05.095557+00:00",
+  "row_count": 4071,
   "start": "2010-03-31",
-  "end": "2026-12-30",
+  "end": "2026-12-31",
   "rows": [
     {
       "date": "2010-03-31",
@@ -48846,6 +48846,18 @@
       "sse_short_volume": 3335238569.0,
       "sse_short_sell_volume": 68520575.0,
       "sse_total_margin_balance_cny": 1149941626127.0,
+      "sse_source_unit": "CNY_and_shares",
+      "sse_source_endpoint": "SSE commonSoaQuery RZRQ_HZ_INFO official margin summary",
+      "sse_total_method": "exchange_reported_total"
+    },
+    {
+      "date": "2026-12-31",
+      "sse_financing_balance_cny": 1124974782189.0,
+      "sse_financing_buy_cny": 71187914071.0,
+      "sse_short_balance_cny": 19268699259.0,
+      "sse_short_volume": 3354346261.0,
+      "sse_short_sell_volume": 98945468.0,
+      "sse_total_margin_balance_cny": 1144243481448.0,
       "sse_source_unit": "CNY_and_shares",
       "sse_source_endpoint": "SSE commonSoaQuery RZRQ_HZ_INFO official margin summary",
       "sse_total_method": "exchange_reported_total"
