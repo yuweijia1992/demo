@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T09:11:19.867894+00:00",
+  "generated_at_utc": "2027-01-01T09:14:38.542141+00:00",
   "overall_status": "PARTIAL_EVIDENCE_AUDIT",
   "shenzhen_margin": {
-    "official_query_rows": 368,
+    "official_query_rows": 418,
     "sse_calendar_rows": 4071,
-    "pending_dates": 3703,
+    "pending_dates": 3653,
     "failed_attempts_in_checkpoint": 21,
     "date_binding": "query_parameter_txtDate; response body lacks independently parsed date field",
-    "proxy_calibration_overlap": 368,
+    "proxy_calibration_overlap": 418,
     "official_data_complete": false,
     "proxy_remains_non_official": true
   },

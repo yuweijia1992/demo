@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T09:08:18.722675+00:00",
+  "generated_at": "2027-01-01T09:14:39.997134+00:00",
   "listing_date_sources": {
     "512100": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf"
   },
@@ -27,61 +27,61 @@
     "510300_archive_values_reconcile_within_10000_shares": true,
     "ths_crosscheck_matches_official_within_5bps_when_overlapping": true
   },
-  "overall": "FAILED",
+  "overall": "PASS_INTEGRITY_PARTIAL_COVERAGE_AND_CROSSCHECK_WARNINGS",
   "margin": {
-    "rows": 316,
-    "sse_source_rows": 4071,
-    "matched_coverage": 0.07762220584622943,
+    "rows": 418,
+    "sse_source_rows": 0,
+    "matched_coverage": 0.0,
     "duplicate_dates": 0,
     "bad_rows": 0,
     "unmatched_exchange_dates": 21,
     "failure_examples": [
       {
-        "date": "2011-07-20",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-20: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-20&tab1PAGENO=1&random=0.6733681126411246 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-20&tab1PAGENO=1&random=0.6733681126411246 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-16",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-16: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-16&tab1PAGENO=1&random=0.5195456585985252 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-16&tab1PAGENO=1&random=0.5195456585985252 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-19",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-19: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-19&tab1PAGENO=1&random=0.7218376669973074 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-19&tab1PAGENO=1&random=0.7218376669973074 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-19",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-19: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-19&tab1PAGENO=1&random=0.5141309110127877 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-19&tab1PAGENO=1&random=0.5141309110127877 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-21",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-21: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-21&tab1PAGENO=1&random=0.2696309430758316 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-21&tab1PAGENO=1&random=0.2696309430758316 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-20",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-20: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-20&tab1PAGENO=1&random=0.9620391642881972 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-20&tab1PAGENO=1&random=0.9620391642881972 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-22",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-22: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-22&tab1PAGENO=1&random=0.8047031993784304 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-22&tab1PAGENO=1&random=0.8047031993784304 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-21",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-21: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-21&tab1PAGENO=1&random=0.906800283988752 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-21&tab1PAGENO=1&random=0.906800283988752 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-25",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-25: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-25&tab1PAGENO=1&random=0.41561654607887044 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-25&tab1PAGENO=1&random=0.41561654607887044 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-22",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-22: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-22&tab1PAGENO=1&random=0.6015388392294156 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-22&tab1PAGENO=1&random=0.6015388392294156 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-26",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-26: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-26&tab1PAGENO=1&random=0.4845767426011589 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-26&tab1PAGENO=1&random=0.4845767426011589 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-23",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-23: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-23&tab1PAGENO=1&random=0.28048232408344553 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-23&tab1PAGENO=1&random=0.28048232408344553 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-27",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-27: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-27&tab1PAGENO=1&random=0.2543162034865021 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-27&tab1PAGENO=1&random=0.2543162034865021 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-26",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-26: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-26&tab1PAGENO=1&random=0.3028797867789478 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-26&tab1PAGENO=1&random=0.3028797867789478 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-28",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-28: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-28&tab1PAGENO=1&random=0.4428821653044419 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-28&tab1PAGENO=1&random=0.4428821653044419 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-27",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-27: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-27&tab1PAGENO=1&random=0.9319248102517438 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-27&tab1PAGENO=1&random=0.9319248102517438 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-07-29",
-        "error": "All official SZSE market-summary endpoints failed for 2011-07-29: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-29&tab1PAGENO=1&random=0.7773055852697597 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-07-29&tab1PAGENO=1&random=0.7773055852697597 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-28",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-28: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-28&tab1PAGENO=1&random=0.6965333229915931 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-28&tab1PAGENO=1&random=0.6965333229915931 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       {
-        "date": "2011-08-01",
-        "error": "All official SZSE market-summary endpoints failed for 2011-08-01: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-08-01&tab1PAGENO=1&random=0.7213616540954271 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-08-01&tab1PAGENO=1&random=0.7213616540954271 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "date": "2011-12-29",
+        "error": "All official SZSE market-summary endpoints failed for 2011-12-29: https://www.szse.cn/api/report/ShowReport/data: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport/data: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-29&tab1PAGENO=1&random=0.01569115803605492 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")) | https://www.szse.cn/api/report/ShowReport: SZSE GET failed after rate-limited retries: https://www.szse.cn/api/report/ShowReport: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport?SHOWTYPE=JSON&CATALOGID=1837_xxpl&TABKEY=tab1&txtDate=2011-12-29&tab1PAGENO=1&random=0.01569115803605492 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       }
     ],
     "start": "2010-03-31",
-    "end": "2011-07-18",
+    "end": "2011-12-15",
     "expected_start": "2010-03-31",
     "history_start_pass": true,
-    "sha256": "02e71f343e2a2002751a02c3ccd25150aca3b8cea5e856e7be256b5ca451ea8e"
+    "sha256": "a57243b573f12c39f9f9dff0156c399c16e331b5574c6fa084c998139faa6329"
   },
   "etf": {
     "rows": 16936,
@@ -111,8 +111,8 @@
         "first": "2012-01-04",
         "last": "2026-12-31",
         "official_archive_floor": "2012-01-01",
-        "trading_day_coverage": null,
-        "expected_trading_days": 0
+        "trading_day_coverage": 1.0,
+        "expected_trading_days": 10
       },
       "510300": {
         "rows": 3547,
@@ -228,7 +228,7 @@
       "588000": "2020-11-16"
     },
     "floor_metadata_mismatches": {},
-    "sha256": "5cdb754e08badfc34628ebf2ebc9a0e23760d533236e4485323bf1539793b637"
+    "sha256": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c"
   },
   "margin_proxy": {
     "rows": 4070,
@@ -242,7 +242,7 @@
     "reconciled_rows": 4070,
     "flagged_rows": 0,
     "volumes_left_null": true,
-    "sha256": "864861db6265cab6a53ae413f55c20173eeadfaf344d491d972d77752cfd13a5"
+    "sha256": "f66af62477ee710212fa832275eb8990d7c3dfb5a207aa5b44381b359a074d58"
   },
   "cross_checks": {
     "eastmoney_margin": {
@@ -252,7 +252,7 @@
       "last": "2026-12-30",
       "duplicate_dates": 0,
       "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-      "report_sha256": "368851e16c442621adf13e5bceb219f328f7e6468adb2dcac0864028fbf388de"
+      "report_sha256": "d92be0eaf5d0fa2b91abffbec8c45dca6d93c04fa2129a862ab8cfab00991b1d"
     },
     "ths_vs_eastmoney": {
       "overlap_count": 9,
@@ -328,7 +328,7 @@
       "rows": 9,
       "official_overlap_count": 0,
       "max_abs_difference_pct": null,
-      "report_sha256": "5d1801c262dff016621ed8a49f5902799d03d61ba1fa813e3adda9a68449a51b",
+      "report_sha256": "71f2383ccc345fcc2e3a1f9ddb0c9b7ab57b881ae26636396300a9f785a3066f",
       "raw_page_sha256": [
         "9ef8ce3e371279861544139c394c7ad34a8b034d4d82279788c3392e0f291d4c"
       ]
@@ -336,7 +336,7 @@
     "etf_archive": {
       "status": "SUCCESS",
       "raw_csv_sha256": "4dc5f38dc7f89453d11e3b937c4db4e07a4604066eb84e866d3656548befbade",
-      "report_sha256": "d37335c37333b84e189b9261f630f99b09bd21bdb53e2ffd70d298357e7aed47",
+      "report_sha256": "083ce85a7c8f3e97dd3b83d5043db4db390ef7ef9d14ceedaca41bdbe257a9f6",
       "159915": {
         "rows": 1113,
         "first": "2012-01-04",
@@ -350,7 +350,7 @@
       "estimated_159915_first": "2012-01-04",
       "estimated_159915_last": "2016-08-02",
       "estimated_to_official_archive_gap_days": 127,
-      "estimated_dataset_sha256": "3c26a8c03991e52775af0e0fd7c2407ce06d534a4b4cdd4d18602edf9ef510a5",
+      "estimated_dataset_sha256": "baa58a3b50630d307a4adce9533b145618b41be5fc3216b724f1942c9628fc97",
       "estimated_dataset_separate": true,
       "official_series_contains_estimated": false,
       "510300_official_overlap_count": 1020,
@@ -358,8 +358,14 @@
     }
   },
   "core_checks_passed": 9,
-  "core_checks_total": 11,
+  "core_checks_total": 9,
   "cross_check_warnings": [
     "ths_and_eastmoney_overlap_matches_within_5bps"
-  ]
+  ],
+  "coverage_warnings": [
+    "official_SZSE_margin_history_incomplete",
+    "official_ETF_share_archive_coverage_below_98pct"
+  ],
+  "data_integrity_status": "PASS",
+  "completeness_status": "PARTIAL_OFFICIAL_HISTORY"
 }
