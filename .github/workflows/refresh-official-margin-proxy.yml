@@ -53,16 +53,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contrarian/sse-margin-daily.json
-          git add data/contrarian/eastmoney-margin-crosscheck.json
-          git add data/contrarian/market-margin-estimated-proxy.json
-          git add data/contrarian/market-margin-estimated-proxy-audit.json
-          git add data/contrarian/market-margin-proxy-refresh-audit.json
-          git add data/contrarian/market-margin-estimated-proxy-qa.json
-          git add data/contrarian/official-etf-shares-qa.json
-          git add data/contrarian/official-etf-shares-daily.json
-          git add data/contrarian/szse-margin-bulk-alignment-audit.json
-          git add data/contrarian/official-exchange-status-summary.json
+          # Stage every generated source, audit, and QA artifact in this isolated job.
+          # This prevents a newly added audit file from remaining unstaged during rebase.
+          git add -A data/contrarian/
           if git diff --cached --quiet; then
             echo "No audited source or QA changes."
             exit 0
@@ -70,7 +63,7 @@ jobs:
           git commit -m "Refresh audited margin residual proxy and official ETF share QA"
           for attempt in 1 2 3; do
             git fetch origin main
-            git rebase -X ours origin/main
+            git rebase --autostash -X ours origin/main
             if git push origin HEAD:main; then
               exit 0
             fi
