@@ -3,6 +3,26 @@ name: Investment system end-to-end acceptance
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * 1-5" # 14:30 Beijing time; final daily source/model snapshot and release acceptance
+  workflow_run:
+    workflows:
+      - "Official exchange data collection (keyless)"
+      - "Refresh audited margin proxy and ETF share QA"
+      - "Audit External China and Hong Kong Constituent Snapshots"
+      - "Daily macro dashboard"
+      - "Refresh Investment Lab monthly data"
+      - "Refresh public A/H valuation history"
+      - "Refresh SW industry current valuations"
+      - "Refresh all-A-share financial quality snapshot"
+      - "Refresh all A-share valuation snapshot"
+      - "Build audited 50-year FIRE comparison"
+      - "Build company valuation model"
+      - "Standardize company financial statements"
+      - "Refresh HKEX annual-report locators for PIT panel"
+      - "Archive A-share financial statements"
+    types: [completed]
+    branches: [main]
   # Data producers are serialized by official-exchange-data.yml; E2E runs
   # after their audited data commit (data/**) instead of racing them on code pushes.
   push:
@@ -27,9 +47,25 @@ on:
       - "scripts/test_estimated_portfolio_outputs.py"
       - "scripts/calculate_estimated_portfolio_risk.py"
       - "scripts/test_estimated_portfolio_risk.py"
+      - "scripts/build_asset_return_standard.py"
+      - "scripts/test_asset_return_standard.py"
+      - "scripts/build_valuation_readiness_audit.py"
+      - "scripts/test_valuation_readiness_audit.py"
+      - "scripts/build_pit_version_audit.py"
+      - "scripts/test_pit_version_audit.py"
+      - "scripts/build_fire_robustness_audit.py"
+      - "scripts/test_fire_robustness_audit.py"
+      - "scripts/build_investment_release_manifest.py"
+      - "scripts/test_investment_release_manifest.py"
+      - "scripts/validate_investment_release_manifest.py"
+      - "scripts/validate_investment_system_status.py"
+      - "docs/investment-system-hardening.md"
+      - "data/financial-standardized/PIT_PANEL_SPEC.md"
       - "articles/investment-control-center.html"
       - "articles/investment-decision-engine.html"
-      - "data/**"
+      - "articles/investment-system-status.html"
+      - "articles/valuation-engine.html"
+      - "assets/investment-config.js"
       - ".github/workflows/investment-system-e2e-acceptance.yml"
 
 permissions:
@@ -37,11 +73,12 @@ permissions:
 
 concurrency:
   # Serialize data QA with both official exchange collectors; do not validate a mixed snapshot.
-  group: official-exchange-data
+  group: investment-system-e2e-main
   cancel-in-progress: false
 
 jobs:
   acceptance:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -61,11 +98,10 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check playwright numpy numba requests beautifulsoup4 openpyxl xlrd
           python -m playwright install --with-deps chromium
-      - name: Rebuild source-aligned margin proxy and consolidated financial evidence queue
+      - name: Reconcile committed official margin snapshot and consolidated financial evidence queue
         run: |
           python scripts/build_financial_pit_panel.py
           python scripts/test_financial_pit_panel.py
-          python scripts/collect_margin_proxy_inputs.py
           python scripts/build_research_evidence_closure.py
           python scripts/build_official_exchange_status_summary.py
           python scripts/test_official_exchange_status_summary.py
@@ -84,16 +120,28 @@ jobs:
         run: python scripts/validate_investment_lab.py
       - name: Build estimated monthly data layer
         run: python scripts/build_estimated_investment_matrix.py && python scripts/test_estimated_investment_matrix.py
+      - name: Build and validate the unified seven-sleeve source contract
+        run: python scripts/build_asset_return_standard.py && python scripts/test_asset_return_standard.py
+      - name: Build 49-company valuation readiness gates
+        run: python scripts/build_valuation_readiness_audit.py && python scripts/test_valuation_readiness_audit.py
+      - name: Build PIT source-version ledger and conservative backtest gate
+        run: python scripts/build_pit_version_audit.py && python scripts/test_pit_version_audit.py
       - name: Build estimated portfolio backtest
         run: python scripts/build_estimated_portfolio_backtest.py
       - name: Build estimated 50-year FIRE model
         run: python scripts/build_estimated_fire_simulation.py
+      - name: Build regime, correlation and FIRE stress robustness audit
+        run: python scripts/build_fire_robustness_audit.py && python scripts/test_fire_robustness_audit.py
       - name: Validate estimated portfolio and FIRE outputs
         run: python scripts/test_estimated_portfolio_outputs.py
       - name: Validate control center HTML and JavaScript
         run: python scripts/test_investment_control_center.py
+      - name: Validate live evidence status dashboard
+        run: python scripts/validate_investment_system_status.py
       - name: Build estimated historical risk dashboard on the FIRE target allocation
         run: python scripts/calculate_estimated_portfolio_risk.py && python scripts/test_estimated_portfolio_risk.py
+      - name: Build preview acceptance and release manifest for browser checks
+        run: python scripts/system_e2e_acceptance.py && python scripts/build_investment_release_manifest.py && python scripts/test_investment_release_manifest.py
       - name: Start local static site for real browser checks
         run: |
           python -m http.server 8000 --bind 127.0.0.1 > /tmp/investment-e2e-http.log 2>&1 &
@@ -110,28 +158,29 @@ jobs:
         if: always()
         run: |
           if [ -f /tmp/investment-e2e-http.pid ]; then kill "$(cat /tmp/investment-e2e-http.pid)" || true; fi
-      - name: Build consolidated acceptance report
-        run: python scripts/system_e2e_acceptance.py
-      - name: Publish reproducible estimated data layer and model outputs
+      - name: Build consolidated acceptance report and final release manifest
+        run: python scripts/system_e2e_acceptance.py && python scripts/build_investment_release_manifest.py && python scripts/test_investment_release_manifest.py
+      - name: Publish only the exact tested data and code snapshot
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --mixed origin/main
-            git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/research/portfolio-risk-dashboard-estimated.json data/research/asset-correlation-matrix-estimated.csv data/research/portfolio-nav-monthly-estimated.csv data/research/portfolio-stress-scenarios-estimated.csv data/research-data-foundation-audit.json data/system-e2e-acceptance-report.json
-            git add data/contrarian/market-margin-estimated-proxy-qa.json data/contrarian/official-etf-shares-qa.json data/contrarian/official-etf-shares-daily.json data/contrarian/official-exchange-status-summary.json data/contrarian/official-margin-daily.json data/contrarian/official-szse-margin-calibration-audit.json data/index-pit/normalized/china-hk-financial-evidence-audit.json data/financial-standardized/financial-verification-queue-audit.json data/financial-standardized/financial-announcement-date-audit.json data/financial-standardized/financial-verification-queue.csv
-            if git diff --cached --quiet; then
-              echo "No estimated outputs changed."
-              exit 0
-            fi
-            git commit -m "Publish estimated investment data layer [skip ci]"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push raced with a new main commit; retrying on top of latest main."
-          done
-          exit 1
+          tested_sha="$(git rev-parse HEAD)"
+          git fetch origin main
+          latest_sha="$(git rev-parse origin/main)"
+          if [ "$tested_sha" != "$latest_sha" ]; then
+            echo "::error::main moved during E2E. This report belongs to $tested_sha, while main is $latest_sha. Refusing to publish a stale snapshot; a fresh E2E run will validate the new main."
+            exit 1
+          fi
+          git add data/investment-monthly-estimated.csv data/investment-estimation-audit.json data/investment-portfolio-backtest-estimated.json data/investment-portfolio-monthly-estimated.csv data/investment-portfolio-stress-fire-estimated.json data/research/portfolio-risk-dashboard-estimated.json data/research/asset-correlation-matrix-estimated.csv data/research/portfolio-nav-monthly-estimated.csv data/research/portfolio-stress-scenarios-estimated.csv data/research-data-foundation-audit.json data/system-e2e-acceptance-report.json
+          git add data/asset-returns/asset-return-panel-standard-v1.csv data/asset-returns/asset-return-standard-audit.json data/valuation-model/valuation-readiness-audit.json data/financial-standardized/pit-source-version-ledger.csv data/financial-standardized/pit-version-audit.json data/fire-robustness-audit.json data/system-release-manifest.json
+          git add data/contrarian/market-margin-estimated-proxy-qa.json data/contrarian/official-etf-shares-qa.json data/contrarian/official-etf-shares-daily.json data/contrarian/official-exchange-status-summary.json data/contrarian/official-margin-daily.json data/contrarian/official-szse-margin-calibration-audit.json data/index-pit/normalized/china-hk-financial-evidence-audit.json data/financial-standardized/pit-panel-coverage-audit.json data/financial-standardized/financial-verification-queue-audit.json data/financial-standardized/financial-verification-queue.csv data/financial-standardized/financial-announcement-date-audit.json
+          if git diff --cached --quiet; then
+            echo "No generated outputs changed."
+            exit 0
+          fi
+          git commit -m "Publish evidence-audited investment release snapshot [skip ci]"
+          git push origin HEAD:main
       - name: Upload acceptance report
         if: always()
         uses: actions/upload-artifact@v4
@@ -139,6 +188,13 @@ jobs:
           name: investment-system-e2e-acceptance
           path: |
             data/system-e2e-acceptance-report.json
+            data/asset-returns/asset-return-panel-standard-v1.csv
+            data/asset-returns/asset-return-standard-audit.json
+            data/valuation-model/valuation-readiness-audit.json
+            data/financial-standardized/pit-source-version-ledger.csv
+            data/financial-standardized/pit-version-audit.json
+            data/fire-robustness-audit.json
+            data/system-release-manifest.json
             data/investment-monthly-estimated.csv
             data/investment-estimation-audit.json
             data/investment-portfolio-backtest-estimated.json

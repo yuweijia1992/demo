@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: github-pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -27,6 +27,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
+      - name: Set up Python for release verification
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact tested code and data snapshot before publishing
+        run: python scripts/validate_investment_release_manifest.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload current site including generated estimate outputs
