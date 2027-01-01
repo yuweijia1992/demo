@@ -169401,5 +169401,19 @@
   },
   "history_limits": {
     "159915": "Current committed official observation history begins 2016-12-08. SZSE endpoint is a rolling-history source; 2016-08-03 to 2016-12-07 and pre-2016-08 estimates are not included in the official series."
+  },
+  "metadata_repair_audit": {
+    "generated_at_utc": "2027-01-01T09:53:55.586926+00:00",
+    "code": "512100",
+    "verified_listing_date": "2016-11-04",
+    "verified_official_archive_start": "2016-11-04",
+    "previous_listing_date": "2016-11-04",
+    "previous_official_archive_start": "2016-11-04",
+    "evidence_url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/512100_20260331_H7TX.pdf",
+    "observations_unchanged": true,
+    "observation_count": 2467,
+    "first_observation": "2016-11-04",
+    "last_observation": "2026-12-31",
+    "note": "Metadata-only correction; no historical share observations were created, removed, or modified."
   }
 }
