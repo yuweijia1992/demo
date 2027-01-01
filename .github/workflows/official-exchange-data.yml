@@ -10,6 +10,10 @@ on:
       - "scripts/collect_free_crosschecks.py"
       - "scripts/collect_margin_proxy_inputs.py"
       - "scripts/validate_margin_estimated_proxy.py"
+      - "scripts/build_research_evidence_closure.py"
+      - "scripts/test_research_evidence_closure.py"
+      - "scripts/build_official_exchange_status_summary.py"
+      - "scripts/test_official_exchange_status_summary.py"
       - ".github/workflows/official-exchange-data.yml"
 
 permissions:
@@ -127,7 +131,7 @@ jobs:
       - name: Commit audit evidence and status
         if: always()
         run: |
-          git add -A data/contrarian/
+          git add -A data/contrarian/ data/index-pit/normalized/ data/financial-standardized/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "Update official exchange data and audit evidence"
