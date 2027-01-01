@@ -3,24 +3,15 @@ name: Investment system end-to-end acceptance
 
 on:
   workflow_dispatch:
+  # Data producers are serialized by official-exchange-data.yml; E2E runs
+  # after their audited data commit (data/**) instead of racing them on code pushes.
   push:
     branches: [main]
     paths:
       - "scripts/system_e2e_acceptance.py"
-      - "scripts/collect_official_exchange_data.py"
-      - "scripts/collect_margin_proxy_inputs.py"
-      - "scripts/repair_official_etf_share_metadata.py"
-      - "scripts/validate_margin_estimated_proxy.py"
-      - "scripts/validate_official_etf_shares.py"
-      - "scripts/build_official_exchange_status_summary.py"
-      - "scripts/test_official_exchange_status_summary.py"
-      - "scripts/build_research_evidence_closure.py"
-      - "scripts/test_research_evidence_closure.py"
       - "scripts/audit_current_csi_weights.py"
       - "scripts/test_current_csi_weights.py"
       - ".github/workflows/audit-external-constituent-snapshots.yml"
-      - ".github/workflows/official-exchange-data.yml"
-      - ".github/workflows/refresh-official-margin-proxy.yml"
       - "scripts/browser_e2e_investment_control_center.py"
       - "scripts/audit_research_data_foundation.py"
       - "scripts/test_research_data_foundation.py"
