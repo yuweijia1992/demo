@@ -63,6 +63,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Rebuild source-aligned margin proxy and consolidated financial evidence queue
         run: |
+          python scripts/build_financial_pit_panel.py
+          python scripts/test_financial_pit_panel.py
           python scripts/collect_margin_proxy_inputs.py
           python scripts/build_research_evidence_closure.py
           python scripts/build_official_exchange_status_summary.py
