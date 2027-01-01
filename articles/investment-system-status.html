@@ -223,7 +223,7 @@ async function load(){
   if(evidence){
    const sm=evidence.shenzhen_margin||{},fi=evidence.financial_source_verification||{},ch=evidence.china_hk_membership||{};
    const csiStatus=currentWeights?.status||ch.current_csi_weight_audit||'未采集';
-   $('foundationBlockers').textContent+='；专项审计：深交所官方查询记录 '+fmt(sm.official_query_rows)+' 条，待补日期 '+fmt(sm.pending_dates)+' 天，校准样本 '+fmt(sm.proxy_calibration_overlap)+' 天（日期按 txtDate 请求参数锚定，响应未独立返回日期）；财报逐项核验 '+fmt(fi.officially_verified_metric_values)+' / '+fmt(fi.financial_metric_values)+'，尚待核验 '+fmt(fi.verification_queue_rows)+' 项；中证当前权重快照 '+esc(csiStatus)+'，但历史成分权重 '+fmt(ch.historical_weight_rows)+' 条，仍未取得。';
+   $('foundationBlockers').textContent+='；专项审计：深交所官方查询记录 '+fmt(sm.official_query_rows)+' 条，待补日期 '+fmt(sm.pending_dates)+' 天，校准样本 '+fmt(sm.proxy_calibration_overlap)+' 天（日期按 txtDate 请求参数锚定，响应未独立返回日期）；财报逐项核验 '+fmt(fi.officially_verified_metric_values)+' / '+fmt(fi.financial_metric_values)+'，尚待核验 '+fmt(fi.verification_queue_rows)+' 项；官方公告日映射 '+fmt((fi.announcement_date_audit||{}).official_report_index_dates)+' 项，第三方日期不一致 '+fmt((fi.announcement_date_audit||{}).provider_date_mismatches_official)+' 项，缺官方报告链接 '+fmt((fi.announcement_date_audit||{}).provider_only_unverified_dates)+' 项；中证当前权重快照 '+esc(csiStatus)+'，但历史成分权重 '+fmt(ch.historical_weight_rows)+' 条，仍未取得。';
   }
  }else{
   $('foundationOverall').textContent='审计文件缺失';
