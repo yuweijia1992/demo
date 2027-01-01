@@ -613,6 +613,9 @@ def szse_etf_window(start,end):
                 break
             except Exception as exc:
                 last=exc
+                message=str(exc).lower()
+                if "network is unreachable" in message or "errno 101" in message:
+                    raise RuntimeError("SZSE ETF network unavailable; use previously validated archive: "+str(last))
                 if attempt==5: raise RuntimeError("SZSE ETF "+code+" "+start+".."+end+" page "+str(page)+" failed: "+str(last))
                 time.sleep(min(30,2**attempt)+random.random())
         blocks=payload if isinstance(payload,list) else [payload]
