@@ -34,11 +34,12 @@ def main():
   shares_ok=verified_status((v.get("currentFullyDilutedShares") or {}).get("status")) and oknum(a.get("currentFullyDilutedShares"))
   dividend_list=a.get("verifiedDividendPerShareHistory") or []
   dividend_ok=len(dividend_list)>=5 and verified_status((v.get("dividendPerShareHistory") or {}).get("status"))
-  coc=(v.get("costOfCapital") or {})
+  coc_raw=v.get("costOfCapital")
+  coc_status=coc_raw.get("status") if isinstance(coc_raw,dict) else coc_raw
   wacc=a.get("WACC")
   coe=a.get("costOfEquity")
   terminal=a.get("terminalGrowth")
-  coc_ok=verified_status(coc.get("status")) and oknum(wacc or coe) and oknum(terminal)
+  coc_ok=verified_status(coc_status) and oknum(wacc if wacc is not None else coe) and oknum(terminal)
   vr=c.get("valuationRange") or {}
   value_ok=all(oknum(vr.get(k)) for k in ("bear","base","bull")) and bool(vr.get("currency")) and bool(vr.get("priceDate"))
   gates={"official_report_content":report_ok,"financial_statements":statements_ok,"roic":roic_ok,"net_debt":debt_ok,"current_fully_diluted_shares":shares_ok,"dividend_per_share_history":dividend_ok,"cost_of_capital":coc_ok,"bear_base_bull_value":value_ok}
