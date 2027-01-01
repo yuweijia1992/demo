@@ -40,7 +40,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: investment-system-e2e-estimated-layer-v3
+  # Serialize data QA with both official exchange collectors; do not validate a mixed snapshot.
+  group: official-exchange-data
   cancel-in-progress: false
 
 jobs:
@@ -48,8 +49,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout
+      - name: Checkout latest serialized main
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

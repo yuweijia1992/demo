@@ -6,7 +6,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/refresh-official-margin-proxy.yml"
       - "scripts/validate_official_etf_shares.py"
       - "scripts/repair_official_etf_share_metadata.py"
       - "scripts/collect_margin_proxy_inputs.py"
@@ -19,7 +18,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: official-margin-proxy-refresh
+  # Share one lock with the full official exchange collector and E2E acceptance.
+  group: official-exchange-data
   cancel-in-progress: false
 jobs:
   refresh:
