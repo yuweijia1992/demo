@@ -3,18 +3,9 @@ on:
   schedule:
     - cron: "20 2 * * 1-5"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/validate_official_etf_shares.py"
-      - "scripts/repair_official_etf_share_metadata.py"
-      - "scripts/collect_margin_proxy_inputs.py"
-      - "scripts/validate_margin_estimated_proxy.py"
-      - "scripts/collect_free_crosschecks.py"
-      - "scripts/collect_official_exchange_data.py"
-      - "scripts/build_official_exchange_status_summary.py"
-      - "scripts/test_official_exchange_status_summary.py"
-      - "data/contrarian/szse-margin-bulk-alignment-audit.json"
+  # Push-triggered refresh is handled by official-exchange-data.yml after the
+  # collector has finished. Keeping this workflow scheduled/manual avoids two
+  # competing snapshots racing each other in the shared data pipeline.
 permissions:
   contents: write
 concurrency:
