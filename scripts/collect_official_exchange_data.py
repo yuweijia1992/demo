@@ -496,9 +496,11 @@ def collect_margin():
             return None, {"date": row["date"], "error": str(exc)}
 
     processed = 0
-    batch_size = 100
+    batch_size = 16
+    network_blocked = False
     for batch_start in range(0, len(todo), batch_size):
         batch = todo[batch_start:batch_start + batch_size]
+        batch_errors = []
         with ThreadPoolExecutor(max_workers=16) as pool:
             futures = [pool.submit(collect_one, row) for row in batch]
             for future in as_completed(futures):
@@ -507,25 +509,41 @@ def collect_margin():
                     newly_collected[merged["date"]] = merged
                 if error is not None:
                     failures.append(error)
+                    batch_errors.append(error)
                 processed += 1
 
+        # The CI runner can lose all egress to www.szse.cn. In that case,
+        # stop after one small batch rather than retrying thousands of dates
+        # that cannot be reached. Failed dates remain missing and pending.
+        network_failures = sum(
+            "network is unreachable" in str(item.get("error", "")).lower()
+            or "errno 101" in str(item.get("error", "")).lower()
+            for item in batch_errors
+        )
+        network_blocked = network_failures >= 6
         checkpoint_rows = {**out, **newly_collected}
+        pending_count = max(0, len(todo) - processed)
         write("official-margin-progress.json", {
-            "schema_version": "1.0",
+            "schema_version": "1.1",
             "generated_at": datetime.now(timezone.utc).isoformat(),
-            "source": "SSE confirmed market trading calendar + SZSE official daily market-wide summary",
-            "status": "PARTIAL_CHECKPOINT",
+            "source": "SSE confirmed trading calendar + SZSE 1837_xxpl tab1 daily query",
+            "status": "PAUSED_NETWORK_BLOCKED" if network_blocked else "PARTIAL_CHECKPOINT",
             "sse_rows": len(sse),
             "processed_in_this_run": processed,
-            "pending_dates": max(0, len(todo) - processed),
+            "pending_dates": pending_count,
+            "network_blocked": network_blocked,
+            "network_failures_in_last_batch": network_failures,
             "rows": sorted(checkpoint_rows.values(), key=lambda item: item["date"]),
             "failures": failures,
         })
         print(
             f"SZSE margin checkpoint: {processed}/{len(todo)} dates; "
-            f"matched={len(checkpoint_rows)}; gaps={len(failures)}",
+            f"matched={len(checkpoint_rows)}; gaps={len(failures)}; "
+            f"network_blocked={network_blocked}; pending={pending_count}",
             flush=True,
         )
+        if network_blocked:
+            break
 
     all_rows = {**out, **newly_collected}
     rows = sorted(all_rows.values(), key=lambda item: item["date"])
@@ -538,6 +556,8 @@ def collect_margin():
         "matched_rows": len(rows),
         "failures": failures,
         "unmatched_dates": [item["date"] for item in failures],
+        "network_blocked": network_blocked,
+        "pending_dates": max(0, len(todo) - processed),
         "start": rows[0]["date"] if rows else None,
         "end": rows[-1]["date"] if rows else None,
         "checkpoint_file": (
@@ -671,17 +691,30 @@ def collect_etf():
         sse_map[(x["date"],x["code"])]=x
     sse_rows=list(sse_map.values())
 
-    # Preserve SZSE official history and only refresh the latest 10-day overlap.
+    # Preserve the full last-validated SZSE archive when the exchange host is
+    # unreachable. Never truncate the existing tail before a replacement fetch
+    # succeeds; the QA workflow separately checks the cached archive.
     existing_sz=[x for x in old_rows.values() if x.get("exchange")=="SZSE"]
     latest_sz=max((x["date"] for x in existing_sz),default=None)
     cutoff_sz=(date.fromisoformat(latest_sz)-timedelta(days=10)) if latest_sz else SZSE_ETF_START
-    sz_rows=[x for x in existing_sz if x["date"]<cutoff_sz.isoformat()]
-    d=max(SZSE_ETF_START,cutoff_sz)
-    while d<=TODAY:
-        e=min(TODAY,d+timedelta(days=179))
-        sz_rows.extend(szse_etf_window(d.isoformat(),e.isoformat()))
-        d=e+timedelta(days=1)
-        time.sleep(.2)
+    szse_refresh_status="NOT_ATTEMPTED"
+    szse_refresh_error=None
+    sz_new=[]
+    try:
+        d=max(SZSE_ETF_START,cutoff_sz)
+        while d<=TODAY:
+            e=min(TODAY,d+timedelta(days=179))
+            sz_new.extend(szse_etf_window(d.isoformat(),e.isoformat()))
+            d=e+timedelta(days=1)
+            time.sleep(.2)
+        sz_rows=[x for x in existing_sz if x["date"]<cutoff_sz.isoformat()] + sz_new
+        szse_refresh_status="REFRESHED"
+    except Exception as exc:
+        if not existing_sz:
+            raise
+        sz_rows=existing_sz
+        szse_refresh_status="CACHED_PREVIOUS_OFFICIAL_ARCHIVE_NETWORK_OR_SOURCE_ERROR"
+        szse_refresh_error=str(exc)
 
     dedup={(x["date"],x["code"]):x for x in sse_rows+sz_rows}
     rows=sorted(dedup.values(),key=lambda x:(x["date"],x["code"]))
@@ -691,7 +724,9 @@ def collect_etf():
       "start":rows[0]["date"],"end":rows[-1]["date"],
       "listing_dates":ETF_LISTING_DATES,"official_data_available_from":ETF_OFFICIAL_STARTS,
       "collection":{"sse_trading_calendar_days":len(calendar),"sse_missing_days_queried":len(ordered_days),
-        "sse_new_rows":len(new_sse),"sse_failed_days":sse_failures},
+        "sse_new_rows":len(new_sse),"sse_failed_days":sse_failures,
+        "szse_refresh_status":szse_refresh_status,"szse_refresh_error":szse_refresh_error,
+        "szse_cached_rows_reused":len(existing_sz),"szse_new_rows":len(sz_new)},
       "history_limits":{"159915":"Current committed official observation history begins 2016-12-08. SZSE endpoint is a rolling-history source; 2016-08-03 to 2016-12-07 and pre-2016-08 estimates are not included in the official series."}}
 
 def write(name,payload):
@@ -705,19 +740,23 @@ def main():
       "rights":"Official exchange public endpoints; source attribution retained; verify applicable website/API terms before external redistribution"}}
     try:
         m=collect_margin()
-        status["margin"]={"status":"SUCCESS" if not m["failures"] else "PARTIAL_WITH_DATE_GAPS",
+        status["margin"]={"status":"SUCCESS" if not m["failures"] else ("PARTIAL_NETWORK_BLOCKED" if m.get("network_blocked") else "PARTIAL_WITH_DATE_GAPS"),
           "rows":m["matched_rows"],"sse_rows":m["sse_rows"],"start":m["start"],"end":m["end"],
-          "failed_dates":len(m["failures"])}
+          "failed_dates":len(m["failures"]),"pending_dates":m.get("pending_dates"),
+          "network_blocked":m.get("network_blocked",False)}
         status["margin_file"]=write("official-margin-daily.json",{"source":status["sources"]["margin"],**m})
     except Exception as e: status["margin"]={"status":"FAILED","error":str(e)}
     try:
         e=collect_etf()
-        status["etf"]={"status":"SUCCESS","rows":e["count"],"codes":e["codes"],"start":e["start"],"end":e["end"]}
+        status["etf"]={"status":"SUCCESS","rows":e["count"],"codes":e["codes"],"start":e["start"],"end":e["end"],
+          "szse_refresh_status":(e.get("collection") or {}).get("szse_refresh_status"),
+          "szse_cached_rows_reused":(e.get("collection") or {}).get("szse_cached_rows_reused"),
+          "szse_refresh_error":(e.get("collection") or {}).get("szse_refresh_error")}
         status["etf_file"]=write("official-etf-shares-daily.json",{"source":status["sources"]["etf"],**e})
     except Exception as e: status["etf"]={"status":"FAILED","error":str(e)}
     write("official-exchange-status.json",status)
     print(json.dumps(status,ensure_ascii=False,indent=2))
-    if status["margin"]["status"] not in ("SUCCESS","PARTIAL_WITH_DATE_GAPS") or status["etf"]["status"]!="SUCCESS":
+    if status["margin"]["status"] not in ("SUCCESS","PARTIAL_WITH_DATE_GAPS","PARTIAL_NETWORK_BLOCKED") or status["etf"]["status"]!="SUCCESS":
         raise SystemExit(1)
 
 if __name__=="__main__": main()
