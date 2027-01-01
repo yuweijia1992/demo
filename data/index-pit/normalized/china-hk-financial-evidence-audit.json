@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2027-01-01T09:11:19.867894+00:00",
+  "overall_status": "PARTIAL_EVIDENCE_AUDIT",
+  "shenzhen_margin": {
+    "official_query_rows": 368,
+    "sse_calendar_rows": 4071,
+    "pending_dates": 3703,
+    "failed_attempts_in_checkpoint": 21,
+    "date_binding": "query_parameter_txtDate; response body lacks independently parsed date field",
+    "proxy_calibration_overlap": 368,
+    "official_data_complete": false,
+    "proxy_remains_non_official": true
+  },
+  "china_hk_membership": {
+    "candidate_archive": "yfiua/index-constituents",
+    "candidate_commit": "7728b05d34af2e1a59b85777e284387403845dbd",
+    "candidate_rights": "UNVERIFIED_PENDING_PROVIDER_CONFIRMATION",
+    "raw_rows_redistribution": "BLOCKED_DO_NOT_COPY_RAW_CONSTITUENT_ROWS_TO_PUBLIC_REPOSITORY",
+    "production_backtest_approved": false,
+    "monthly_snapshot_coverage": {
+      "csi300": {
+        "name": "沪深300",
+        "start_month": "2023-07",
+        "end_month": "2026-11",
+        "found_months": 41,
+        "expected_months": 41,
+        "membership_observations": 12300,
+        "invalid_snapshots": 0,
+        "duplicate_snapshots": 0,
+        "source_status": "third_party_reference_only"
+      },
+      "csi500": {
+        "name": "中证500",
+        "start_month": "2024-02",
+        "end_month": "2026-11",
+        "found_months": 34,
+        "expected_months": 34,
+        "membership_observations": 18430,
+        "invalid_snapshots": 20,
+        "duplicate_snapshots": 0,
+        "source_status": "third_party_reference_only"
+      },
+      "csi1000": {
+        "name": "中证1000",
+        "start_month": "2025-04",
+        "end_month": "2026-11",
+        "found_months": 20,
+        "expected_months": 20,
+        "membership_observations": 20000,
+        "invalid_snapshots": 0,
+        "duplicate_snapshots": 0,
+        "source_status": "third_party_reference_only"
+      },
+      "hsi": {
+        "name": "恒生指数",
+        "start_month": "2023-07",
+        "end_month": "2026-11",
+        "found_months": 41,
+        "expected_months": 41,
+        "membership_observations": 3447,
+        "invalid_snapshots": 0,
+        "duplicate_snapshots": 0,
+        "source_status": "third_party_reference_only"
+      }
+    },
+    "effective_date_ledger_available": false,
+    "historical_constituent_weights_available": false,
+    "historical_weight_rows": 0,
+    "current_csi_weight_audit": "NOT_YET_COLLECTED",
+    "current_csi_weight_summary": {},
+    "known_quality_findings": [
+      {
+        "index_code": "csi500",
+        "type": "SYMBOL_SUFFIX_CONVERSION_ANOMALY",
+        "affected_snapshots": 20,
+        "invalid_symbol_observations": 3184,
+        "details": "The upstream parser appends .SZ to any source symbol beginning with 0 or 3. This corrupts Hong Kong codes such as 0020.HK into 0020.HK.SZ; the CSI500 monthly archive consequently contains over 500 rows in affected months. Do not use these snapshots as a valid CSI500 universe until corrected against the official source."
+      }
+    ],
+    "official_acquisition_routes": [
+      {
+        "provider": "CIIS / China Securities Index",
+        "indexes": [
+          "沪深300",
+          "中证500",
+          "中证1000",
+          "中证全指"
+        ],
+        "url": "https://www.ciis.com.hk/hongkong/en/idata/csifundamentaldata/index.shtml",
+        "data": [
+          "daily close constituent weights",
+          "next-day weights",
+          "securities to be included",
+          "corporate actions",
+          "divisor"
+        ],
+        "access": "licensed subscription; contact idata@ciis.com.hk"
+      },
+      {
+        "provider": "CIIS Historical Data",
+        "indexes": [
+          "CSI family indices"
+        ],
+        "url": "https://www.ciis.com.hk/hongkong/en/historicaldata1/index.shtml",
+        "data": [
+          "official CSI index snapshot history",
+          "index end-of-day history"
+        ],
+        "access": "licensed subscription; contact hd@ciis.com.hk; historical values and constituent weights are separate products"
+      },
+      {
+        "provider": "Hang Seng Indexes",
+        "indexes": [
+          "恒生指数",
+          "恒生科技"
+        ],
+        "url": "https://www.hsi.com.hk/en-hk/solutions/data-analytics/",
+        "data": [
+          "constituent data packages",
+          "historical data",
+          "index data licensing"
+        ],
+        "access": "official subscription/licensing"
+      },
+      {
+        "provider": "Hang Seng Indexes public resources",
+        "indexes": [
+          "恒生指数",
+          "恒生科技"
+        ],
+        "url": "https://www.hsi.com.hk/en-hk/indexes/",
+        "data": [
+          "Index Reports",
+          "Index360 historical constituent changes",
+          "Total Return Index Series"
+        ],
+        "access": "public reports and index resources; full historical data packages/licensing separately confirmed"
+      },
+      {
+        "provider": "Nasdaq GIW",
+        "indexes": [
+          "Nasdaq-100"
+        ],
+        "url": "https://indexes.nasdaq.com/",
+        "data": [
+          "historical constituents",
+          "weights",
+          "corporate actions",
+          "pro forma data"
+        ],
+        "access": "authenticated GIW Web Services"
+      },
+      {
+        "provider": "S&P Dow Jones Indices / CRSP WRDS",
+        "indexes": [
+          "S&P 500"
+        ],
+        "url": "https://github.com/fja05680/sp500",
+        "data": [
+          "curated third-party membership intervals; official/CRSP historical membership requires separate licensed access"
+        ],
+        "access": "MIT-licensed third-party reconstruction; not official provider data"
+      }
+    ],
+    "interpretation": "Monthly Symbol/Name snapshots are reference-only, do not encode inclusion/effective dates, and do not provide float-adjusted historical weights. Do not use them as a complete production point-in-time constituent ledger."
+  },
+  "financial_source_verification": {
+    "raw_archive": "data/raw-financials/company_statements_20261105T094248Z.json",
+    "raw_archive_sha256": "e750ba0fcb25afb8d857a74bbbb8b151a2db4ffb94b874932eff06e66aca6c3f",
+    "provider": "Sina Finance via AKShare",
+    "retrieved_statements": 210,
+    "statement_requests": 210,
+    "provider_errors": 0,
+    "official_report_index_records": 49,
+    "official_annual_report_links_2021_2025": 235,
+    "dated_financial_values": 4612,
+    "financial_metric_values": 4612,
+    "officially_verified_metric_values": 35,
+    "source_verification_pending": 4577,
+    "verification_queue_rows": 4577,
+    "verification_queue_matches_pending": true,
+    "financial_values_verified_by_report_link_alone": false,
+    "valuation_vintage_verified": false,
+    "pit_rule": "Only values with a parsed announcement date <= valuation observation date are eligible. Reporting period end is never used as availability date.",
+    "remaining_limitation": "All values still require line-item comparison against original issuer reports; date availability does not prove source value correctness or vendor vintage."
+  },
+  "raw_financial_archive_coverage": {
+    "master_companies": 49,
+    "unique_a_share_codes": 44,
+    "unique_hk_codes": 13,
+    "companies_with_all_statement_requests_retrieved": 49,
+    "provider": "Sina Finance via AKShare; raw archive is not itself an official exchange/issuer filing archive"
+  },
+  "source_hashes": {
+    "membership_candidate_audit_sha256": "737a83b4ba2e2cab35fedce80f741aa2a8061e14445c9c1b50cba1d9d28e1198",
+    "financial_standardization_audit_sha256": "64913b0eb6bad2622af9a5eee85a80d95b94521a7e3de7f4b1b971c26ff70a61",
+    "financial_archive_sha256": "e750ba0fcb25afb8d857a74bbbb8b151a2db4ffb94b874932eff06e66aca6c3f",
+    "official_report_index_records": 49
+  },
+  "next_gates": [
+    "Restore SZSE network access or obtain an authorized daily historical export; until then preserve verified query-date observations and leave the other dates missing.",
+    "Acquire licensed historical CSI constituent weights and effective-date changes; current/latest snapshot weights are not historical weights.",
+    "Acquire licensed Hang Seng historical constituent-weight/effective-date data; public reports and current constituent pages do not substitute for the full historical ledger.",
+    "Complete the 4,577 item-level official filing checks in the generated verification queue.",
+    "Acquire point-in-time valuation vintages and historical analyst estimates/revisions before production backtesting."
+  ]
+}

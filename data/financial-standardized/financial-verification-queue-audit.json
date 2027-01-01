@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2027-01-01T09:11:19.851098+00:00",
+  "source_financial_archive_sha256": "b3a3cb4fdcd37b39a72ed302b9dcd966454cfdb0119f116029543d63ffff8826",
+  "official_report_index_sha256": "989a8ad24016fbfbe72fbfea6acd2a2c0c5cf7024869836cef42e7c2a2bbc60e",
+  "pit_coverage_audit_sha256": "295d9c5e25f6e245facf44a524e67a8fffe5e0f5cfc34adca4b0002c5406fd69",
+  "raw_financial_manifest_sha256": "643de7d0271eb0fabd5a596815214bf672f55ea71dc93412d2e68523f2643af9",
+  "companies": 49,
+  "queue_rows": 4577,
+  "verified_values_excluded_from_queue": 35,
+  "pending_values_in_pit_audit": 4577,
+  "queue_matches_pit_pending_count": true,
+  "companies_with_pending_values": 49,
+  "official_report_link_coverage": 235,
+  "provider_archive": "data/raw-financials/company_statements_20261105T094248Z.json",
+  "provider_archive_sha256": "e750ba0fcb25afb8d857a74bbbb8b151a2db4ffb94b874932eff06e66aca6c3f",
+  "provider": "Sina Finance via AKShare; retrieved raw records are vendor/aggregator data, not source-verified official filings",
+  "official_report_link_only": true,
+  "values_verified_by_report_link_alone": false,
+  "queue_file": "data/financial-standardized/financial-verification-queue.csv",
+  "queue_file_sha256": "217bd2ae1faed043c8ec457dfa66e19687bb3db8d6567e1453c72d82d670e5f6",
+  "redistribution": "Queue metadata only; financial source values are retained internally in the existing standardized dataset; public panel export remains gated by applicable rights."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2027-01-01T09:11:19.705016+00:00",
+  "status": "REFERENCE_ONLY_CALIBRATION_SAMPLE",
+  "official_query_rows": 368,
+  "official_date_start": "2010-03-31",
+  "official_date_end": "2011-09-29",
+  "proxy_exact_date_overlap_rows": 368,
+  "data_tier": "official_query_subset_vs_third_party_derived_estimate",
+  "official_source": "SZSE 1837_xxpl tab1 daily endpoint called with txtDate parameter",
+  "official_date_caveat": "SZSE response did not expose an independently parsed trade-date field; observation date is the exact txtDate query parameter.",
+  "proxy_method": "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; SZSE is inferred as a residual, not represented as an official SZSE observation.",
+  "proxy_data_tier": "third_party_derived_estimate",
+  "proxy_is_official": false,
+  "proxy_strategy_eligible": false,
+  "component_metrics": {
+    "financing_balance": {
+      "observations": 368,
+      "mae_cny": 494670.30434782186,
+      "rmse_cny": 573514.84936885,
+      "median_absolute_error_cny": 481399.0000000596,
+      "p95_absolute_error_cny": 941557.6500006198,
+      "mean_bias_estimate_minus_official_cny": 494670.30434782186,
+      "mape_pct_nonzero_official": 0.1850437738430778,
+      "correlation": 0.9999999978233045,
+      "official_zero_observations": 1
+    },
+    "financing_buy": {
+      "observations": 368,
+      "mae_cny": 495428.06249999866,
+      "rmse_cny": 572273.7878466711,
+      "median_absolute_error_cny": 492753.5,
+      "p95_absolute_error_cny": 951240.9,
+      "mean_bias_estimate_minus_official_cny": 495428.06249999866,
+      "mape_pct_nonzero_official": 0.7859029789872447,
+      "correlation": 0.9999991032740345,
+      "official_zero_observations": 1
+    },
+    "short_balance": {
+      "observations": 368,
+      "mae_cny": 484410.2554347822,
+      "rmse_cny": 565082.2124257475,
+      "median_absolute_error_cny": 480972.0,
+      "p95_absolute_error_cny": 947112.3999999987,
+      "mean_bias_estimate_minus_official_cny": 484410.2554347822,
+      "mape_pct_nonzero_official": 4.07155929234461,
+      "correlation": 0.9999868440402614,
+      "official_zero_observations": 18
+    },
+    "total_margin_balance": {
+      "observations": 368,
+      "mae_cny": 481797.9510869616,
+      "rmse_cny": 558160.8566728783,
+      "median_absolute_error_cny": 498789.0000009537,
+      "p95_absolute_error_cny": 937593.25,
+      "mean_bias_estimate_minus_official_cny": 481797.9510869616,
+      "mape_pct_nonzero_official": 0.1792580798660456,
+      "correlation": 0.9999999979953343,
+      "official_zero_observations": 1
+    }
+  },
+  "source_hashes": {
+    "official_margin_daily_sha256": "21ce2b8b13f5de479b7ffdbd3d545517c1ab57d57d86f8ba6d3d5686be55a7c8",
+    "progress_checkpoint_sha256": "e1b71df9774b29254ee0c35877bc899e1b7743536bdc33582cd860f29374d140",
+    "proxy_sha256": "0d39a5aefa9ac1141bdae52531f25c80ac3faaa53f11e98af5797dc3506b3d11"
+  },
+  "interpretation": [
+    "This is a calibration sample only. It does not prove the residual estimate is correct outside the overlap.",
+    "The residual estimate is derived from Eastmoney market-wide aggregates less same-date SSE official figures; it is not an independent third-party ground truth.",
+    "No official or estimated values are backfilled into one another. The residual proxy remains in a separate data tier and is not strategy eligible.",
+    "Do not infer SZSE short-sale volume from the residual estimate; these fields remain null."
+  ]
+}
