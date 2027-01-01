@@ -82,6 +82,7 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 <div class="card"><h3>恒生官方Gross TRI</h3><span class="pill" id="foundationHsiStatus">读取中</span><p id="foundationHsiNote">—</p></div>
 </div>
 <div class="grid3" style="margin-top:12px">
+<div class="card"><h3>专项数据证据闭环</h3><span class="pill">部分完成</span><p>深交所官方查询记录与第三方残差估计分层；49家公司财务指标的官方年报逐项核验队列；中港历史成分与权重许可状态。</p><p><a href="../data/index-pit/normalized/china-hk-financial-evidence-audit.json" target="_blank" rel="noopener">中港与财报证据审计</a> · <a href="../data/financial-standardized/financial-verification-queue.csv" target="_blank" rel="noopener">4,577项财报核验队列</a> · <a href="../data/contrarian/official-szse-margin-calibration-audit.json" target="_blank" rel="noopener">深交所残差校准审计</a> · <a href="../data/index-pit/normalized/current-csi-weights-audit.json" target="_blank" rel="noopener">中证当前权重源核验</a></p></div>
 <div class="card"><h3>组合收益矩阵</h3><span class="pill" id="foundationPortfolioStatus">读取中</span><p id="foundationPortfolioNote">—</p></div>
 <div class="card"><h3>点时财务可信度</h3><span class="pill">部分未核验</span><p>公告日期不等于财务数据已逐项核验；估值供应商历史版本也未完整证明。</p></div>
 <div class="card"><h3>历史成分与权重</h3><span class="pill">尚未完整</span><p id="foundationChinaHKNote">有标普500区间和纳指100离散快照；中国/香港历史成分及成分权重仍缺失。</p><p><a href="https://github.com/yuweijia1992/demo/blob/main/data/index-pit/source-notes/china-hk-official-data-acquisition.md" target="_blank" rel="noopener">官方数据获取路线与字段清单</a> · <a href="https://github.com/yuweijia1992/demo/blob/main/data/index-pit/source-notes/fja05680-sp500-source.md" target="_blank" rel="noopener">标普500来源说明</a></p></div>
@@ -114,11 +115,11 @@ const fetchJson=async path=>{const r=await fetch('../'+path+'?v='+Date.now(),{ca
 const fmtCoverage=x=>x&&x.count?fmt(x.count)+' · '+x.start+'—'+x.end:'0 · 无有效观测';
 async function load(){
  $('refresh').disabled=true;$('overallStatus').textContent='正在刷新审计…';
- const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json'];
+ const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json','data/index-pit/normalized/china-hk-financial-evidence-audit.json','data/index-pit/normalized/current-csi-weights-audit.json'];
  const results=await Promise.allSettled(paths.map(fetchJson));
  const d={};paths.forEach((p,i)=>{if(results[i].status==='fulfilled')d[p]=results[i].value;});
- const failures=results.filter((x,i)=>x.status==='rejected'&&i!==10).length;
- const candidate=d[paths[10]];
+ const failures=results.filter((x,i)=>x.status==='rejected'&&i!==10&&i!==12).length;
+ const candidate=d[paths[10]],evidence=d[paths[11]],currentWeights=d[paths[12]];
  const m=d[paths[0]],f=d[paths[1]],macro=d[paths[2]],hsi=d[paths[3]],ndx=d[paths[4]],pit=d[paths[5]],sec=d[paths[6]],fsds=d[paths[7]],ash=d[paths[8]];
  $('updatedAt').textContent='页面读取时间：'+new Date().toLocaleString('zh-CN')+' · 审计文件按各自生成时间展示';
  if(m){
@@ -219,6 +220,11 @@ async function load(){
   pill('foundationPortfolioStatus',pm.status||'未知',pm.status==='PASS_REPRODUCIBLE_PROXY_ONLY'?'warn':'bad');
   $('foundationPortfolioNote').textContent=fmt(pm.observations)+'个月，'+fmt(pm.contiguous_segments)+'段；'+(pm.recomputed_against_source_matrix?'已逐月由源资产重算复核':'未完成源数据复算')+'；月度再平衡、未计交易成本税费。';
   $('foundationBlockers').textContent='未完成事项：'+(q.blocking_gaps||[]).join('；');
+  if(evidence){
+   const sm=evidence.shenzhen_margin||{},fi=evidence.financial_source_verification||{},ch=evidence.china_hk_membership||{};
+   const csiStatus=currentWeights?.status||ch.current_csi_weight_audit||'未采集';
+   $('foundationBlockers').textContent+='；专项审计：深交所官方查询记录 '+fmt(sm.official_query_rows)+' 条，待补日期 '+fmt(sm.pending_dates)+' 天，校准样本 '+fmt(sm.proxy_calibration_overlap)+' 天（日期按 txtDate 请求参数锚定，响应未独立返回日期）；财报逐项核验 '+fmt(fi.officially_verified_metric_values)+' / '+fmt(fi.financial_metric_values)+'，尚待核验 '+fmt(fi.verification_queue_rows)+' 项；中证当前权重快照 '+esc(csiStatus)+'，但历史成分权重 '+fmt(ch.historical_weight_rows)+' 条，仍未取得。';
+  }
  }else{
   $('foundationOverall').textContent='审计文件缺失';
   $('foundationIndexRows').innerHTML='<tr><td colspan="4">研究数据底座审计文件不可读取。</td></tr>';
