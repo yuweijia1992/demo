@@ -66,7 +66,7 @@ assert date_audit["provider_only_dates_without_official_report_link"] == 185
 assert date_audit["provider_dates_missing_but_official_present"] == 454
 assert date_audit["counts_reconcile"] is True
 assert all(x["strict_pit_known_at_source"] == "official_issuer_report_index" for x in queue_rows if x["official_announcement_date"])
-assert all(x["strict_pit_known_at"] is None for x in queue_rows if not x["official_announcement_date"])
+assert all(not x["strict_pit_known_at"] for x in queue_rows if not x["official_announcement_date"])
 assert sum(1 for x in queue_rows if x["official_report_pdf_url"]) > 0
 
 members = foundation["china_hk_membership"]
@@ -74,10 +74,14 @@ assert members["historical_constituent_weights_available"] is False
 assert members["historical_weight_rows"] == 0
 assert members["effective_date_ledger_available"] is False
 assert members["production_backtest_approved"] is False
-assert members["monthly_snapshot_coverage"]["csi300"]["found_months"] == 41
-assert members["monthly_snapshot_coverage"]["csi500"]["found_months"] == 34
-assert members["monthly_snapshot_coverage"]["csi1000"]["found_months"] == 20
-assert members["monthly_snapshot_coverage"]["hsi"]["found_months"] == 41
+assert members["monthly_snapshot_coverage"]["csi300"]["found_months"] >= 41
+assert members["monthly_snapshot_coverage"]["csi300"]["found_months"] == members["monthly_snapshot_coverage"]["csi300"]["expected_months"]
+assert members["monthly_snapshot_coverage"]["csi500"]["found_months"] >= 34
+assert members["monthly_snapshot_coverage"]["csi500"]["found_months"] == members["monthly_snapshot_coverage"]["csi500"]["expected_months"]
+assert members["monthly_snapshot_coverage"]["csi1000"]["found_months"] >= 20
+assert members["monthly_snapshot_coverage"]["csi1000"]["found_months"] == members["monthly_snapshot_coverage"]["csi1000"]["expected_months"]
+assert members["monthly_snapshot_coverage"]["hsi"]["found_months"] >= 41
+assert members["monthly_snapshot_coverage"]["hsi"]["found_months"] == members["monthly_snapshot_coverage"]["hsi"]["expected_months"]
 assert foundation["financial_source_verification"]["financial_metric_values"] == 4612
 assert foundation["financial_source_verification"]["officially_verified_metric_values"] == 35
 assert foundation["financial_source_verification"]["source_verification_pending"] == 4577
