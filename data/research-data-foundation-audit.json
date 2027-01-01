@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T09:27:53+00:00",
+  "generated_at": "2027-01-01T09:27:38+00:00",
   "overall_status": "PARTIAL",
   "summary": {
     "official_total_return_series": "PARTIAL_WITH_BLOCKED_INDICES",
@@ -373,7 +373,7 @@
     "financial_values_pending_source_verification": 4577,
     "public_panel_export": "blocked_pending_explicit_redistribution_license_approval",
     "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
-    "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Official issuer report-index dates cover 4,427/4,612 annual metric values; 185 provider-only dates without official filing dates are excluded from strict PIT. PIT rows exist for 48/49 companies; 4,577 metrics remain pending item-level source verification and valuation-vintage validation is incomplete."
+    "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Official issuer report-index dates cover 4,427/4,612 annual metric values; 185 provider-only dates without official filing dates are excluded from strict PIT. PIT rows exist for all 49 companies; 4,577 metrics remain pending item-level source verification and valuation-vintage validation is incomplete."
   },
   "historical_index_constituents": {
     "status": "PARTIAL_US_ONLY",
@@ -488,7 +488,7 @@
     "data/index-pit/us/nasdaq100-membership-snapshots-wikipedia.csv": "c7de3905bfdd228eefbd3c7df1539a1178bee9006a04688fb319314a646e18e8",
     "data/index-pit/normalized/index-membership-us.csv": "fb27f028a833c7bbdc0f9807b40904419b49c497b47e75ee351544252935d2fd",
     "data/index-pit/normalized/index-weights-us.csv": "e098f806d9d147182b133b7d38ffad5ab645c0db2ad4867618bbd071a3e2fad7",
-    "data/index-pit/normalized/membership-normalization-audit.json": "d3c084a0afdf81f6ebaec6b31087b754d81b4dc6ed671aca2a88650cf8c13967",
+    "data/index-pit/normalized/membership-normalization-audit.json": "6d16427018d1c441d8ebd71c6cbeb094ab14aa494231fa27e20da720d3b7831d",
     "data/index-pit/licenses/fja05680-sp500-MIT-LICENSE.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
     "data/index-pit/source-notes/fja05680-sp500-source.md": "5ef6236bd485b7066f37107e3c5e036c81a5ce9b260516d36d68a63c0d6ee709",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",

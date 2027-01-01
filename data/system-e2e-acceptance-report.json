@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T09:21:44+00:00",
+  "generated_at_utc": "2027-01-01T09:37:14+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 26,
   "checks_warned": 3,
@@ -54,7 +54,7 @@
     {
       "name": "pit_financial_date_reconciliation",
       "status": "PASS",
-      "detail": "companies=49; dated=4612/4612; missing_dates=0; source_verification_pending=4577"
+      "detail": "companies=49; dated=4427/4612; missing_dates=185; source_verification_pending=4577"
     },
     {
       "name": "legacy_raw_fire_common_path_integrity",
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2027-01-01T09:21:40+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2027-01-01T09:37:08+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -114,7 +114,7 @@
     {
       "name": "official_szse_margin_history_completeness",
       "status": "WARN",
-      "detail": "status=NOT_COMPLETE; paired_official_market_rows=418; checkpoint_rows=418; pending_dates=3632; No undated bulk-array alignment or third-party residual is promoted to official SZSE data."
+      "detail": "status=NOT_COMPLETE; paired_official_market_rows=468; checkpoint_rows=468; pending_dates=3582; No undated bulk-array alignment or third-party residual is promoted to official SZSE data."
     },
     {
       "name": "official_etf_shares_history",
@@ -149,7 +149,7 @@
     {
       "name": "research_foundation_status",
       "status": "WARN",
-      "detail": "overall=PARTIAL; common=215; PIT=4612/4612; membership=PARTIAL_US_ONLY; weights=0"
+      "detail": "overall=PARTIAL; common=215; PIT=4427/4612; membership=PARTIAL_US_ONLY; weights=0"
     }
   ],
   "failed_checks": [],
@@ -161,7 +161,7 @@
     "Complete independent monthly-end sampling and methodology QA for the collected H00905/H00852/H00985 official TRI daily candidates; written redistribution rights remain blocked and candidates are not promoted.",
     "Build China/HK index membership effective-date ledger and historical constituent weights; secure redistribution rights.",
     "Extend announcement-date PIT financials beyond 2021-2025 and resolve the five HK issuers' announcement dates.",
-    "Independently verify every standardized financial metric against official filings; current 4,612 dated values remain source-verification pending.",
+    "Independently verify every standardized financial metric against official filings; current 4,427 dated values remain source-verification pending.",
     "Acquire point-in-time valuation vintages and historical analyst estimates/revisions to avoid look-ahead bias.",
     "Model actual trading costs, taxes, withholding, fund fees, tracking difference and execution timing in the portfolio return matrix."
   ],
@@ -170,22 +170,22 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "1971630747d9f58bc5c4819be80ae6ab251d4a6217f76f6529779baa226da1b8",
-    "data/investment-portfolio-backtest-estimated.json": "8a5714e19809c5d776bd9f7cc48ea98c151b31e5bb6df89bd69bed36f5ffdeb5",
-    "data/investment-portfolio-stress-fire-estimated.json": "1525ea618f01fe185de0ba68e83a52ffac896f139e02d4ccc34cb887af5c89e0",
-    "data/research/portfolio-risk-dashboard-estimated.json": "575d6a373c51357ef9b15d4a7648b4f6d03cb5e546eff29a8472da6a67633e40",
-    "data/research-data-foundation-audit.json": "e41d7e85c50dfb8ab5f18b8d14b6a4396ce98f97d6b7209edd299b59957626d1",
+    "data/investment-estimation-audit.json": "291f1ee8cac8da4119768b8dcd9e6989cc7c41b71addc5009a55ae9fa83a11ca",
+    "data/investment-portfolio-backtest-estimated.json": "954d867df15561d10a8f0781d845d9d8839ed5a7f0c3bdf1c48607d024005e98",
+    "data/investment-portfolio-stress-fire-estimated.json": "9a17d862dd163165954b838121f103467feca294fecd6d02fd60e0c7ac79d106",
+    "data/research/portfolio-risk-dashboard-estimated.json": "ef65b7fe7cfbb918ccd4392862fffeda7caf3538dd98efbe702c4cf30e6b021e",
+    "data/research-data-foundation-audit.json": "2b7ba11a237311978cbf4bd64d8a323c1e7723707014e860cebf181d0dae2dfa",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
     "data/macro-dashboard.json": "f11adf6adeb2df088788d60d1c776b6eb2a86e668ff5a79b6858cbc1915c9ead",
-    "data/contrarian/sse-margin-daily.json": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d",
-    "data/contrarian/market-margin-estimated-proxy.json": "e7d01bc184d7e7c1772402b479a36cc3a6a93dccc2f3de04fd20464ade5da96d",
-    "data/contrarian/market-margin-estimated-proxy-qa.json": "0733b4a007bf306497db3ac8e5332ad88832573008987437b16271c51ce7262b",
-    "data/contrarian/official-etf-shares-daily.json": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c",
-    "data/contrarian/official-etf-shares-qa.json": "17ef29877223a015aa9c2299dddf47c35eac9a4782e2ac06ba42c9eddd4775ab",
-    "data/contrarian/official-exchange-status-summary.json": "4cdabc28458eaa21bfb5375048aa611460156771f420d759a4787182d7c2b0de"
+    "data/contrarian/sse-margin-daily.json": "8562ad91f528f38a285f6a9f450b59a2e5e8c433ad40c46d889646d21c72babb",
+    "data/contrarian/market-margin-estimated-proxy.json": "72c35babcd28fb8950585a40e0c7955272c31018e93fceda6f832f3c3c199be7",
+    "data/contrarian/market-margin-estimated-proxy-qa.json": "ac4d2394c2fa67f8b2095a50e4111f5c6ef5a670175e5254168f5472c29ae0a1",
+    "data/contrarian/official-etf-shares-daily.json": "3aa8481acd35883ef38eacccd5eaf6abce768640da3c54685bd4a8325c7660bd",
+    "data/contrarian/official-etf-shares-qa.json": "1e5ba6a130d57d31b7ae5edcb006f5fda0494d2a0fc8db68207c2caf3ebfa40a",
+    "data/contrarian/official-exchange-status-summary.json": "ac27d7050a3af8a96013bad1d2a5503cb40d30fa00380225d6c941a340668d76"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
