@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-01T10:17:23+00:00",
+  "source_matrix_sha256": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
+  "source_fire_sha256": "1ae8fbcce83f78215ed2d297e9a44df7f19e55779fb8b4f7b807e528f017694f",
+  "sample": {
+    "months": 249,
+    "start": "2006-02",
+    "end": "2026-10",
+    "regime_count": 3
+  },
+  "historical_regimes": {
+    "2006_2012": {
+      "period": [
+        "2006-02",
+        "2012-12"
+      ],
+      "observations": 83,
+      "portfolio_metrics": {
+        "0.42": {
+          "months": 83,
+          "annualized_real_return": 0.09140972510374978,
+          "annualized_real_volatility": 0.12857331329233018,
+          "max_drawdown": -0.2689849879231626,
+          "terminal_real_wealth_multiple": 1.831256095892298,
+          "worst_month_real_return": -0.10406753868000984
+        },
+        "0.45": {
+          "months": 83,
+          "annualized_real_return": 0.0949796197952979,
+          "annualized_real_volatility": 0.13671615956274982,
+          "max_drawdown": -0.28926339878517227,
+          "terminal_real_wealth_multiple": 1.8730890093316446,
+          "worst_month_real_return": -0.10947583943427297
+        },
+        "0.52": {
+          "months": 83,
+          "annualized_real_return": 0.10221637912993464,
+          "annualized_real_volatility": 0.15556384563932513,
+          "max_drawdown": -0.33606707143458037,
+          "terminal_real_wealth_multiple": 1.9604049238669876,
+          "worst_month_real_return": -0.1213732552585679
+        }
+      },
+      "asset_correlations": {
+        "a_broad__bond": -0.2687072248315321,
+        "a_dividend__bond": -0.24222127772286714,
+        "hk__bond": -0.33766643519565376,
+        "us__bond": -0.21585294111479256,
+        "a_broad__gold": 0.05884015377392226,
+        "us__gold": -0.16756574089118054
+      },
+      "note": "Subperiods are descriptive historical regimes, not independently sampled future distributions."
+    },
+    "2013_2019": {
+      "period": [
+        "2013-01",
+        "2019-12"
+      ],
+      "observations": 84,
+      "portfolio_metrics": {
+        "0.42": {
+          "months": 84,
+          "annualized_real_return": 0.052142000435854596,
+          "annualized_real_volatility": 0.08120749788353104,
+          "max_drawdown": -0.14460224680823242,
+          "terminal_real_wealth_multiple": 1.4273172113595072,
+          "worst_month_real_return": -0.06629942330473293
+        },
+        "0.45": {
+          "months": 84,
+          "annualized_real_return": 0.05436717036821137,
+          "annualized_real_volatility": 0.0863010486127668,
+          "max_drawdown": -0.1552094427789692,
+          "terminal_real_wealth_multiple": 1.4485821335075026,
+          "worst_month_real_return": -0.07109781913600133
+        },
+        "0.52": {
+          "months": 84,
+          "annualized_real_return": 0.05946816559181389,
+          "annualized_real_volatility": 0.09825755045098064,
+          "max_drawdown": -0.17936602779454502,
+          "terminal_real_wealth_multiple": 1.4983572802382277,
+          "worst_month_real_return": -0.08229419037495544
+        }
+      },
+      "asset_correlations": {
+        "a_broad__bond": -0.04500906324311753,
+        "a_dividend__bond": -0.01027416319437128,
+        "hk__bond": 0.02888710567763394,
+        "us__bond": -0.0389905137824789,
+        "a_broad__gold": 0.08650708184767328,
+        "us__gold": -0.03342394056815212
+      },
+      "note": "Subperiods are descriptive historical regimes, not independently sampled future distributions."
+    },
+    "2020_2026": {
+      "period": [
+        "2020-01",
+        "2026-10"
+      ],
+      "observations": 82,
+      "portfolio_metrics": {
+        "0.42": {
+          "months": 82,
+          "annualized_real_return": 0.054185541665976,
+          "annualized_real_volatility": 0.06131881489300835,
+          "max_drawdown": -0.08199247168703527,
+          "terminal_real_wealth_multiple": 1.4341675085865633,
+          "worst_month_real_return": -0.028744695725666403
+        },
+        "0.45": {
+          "months": 82,
+          "annualized_real_return": 0.0548375181637446,
+          "annualized_real_volatility": 0.0651960642521048,
+          "max_drawdown": -0.08956223206097691,
+          "terminal_real_wealth_multiple": 1.4402394958104447,
+          "worst_month_real_return": -0.030243148850121138
+        },
+        "0.52": {
+          "months": 82,
+          "annualized_real_return": 0.056324018754823735,
+          "annualized_real_volatility": 0.07440988520961829,
+          "max_drawdown": -0.10714778876987929,
+          "terminal_real_wealth_multiple": 1.4541656844897943,
+          "worst_month_real_return": -0.03371303030558648
+        }
+      },
+      "asset_correlations": {
+        "a_broad__bond": -0.3167456460319381,
+        "a_dividend__bond": -0.1587860105585236,
+        "hk__bond": -0.2622847315938194,
+        "us__bond": 0.08590182942645215,
+        "a_broad__gold": 0.1921269561924257,
+        "us__gold": 0.023850023488390996
+      },
+      "note": "Subperiods are descriptive historical regimes, not independently sampled future distributions."
+    }
+  },
+  "block_length_sensitivity": {
+    "42_equity": {
+      "fixed": {
+        "depletion_share_by_block_months": {
+          "12": 0.0016,
+          "24": 0.0001,
+          "36": 0.0
+        },
+        "range": 0.0016,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      },
+      "dynamic": {
+        "depletion_share_by_block_months": {
+          "12": 0.0005,
+          "24": 0.0,
+          "36": 0.0
+        },
+        "range": 0.0005,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      }
+    },
+    "45_equity": {
+      "fixed": {
+        "depletion_share_by_block_months": {
+          "12": 0.0025,
+          "24": 0.0002,
+          "36": 0.0
+        },
+        "range": 0.0025,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      },
+      "dynamic": {
+        "depletion_share_by_block_months": {
+          "12": 0.0007,
+          "24": 0.0,
+          "36": 0.0
+        },
+        "range": 0.0007,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      }
+    },
+    "52_equity": {
+      "fixed": {
+        "depletion_share_by_block_months": {
+          "12": 0.0067,
+          "24": 0.0003,
+          "36": 0.0002
+        },
+        "range": 0.006500000000000001,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      },
+      "dynamic": {
+        "depletion_share_by_block_months": {
+          "12": 0.0016,
+          "24": 0.0001,
+          "36": 0.0
+        },
+        "range": 0.0016,
+        "paths_per_block": 10000,
+        "interpretation": "Monte Carlo sampling error only; not the uncertainty from the finite historical source sample."
+      }
+    }
+  },
+  "deterministic_50y_stress_scenarios": {
+    "low_real_return_50y": {
+      "assumptions": "Explicit deterministic stress path; not a forecast and not a probability.",
+      "results": [
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 550147.5977007551,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 630147.5977007551,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 809320.4791850377,
+          "cumulative_real_consumption_rmb": 3731248.0,
+          "minimum_real_wealth_rmb": 869320.4791850377,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 600851.6626108135,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 680851.6626108135,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 841143.5613527857,
+          "cumulative_real_consumption_rmb": 3747176.0,
+          "minimum_real_wealth_rmb": 901143.5613527857,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 723728.4907049872,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 803728.4907049872,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 929530.598446506,
+          "cumulative_real_consumption_rmb": 3775176.0,
+          "minimum_real_wealth_rmb": 989530.598446506,
+          "is_probability": false
+        }
+      ]
+    },
+    "long_stagnation_10y": {
+      "assumptions": "Explicit deterministic stress path; not a forecast and not a probability.",
+      "results": [
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 831791.814830929,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 911791.814830929,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1237377.1744646668,
+          "cumulative_real_consumption_rmb": 3619944.0,
+          "minimum_real_wealth_rmb": 1297377.1744646668,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 908726.9174821011,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 988726.9174821011,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1298123.9306803504,
+          "cumulative_real_consumption_rmb": 3631224.0,
+          "minimum_real_wealth_rmb": 1358123.9306803504,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1098334.879671078,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 1178334.879671078,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1421449.6738990217,
+          "cumulative_real_consumption_rmb": 3673776.0,
+          "minimum_real_wealth_rmb": 1481449.6738990217,
+          "is_probability": false
+        }
+      ]
+    },
+    "high_inflation_5y": {
+      "assumptions": "Explicit deterministic stress path; not a forecast and not a probability.",
+      "results": [
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1424448.6780510317,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 1504448.6780510317,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1493388.0919232394,
+          "cumulative_real_consumption_rmb": 3830992.0,
+          "minimum_real_wealth_rmb": 1553388.0919232394,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1583421.429125564,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 1663421.429125564,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1587478.813244768,
+          "cumulative_real_consumption_rmb": 3874424.0,
+          "minimum_real_wealth_rmb": 1647478.813244768,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1982716.8001718821,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 2062716.8001718821,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1763933.4558026025,
+          "cumulative_real_consumption_rmb": 4025704.0,
+          "minimum_real_wealth_rmb": 1828085.4558026025,
+          "is_probability": false
+        }
+      ]
+    },
+    "equity_bond_correlation_shock_2y": {
+      "assumptions": "Explicit deterministic stress path; not a forecast and not a probability.",
+      "results": [
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": true,
+          "depletion_year": 48,
+          "ending_real_wealth_rmb": 0,
+          "cumulative_real_consumption_rmb": 3793432.0724362764,
+          "minimum_real_wealth_rmb": 33432.07243627615,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 765238.6724821333,
+          "cumulative_real_consumption_rmb": 3297296.0,
+          "minimum_real_wealth_rmb": 825238.6724821333,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": true,
+          "depletion_year": 48,
+          "ending_real_wealth_rmb": 0,
+          "cumulative_real_consumption_rmb": 3820524.9613204757,
+          "minimum_real_wealth_rmb": 60524.961320475464,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 823516.5687747838,
+          "cumulative_real_consumption_rmb": 3290132.0,
+          "minimum_real_wealth_rmb": 883516.5687747838,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": true,
+          "depletion_year": 49,
+          "ending_real_wealth_rmb": 0,
+          "cumulative_real_consumption_rmb": 3885943.9820541,
+          "minimum_real_wealth_rmb": 45943.982054099935,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 931579.9986189043,
+          "cumulative_real_consumption_rmb": 3289600.0,
+          "minimum_real_wealth_rmb": 991579.9986189043,
+          "is_probability": false
+        }
+      ]
+    },
+    "deep_recession_then_recovery": {
+      "assumptions": "Explicit deterministic stress path; not a forecast and not a probability.",
+      "results": [
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 2258263.9345171396,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 2338263.9345171396,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.42,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1884653.9863825939,
+          "cumulative_real_consumption_rmb": 4170464.0,
+          "minimum_real_wealth_rmb": 1948805.9863825939,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 2316207.45353333,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 2396207.45353333,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.45,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1915324.5025280614,
+          "cumulative_real_consumption_rmb": 4185512.0,
+          "minimum_real_wealth_rmb": 1979476.5025280614,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "fixed",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 2448051.917373411,
+          "cumulative_real_consumption_rmb": 4000000.0,
+          "minimum_real_wealth_rmb": 2528051.917373411,
+          "is_probability": false
+        },
+        {
+          "equity_weight": 0.52,
+          "spending_mode": "dynamic",
+          "initial_capital_rmb": 4000000,
+          "initial_annual_real_spending_rmb": 80000,
+          "depleted": false,
+          "depletion_year": null,
+          "ending_real_wealth_rmb": 1983833.548056017,
+          "cumulative_real_consumption_rmb": 4217280.0,
+          "minimum_real_wealth_rmb": 2055113.548056017,
+          "is_probability": false
+        }
+      ]
+    }
+  },
+  "methodology": {
+    "historical_rebalance": "Annual calendar-year target-weight reset with 10bp one-way turnover cost; monthly portfolio weights drift between resets.",
+    "risk_metrics": "Monthly real returns use (1+nominal portfolio return)/(1+China CPI)-1.",
+    "correlation": "Pearson correlation of monthly nominal CNY sleeve returns within each historical subperiod.",
+    "deterministic_spending": "Year-end real-RMB withdrawal; dynamic mode uses 10% cuts above 3.5% withdrawal rate and 5% increases below 2.5%, bounded at 75%-110% of initial real spending.",
+    "not_a_probability": "Deterministic scenario outcomes are single-path stress calculations and must not be reported as failure probabilities."
+  },
+  "limitations": [
+    "249 observations span only one contiguous 20.75-year mixed-source panel.",
+    "Subperiods are short and share source-method limitations; they are not three independent histories.",
+    "Asset correlations are regime-sensitive and estimated from a small sample.",
+    "Block lengths 12/24/36 compare existing 10,000 common paths but cannot remove finite-sample uncertainty.",
+    "Deterministic stress assumptions are selected shocks, not forecasts or probability distributions."
+  ]
+}

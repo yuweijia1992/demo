@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-01T10:14:37+00:00",
+  "captured_at": "2027-01-01T09:26:51.404912+00:00",
+  "source_archive_sha256": "e750ba0fcb25afb8d857a74bbbb8b151a2db4ffb94b874932eff06e66aca6c3f",
+  "source_financial_file_sha256": "dd9f4b2cbf7693ca3d222e6df9c388a9131c0f21ccd98b188cd6eecc0da454c2",
+  "pit_coverage_audit_sha256": "1bcb6698ac07ebc9b2bd7500355d1c128c53ee79f48399d8a88b9fb568c84826",
+  "ledger_file": "data/financial-standardized/pit-source-version-ledger.csv",
+  "ledger_sha256": "a6cd2b29a80379b86339dd4b6ab8d0ab800a8ebb45972e7aa55880660071c988",
+  "record_count": 7205,
+  "issuer_count": 49,
+  "annual_record_count": 7041,
+  "ttm_record_count": 164,
+  "candidate_announcement_date_count": 6557,
+  "verified_first_available_at_count": 35,
+  "backtest_eligible_count": 0,
+  "source_verification_status_counts": {
+    "pending": 7006,
+    "pending_official_report_crosscheck": 164,
+    "verified": 35
+  },
+  "version_fields_present": {
+    "captured_at": true,
+    "source_archive_sha256": true,
+    "source_version_id": false,
+    "revision_id": false,
+    "restatement_vintage_status": false,
+    "verified_first_available_at": true
+  },
+  "status": "PIT_VERSIONED_AUDIT_PARTIAL_NO_UNPROVEN_ROW_BACKTEST_ELIGIBLE",
+  "policy": "Report-period end is not the information availability date. Candidate announcement dates are retained separately from verified first-available dates. Numeric financial values are withheld from this new public ledger pending explicit redistribution approval; only a one-way value hash is retained. Every row remains ineligible for point-in-time backtesting until the original filing/version, first publication timestamp and restatement vintage are evidenced.",
+  "numeric_value_exported": false,
+  "limitations": [
+    "Numeric values are not duplicated into this audit ledger until an explicit redistribution licence is recorded; use the original governed source layer for internal validation.",
+    "A retrospective vendor archive is not a point-in-time vendor database.",
+    "A report URL without page/line-level field reconciliation is not item-level verification.",
+    "TTM known-at is only a candidate maximum of source announcement dates; every FY/current-YTD/prior-YTD input needs its own release timestamp and source version.",
+    "Restatements, corrections and vendor backfills are not fully represented; revision_id remains null."
+  ]
+}

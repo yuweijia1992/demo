@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "seven_sleeve_asset_return_panel",
+  "generated_at": "2027-01-01T10:14:37+00:00",
+  "source_dataset_generated_at": "2027-01-01T10:14:37+00:00",
+  "source_dataset_version": "estimated-proxy-1.0",
+  "source_matrix_sha256": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
+  "source_estimation_audit_sha256": "772da6d7089e89acbcc00b461ebd8c192a1e51a010bc4f9e0af73052571c1db4",
+  "output_file": "data/asset-returns/asset-return-panel-standard-v1.csv",
+  "output_sha256": "ab2a7b7e39f4834ac4cac7cfa2a9d6734a0552193993da08dcdd30fe597d1a8a",
+  "row_count": 1743,
+  "period_start": "2006-02",
+  "period_end": "2026-10",
+  "asset_count": 7,
+  "asset_weights_sum": 1.0,
+  "source_timestamp_policy": "The monthly observation timestamp is not provided by the model layer. period_end identifies the return period only; it is not a publication or first-known timestamp.",
+  "strategy_policy": "No row in this mixed-source model panel is promoted to a formal investable strategy sample. It is a research and sensitivity panel pending product-level, source-rights and execution verification.",
+  "assets": {
+    "cn_equity_broad": {
+      "target_weight": 0.2,
+      "observations": 249,
+      "quality_counts": {
+        "OBSERVED_PRIMARY_SOURCE": 247,
+        "OBSERVED_ALTERNATE_OFFICIAL_INDEX": 2
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "cn_equity_dividend": {
+      "target_weight": 0.14,
+      "observations": 249,
+      "quality_counts": {
+        "BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX": 27,
+        "OFFICIAL_INDEX_OBSERVATION": 222
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "hk_equity": {
+      "target_weight": 0.08,
+      "observations": 249,
+      "quality_counts": {
+        "MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX": 24,
+        "INVESTABLE_ETF_PROXY": 225
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "us_equity": {
+      "target_weight": 0.1,
+      "observations": 249,
+      "quality_counts": {
+        "OBSERVED_THIRD_PARTY_INDEX_TR_PROXY": 246,
+        "SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY": 3
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "cn_bonds": {
+      "target_weight": 0.28,
+      "observations": 249,
+      "quality_counts": {
+        "OBSERVED_SOURCE": 249
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "gold": {
+      "target_weight": 0.1,
+      "observations": 249,
+      "quality_counts": {
+        "OBSERVED_SOURCE": 249
+      },
+      "formal_backtest_eligible_rows": 0
+    },
+    "cny_cash": {
+      "target_weight": 0.1,
+      "observations": 249,
+      "quality_counts": {
+        "OBSERVED_H11025_MONEY_MARKET_INDEX": 242,
+        "INVESTABLE_CASH_ETF_PROXY": 7
+      },
+      "formal_backtest_eligible_rows": 0
+    }
+  },
+  "known_limitations": [
+    "Official index status is retained only where the upstream quality code explicitly labels it; an upstream primary-source label is not automatically an official source.",
+    "Backfilled pre-publication index data is not contemporaneously investable.",
+    "ETF investability describes the instrument class, not proof that the third-party adjusted-price history is complete or licensed.",
+    "Modelled HSI returns and Shiller-derived proxy returns are not official index observations.",
+    "ChinaBond source identity and redistribution rights remain unverified.",
+    "Gold is spot-price return, not an investable gold fund total-return series.",
+    "Source retrieval time is the model-layer recorded time, not the original vendor retrieval timestamp."
+  ]
+}

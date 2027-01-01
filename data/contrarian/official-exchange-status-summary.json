@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2027-01-01T09:53:56.073286+00:00",
+  "generated_at_utc": "2027-01-01T10:14:33.230525+00:00",
   "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
   "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
   "official_margin": {
@@ -25,7 +25,7 @@
       "progress_checkpoint_failures": 21,
       "progress_checkpoint_pending": 3582,
       "source_status": "Official SZSE history is incomplete; unmatched dates are missing, not zeros.",
-      "sha256": "bddcfc5c29d49b25daa8fc127a079a459d98dbe3e85a51e2b8d2a823ccf320d3",
+      "sha256": "d87b45ad90aca524123a02412d4ce48e1fe8e5fca1117e482a9c814e00231a9d",
       "progress_sha256": "17dfd78c4cc1aa909bb0b94762895384eea803227c7e01a021122f1c4bc56cd4"
     },
     "bulk_alignment": {
@@ -179,7 +179,7 @@
   },
   "source_hashes_sha256": {
     "sse": "d3613f0d44d799f210b01c6bfd1041494a36cdcf6971105ab2fdcba3b88252b1",
-    "official_margin": "bddcfc5c29d49b25daa8fc127a079a459d98dbe3e85a51e2b8d2a823ccf320d3",
+    "official_margin": "d87b45ad90aca524123a02412d4ce48e1fe8e5fca1117e482a9c814e00231a9d",
     "progress": "17dfd78c4cc1aa909bb0b94762895384eea803227c7e01a021122f1c4bc56cd4",
     "eastmoney": "8385f61c9ca422a0b5076775cbc964af1be2b532424cf0ce60917ad208f54c13",
     "proxy": "ac767ad3bb32dda2f45a601a35b42b3debf2588a6019ba769dbaa6fab7500c27",

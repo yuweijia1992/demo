@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T09:38:12.952733+00:00",
+  "generated_at_utc": "2027-01-01T10:14:33.436184+00:00",
   "status": "REFERENCE_ONLY_CALIBRATION_SAMPLE",
   "official_query_rows": 468,
   "official_date_start": "2010-03-31",
@@ -60,9 +60,9 @@
     }
   },
   "source_hashes": {
-    "official_margin_daily_sha256": "bddcfc5c29d49b25daa8fc127a079a459d98dbe3e85a51e2b8d2a823ccf320d3",
+    "official_margin_daily_sha256": "2edaee0c4e589564175b4d9310aee82886cc71a88c10c13fcffcacec6374dede",
     "progress_checkpoint_sha256": "17dfd78c4cc1aa909bb0b94762895384eea803227c7e01a021122f1c4bc56cd4",
-    "proxy_sha256": "c991cb09bf75329d3c06f6d9e94e0817b43dfeba608ab4d563c550e4f153f2a1"
+    "proxy_sha256": "ac767ad3bb32dda2f45a601a35b42b3debf2588a6019ba769dbaa6fab7500c27"
   },
   "interpretation": [
     "This is a calibration sample only. It does not prove the residual estimate is correct outside the overlap.",
