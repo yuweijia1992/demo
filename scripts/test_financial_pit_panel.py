@@ -9,8 +9,15 @@ AUDIT=ROOT/"data/financial-standardized/pit-panel-coverage-audit.json"
 audit=json.loads(AUDIT.read_text(encoding="utf-8"))
 assert audit["companyCount"]==49
 assert audit["annualFinancialMetricValues"]==4612
-assert audit["annualFinancialValuesWithAnnouncementDate"]==4612
-assert audit["annualFinancialValuesMissingAnnouncementDate"]==0
+assert audit["annualFinancialValuesWithAnnouncementDate"]==4427
+assert audit["annualFinancialValuesMissingAnnouncementDate"]==185
+assert audit["annualFinancialValuesWithOfficialReportDate"]==4427
+assert audit["annualFinancialValuesWithProviderOnlyDateUnverified"]==185
+assert audit["annualFinancialValuesProviderDateMatchesOfficial"]==468
+assert audit["annualFinancialValuesProviderDateMismatchesOfficial"]==3505
+assert audit["annualFinancialValuesWithoutProviderDateButWithOfficialReportDate"]==454
+assert audit["ttmFieldsWithOfficialReportDates"]==152
+assert audit["ttmFieldsMissingOfficialReportDates"]==12
 assert audit["annualFinancialValuesOfficiallyVerified"]==35
 assert audit["annualFinancialValuesSourceVerificationPending"]==4577
 assert audit["annualFinancialValuesOfficiallyVerified"]+audit["annualFinancialValuesSourceVerificationPending"]==audit["annualFinancialMetricValues"]
@@ -20,6 +27,7 @@ t=audit["perCompany"]["00700.HK"]["financialMetricAudit"]
 assert t["annualMetricValues"]==90
 assert t["annualMetricWithAnnouncementDate"]==90
 assert t["annualMetricMissingAnnouncementDate"]==0
+assert t["annualMetricsWithOfficialReportDate"]==90
 assert t["annualMetricValuesOfficiallyVerified"]==35
 assert t["financialSourceStatusPending"]==55
 evidence=t["officialVerificationEvidence"]
@@ -38,7 +46,9 @@ print(json.dumps({
  "annual_metric_values":audit["annualFinancialMetricValues"],
  "officially_verified":audit["annualFinancialValuesOfficiallyVerified"],
  "pending_source_verification":audit["annualFinancialValuesSourceVerificationPending"],
- "announcement_dates_present":audit["annualFinancialValuesWithAnnouncementDate"],
+ "official_announcement_dates_present":audit["annualFinancialValuesWithAnnouncementDate"],
+ "provider_date_mismatches":audit["annualFinancialValuesProviderDateMismatchesOfficial"],
+ "provider_only_dates_excluded":audit["annualFinancialValuesWithProviderOnlyDateUnverified"],
  "tencent_official_evidence_rows":len(evidence),
  "public_panel_export":audit["publicPanelExport"]
 },ensure_ascii=False,indent=2))
