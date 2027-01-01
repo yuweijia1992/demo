@@ -232,7 +232,7 @@ def main():
         "financial_values_pending_source_verification": pending,
         "public_panel_export": pit.get("publicPanelExport"),
         "valuation_vintage_limitation": "Valuation observation dates exist, but historical vendor calculation vintages are not independently verified.",
-        "scope_limitation": "Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. The current audit has announcement dates for all 4,612 annual metric values and PIT rows for all 49 companies; source-item verification and valuation-vintage validation remain incomplete.",
+        "scope_limitation": f"Financial archive currently covers 2021-2025 annual periods; no full 2005-2026 PIT fundamentals panel. Official issuer report-index dates cover {dated_values:,}/{total_values:,} annual metric values; {missing_dates:,} provider-only dates without official filing dates are excluded from strict PIT. PIT rows exist for all 49 companies; {pending:,} metrics remain pending item-level source verification and valuation-vintage validation is incomplete.",
     }
 
     portfolio_layer = {
