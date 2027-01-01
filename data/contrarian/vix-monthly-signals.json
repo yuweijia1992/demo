@@ -3,7 +3,7 @@
   "source": "Cboe VIX historical daily close; transformed to monthly percentile/z-score regime features",
   "source_url": "https://www.cboe.com/tradable-products/vix/vix-historical-data/",
   "method": "Monthly last-trading-day features; rolling 252/1260 trading-day percentile ranks and 252-day z-score. Raw daily levels are not published.",
-  "generated_at": "2026-12-31T09:43:11.113046+00:00",
+  "generated_at": "2027-01-01T10:00:36.400767+00:00",
   "rows": [
     {
       "month": "1990-01",
@@ -3105,6 +3105,13 @@
       "pct_5y": 75.37728355837967,
       "z_1y": 0.9195712682402891,
       "regime": "ELEVATED_STRESS"
+    },
+    {
+      "month": "2026-12",
+      "pct_1y": 50.59760956175299,
+      "pct_5y": 50.91342335186656,
+      "z_1y": -0.290591337190002,
+      "regime": "NORMAL"
     }
   ]
 }
