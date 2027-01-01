@@ -169395,7 +169395,7 @@
     "sse_new_rows": 0,
     "sse_failed_days": [],
     "szse_refresh_status": "CACHED_PREVIOUS_OFFICIAL_ARCHIVE_NETWORK_OR_SOURCE_ERROR",
-    "szse_refresh_error": "SZSE ETF network unavailable; use previously validated archive: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2027-01-01&tab1PAGENO=1&random=0.7280769986071445 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
+    "szse_refresh_error": "SZSE ETF network unavailable; use previously validated archive: HTTPSConnectionPool(host='www.szse.cn', port=443): Max retries exceeded with url: /api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtDm=159915&txtStart=2026-12-20&txtEnd=2027-01-01&tab1PAGENO=1&random=0.4280831371107393 (Caused by NewConnectionError(\"HTTPSConnection(host='www.szse.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
     "szse_cached_rows_reused": 2444,
     "szse_new_rows": 0
   },

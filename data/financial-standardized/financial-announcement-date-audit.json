@@ -1,0 +1,870 @@
+{
+  "metric_values": 4612,
+  "official_report_index_dates": 4427,
+  "provider_dates_matching_official": 468,
+  "provider_dates_mismatching_official": 3505,
+  "provider_dates_missing_but_official_present": 454,
+  "provider_only_dates_without_official_report_link": 185,
+  "no_provider_or_official_date": 0,
+  "mismatch_samples": [
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "total_assets",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "total_liabilities",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "current_liabilities",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "parent_equity",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "short_borrowings",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "long_borrowings",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "bonds_payable",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "lease_liabilities",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "balance",
+      "metric": "goodwill",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "cashflow",
+      "metric": "operating_cash_flow",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "cashflow",
+      "metric": "capex",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "cashflow",
+      "metric": "acquisitions_paid",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2021",
+      "statement": "cashflow",
+      "metric": "debt_repayments",
+      "provider_announcement_date": "2023-04-28",
+      "official_announcement_date": "2022-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "total_assets",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "total_liabilities",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "current_liabilities",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "parent_equity",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "short_borrowings",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "long_borrowings",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "bonds_payable",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "lease_liabilities",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "goodwill",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "operating_cash_flow",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "capex",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "acquisitions_paid",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "debt_repayments",
+      "provider_announcement_date": "2024-04-30",
+      "official_announcement_date": "2023-04-28"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    },
+    {
+      "code": "600887.SH",
+      "company": "伊利股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2025-04-30",
+      "official_announcement_date": "2024-04-30"
+    }
+  ],
+  "provider_only_samples": [
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "balance",
+      "metric": "total_assets",
+      "provider_announcement_date": "2026-10-31"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "balance",
+      "metric": "total_liabilities",
+      "provider_announcement_date": "2026-10-31"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "balance",
+      "metric": "current_liabilities",
+      "provider_announcement_date": "2026-10-31"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "balance",
+      "metric": "parent_equity",
+      "provider_announcement_date": "2026-10-31"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "balance",
+      "metric": "long_borrowings",
+      "provider_announcement_date": "2026-10-31"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "cashflow",
+      "metric": "operating_cash_flow",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "cashflow",
+      "metric": "capex",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "601816.SH",
+      "company": "京沪高铁",
+      "year": "2025",
+      "statement": "cashflow",
+      "metric": "debt_repayments",
+      "provider_announcement_date": "2026-04-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "total_assets",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "total_liabilities",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "current_liabilities",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "parent_equity",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "short_borrowings",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "lease_liabilities",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "balance",
+      "metric": "goodwill",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "operating_cash_flow",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "capex",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "acquisitions_paid",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2022",
+      "statement": "cashflow",
+      "metric": "debt_repayments",
+      "provider_announcement_date": "2024-03-21"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "revenue",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "net_profit_parent",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "net_profit",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "operating_profit",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "profit_before_tax",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "income_tax",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "basic_eps",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "income",
+      "metric": "diluted_eps",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "total_assets",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "total_liabilities",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "current_liabilities",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "parent_equity",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "short_borrowings",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "lease_liabilities",
+      "provider_announcement_date": "2025-03-20"
+    },
+    {
+      "code": "600511.SH",
+      "company": "国药股份",
+      "year": "2023",
+      "statement": "balance",
+      "metric": "goodwill",
+      "provider_announcement_date": "2025-03-20"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2027-01-01T09:26:05.206146+00:00",
+  "strict_pit_date_rule": "Only official issuer report-index announcement dates are admissible. Provider dates are audit-only and are not accepted as PIT availability when the official report link/date is absent.",
+  "source_financial_archive_sha256": "4ba460b2b2eb9358562baeafc822c80029af4edce1eacddf4552aed42bf7b8f1",
+  "official_report_index_sha256": "341d2fb85ff50c9971157031bbf8562fa5e294a9e2d814d89d337c93cd138411",
+  "counts_reconcile": true,
+  "provider_date_disagreement_is_not_used_to_shift_known_at": true
+}

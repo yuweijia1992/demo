@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2027-01-01T09:15:56.066268+00:00",
+  "generated_at_utc": "2027-01-01T09:26:04.987804+00:00",
   "overall_status": "PARTIAL_OFFICIAL_SZSE_MISSING_ESTIMATED_PROXY_VALIDATED",
   "methodology": "Official exchange records, third-party cross-checks and derived residual estimates remain separate data tiers. A proxy QA pass does not turn a residual estimate into an official observation.",
   "official_margin": {
@@ -12,21 +12,21 @@
       "data_tier": "official_exchange",
       "is_official": true,
       "strategy_eligible": false,
-      "sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d"
+      "sha256": "92d6f5eabbe3324183406c1e6bd9853a8abe5310b1d6458fa1aefd194cdebbe0"
     },
     "szse": {
       "status": "NOT_COMPLETE",
-      "matched_official_rows": 418,
+      "matched_official_rows": 468,
       "sse_calendar_rows": 4071,
-      "daily_paired_market_rows": 418,
-      "legacy_official_file_rows": 418,
+      "daily_paired_market_rows": 468,
+      "legacy_official_file_rows": 468,
       "legacy_failures": 21,
-      "progress_checkpoint_rows": 418,
+      "progress_checkpoint_rows": 468,
       "progress_checkpoint_failures": 21,
-      "progress_checkpoint_pending": 3632,
+      "progress_checkpoint_pending": 3582,
       "source_status": "Official SZSE history is incomplete; unmatched dates are missing, not zeros.",
-      "sha256": "5f9055acf238794518938442de35e6d63b95e58b129a23a679a3c9a59485283d",
-      "progress_sha256": "633c591ebb7abf6b428622983384dce79a1b745c32103629d362e5465bdfb597"
+      "sha256": "21dd2e71cc6fb0b50cdbcbd6b19e500efa006c61abffe8d3ad315126aaf6a912",
+      "progress_sha256": "17dfd78c4cc1aa909bb0b94762895384eea803227c7e01a021122f1c4bc56cd4"
     },
     "bulk_alignment": {
       "status": "REJECT_POSITIONAL_DATE_ALIGNMENT",
@@ -52,14 +52,14 @@
     "strategy_eligible": false,
     "source_method": "Same-date Eastmoney market-wide aggregate minus SSE official exchange summary; SZSE is inferred as a residual, not represented as an official SZSE observation.",
     "source_refresh": {
-      "generated_at_utc": "2027-01-01T09:15:25.278989+00:00",
+      "generated_at_utc": "2027-01-01T09:25:50.114227+00:00",
       "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
       "sse": {
         "status": "FRESH",
         "rows": 4071,
         "first": "2010-03-31",
         "last": "2026-12-31",
-        "file_sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d"
+        "file_sha256": "92d6f5eabbe3324183406c1e6bd9853a8abe5310b1d6458fa1aefd194cdebbe0"
       },
       "eastmoney": {
         "status": "FRESH",
@@ -67,7 +67,7 @@
         "first": "2010-03-31",
         "last": "2026-12-30",
         "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-        "file_sha256": "e03ae6c0a1b52e8bd34c042b2750fc8fc3fc567c5fd3e7604b94d2edfbb08527"
+        "file_sha256": "2e4678bd38c8de086fddc21569e99ce0bd03c1f3057e2bd1bd3eacb4bd7d1682"
       }
     },
     "volume_fields_remain_null": true,
@@ -86,9 +86,9 @@
       "proxy_eastmoney_raw_hash_present": true,
       "valid_dates": true
     },
-    "source_sha256": "e7d01bc184d7e7c1772402b479a36cc3a6a93dccc2f3de04fd20464ade5da96d",
-    "qa_sha256": "21b4504943a36f89f72d72998150e74508383f7e7cd098f053e51ee547db9fc5",
-    "eastmoney_sha256": "e03ae6c0a1b52e8bd34c042b2750fc8fc3fc567c5fd3e7604b94d2edfbb08527",
+    "source_sha256": "1679c8eb41ed6793ed837bf98a0ce620a53ea5c489ea60f739879bd6cc743bd1",
+    "qa_sha256": "f5590aba30cd7ca1b572b3127faf35fc5036c7501e85bda442bbedb9b648c98a",
+    "eastmoney_sha256": "2e4678bd38c8de086fddc21569e99ce0bd03c1f3057e2bd1bd3eacb4bd7d1682",
     "eastmoney_rows": 4070
   },
   "official_etf_shares": {
@@ -117,82 +117,82 @@
         "exchange": "SZSE"
       },
       "510050": {
-        "rows": 3639,
+        "rows": 3640,
         "first": "2012-01-04",
-        "last": "2026-12-30",
+        "last": "2026-12-31",
         "verified_official_archive_floor": "2012-01-01",
         "expected_first_trading_day": "2012-01-04",
         "first_day_pass": true,
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 3639,
+        "expected_trading_days": 3640,
         "exchange": "SSE"
       },
       "510300": {
-        "rows": 3546,
+        "rows": 3547,
         "first": "2012-05-28",
-        "last": "2026-12-30",
+        "last": "2026-12-31",
         "verified_official_archive_floor": "2012-05-28",
         "expected_first_trading_day": "2012-05-28",
         "first_day_pass": true,
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 3546,
+        "expected_trading_days": 3547,
         "exchange": "SSE"
       },
       "510500": {
-        "rows": 3351,
+        "rows": 3352,
         "first": "2013-03-15",
-        "last": "2026-12-30",
+        "last": "2026-12-31",
         "verified_official_archive_floor": "2013-03-15",
         "expected_first_trading_day": "2013-03-15",
         "first_day_pass": true,
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 3351,
+        "expected_trading_days": 3352,
         "exchange": "SSE"
       },
       "512100": {
-        "rows": 2466,
+        "rows": 2467,
         "first": "2016-11-04",
-        "last": "2026-12-30",
+        "last": "2026-12-31",
         "verified_official_archive_floor": "2016-11-04",
         "expected_first_trading_day": "2016-11-04",
         "first_day_pass": true,
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 2466,
+        "expected_trading_days": 2467,
         "exchange": "SSE"
       },
       "588000": {
-        "rows": 1485,
+        "rows": 1486,
         "first": "2020-11-16",
-        "last": "2026-12-30",
+        "last": "2026-12-31",
         "verified_official_archive_floor": "2020-11-16",
         "expected_first_trading_day": "2020-11-16",
         "first_day_pass": true,
         "trading_day_coverage": 1.0,
-        "expected_trading_days": 1485,
+        "expected_trading_days": 1486,
         "exchange": "SSE"
       }
     },
     "metadata_mismatches": {},
     "qa_status": "PASS",
-    "source_sha256": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c",
-    "qa_sha256": "e79384c4fbffb87441ff41a0ecc39353d7555b2b5e98eb89c34fd536519fb2a2"
+    "source_sha256": "3aa8481acd35883ef38eacccd5eaf6abce768640da3c54685bd4a8325c7660bd",
+    "qa_sha256": "17ef29877223a015aa9c2299dddf47c35eac9a4782e2ac06ba42c9eddd4775ab"
   },
   "source_hashes_sha256": {
-    "sse": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d",
-    "official_margin": "5f9055acf238794518938442de35e6d63b95e58b129a23a679a3c9a59485283d",
-    "progress": "633c591ebb7abf6b428622983384dce79a1b745c32103629d362e5465bdfb597",
-    "eastmoney": "e03ae6c0a1b52e8bd34c042b2750fc8fc3fc567c5fd3e7604b94d2edfbb08527",
-    "proxy": "e7d01bc184d7e7c1772402b479a36cc3a6a93dccc2f3de04fd20464ade5da96d",
-    "proxy_qa": "21b4504943a36f89f72d72998150e74508383f7e7cd098f053e51ee547db9fc5",
-    "etf": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c",
-    "etf_qa": "e79384c4fbffb87441ff41a0ecc39353d7555b2b5e98eb89c34fd536519fb2a2",
+    "sse": "92d6f5eabbe3324183406c1e6bd9853a8abe5310b1d6458fa1aefd194cdebbe0",
+    "official_margin": "21dd2e71cc6fb0b50cdbcbd6b19e500efa006c61abffe8d3ad315126aaf6a912",
+    "progress": "17dfd78c4cc1aa909bb0b94762895384eea803227c7e01a021122f1c4bc56cd4",
+    "eastmoney": "2e4678bd38c8de086fddc21569e99ce0bd03c1f3057e2bd1bd3eacb4bd7d1682",
+    "proxy": "1679c8eb41ed6793ed837bf98a0ce620a53ea5c489ea60f739879bd6cc743bd1",
+    "proxy_qa": "f5590aba30cd7ca1b572b3127faf35fc5036c7501e85bda442bbedb9b648c98a",
+    "etf": "3aa8481acd35883ef38eacccd5eaf6abce768640da3c54685bd4a8325c7660bd",
+    "etf_qa": "17ef29877223a015aa9c2299dddf47c35eac9a4782e2ac06ba42c9eddd4775ab",
     "bulk_alignment": "d84a6fdba9227d66fda10300339b0d36a5619c1f0a0bb0a9bc9806973340bee7"
   },
   "source_file_bytes": {
     "sse": 2044685,
-    "official_margin": 622482,
-    "progress": 465909,
-    "eastmoney": 1584945,
+    "official_margin": 692114,
+    "progress": 519825,
+    "eastmoney": 1594764,
     "proxy": 3134587,
     "proxy_qa": 2326,
     "etf": 4647728,

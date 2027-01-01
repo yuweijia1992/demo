@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2027-01-01T09:15:56.300146+00:00",
+  "generated_at_utc": "2027-01-01T09:26:05.218795+00:00",
   "overall_status": "PARTIAL_EVIDENCE_AUDIT",
   "shenzhen_margin": {
-    "official_query_rows": 418,
+    "official_query_rows": 468,
     "sse_calendar_rows": 4071,
-    "pending_dates": 3653,
+    "pending_dates": 3603,
     "failed_attempts_in_checkpoint": 21,
     "date_binding": "query_parameter_txtDate; response body lacks independently parsed date field",
-    "proxy_calibration_overlap": 418,
+    "proxy_calibration_overlap": 468,
     "official_data_complete": false,
     "proxy_remains_non_official": true
   },
@@ -174,7 +174,7 @@
     "provider_errors": 0,
     "official_report_index_records": 49,
     "official_annual_report_links_2021_2025": 235,
-    "dated_financial_values": 4612,
+    "dated_financial_values": 4427,
     "financial_metric_values": 4612,
     "officially_verified_metric_values": 35,
     "source_verification_pending": 4577,
@@ -182,8 +182,108 @@
     "verification_queue_matches_pending": true,
     "financial_values_verified_by_report_link_alone": false,
     "valuation_vintage_verified": false,
-    "pit_rule": "Only values with a parsed announcement date <= valuation observation date are eligible. Reporting period end is never used as availability date.",
-    "remaining_limitation": "All values still require line-item comparison against original issuer reports; date availability does not prove source value correctness or vendor vintage."
+    "announcement_date_audit": {
+      "metric_values": 4612,
+      "official_report_index_dates": 4427,
+      "provider_date_matches_official": 468,
+      "provider_date_mismatches_official": 3505,
+      "provider_only_unverified_dates": 185,
+      "strict_pit_date_rule": "Only official issuer report-index announcement dates are admissible. Provider dates are audit-only and are not accepted as PIT availability when the official report link/date is absent.",
+      "mismatch_samples": [
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "revenue",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "net_profit_parent",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "net_profit",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "operating_profit",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "profit_before_tax",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "income_tax",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "basic_eps",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "income",
+          "metric": "diluted_eps",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "balance",
+          "metric": "total_assets",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        },
+        {
+          "code": "600887.SH",
+          "company": "伊利股份",
+          "year": "2021",
+          "statement": "balance",
+          "metric": "total_liabilities",
+          "provider_announcement_date": "2023-04-28",
+          "official_announcement_date": "2022-04-28"
+        }
+      ]
+    },
+    "pit_rule": "Only values with an official issuer report index announcement date <= valuation observation date are eligible. Third-party provider dates are retained for audit but never used as PIT availability when official report dates are missing. Reporting period end is never used as availability date.",
+    "remaining_limitation": "All values still require line-item comparison against original issuer reports; a matched announcement date does not prove source value correctness or vendor vintage."
   },
   "raw_financial_archive_coverage": {
     "master_companies": 49,
@@ -194,8 +294,9 @@
   },
   "source_hashes": {
     "membership_candidate_audit_sha256": "737a83b4ba2e2cab35fedce80f741aa2a8061e14445c9c1b50cba1d9d28e1198",
-    "financial_standardization_audit_sha256": "64913b0eb6bad2622af9a5eee85a80d95b94521a7e3de7f4b1b971c26ff70a61",
+    "financial_standardization_audit_sha256": "ebbf8f3d71974e593d53eac00df83808e8bfd655938b2bcf9d384e9d210b0c77",
     "financial_archive_sha256": "e750ba0fcb25afb8d857a74bbbb8b151a2db4ffb94b874932eff06e66aca6c3f",
+    "financial_announcement_date_audit_sha256": "c502ee4a55fa192a5183d9ff4eab063c411edc2b9825530df1be2cdfea54c3b7",
     "official_report_index_records": 49
   },
   "next_gates": [

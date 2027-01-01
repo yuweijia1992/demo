@@ -1,7 +1,7 @@
 {
   "source": "东方财富数据中心公开融资融券历史汇总接口",
   "source_url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
-  "retrieved_at_utc": "2027-01-01T09:23:31.924313+00:00",
+  "retrieved_at_utc": "2027-01-01T09:25:52.619844+00:00",
   "data_tier": "third_party_cross_check",
   "rows": [
     {
@@ -40725,7 +40725,7 @@
   "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
   "raw_payload_bytes": 3112431,
   "duplicate_dates": 0,
-  "official_overlap_count": 418,
+  "official_overlap_count": 468,
   "official_comparisons": [
     {
       "date": "2010-03-31",
@@ -43652,6 +43652,356 @@
       "eastmoney_cny": 37227993272.0,
       "difference_cny": 566332.0,
       "difference_pct": 1.5212762378468052e-05
+    },
+    {
+      "date": "2011-12-16",
+      "official_cny": 37394970432.0,
+      "eastmoney_cny": 37395898599.0,
+      "difference_cny": 928167.0,
+      "difference_pct": 2.482063735517062e-05
+    },
+    {
+      "date": "2011-12-19",
+      "official_cny": 37692945470.0,
+      "eastmoney_cny": 37693054961.0,
+      "difference_cny": 109491.0,
+      "difference_pct": 2.904814114013574e-06
+    },
+    {
+      "date": "2011-12-20",
+      "official_cny": 37803304975.0,
+      "eastmoney_cny": 37803755290.0,
+      "difference_cny": 450315.0,
+      "difference_pct": 1.1912053729106525e-05
+    },
+    {
+      "date": "2011-12-21",
+      "official_cny": 37713182571.0,
+      "eastmoney_cny": 37713906346.0,
+      "difference_cny": 723775.0,
+      "difference_pct": 1.9191565141377258e-05
+    },
+    {
+      "date": "2011-12-22",
+      "official_cny": 37673209497.0,
+      "eastmoney_cny": 37673416341.0,
+      "difference_cny": 206844.0,
+      "difference_pct": 5.490479912959671e-06
+    },
+    {
+      "date": "2011-12-23",
+      "official_cny": 37482628028.0,
+      "eastmoney_cny": 37483276293.0,
+      "difference_cny": 648265.0,
+      "difference_pct": 1.7295078656590935e-05
+    },
+    {
+      "date": "2011-12-26",
+      "official_cny": 37555117469.0,
+      "eastmoney_cny": 37555915553.0,
+      "difference_cny": 798084.0,
+      "difference_pct": 2.1251005289992267e-05
+    },
+    {
+      "date": "2011-12-27",
+      "official_cny": 37633457645.0,
+      "eastmoney_cny": 37634092205.0,
+      "difference_cny": 634560.0,
+      "difference_pct": 1.686159177787662e-05
+    },
+    {
+      "date": "2011-12-28",
+      "official_cny": 37731075749.0,
+      "eastmoney_cny": 37731968075.0,
+      "difference_cny": 892326.0,
+      "difference_pct": 2.3649630504469506e-05
+    },
+    {
+      "date": "2011-12-29",
+      "official_cny": 37789484479.0,
+      "eastmoney_cny": 37790062783.0,
+      "difference_cny": 578304.0,
+      "difference_pct": 1.5303304820719886e-05
+    },
+    {
+      "date": "2011-12-30",
+      "official_cny": 37547493473.0,
+      "eastmoney_cny": 37547763869.0,
+      "difference_cny": 270396.0,
+      "difference_pct": 7.20143943015634e-06
+    },
+    {
+      "date": "2012-01-04",
+      "official_cny": 37469161879.0,
+      "eastmoney_cny": 37469483858.0,
+      "difference_cny": 321979.0,
+      "difference_pct": 8.593173261781887e-06
+    },
+    {
+      "date": "2012-01-05",
+      "official_cny": 37105007499.0,
+      "eastmoney_cny": 37105039227.0,
+      "difference_cny": 31728.0,
+      "difference_pct": 8.550867426951763e-07
+    },
+    {
+      "date": "2012-01-06",
+      "official_cny": 37156795499.0,
+      "eastmoney_cny": 37157551463.0,
+      "difference_cny": 755964.0,
+      "difference_pct": 2.0345242097649276e-05
+    },
+    {
+      "date": "2012-01-09",
+      "official_cny": 36819440665.0,
+      "eastmoney_cny": 36819527437.0,
+      "difference_cny": 86772.0,
+      "difference_pct": 2.3566897930224167e-06
+    },
+    {
+      "date": "2012-01-10",
+      "official_cny": 36609950655.0,
+      "eastmoney_cny": 36610298341.0,
+      "difference_cny": 347686.0,
+      "difference_pct": 9.497035472035383e-06
+    },
+    {
+      "date": "2012-01-11",
+      "official_cny": 36718720240.0,
+      "eastmoney_cny": 36719094477.0,
+      "difference_cny": 374237.0,
+      "difference_pct": 1.0191994643438587e-05
+    },
+    {
+      "date": "2012-01-12",
+      "official_cny": 36572226572.0,
+      "eastmoney_cny": 36573117005.0,
+      "difference_cny": 890433.0,
+      "difference_pct": 2.434724607885162e-05
+    },
+    {
+      "date": "2012-01-13",
+      "official_cny": 36331391245.0,
+      "eastmoney_cny": 36332084716.0,
+      "difference_cny": 693471.0,
+      "difference_pct": 1.9087378056171657e-05
+    },
+    {
+      "date": "2012-01-16",
+      "official_cny": 36238911372.0,
+      "eastmoney_cny": 36239708865.0,
+      "difference_cny": 797493.0,
+      "difference_pct": 2.2006538546745172e-05
+    },
+    {
+      "date": "2012-01-17",
+      "official_cny": 36136606058.0,
+      "eastmoney_cny": 36136961784.0,
+      "difference_cny": 355726.0,
+      "difference_pct": 9.84392389891437e-06
+    },
+    {
+      "date": "2012-01-18",
+      "official_cny": 36106638461.0,
+      "eastmoney_cny": 36107528011.0,
+      "difference_cny": 889550.0,
+      "difference_pct": 2.463674376557743e-05
+    },
+    {
+      "date": "2012-01-19",
+      "official_cny": 35428798417.0,
+      "eastmoney_cny": 35429631303.0,
+      "difference_cny": 832886.0,
+      "difference_pct": 2.3508728413446604e-05
+    },
+    {
+      "date": "2012-01-20",
+      "official_cny": 33768647331.0,
+      "eastmoney_cny": 33769261529.0,
+      "difference_cny": 614198.0,
+      "difference_pct": 1.818840991703447e-05
+    },
+    {
+      "date": "2012-01-30",
+      "official_cny": 34549344631.0,
+      "eastmoney_cny": 34549737793.0,
+      "difference_cny": 393162.0,
+      "difference_pct": 1.1379723818182895e-05
+    },
+    {
+      "date": "2012-01-31",
+      "official_cny": 34980346641.0,
+      "eastmoney_cny": 34981330416.0,
+      "difference_cny": 983775.0,
+      "difference_pct": 2.8123649262152547e-05
+    },
+    {
+      "date": "2012-02-01",
+      "official_cny": 35322485298.0,
+      "eastmoney_cny": 35322657944.0,
+      "difference_cny": 172646.0,
+      "difference_pct": 4.887708170686829e-06
+    },
+    {
+      "date": "2012-02-02",
+      "official_cny": 35413236472.0,
+      "eastmoney_cny": 35413510374.0,
+      "difference_cny": 273902.0,
+      "difference_pct": 7.734452630912869e-06
+    },
+    {
+      "date": "2012-02-03",
+      "official_cny": 35395446802.0,
+      "eastmoney_cny": 35395710917.0,
+      "difference_cny": 264115.0,
+      "difference_pct": 7.461835458030617e-06
+    },
+    {
+      "date": "2012-02-06",
+      "official_cny": 35798517940.0,
+      "eastmoney_cny": 35798599476.0,
+      "difference_cny": 81536.0,
+      "difference_pct": 2.2776361897623295e-06
+    },
+    {
+      "date": "2012-02-07",
+      "official_cny": 36479248252.0,
+      "eastmoney_cny": 36480219576.0,
+      "difference_cny": 971324.0,
+      "difference_pct": 2.662675484127463e-05
+    },
+    {
+      "date": "2012-02-08",
+      "official_cny": 36412347745.0,
+      "eastmoney_cny": 36412894089.0,
+      "difference_cny": 546344.0,
+      "difference_pct": 1.5004360713736779e-05
+    },
+    {
+      "date": "2012-02-09",
+      "official_cny": 36343280534.0,
+      "eastmoney_cny": 36343657803.0,
+      "difference_cny": 377269.0,
+      "difference_pct": 1.0380708468159773e-05
+    },
+    {
+      "date": "2012-02-10",
+      "official_cny": 36225699954.0,
+      "eastmoney_cny": 36226407093.0,
+      "difference_cny": 707139.0,
+      "difference_pct": 1.9520368161220815e-05
+    },
+    {
+      "date": "2012-02-13",
+      "official_cny": 36787213305.0,
+      "eastmoney_cny": 36787366046.0,
+      "difference_cny": 152741.0,
+      "difference_pct": 4.152013329567421e-06
+    },
+    {
+      "date": "2012-02-14",
+      "official_cny": 37086965648.0,
+      "eastmoney_cny": 37087201608.0,
+      "difference_cny": 235960.0,
+      "difference_pct": 6.362343100256429e-06
+    },
+    {
+      "date": "2012-02-15",
+      "official_cny": 37435753364.0,
+      "eastmoney_cny": 37436439839.0,
+      "difference_cny": 686475.0,
+      "difference_pct": 1.8337416461882853e-05
+    },
+    {
+      "date": "2012-02-16",
+      "official_cny": 37834754154.0,
+      "eastmoney_cny": 37834797516.0,
+      "difference_cny": 43362.0,
+      "difference_pct": 1.1460891175214798e-06
+    },
+    {
+      "date": "2012-02-17",
+      "official_cny": 37817237341.0,
+      "eastmoney_cny": 37817367209.0,
+      "difference_cny": 129868.0,
+      "difference_pct": 3.4340953790191884e-06
+    },
+    {
+      "date": "2012-02-20",
+      "official_cny": 38151829932.0,
+      "eastmoney_cny": 38152376929.0,
+      "difference_cny": 546997.0,
+      "difference_pct": 1.4337372570986539e-05
+    },
+    {
+      "date": "2012-02-21",
+      "official_cny": 38333797018.0,
+      "eastmoney_cny": 38334170434.0,
+      "difference_cny": 373416.0,
+      "difference_pct": 9.741169126154108e-06
+    },
+    {
+      "date": "2012-02-22",
+      "official_cny": 38500728541.0,
+      "eastmoney_cny": 38501337259.0,
+      "difference_cny": 608718.0,
+      "difference_pct": 1.5810557957410264e-05
+    },
+    {
+      "date": "2012-02-23",
+      "official_cny": 38739973452.0,
+      "eastmoney_cny": 38740961849.0,
+      "difference_cny": 988397.0,
+      "difference_pct": 2.5513620994724062e-05
+    },
+    {
+      "date": "2012-02-24",
+      "official_cny": 38564219924.0,
+      "eastmoney_cny": 38564454447.0,
+      "difference_cny": 234523.0,
+      "difference_pct": 6.081362476984716e-06
+    },
+    {
+      "date": "2012-02-27",
+      "official_cny": 38944096751.0,
+      "eastmoney_cny": 38944217843.0,
+      "difference_cny": 121092.0,
+      "difference_pct": 3.1093801141219337e-06
+    },
+    {
+      "date": "2012-02-28",
+      "official_cny": 39364607268.0,
+      "eastmoney_cny": 39364675657.0,
+      "difference_cny": 68389.0,
+      "difference_pct": 1.737322045013626e-06
+    },
+    {
+      "date": "2012-02-29",
+      "official_cny": 39759186475.0,
+      "eastmoney_cny": 39759473044.0,
+      "difference_cny": 286569.0,
+      "difference_pct": 7.207617293180544e-06
+    },
+    {
+      "date": "2012-03-01",
+      "official_cny": 40358098407.0,
+      "eastmoney_cny": 40358229914.0,
+      "difference_cny": 131507.0,
+      "difference_pct": 3.258503378275882e-06
+    },
+    {
+      "date": "2012-03-02",
+      "official_cny": 40796735068.0,
+      "eastmoney_cny": 40796907057.0,
+      "difference_cny": 171989.0,
+      "difference_pct": 4.215754023289578e-06
+    },
+    {
+      "date": "2012-03-05",
+      "official_cny": 41448673775.0,
+      "eastmoney_cny": 41449302758.0,
+      "difference_cny": 628983.0,
+      "difference_pct": 1.5174984932313435e-05
     }
   ],
   "scope": "Public no-token third-party aggregate series, 2010 onward; use for cross-check/proxy only, not as an official exchange record."
