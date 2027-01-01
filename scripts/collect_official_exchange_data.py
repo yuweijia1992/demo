@@ -470,7 +470,10 @@ def collect_margin():
         (date.fromisoformat(latest) - timedelta(days=10)).isoformat()
         if latest else MARGIN_START.isoformat()
     )
-    out = {key: value for key, value in old_rows.items() if key < cutoff}
+    # Keep the last successful observation while attempting to refresh the tail.
+    # If the exchange endpoint is unreachable, an older verified row is better
+    # than deleting it and turning a transient outage into a permanent gap.
+    out = dict(old_rows)
     todo = [
         row for row in sse
         if row["date"] not in old_rows or row["date"] >= cutoff
