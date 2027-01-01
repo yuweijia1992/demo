@@ -245,7 +245,8 @@ def main():
   "159915_estimates_separated_from_official_series"
  }
  core_pass=all(report["checks"].get(k) is True for k in core_check_names) and len(mr)>0 and len(er)>0 and seen==set(ETF_LISTING_DATES)
- cross_check_warnings=[k for k,v in report["checks"].items() if k not in core_check_names and v is not True]
+ coverage_check_names={"margin_date_coverage_at_least_99_9pct","etf_trading_day_coverage_at_least_98pct"}
+ cross_check_warnings=[k for k,v in report["checks"].items() if k not in core_check_names and k not in coverage_check_names and v is not True]
  coverage_warnings=[]
  if not report["checks"].get("margin_date_coverage_at_least_99_9pct"):
   coverage_warnings.append("official_SZSE_margin_history_incomplete")
