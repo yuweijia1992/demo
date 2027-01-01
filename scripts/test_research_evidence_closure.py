@@ -56,6 +56,7 @@ assert queue_audit["verified_values_excluded_from_queue"] == 35
 assert len({(x["code"], x["fiscal_year"], x["statement"], x["metric"]) for x in queue_rows}) == len(queue_rows)
 assert all(x["source_verification"] == "pending" for x in queue_rows)
 assert all(x["provider"] == "Sina Finance via AKShare" for x in queue_rows)
+assert all(x["source_provider"] for x in queue_rows)
 assert sum(1 for x in queue_rows if x["official_report_pdf_url"]) > 0
 
 members = foundation["china_hk_membership"]
