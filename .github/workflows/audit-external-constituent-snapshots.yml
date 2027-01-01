@@ -39,6 +39,10 @@ jobs:
         run: |
           python scripts/audit_external_constituent_snapshot_archive.py
           python scripts/test_external_constituent_snapshot_archive.py
+      - name: Rebuild strict official-announcement-date financial PIT audit
+        run: |
+          python scripts/build_financial_pit_panel.py
+          python scripts/test_financial_pit_panel.py
       - name: Audit official current CSI constituent weights without publishing raw rows
         run: |
           python scripts/audit_current_csi_weights.py
