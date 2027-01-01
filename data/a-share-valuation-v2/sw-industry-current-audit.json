@@ -1,38 +1,8 @@
 {
-  "snapshot_date": "2026-12-31",
-  "status": "OK",
-  "errors": {},
-  "legulegu_l1": {
-    "rows": 31,
-    "unique_codes": 31,
-    "raw_file": "data/a-share-valuation-v2/raw/sw-industry-current-level1.csv",
-    "raw_sha256": "45fc534d59d9c2e37a45a68c1dd7168d9cdaa57e397f1edda695178228331aeb"
+  "snapshot_date": "2027-01-01",
+  "status": "PARTIAL",
+  "errors": {
+    "collection": "AttributeError(\"'NoneType' object has no attribute 'find_all'\")"
   },
-  "sws_aggregation": {
-    "classification_source": "SWSResearch official SW2021 XLS",
-    "classification_code_url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/SwClassCode_2021.xls",
-    "classification_stock_url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/StockClassifyUse_stock.xls",
-    "classification_code_file": "data/a-share-valuation-v2/raw/SwClassCode_2021.xls",
-    "classification_stock_file": "data/a-share-valuation-v2/raw/StockClassifyUse_stock.xls",
-    "classification_code_sha256": "d748ab5591865292664546f739dc06ffe438028857ee70aa37d887091b6f3e18",
-    "classification_stock_sha256": "30ef6256168e113d49ecdae26dc725adacaa44825371e3ee9a4be64edd0aafa0",
-    "download_tls_mode": {
-      "classification_code": "unverified_tls_fallback",
-      "stock_assignment": "verified_tls"
-    },
-    "official_current_assignments": 5869,
-    "matched_to_spot_snapshot": 5587,
-    "spot_snapshot_securities": 5587,
-    "level_unique_codes": {
-      "1": 31,
-      "2": 131,
-      "3": 337
-    },
-    "rows": 499,
-    "method": "Current constituent assignments from latest effective date; market-cap-weighted harmonic aggregate using Eastmoney PE_TTM/PB_MRQ; this is a model estimate, not an official SW index valuation."
-  },
-  "aggregated_output": "data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
-  "aggregated_output_sha256": "954d78b50098d2a67643446ac2a17ddb02fc9c2b8671064757a0bda2de54b892",
-  "legulegu_output_sha256": "ff628914e7fe0408cd3023ad4d3d6a602ecf6150058de2d0a2f6438e7df49de4",
-  "generated_at_utc": "2026-12-31T17:11:20.307522+00:00"
+  "generated_at_utc": "2027-01-01T17:23:34.152957+00:00"
 }
