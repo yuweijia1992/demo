@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Create a release manifest binding the tested commit, source data and deployed outputs."""
+from __future__ import annotations
+import json,hashlib,subprocess
+from pathlib import Path
+from datetime import datetime,timezone
+ROOT=Path(__file__).resolve().parents[1]
+REPORT=ROOT/"data/system-e2e-acceptance-report.json"
+OUT=ROOT/"data/system-release-manifest.json"
+OUTPUTS=[
+"data/investment-monthly.csv",
+"data/investment-monthly-manifest.json",
+"data/macro-dashboard.json",
+"data/research-data-foundation-audit.json",
+"data/valuation-model/valuation-model-49.json",
+"data/financial-standardized/standardization-audit.json",
+"data/valuation-model/issuer-report-index-49.json",
+"data/valuation-model/49-company-unified-capital-return-valuation-table.json",
+"data/valuation-model/valuation-model-audit.json",
+"data/valuation-model/valuation-verification-register-49.json",
+"data/financial-standardized/company-financials-2021-2025.json",
+"data/financial-standardized/pit-panel-coverage-audit.json",
+"data/valuation-history/generated/valuation-monthly.csv",
+"data/index-valuation/valuation-source-audit.json",
+"data/a-share-valuation-v2/all-a-share-snapshot-audit.json",
+"data/a-share-valuation-v2/all-a-share-current-snapshot.csv",
+"data/a-share-valuation-v2/all-a-share-financial-quality-audit.json",
+"data/a-share-valuation-v2/all-a-share-financial-quality-current.csv",
+"data/a-share-valuation-v2/sw-industry-current-audit.json",
+"data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
+"data/investment-monthly-estimated.csv",
+"data/investment-estimation-audit.json",
+"data/investment-portfolio-backtest-estimated.json",
+"data/investment-portfolio-monthly-estimated.csv",
+"data/research/asset-correlation-matrix-estimated.csv",
+"data/research/portfolio-nav-monthly-estimated.csv",
+"data/research/portfolio-stress-scenarios-estimated.csv",
+"data/investment-portfolio-stress-fire-estimated.json",
+"data/research/portfolio-risk-dashboard-estimated.json",
+"data/asset-returns/asset-return-panel-standard-v1.csv",
+"data/asset-returns/asset-return-standard-audit.json",
+"data/valuation-model/valuation-readiness-audit.json",
+"data/financial-standardized/pit-source-version-ledger.csv",
+"data/financial-standardized/pit-version-audit.json",
+"data/fire-robustness-audit.json",
+"data/contrarian/official-margin-daily.json",
+"data/contrarian/official-szse-margin-calibration-audit.json",
+"data/contrarian/market-margin-estimated-proxy-qa.json",
+"data/contrarian/official-etf-shares-qa.json",
+"data/contrarian/official-etf-shares-daily.json",
+"data/contrarian/official-exchange-status-summary.json",
+"data/index-pit/normalized/china-hk-financial-evidence-audit.json",
+"data/financial-standardized/financial-verification-queue-audit.json",
+"data/financial-standardized/financial-verification-queue.csv",
+"data/financial-standardized/financial-announcement-date-audit.json",
+"data/system-e2e-acceptance-report.json",
+]
+def tracked_code_files():
+ tracked=subprocess.check_output(["git","ls-files"],cwd=ROOT,text=True).splitlines()
+ source_roots=(".github/workflows/","scripts/","articles/","assets/","docs/","research/","life/","health/")
+ extensions=(".py",".yml",".yaml",".html",".js",".css",".md")
+ selected={p for p in tracked if p.startswith(source_roots) and p.lower().endswith(extensions)}
+ selected.update({"README.md","styles.css","index.html","data/financial-standardized/PIT_PANEL_SPEC.md"})
+ return sorted(p for p in selected if (ROOT/p).is_file())
+
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+ report=json.loads(REPORT.read_text(encoding="utf-8"))
+ code_files=tracked_code_files()
+ missing=[p for p in OUTPUTS+code_files if not (ROOT/p).is_file()]
+ if missing: raise SystemExit("Missing release inputs: "+", ".join(missing))
+ failed=report.get("checks_failed",1)
+ payload={"schema_version":"1.0.0","generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"tested_commit_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"tested_branch":(subprocess.check_output(["git","branch","--show-current"],cwd=ROOT,text=True).strip() or "main"),"e2e_overall_status":report.get("overall_status"),"e2e_checks_passed":report.get("checks_passed"),"e2e_checks_warned":report.get("checks_warned"),"e2e_checks_failed":failed,"deploy_eligible":failed==0,"deployment_policy":"Deploy only when this manifest's data-output and code SHA256 values still match the checked-out main branch. PARTIAL with explicit known blockers is deployable as a disclosed research system; FAIL is never deployable.","output_sha256":{p:sha(ROOT/p) for p in OUTPUTS},"code_sha256":{p:sha(ROOT/p) for p in code_files},"known_blockers":report.get("known_blockers",[]),"limitations":["This release gate proves that the published files match the tested snapshot; it does not upgrade estimated/third-party data to official observations or prove vendor redistribution rights."]}
+ OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ print(json.dumps({"status":"PASS_RELEASE_MANIFEST" if payload["deploy_eligible"] else "BLOCKED","tested_commit_sha":payload["tested_commit_sha"],"outputs":len(payload["output_sha256"]),"code_files":len(payload["code_sha256"]),"deploy_eligible":payload["deploy_eligible"]},ensure_ascii=False))
+if __name__=="__main__": main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser-level smoke tests for the deployed investment control center."""
+"""Browser-level smoke tests for the deployed investment control center and evidence status dashboard."""
 from __future__ import annotations
 import csv
 import io
@@ -104,8 +104,30 @@ with sync_playwright() as p:
     backup = json.loads(Path(backup_download.path()).read_text(encoding="utf-8"))
     check("decision_backup_json_export", "valuation" in backup and "risk" in backup
           and len(backup.get("logs", [])) == 1, backup_download.suggested_filename)
+    # Validate the evidence status page after its source and audit files have been rebuilt.
+    status_response = page.goto(BASE + "/articles/investment-system-status.html", wait_until="networkidle", timeout=60000)
+    check("system_status_http", status_response is not None and status_response.status == 200,
+          f"HTTP {status_response.status if status_response else 'no response'}")
+    page.wait_for_function("""(
+      document.querySelector('#assetStandardStatus')?.textContent !== '读取中' &&
+      document.querySelector('#valuationReadyStatus')?.textContent !== '读取中' &&
+      document.querySelector('#pitVersionStatus')?.textContent !== '读取中' &&
+      document.querySelector('#fireRobustStatus')?.textContent !== '读取中' &&
+      document.querySelector('#releaseManifestStatus')?.textContent !== '读取中'
+    )""", timeout=30000)
+    check("asset_provenance_status_rendered", bool(page.locator("#assetStandardNote").inner_text()) and "正式策略可用行仍为0" in page.locator("#assetStandardNote").inner_text(),
+          page.locator("#assetStandardNote").inner_text())
+    check("valuation_readiness_status_rendered", "阻塞" in page.locator("#valuationReadyNote").inner_text(),
+          page.locator("#valuationReadyNote").inner_text())
+    check("pit_version_gate_rendered", "严格PIT可回测" in page.locator("#pitVersionStatus").inner_text(),
+          page.locator("#pitVersionNote").inner_text())
+    check("fire_robustness_status_rendered", "确定性情景不是概率" in page.locator("#fireRobustNote").inner_text(),
+          page.locator("#fireRobustNote").inner_text())
+    check("release_manifest_status_rendered", "SHA256快照一致" in page.locator("#releaseManifestStatus").inner_text(),
+          page.locator("#releaseManifestNote").inner_text())
     check("no_browser_uncaught_errors", not errors, "; ".join(errors[:5]))
-    json_failures = [x for x in responses if x["status"] >= 400]
+    optional_status_audits = ("china-hk-membership-candidate-audit.json", "current-csi-weights-audit.json")
+    json_failures = [x for x in responses if x["status"] >= 400 and not any(name in x["url"] for name in optional_status_audits)]
     check("json_requests", not json_failures, str(json_failures[:5]))
     browser.close()
 

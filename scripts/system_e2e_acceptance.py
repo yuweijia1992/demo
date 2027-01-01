@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Consolidated end-to-end acceptance report for the investment research site."""
 from __future__ import annotations
-import csv, hashlib, json, re, sys
+import csv, hashlib, json, re, sys, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -119,6 +119,17 @@ pit_ok = pit_dated + pit_missing == pit_total and pit.get("companyCount") == 49
 add("pit_financial_date_reconciliation", "PASS" if pit_ok else "FAIL",
     f"companies={pit.get('companyCount')}; dated={pit_dated}/{pit_total}; missing_dates={pit_missing}; source_verification_pending={sum(v.get('financialMetricAudit',{}).get('financialSourceStatusPending',0) for v in pit.get('perCompany',{}).values())}")
 
+# 3A. Valuation readiness and PIT source-version gates
+valuation_ready = load_json("data/valuation-model/valuation-readiness-audit.json")
+valuation_records = valuation_ready.get("records", [])
+valuation_gates_ok = (valuation_ready.get("company_count") == 49 and len(valuation_records) == 49 and valuation_ready.get("ready_companies", 0) + valuation_ready.get("blocked_companies", 0) == 49 and all((r.get("status") == "READY") == all((r.get("gates") or {}).values()) for r in valuation_records))
+add("49_company_valuation_readiness_gates", "PASS" if valuation_gates_ok else "FAIL", f"companies={len(valuation_records)}; ready={valuation_ready.get('ready_companies')}; blocked={valuation_ready.get('blocked_companies')}; every_ready_requires_all_gates={valuation_gates_ok}")
+pit_version = load_json("data/financial-standardized/pit-version-audit.json")
+pit_ledger_rel = pit_version.get("ledger_file")
+pit_ledger_ok = bool(pit_ledger_rel and digest(pit_ledger_rel) == pit_version.get("ledger_sha256") and pit_version.get("issuer_count") == 49 and pit_version.get("record_count", 0) > 0 and pit_version.get("backtest_eligible_count") == 0)
+add("pit_source_version_lineage", "PASS" if pit_ledger_ok else "FAIL", f"records={pit_version.get('record_count')}; issuers={pit_version.get('issuer_count')}; candidate_announcement_dates={pit_version.get('candidate_announcement_date_count')}; verified_first_available={pit_version.get('verified_first_available_at_count')}; historical_backtest_eligible={pit_version.get('backtest_eligible_count')}; conservative_blocked_until_vintage_proven=True")
+add("pit_historical_availability_readiness", "WARN" if pit_version.get("backtest_eligible_count", 0) < pit_version.get("record_count", 0) else "PASS", f"eligible={pit_version.get('backtest_eligible_count')}/{pit_version.get('record_count')}; vendor_vintage_status={pit_version.get('version_fields_present', {}).get('provider_vintage_status')}; no_unproven_vintage_promoted")
+
 # 4. Risk and FIRE engines
 fire = load_json("data/investment-portfolio-stress-fire.json")
 fire_ok = fire.get("matrix_sha256") == matrix_sha and fire.get("status") == "PASS_COMMON_SAMPLE_PROXY"
@@ -201,6 +212,14 @@ estimated_fire_ok = (
 )
 add("estimated_fire_engine", "PASS" if estimated_fire_ok else "FAIL",
     f"status={estimated_fire.get('status')}; sample={estimated_fire.get('sample')}; blocks={sorted(estimated_blocks)}; common_paths={estimated_paths_ok}; matrix_sha_match={estimated_fire.get('matrix_sha256') == estimated_matrix_sha}")
+# 4C. Seven-asset row-level source contract and regime/FIRE robustness
+asset_standard = load_json("data/asset-returns/asset-return-standard-audit.json")
+asset_standard_ok = (asset_standard.get("asset_count") == 7 and asset_standard.get("row_count") == 249 * 7 and asset_standard.get("source_matrix_sha256") == estimated_matrix_sha and digest(asset_standard.get("output_file", "")) == asset_standard.get("output_sha256") and abs(asset_standard.get("asset_weights_sum", 0) - 1.0) < 1e-10)
+add("seven_asset_return_provenance_standard", "PASS" if asset_standard_ok else "FAIL", f"asset_rows={asset_standard.get('row_count')}; assets={asset_standard.get('asset_count')}; source_matrix_sha_match={asset_standard.get('source_matrix_sha256') == estimated_matrix_sha}; output_sha_match={asset_standard.get('output_file') and digest(asset_standard['output_file']) == asset_standard.get('output_sha256')}; formal_strategy_eligible=false_pending_product_and_source_review")
+fire_robustness = load_json("data/fire-robustness-audit.json")
+fire_robustness_ok = (fire_robustness.get("source_matrix_sha256") == estimated_matrix_sha and fire_robustness.get("source_fire_sha256") == digest("data/investment-portfolio-stress-fire-estimated.json") and fire_robustness.get("sample", {}).get("months") == 249 and len(fire_robustness.get("historical_regimes", {})) == 3 and len(fire_robustness.get("deterministic_50y_stress_scenarios", {})) >= 5 and set(fire_robustness.get("block_length_sensitivity", {})) == {"42_equity", "45_equity", "52_equity"})
+add("fire_regime_correlation_and_stress_robustness", "PASS" if fire_robustness_ok else "FAIL", f"regimes={list(fire_robustness.get('historical_regimes', {}))}; deterministic_scenarios={len(fire_robustness.get('deterministic_50y_stress_scenarios', {}))}; block_lengths=12/24/36; model_probability_claim=false")
+
 foundation = load_json("data/research-data-foundation-audit.json")
 csi_acquisition = foundation.get("csi_official_tri_candidate_acquisition", {})
 csi_indexes = csi_acquisition.get("indexes", {})
@@ -388,8 +407,9 @@ for gap in foundation.get("blocking_gaps", []):
     warnings.append(gap)
 
 report = {
-    "schema_version": "1.0.0",
+    "schema_version": "1.1.0",
     "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    "tested_commit_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
     "overall_status": "FAIL" if failures else "PARTIAL",
     "checks_passed": sum(x["status"] == "PASS" for x in checks),
     "checks_warned": sum(x["status"] == "WARN" for x in checks),
@@ -418,6 +438,12 @@ report = {
         "data/contrarian/official-etf-shares-daily.json": digest("data/contrarian/official-etf-shares-daily.json"),
         "data/contrarian/official-etf-shares-qa.json": digest("data/contrarian/official-etf-shares-qa.json"),
         "data/contrarian/official-exchange-status-summary.json": digest("data/contrarian/official-exchange-status-summary.json"),
+        "data/asset-returns/asset-return-panel-standard-v1.csv": digest("data/asset-returns/asset-return-panel-standard-v1.csv"),
+        "data/asset-returns/asset-return-standard-audit.json": digest("data/asset-returns/asset-return-standard-audit.json"),
+        "data/valuation-model/valuation-readiness-audit.json": digest("data/valuation-model/valuation-readiness-audit.json"),
+        "data/financial-standardized/pit-source-version-ledger.csv": digest("data/financial-standardized/pit-source-version-ledger.csv"),
+        "data/financial-standardized/pit-version-audit.json": digest("data/financial-standardized/pit-version-audit.json"),
+        "data/fire-robustness-audit.json": digest("data/fire-robustness-audit.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }

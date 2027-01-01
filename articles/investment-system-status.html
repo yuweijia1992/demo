@@ -44,6 +44,26 @@ footer{padding:28px 0;color:var(--muted);font-size:11px}
 <div class="card"><h3>自动监控</h3><span class="pill" id="macroStatus">读取中</span><p id="macroNote">—</p></div>
 </div>
 </section>
+<section class="section" id="releaseGates">
+<h2>01A / 改造验收与发布门禁</h2>
+<p class="sub">本区将“数据有记录”“模型能运行”“研究证据充分”“部署与验收为同一快照”分开呈现。</p>
+<div class="grid3">
+<div class="card"><h3>七资产收益来源标准</h3><span class="pill" id="assetStandardStatus">读取中</span><p id="assetStandardNote">—</p></div>
+<div class="card"><h3>49家公司估值就绪度</h3><span class="pill" id="valuationReadyStatus">读取中</span><p id="valuationReadyNote">—</p></div>
+<div class="card"><h3>PIT版本与首次可用时间</h3><span class="pill" id="pitVersionStatus">读取中</span><p id="pitVersionNote">—</p></div>
+<div class="card"><h3>FIRE制度与相关性稳健性</h3><span class="pill" id="fireRobustStatus">读取中</span><p id="fireRobustNote">—</p></div>
+<div class="card"><h3>最新端到端验收</h3><span class="pill" id="e2eReleaseStatus">读取中</span><p id="e2eReleaseNote">—</p></div>
+<div class="card"><h3>部署快照一致性</h3><span class="pill" id="releaseManifestStatus">读取中</span><p id="releaseManifestNote">—</p></div>
+</div>
+<p class="muted" id="releaseGatePolicy" style="line-height:1.8">发布规则：技术失败为零且发布文件SHA256与验收清单一致才允许部署。PARTIAL会保留警告和阻塞项；它不是研究结论完整的意思。</p>
+<div class="actions">
+<a class="btn" href="../data/asset-returns/asset-return-panel-standard-v1.csv" target="_blank" rel="noopener">七资产逐月来源台账</a>
+<a class="btn" href="../data/valuation-model/valuation-readiness-audit.json" target="_blank" rel="noopener">49家公司估值就绪度审计</a>
+<a class="btn" href="../data/financial-standardized/pit-source-version-ledger.csv" target="_blank" rel="noopener">PIT源版本台账</a>
+<a class="btn" href="../data/fire-robustness-audit.json" target="_blank" rel="noopener">FIRE稳健性审计</a>
+<a class="btn" href="../data/system-release-manifest.json" target="_blank" rel="noopener">发布快照清单</a>
+</div>
+</section>
 <section class="section">
 <h2>02 / 月度资产数据覆盖</h2><p class="sub">按字段分别展示观测数与区间；不同资产的可用区间并不相同，不能将所有序列视为同一长度。</p>
 <div class="tablewrap"><table><thead><tr><th>资产/字段</th><th>有效月数</th><th>覆盖区间</th><th>证据属性</th><th>当前判断</th></tr></thead><tbody id="coverageRows"><tr><td colspan="5">读取中…</td></tr></tbody></table></div>
@@ -113,13 +133,39 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pill=(id,label,kind='')=>{const e=$(id);e.textContent=label;e.className='pill '+kind;};
 const fetchJson=async path=>{const r=await fetch('../'+path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.json();};
 const fmtCoverage=x=>x&&x.count?fmt(x.count)+' · '+x.start+'—'+x.end:'0 · 无有效观测';
+async function loadLiveE2EStatus(){
+ try{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+  let response;
+  try{response=await fetch('https://api.github.com/repos/yuweijia1992/demo/actions/workflows/investment-system-e2e-acceptance.yml/runs?per_page=20',{cache:'no-store',headers:{Accept:'application/vnd.github+json'},signal:controller.signal});}
+  finally{clearTimeout(timeout);}
+  if(!response.ok)throw new Error('GitHub Actions API HTTP '+response.status);
+  const payload=await response.json(),runs=payload.workflow_runs||[];
+  if(!runs.length)throw new Error('No workflow runs returned');
+  const latest=runs[0],lastSuccess=runs.find(r=>r.status==='completed'&&r.conclusion==='success');
+  const running=latest.status==='in_progress';
+  const queued=['queued','pending','requested','waiting'].includes(latest.status);
+  const succeeded=latest.status==='completed'&&latest.conclusion==='success';
+  const failed=latest.status==='completed'&&latest.conclusion!=='success';
+  const label=running?'验收进行中':queued?'验收等待/排队中':failed?'最近验收失败':succeeded?'最近验收成功':'最新状态：'+latest.status;
+  const tone=failed?'bad':succeeded?'ok':'warn';
+  pill('e2eReleaseStatus',label,tone);
+  const latestTime=latest.updated_at||latest.created_at;
+  const successTime=lastSuccess?(lastSuccess.updated_at||lastSuccess.created_at):null;
+  const latestLink=latest.html_url||'https://github.com/yuweijia1992/demo/actions';
+  $('e2eReleaseNote').innerHTML='最新运行 <a href="'+esc(latestLink)+'" target="_blank" rel="noopener">#'+esc(latest.run_number||latest.id)+'</a> · '+esc(latest.status)+' / '+esc(latest.conclusion||'尚未完成')+' · '+esc(latestTime||'时间未知')+' · SHA '+esc(String(latest.head_sha||'').slice(0,12))+'。最近一次成功验收：'+(lastSuccess?esc(successTime||'时间未知')+' · #'+esc(lastSuccess.run_number||lastSuccess.id)+' · SHA '+esc(String(lastSuccess.head_sha||'').slice(0,12)):'暂无已完成成功记录')+'。';
+ }catch(error){
+  $('e2eReleaseNote').textContent+=' 实时工作流状态暂不可读取：'+error.message+'；以上为仓库静态验收报告。';
+ }
+}
 async function load(){
  $('refresh').disabled=true;$('overallStatus').textContent='正在刷新审计…';
- const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json','data/index-pit/normalized/china-hk-financial-evidence-audit.json','data/index-pit/normalized/current-csi-weights-audit.json'];
+ const paths=['data/investment-monthly-manifest.json','data/investment-portfolio-stress-fire.json','data/macro-dashboard.json','data/index-pit/hk/hsi-monthly-roundup-audit.json','data/index-pit/ndx/forward-pe-audit.json','data/financial-standardized/pit-panel-coverage-audit.json','data/index-pit/us/financial-facts-pit-audit.json','data/index-pit/us/sec-fsds-pilot-audit.json','data/index-valuation/public-valuation-collection-audit.json','data/research-data-foundation-audit.json','data/index-pit/normalized/china-hk-membership-candidate-audit.json','data/index-pit/normalized/china-hk-financial-evidence-audit.json','data/index-pit/normalized/current-csi-weights-audit.json','data/asset-returns/asset-return-standard-audit.json','data/valuation-model/valuation-readiness-audit.json','data/financial-standardized/pit-version-audit.json','data/fire-robustness-audit.json','data/system-release-manifest.json','data/system-e2e-acceptance-report.json'];
  const results=await Promise.allSettled(paths.map(fetchJson));
  const d={};paths.forEach((p,i)=>{if(results[i].status==='fulfilled')d[p]=results[i].value;});
  const failures=results.filter((x,i)=>x.status==='rejected'&&i!==10&&i!==12).length;
  const candidate=d[paths[10]],evidence=d[paths[11]],currentWeights=d[paths[12]];
+ const assetStandard=d[paths[13]],valuationReadiness=d[paths[14]],pitVersion=d[paths[15]],fireRobustness=d[paths[16]],releaseManifest=d[paths[17]],e2eReport=d[paths[18]];
  const m=d[paths[0]],f=d[paths[1]],macro=d[paths[2]],hsi=d[paths[3]],ndx=d[paths[4]],pit=d[paths[5]],sec=d[paths[6]],fsds=d[paths[7]],ash=d[paths[8]];
  $('updatedAt').textContent='页面读取时间：'+new Date().toLocaleString('zh-CN')+' · 审计文件按各自生成时间展示';
  if(m){
@@ -229,9 +275,40 @@ async function load(){
   $('foundationOverall').textContent='审计文件缺失';
   $('foundationIndexRows').innerHTML='<tr><td colspan="4">研究数据底座审计文件不可读取。</td></tr>';
  }
+ if(assetStandard){
+  const ready=assetStandard.row_count===249*7&&assetStandard.asset_count===7;
+  pill('assetStandardStatus',ready?'7资产 / '+fmt(assetStandard.row_count)+'条':'需检查',ready?'ok':'bad');
+  $('assetStandardNote').textContent='样本 '+(assetStandard.period_start||'—')+'—'+(assetStandard.period_end||'—')+'；逐月记录来源、方法、单位、可投资属性和源文件SHA256。正式策略可用行仍为0，尚待产品、授权及执行核验。';
+ }else{pill('assetStandardStatus','审计缺失','bad');$('assetStandardNote').textContent='逐资产来源台账不可读取。';}
+ if(valuationReadiness){
+  const ready=Number(valuationReadiness.ready_companies||0),blocked=Number(valuationReadiness.blocked_companies||0);
+  pill('valuationReadyStatus',ready+'/49家公司READY',ready===49?'ok':'warn');
+  $('valuationReadyNote').textContent='已就绪 '+ready+'家；阻塞 '+blocked+'家。每家公司必须同时通过年报正文、财务、ROIC、净债务、稀释股数、股息、资本成本和三情景估值门槛。';
+ }else{pill('valuationReadyStatus','审计缺失','bad');$('valuationReadyNote').textContent='公司估值就绪度审计不可读取。';}
+ if(pitVersion){
+  const eligible=Number(pitVersion.backtest_eligible_count||0);
+  pill('pitVersionStatus',eligible+'条严格PIT可回测',eligible>0?'ok':'warn');
+  $('pitVersionNote').textContent='记录 '+fmt(pitVersion.record_count)+'条，候选公告日期 '+fmt(pitVersion.candidate_announcement_date_count)+'条，经核验首次可用日期 '+fmt(pitVersion.verified_first_available_at_count)+'条。缺版本/修订历史的值仍阻止进入历史回测。';
+ }else{pill('pitVersionStatus','审计缺失','bad');$('pitVersionNote').textContent='PIT源版本台账不可读取。';}
+ if(fireRobustness){
+  pill('fireRobustStatus','3个历史制度 / '+fmt(Object.keys(fireRobustness.deterministic_50y_stress_scenarios||{}).length)+'个情景','ok');
+  $('fireRobustNote').textContent='历史分段 '+fmt(fireRobustness.sample?.months)+'个月；资产相关性按制度拆分；比较12/24/36月区块；另含确定性50年压力路径。确定性情景不是概率。';
+ }else{pill('fireRobustStatus','审计缺失','bad');$('fireRobustNote').textContent='FIRE稳健性审计不可读取。';}
+ if(e2eReport){
+  const failed=Number(e2eReport.checks_failed||0),warned=Number(e2eReport.checks_warned||0);
+  pill('e2eReleaseStatus',e2eReport.overall_status||'未知',failed?'bad':warned?'warn':'ok');
+  $('e2eReleaseNote').textContent='生成 '+(e2eReport.generated_at_utc||'—')+'；通过 '+fmt(e2eReport.checks_passed)+'项，警告 '+fmt(warned)+'项，失败 '+fmt(failed)+'项；测试代码SHA '+String(e2eReport.tested_commit_sha||'未知').slice(0,12)+'。';
+ }else{pill('e2eReleaseStatus','尚无验收报告','bad');$('e2eReleaseNote').textContent='尚未生成本轮验收证据。';}
+ if(releaseManifest){
+  const eligible=releaseManifest.deploy_eligible===true;
+  pill('releaseManifestStatus',eligible?'SHA256快照一致':'发布被阻止',eligible?'ok':'bad');
+  $('releaseManifestNote').textContent='测试提交 '+String(releaseManifest.tested_commit_sha||'未知').slice(0,12)+'；校验 '+fmt(Object.keys(releaseManifest.output_sha256||{}).length)+'项数据输出、'+fmt(Object.keys(releaseManifest.code_sha256||{}).length)+'项代码。E2E状态 '+(releaseManifest.e2e_overall_status||'未知')+'；已知阻塞 '+fmt((releaseManifest.known_blockers||[]).length)+'项。';
+ }else{pill('releaseManifestStatus','发布清单缺失','bad');$('releaseManifestNote').textContent='发布门禁清单不可读取。';}
  const present=results.filter(x=>x.status==='fulfilled').length;
- $('overallStatus').textContent=failures?'部分审计文件不可读取：'+present+'/'+paths.length:'系统运行中 · 研究证据部分完成';
- $('overallStatus').className='pill '+(failures?'warn':'ok');
+ const releaseOk=releaseManifest?.deploy_eligible===true&&e2eReport?.checks_failed===0;
+ $('overallStatus').textContent=failures?'部分审计文件不可读取：'+present+'/'+paths.length:releaseOk?(e2eReport.checks_warned?'技术验收通过 · 研究证据仍有阻塞':'技术验收通过'):'系统研究状态为PARTIAL或发布门禁未通过';
+ $('overallStatus').className='pill '+(failures||!releaseOk||e2eReport?.checks_warned?'warn':'ok');
+ await loadLiveE2EStatus();
  $('refresh').disabled=false;
 }
 $('refresh').addEventListener('click',load);load().catch(e=>{$('overallStatus').textContent='审计加载失败：'+e.message;$('refresh').disabled=false;});
