@@ -249,6 +249,17 @@ def build_financial_queue():
                 report_map[token.strip().upper()] = report
     queue = []
     by_company = {}
+    date_audit = {
+        "metric_values": 0,
+        "official_report_index_dates": 0,
+        "provider_dates_matching_official": 0,
+        "provider_dates_mismatching_official": 0,
+        "provider_dates_missing_but_official_present": 0,
+        "provider_only_dates_without_official_report_link": 0,
+        "no_provider_or_official_date": 0,
+        "mismatch_samples": [],
+        "provider_only_samples": [],
+    }
     for company in financial.get("companies", []):
         code = str(company.get("primaryListingCode") or company.get("code") or "").strip().upper()
         report = report_map.get(code, {})
@@ -266,6 +277,33 @@ def build_financial_queue():
                     continue
                 provider_date = normalize_date(section_obj.get("announcementDate"))
                 official_date = normalize_date((annual_report or {}).get("announcementDate"))
+                date_audit["metric_values"] += 1
+                if official_date:
+                    date_audit["official_report_index_dates"] += 1
+                    if provider_date:
+                        if provider_date == official_date:
+                            date_audit["provider_dates_matching_official"] += 1
+                        else:
+                            date_audit["provider_dates_mismatching_official"] += 1
+                            if len(date_audit["mismatch_samples"]) < 50:
+                                date_audit["mismatch_samples"].append({
+                                    "code": code, "company": company.get("name"), "year": year,
+                                    "statement": section, "metric": metric,
+                                    "provider_announcement_date": provider_date,
+                                    "official_announcement_date": official_date,
+                                })
+                    else:
+                        date_audit["provider_dates_missing_but_official_present"] += 1
+                elif provider_date:
+                    date_audit["provider_only_dates_without_official_report_link"] += 1
+                    if len(date_audit["provider_only_samples"]) < 50:
+                        date_audit["provider_only_samples"].append({
+                            "code": code, "company": company.get("name"), "year": year,
+                            "statement": section, "metric": metric,
+                            "provider_announcement_date": provider_date,
+                        })
+                else:
+                    date_audit["no_provider_or_official_date"] += 1
                 queue.append({
                     "company": company.get("name"),
                     "code": code,
@@ -283,6 +321,9 @@ def build_financial_queue():
                     "report_period_end": normalize_date(section_obj.get("reportDate")),
                     "provider_announcement_date": provider_date,
                     "official_announcement_date": official_date,
+                    "provider_announcement_date_matches_official": (provider_date == official_date) if provider_date and official_date else None,
+                    "strict_pit_known_at": official_date,
+                    "strict_pit_known_at_source": "official_issuer_report_index" if official_date else "UNVERIFIED_NO_OFFICIAL_REPORT_DATE",
                     "official_report_title": (annual_report or {}).get("title"),
                     "official_report_pdf_url": (annual_report or {}).get("pdfUrl"),
                     "official_report_detail_url": (annual_report or {}).get("detailUrl"),
@@ -303,6 +344,16 @@ def build_financial_queue():
         writer = csv.DictWriter(fp, fieldnames=fields)
         writer.writeheader()
         writer.writerows(queue)
+    date_audit.update({
+        "schema_version": "1.0.0",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "strict_pit_date_rule": "Only official issuer report-index announcement dates are admissible. Provider dates are audit-only and are not accepted as PIT availability when the official report link/date is absent.",
+        "source_financial_archive_sha256": financial_hash,
+        "official_report_index_sha256": reports_hash,
+        "counts_reconcile": date_audit["official_report_index_dates"] + date_audit["provider_only_dates_without_official_report_link"] + date_audit["no_provider_or_official_date"] == date_audit["metric_values"],
+        "provider_date_disagreement_is_not_used_to_shift_known_at": True,
+    })
+    write_json(F / "financial-announcement-date-audit.json", date_audit)
     summary = {
         "schema_version": "1.0.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -314,6 +365,10 @@ def build_financial_queue():
         "queue_rows": len(queue),
         "verified_values_excluded_from_queue": pit.get("annualFinancialValuesOfficiallyVerified"),
         "pending_values_in_pit_audit": pit.get("annualFinancialValuesSourceVerificationPending"),
+        "official_report_index_date_values": date_audit["official_report_index_dates"],
+        "provider_date_mismatch_values": date_audit["provider_dates_mismatching_official"],
+        "provider_date_match_values": date_audit["provider_dates_matching_official"],
+        "provider_only_unverified_date_values": date_audit["provider_only_dates_without_official_report_link"],
         "queue_matches_pit_pending_count": len(queue) == pit.get("annualFinancialValuesSourceVerificationPending"),
         "companies_with_pending_values": sum(1 for n in by_company.values() if n),
         "official_report_link_coverage": reports.get("annualReportLinksTotal2021To2025"),
