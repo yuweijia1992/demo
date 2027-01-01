@@ -15,6 +15,7 @@ official = load("data/contrarian/official-margin-daily.json")
 progress = load("data/contrarian/official-margin-progress.json")
 cal = load("data/contrarian/official-szse-margin-calibration-audit.json")
 queue_audit = load("data/financial-standardized/financial-verification-queue-audit.json")
+date_audit = load("data/financial-standardized/financial-announcement-date-audit.json")
 foundation = load("data/index-pit/normalized/china-hk-financial-evidence-audit.json")
 
 rows = official.get("rows", [])
@@ -57,6 +58,15 @@ assert len({(x["code"], x["fiscal_year"], x["statement"], x["metric"]) for x in 
 assert all(x["source_verification"] == "pending" for x in queue_rows)
 assert all(x["provider"] == "Sina Finance via AKShare" for x in queue_rows)
 assert all(x["source_provider"] for x in queue_rows)
+assert date_audit["metric_values"] == 4612
+assert date_audit["official_report_index_dates"] == 4427
+assert date_audit["provider_dates_matching_official"] == 468
+assert date_audit["provider_dates_mismatching_official"] == 3505
+assert date_audit["provider_only_dates_without_official_report_link"] == 185
+assert date_audit["provider_dates_missing_but_official_present"] == 454
+assert date_audit["counts_reconcile"] is True
+assert all(x["strict_pit_known_at_source"] == "official_issuer_report_index" for x in queue_rows if x["official_announcement_date"])
+assert all(x["strict_pit_known_at"] is None for x in queue_rows if not x["official_announcement_date"])
 assert sum(1 for x in queue_rows if x["official_report_pdf_url"]) > 0
 
 members = foundation["china_hk_membership"]
