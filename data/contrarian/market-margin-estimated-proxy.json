@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T09:08:17.730084+00:00",
+  "generated_at": "2027-01-01T09:08:54.192731+00:00",
   "status": "SUCCESS",
   "data_tier": "third_party_derived_estimate",
   "is_official": false,
@@ -73276,7 +73276,7 @@
   ],
   "input_sources": {
     "sse_file": "data/contrarian/sse-margin-daily.json",
-    "sse_sha256": "8b08a3199ff3c6d23f3030632bd33c19280e462e013e8d80e8b2d289861ecaf6",
+    "sse_sha256": "6ae764e42991333b3f67814ebbea8918ff2b3868ad0b0edecf37778150e6f4ed",
     "eastmoney_source": "东方财富数据中心公开融资融券历史汇总接口",
     "eastmoney_raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
     "eastmoney_report_name": "RPTA_RZRQ_LSHJ"
@@ -73290,5 +73290,24 @@
   "component_reconciled_rows": 4070,
   "flagged_rows": 0,
   "component_reconciliation_max_abs_error_cny": 0.0,
-  "notes": "Use only as a separately labelled historical proxy. Never merge with official-margin-daily.json or treat it as evidence of official SZSE coverage."
+  "notes": "Use only as a separately labelled historical proxy. Never merge with official-margin-daily.json or treat it as evidence of official SZSE coverage.",
+  "source_refresh": {
+    "generated_at_utc": "2027-01-01T09:08:35.418720+00:00",
+    "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
+    "sse": {
+      "status": "FRESH",
+      "rows": 4071,
+      "first": "2010-03-31",
+      "last": "2026-12-31",
+      "file_sha256": "6ae764e42991333b3f67814ebbea8918ff2b3868ad0b0edecf37778150e6f4ed"
+    },
+    "eastmoney": {
+      "status": "FRESH",
+      "rows": 4070,
+      "first": "2010-03-31",
+      "last": "2026-12-30",
+      "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
+      "file_sha256": "706fdba273158c0aad7ef4c3b0a855b56abad7e3fe296d0a02dfb924608508b9"
+    }
+  }
 }
