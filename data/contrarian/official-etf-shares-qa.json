@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T09:04:25.091857+00:00",
+  "generated_at": "2027-01-01T09:15:56.523233+00:00",
   "status": "PASS",
   "data_tier": "official_exchange",
   "source_file": "data/contrarian/official-etf-shares-daily.json",
-  "source_sha256": "b5fe2569e0692314974dee1b44fd13d8ca1ceebe3223f274621682209b974b8b",
-  "source_rows": 16931,
+  "source_sha256": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c",
+  "source_rows": 16936,
   "source_range": [
     "2012-01-04",
-    "2026-12-30"
+    "2026-12-31"
   ],
   "listing_dates": {
     "510050": "2005-02-23",
@@ -51,58 +51,58 @@
       "exchange": "SZSE"
     },
     "510050": {
-      "rows": 3639,
+      "rows": 3640,
       "first": "2012-01-04",
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "verified_official_archive_floor": "2012-01-01",
       "expected_first_trading_day": "2012-01-04",
       "first_day_pass": true,
       "trading_day_coverage": 1.0,
-      "expected_trading_days": 3639,
+      "expected_trading_days": 3640,
       "exchange": "SSE"
     },
     "510300": {
-      "rows": 3546,
+      "rows": 3547,
       "first": "2012-05-28",
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "verified_official_archive_floor": "2012-05-28",
       "expected_first_trading_day": "2012-05-28",
       "first_day_pass": true,
       "trading_day_coverage": 1.0,
-      "expected_trading_days": 3546,
+      "expected_trading_days": 3547,
       "exchange": "SSE"
     },
     "510500": {
-      "rows": 3351,
+      "rows": 3352,
       "first": "2013-03-15",
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "verified_official_archive_floor": "2013-03-15",
       "expected_first_trading_day": "2013-03-15",
       "first_day_pass": true,
       "trading_day_coverage": 1.0,
-      "expected_trading_days": 3351,
+      "expected_trading_days": 3352,
       "exchange": "SSE"
     },
     "512100": {
-      "rows": 2466,
+      "rows": 2467,
       "first": "2016-11-04",
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "verified_official_archive_floor": "2016-11-04",
       "expected_first_trading_day": "2016-11-04",
       "first_day_pass": true,
       "trading_day_coverage": 1.0,
-      "expected_trading_days": 2466,
+      "expected_trading_days": 2467,
       "exchange": "SSE"
     },
     "588000": {
-      "rows": 1485,
+      "rows": 1486,
       "first": "2020-11-16",
-      "last": "2026-12-30",
+      "last": "2026-12-31",
       "verified_official_archive_floor": "2020-11-16",
       "expected_first_trading_day": "2020-11-16",
       "first_day_pass": true,
       "trading_day_coverage": 1.0,
-      "expected_trading_days": 1485,
+      "expected_trading_days": 1486,
       "exchange": "SSE"
     }
   },

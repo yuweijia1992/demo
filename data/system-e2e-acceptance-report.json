@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-31T08:45:04+00:00",
+  "generated_at_utc": "2027-01-01T09:21:44+00:00",
   "overall_status": "PARTIAL",
   "checks_passed": 26,
   "checks_warned": 3,
@@ -14,12 +14,12 @@
     {
       "name": "macro_source_snapshot",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T06:55:21+00:00; source=Federal Reserve Bank of St. Louis FRED public CSV graph endpoint; series=15; errors={}"
+      "detail": "generated_at=2027-01-01T07:18:19+00:00; source=Federal Reserve Bank of St. Louis FRED public CSV graph endpoint; series=15; errors={}"
     },
     {
       "name": "macro_observation_dates",
       "status": "PASS",
-      "detail": "dated_series=15; latest=2026-12-30"
+      "detail": "dated_series=15; latest=2026-12-31"
     },
     {
       "name": "source_and_output_hashes",
@@ -39,12 +39,12 @@
     {
       "name": "all_a_share_valuation_snapshot",
       "status": "PASS",
-      "detail": "as_of=2026-12-30; rows=5585; audit_rows=5585; output_sha_match=True"
+      "detail": "as_of=2026-12-31; rows=5587; audit_rows=5587; output_sha_match=True"
     },
     {
       "name": "all_a_share_financial_quality",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T05:10:08.506567+00:00; rows=5582; unique_codes=5582; sha_match=True"
+      "detail": "generated_at=2026-12-31T18:13:12.892908+00:00; rows=5584; unique_codes=5584; sha_match=True"
     },
     {
       "name": "sw_industry_valuation",
@@ -69,7 +69,7 @@
     {
       "name": "estimated_portfolio_risk_engine",
       "status": "PASS",
-      "detail": "generated_at=2026-12-31T08:44:59+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
+      "detail": "generated_at=2027-01-01T09:21:40+00:00; sample={'start': '2006-02', 'end': '2026-10', 'months': 249, 'segments': 1, 'complete_case_rule': 'All seven sleeves present; no missing-value fill in risk engine; upstream estimates are explicitly row-labelled.'}; status=PROVISIONAL_PROXY_RESEARCH; matrix_sha_match=True; weights_sum=1.0"
     },
     {
       "name": "estimated_portfolio_backtest",
@@ -99,7 +99,7 @@
     {
       "name": "official_sse_margin_history",
       "status": "PASS",
-      "detail": "rows=4070; range=2010-03-31..2026-12-30; tier=official_exchange; is_official=True; strategy_eligible=False; ordered_unique=True"
+      "detail": "rows=4071; range=2010-03-31..2026-12-31; tier=official_exchange; is_official=True; strategy_eligible=False; ordered_unique=True"
     },
     {
       "name": "separate_szse_margin_residual_proxy",
@@ -109,17 +109,17 @@
     {
       "name": "margin_source_refresh_provenance",
       "status": "PASS",
-      "detail": "source_states={'sse': 'FRESH', 'eastmoney': 'FRESH'}; SSE_last=2026-12-30; Eastmoney_last=2026-12-30; cache_policy=Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days."
+      "detail": "source_states={'sse': 'FRESH', 'eastmoney': 'FRESH'}; SSE_last=2026-12-31; Eastmoney_last=2026-12-30; cache_policy=Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days."
     },
     {
       "name": "official_szse_margin_history_completeness",
       "status": "WARN",
-      "detail": "status=NOT_COMPLETE; paired_official_market_rows=0; checkpoint_rows=59; pending_dates=3670; No undated bulk-array alignment or third-party residual is promoted to official SZSE data."
+      "detail": "status=NOT_COMPLETE; paired_official_market_rows=418; checkpoint_rows=418; pending_dates=3632; No undated bulk-array alignment or third-party residual is promoted to official SZSE data."
     },
     {
       "name": "official_etf_shares_history",
       "status": "PASS",
-      "detail": "rows=16931; qa=PASS; checks_passed=9/9; warnings=0; codes=['159915', '510050', '510300', '510500', '512100', '588000']; 512100_archive_start=2016-11-04"
+      "detail": "rows=16936; qa=PASS; checks_passed=9/9; warnings=0; codes=['159915', '510050', '510300', '510500', '512100', '588000']; 512100_archive_start=2016-11-04"
     },
     {
       "name": "official_vs_estimated_exchange_tier_summary",
@@ -170,22 +170,22 @@
     "data/investment-portfolio-monthly.csv": "bd2eff46bf3adb55a075d9d3ffbddb40ec689f30af2bb8b4238606690c33bcc7",
     "data/investment-portfolio-stress-fire.json": "0ddc64077433dfb2c597a9833ef0738cc74314e6f544e6096411e57a77e85bc1",
     "data/investment-monthly-estimated.csv": "2afdbb50f23b1a6199d2dc9ded10969dd3d682446ebd7561141c67ff381177f9",
-    "data/investment-estimation-audit.json": "b747b27953f870454c38ca1463e2135fd4cb45ad0825a03e06d1f7c98b244ad0",
-    "data/investment-portfolio-backtest-estimated.json": "19c7b582079f3eccf6e835911be2d0f567486688db2f0fcfc293bf1ba8ae1220",
-    "data/investment-portfolio-stress-fire-estimated.json": "7e2512fe48ecadf7fca305c373c50cb8e3343b5aa4d644ce6615d98fe740b865",
-    "data/research/portfolio-risk-dashboard-estimated.json": "7f5711267bfaee90d504a09304814000c97c56478d24e652652650eeaa1a9ac6",
-    "data/research-data-foundation-audit.json": "7765b528a4d81150700835f34d004c00bae93c85c06cbd1f7814192cfdbd424c",
+    "data/investment-estimation-audit.json": "1971630747d9f58bc5c4819be80ae6ab251d4a6217f76f6529779baa226da1b8",
+    "data/investment-portfolio-backtest-estimated.json": "8a5714e19809c5d776bd9f7cc48ea98c151b31e5bb6df89bd69bed36f5ffdeb5",
+    "data/investment-portfolio-stress-fire-estimated.json": "1525ea618f01fe185de0ba68e83a52ffac896f139e02d4ccc34cb887af5c89e0",
+    "data/research/portfolio-risk-dashboard-estimated.json": "575d6a373c51357ef9b15d4a7648b4f6d03cb5e546eff29a8472da6a67633e40",
+    "data/research-data-foundation-audit.json": "e41d7e85c50dfb8ab5f18b8d14b6a4396ce98f97d6b7209edd299b59957626d1",
     "data/index-pit/cn/csi-tri-source-audit.json": "d1c55aa8199cdf42edbcf4574d952e44d821b5aea0b9034576afbcc34a9cd7f3",
     "data/index-pit/cn/csi-tri-license-audit.md": "9d89544d4e70544e4630d6b5c5c71a42bb9c9f6d80d7342fe1b5850b7e3b7740",
     "data/research/hang_seng_tri_license_audit.md": "c6eca9108edd1c1b0edbaf0b55fb34b38bf7bb057523e236cd8b6440fae4e110",
     "data/research/index_data_acquisition_status.csv": "466b898f033ddfc321f471fd3bd8fc502a9ede51cd229e7523f27e9feebceab5",
-    "data/macro-dashboard.json": "ac58326e05258ceb0d93228374377e54d78e429ad05ba0c902817730bece6e8c",
-    "data/contrarian/sse-margin-daily.json": "cefff80c174f98aa98c18d5010921ca1e3a0baf0b46cb1ee03dd2033486a5705",
-    "data/contrarian/market-margin-estimated-proxy.json": "eff0e3cd6009ecb0ebb2676f00deb0445ac9cd75a8731fa7577fa6f9ec3703d9",
-    "data/contrarian/market-margin-estimated-proxy-qa.json": "c3defdfc2f168ee9cdda00536852973a61fdfa06f480978e83dfe95706dd4b97",
-    "data/contrarian/official-etf-shares-daily.json": "a82973fc35212fb14bd21ce55a15a2175b16df477503d57f0ac7c2e833f3f214",
-    "data/contrarian/official-etf-shares-qa.json": "23e13cfeb1e2e12dcd02c12d69896af500074f4bf97c1684a3f3bad1f83a5c14",
-    "data/contrarian/official-exchange-status-summary.json": "393052dd7362a24ca480fbf3eb99acab02f0e3ee3086e438933e3c8e6c60fe41"
+    "data/macro-dashboard.json": "f11adf6adeb2df088788d60d1c776b6eb2a86e668ff5a79b6858cbc1915c9ead",
+    "data/contrarian/sse-margin-daily.json": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d",
+    "data/contrarian/market-margin-estimated-proxy.json": "e7d01bc184d7e7c1772402b479a36cc3a6a93dccc2f3de04fd20464ade5da96d",
+    "data/contrarian/market-margin-estimated-proxy-qa.json": "0733b4a007bf306497db3ac8e5332ad88832573008987437b16271c51ce7262b",
+    "data/contrarian/official-etf-shares-daily.json": "790bb8671dcd5ae7e428ca81707e239f3fc3042bfcfa8c16154f7d160e98af3c",
+    "data/contrarian/official-etf-shares-qa.json": "17ef29877223a015aa9c2299dddf47c35eac9a4782e2ac06ba42c9eddd4775ab",
+    "data/contrarian/official-exchange-status-summary.json": "4cdabc28458eaa21bfb5375048aa611460156771f420d759a4787182d7c2b0de"
   },
   "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }

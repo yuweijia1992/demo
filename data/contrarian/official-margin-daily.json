@@ -5,7 +5,7 @@
   "data_tier": "official_exchange_query",
   "is_official": true,
   "strategy_eligible": false,
-  "generated_at": "2027-01-01T09:14:38.323715+00:00",
+  "generated_at": "2027-01-01T09:15:56.156302+00:00",
   "sse_calendar_rows": 4071,
   "matched_official_query_rows": 418,
   "start": "2010-03-31",
@@ -199,9 +199,9 @@
     }
   ],
   "input_hashes": {
-    "prior_official_file_sha256": "e442c703b65885084805556b12cfc2e92f771cabb7d3478fe4e91ca0aa55d7db",
+    "prior_official_file_sha256": "5f9055acf238794518938442de35e6d63b95e58b129a23a679a3c9a59485283d",
     "progress_checkpoint_sha256": "633c591ebb7abf6b428622983384dce79a1b745c32103629d362e5465bdfb597",
-    "sse_calendar_sha256": "e3de1c43056751882645f0b9705099fe8c272209a6b324175245c9f997e3e4ff"
+    "sse_calendar_sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d"
   },
   "merge_diagnostics": {
     "rejected_rows": 0,

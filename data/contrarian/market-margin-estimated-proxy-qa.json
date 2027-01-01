@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01T09:14:39.685913+00:00",
+  "generated_at": "2027-01-01T09:15:56.406228+00:00",
   "status": "PASS",
   "checks": {
     "sse_official_history_minimum_3000_rows": true,
@@ -17,14 +17,14 @@
     "valid_dates": true
   },
   "source_refresh": {
-    "generated_at_utc": "2027-01-01T09:14:16.616619+00:00",
+    "generated_at_utc": "2027-01-01T09:15:25.278989+00:00",
     "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
     "sse": {
       "status": "FRESH",
       "rows": 4071,
       "first": "2010-03-31",
       "last": "2026-12-31",
-      "file_sha256": "e3de1c43056751882645f0b9705099fe8c272209a6b324175245c9f997e3e4ff"
+      "file_sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d"
     },
     "eastmoney": {
       "status": "FRESH",
@@ -32,7 +32,7 @@
       "first": "2010-03-31",
       "last": "2026-12-30",
       "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-      "file_sha256": "d92be0eaf5d0fa2b91abffbec8c45dca6d93c04fa2129a862ab8cfab00991b1d"
+      "file_sha256": "e03ae6c0a1b52e8bd34c042b2750fc8fc3fc567c5fd3e7604b94d2edfbb08527"
     }
   },
   "proxy": {
@@ -43,12 +43,12 @@
     "flagged_rows": 0,
     "strategy_eligible": false,
     "data_tier": "third_party_derived_estimate",
-    "sha256": "f66af62477ee710212fa832275eb8990d7c3dfb5a207aa5b44381b359a074d58"
+    "sha256": "e7d01bc184d7e7c1772402b479a36cc3a6a93dccc2f3de04fd20464ade5da96d"
   },
   "source_hashes": {
-    "sse_file_sha256": "e3de1c43056751882645f0b9705099fe8c272209a6b324175245c9f997e3e4ff",
-    "eastmoney_file_sha256": "d92be0eaf5d0fa2b91abffbec8c45dca6d93c04fa2129a862ab8cfab00991b1d",
-    "proxy_input_sse_sha256": "e3de1c43056751882645f0b9705099fe8c272209a6b324175245c9f997e3e4ff",
+    "sse_file_sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d",
+    "eastmoney_file_sha256": "e03ae6c0a1b52e8bd34c042b2750fc8fc3fc567c5fd3e7604b94d2edfbb08527",
+    "proxy_input_sse_sha256": "b1f9b67632f057552ea14feeb4615a767450d6d27eb1cf1ce26c44eaf2e2ff4d",
     "proxy_input_eastmoney_raw_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996"
   },
   "diagnostics": {
