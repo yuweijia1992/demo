@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2027-01-01T09:11:02.660978+00:00",
+  "generated_at_utc": "2027-01-01T09:11:37.743711+00:00",
   "cache_policy": "Reuse only previously validated source files with at least 3000 unique sorted observations and latest observation within 7 calendar days.",
   "sse": {
     "status": "FRESH",
     "rows": 4071,
     "first": "2010-03-31",
     "last": "2026-12-31",
-    "file_sha256": "cef8767b276c52f7acb2ee92f038a23425a74894110ec59c5f0a52bc1c1da31b"
+    "file_sha256": "88e53cbdef92faebb3d2c44a539acaceffe037dae0765c8b4623b1b8237aaedb"
   },
   "eastmoney": {
     "status": "FRESH",
@@ -14,7 +14,7 @@
     "first": "2010-03-31",
     "last": "2026-12-30",
     "raw_payload_sha256": "766e24a2292b2acd7f70911e14a59c522d347fe352588ba98c8803142486c996",
-    "file_sha256": "e05ac30da35706bf735ec9dd283d6103d43412c0cbdb7d9348460000e7cc881f"
+    "file_sha256": "182140f382f336a4d4bbc10e95cf93cba3f8d0b52cc6e1dd5b3491b94c8f9b17"
   },
   "proxy": {
     "status": "SUCCESS",
@@ -23,7 +23,7 @@
     "last": "2026-12-30",
     "reconciled_rows": 4070,
     "flagged_rows": 0,
-    "sha256": "0d39a5aefa9ac1141bdae52531f25c80ac3faaa53f11e98af5797dc3506b3d11",
-    "audit_sha256": "09f8985a4073d561313af5660a13ad31154f07735f5d18715d11854784cf56b0"
+    "sha256": "ebaf011a9e0168c98e4bf8a2a91f6a5725c81932e63535d0a83bc5e30c60c9b4",
+    "audit_sha256": "32e324c000a214ed1e44cbcfbb95614b765b76defd233a6a04a739ef8c1ee2f3"
   }
 }
