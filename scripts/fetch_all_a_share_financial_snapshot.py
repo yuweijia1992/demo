@@ -38,6 +38,14 @@ def first_present(*values):
             return value
     return ""
 
+def first_number(*values):
+    """Return the first parseable finite number, preserving a legitimate zero."""
+    for value in values:
+        parsed = num(value)
+        if parsed is not None:
+            return parsed
+    return None
+
 def fetch_page(report,field,date,page):
     params={"reportName":report,"columns":"ALL","quoteColumns":"","pageSize":"5000","pageNumber":str(page),
       "sortColumns":"SECURITY_CODE","sortTypes":"1","source":"WEB","client":"WEB",
@@ -143,11 +151,11 @@ def main():
         b=bmap.get(code,{})
         c=cmap.get(code,{})
         f10=f10map.get(code,{})
-        assets=num(f10.get("TOTAL_ASSETS_PK")) or num(b.get("TOTAL_ASSETS"))
-        liabilities=num(f10.get("LIABILITY")) or num(b.get("TOTAL_LIABILITIES"))
+        assets=first_number(f10.get("TOTAL_ASSETS_PK"), b.get("TOTAL_ASSETS"))
+        liabilities=first_number(f10.get("LIABILITY"), b.get("TOTAL_LIABILITIES"))
         debt=num(f10.get("DEBT_ASSET_RATIO"))
         if debt is None and assets and liabilities is not None:debt=liabilities/assets*100
-        ocf=num(f10.get("NETCASH_OPERATE_PK")) or num(c.get("NETCASH_OPERATE"))
+        ocf=first_number(f10.get("NETCASH_OPERATE_PK"), c.get("NETCASH_OPERATE"))
         capex=num(c.get("CONSTRUCT_LONG_ASSET"))
         fcf=ocf-capex if ocf is not None and capex is not None and not is_financial else None
         output.append({
