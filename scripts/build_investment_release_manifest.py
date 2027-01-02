@@ -35,6 +35,8 @@ OUTPUTS=[
 "data/research/asset-correlation-matrix-estimated.csv",
 "data/research/portfolio-nav-monthly-estimated.csv",
 "data/research/portfolio-stress-scenarios-estimated.csv",
+"data/research/cape_rule_calibration.json",
+"data/research/cape_rule_calibration_monthly.csv",
 "data/investment-portfolio-stress-fire-estimated.json",
 "data/research/portfolio-risk-dashboard-estimated.json",
 "data/asset-returns/asset-return-panel-standard-v1.csv",
