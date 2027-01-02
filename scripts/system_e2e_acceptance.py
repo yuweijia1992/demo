@@ -229,6 +229,36 @@ risk_fresh = bool(
 add("estimated_portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
     f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}; matrix_sha_match={risk.get('matrix_sha256') == estimated_matrix_sha}; weights_sum={sum(risk.get('target_weights', {}).values())}")
 
+tail_metrics = risk.get("strategies", {}).get("annual", {})
+risk_contribution = risk.get("risk_contribution", {})
+liquidity_stress = risk.get("liquidity_stress", {})
+advanced_risk_ok = (
+    all(tail_metrics.get(k) is not None for k in (
+        "historical_var_95_loss", "historical_cvar_95_loss",
+        "historical_var_99_loss", "historical_cvar_99_loss"))
+    and risk_contribution.get("status") == "PASS_ESTIMATED_SAMPLE_COVARIANCE"
+    and len(risk_contribution.get("assets", [])) == 7
+    and abs(risk_contribution.get("contribution_pct_sum", 0) - 100.0) < 1e-6
+    and liquidity_stress.get("status") == "ILLUSTRATIVE_PROXY_STRESS"
+    and len(liquidity_stress.get("scenarios", [])) == 4
+)
+add("historical_var_cvar_risk_contribution_liquidity", "PASS" if advanced_risk_ok else "FAIL",
+    f"VaR95={tail_metrics.get('historical_var_95_loss')}; CVaR95={tail_metrics.get('historical_cvar_95_loss')}; "
+    f"VaR99={tail_metrics.get('historical_var_99_loss')}; CVaR99={tail_metrics.get('historical_cvar_99_loss')}; "
+    f"risk_contribution={risk_contribution.get('status')}/{len(risk_contribution.get('assets', []))}; "
+    f"liquidity_scenarios={len(liquidity_stress.get('scenarios', []))}")
+
+product_cost = (risk.get("cost_assumptions") or {}).get("product_level_components") or {}
+required_product_costs = {
+    "management_fee_bps", "custody_fee_bps", "brokerage_commission_bps", "bid_ask_spread_bps",
+    "slippage_bps", "stamp_duty_and_transaction_tax", "dividend_withholding_tax",
+    "fx_conversion_and_settlement_cost_bps", "tracking_difference_bps",
+}
+cost_disclosure_ok = set(product_cost) == required_product_costs and all(
+    "UNVERIFIED" in str(v) for v in product_cost.values())
+add("product_level_cost_evidence_disclosure", "PASS" if cost_disclosure_ok else "FAIL",
+    f"components={len(product_cost)}; all_unverified_until_product_and_account_evidence={cost_disclosure_ok}")
+
 estimated_backtest = load_json("data/investment-portfolio-backtest-estimated.json")
 estimated_backtest_ok = (
     estimated_backtest.get("matrix_sha256") == estimated_matrix_sha
@@ -442,12 +472,35 @@ required = ["../data/macro-dashboard.json", "investment-portfolio-stress-fire-es
 ui_ok = all(x in control for x in required)
 add("control_center_data_and_export_wiring", "PASS" if ui_ok else "FAIL",
     f"required_tokens={len(required)}; passed={sum(x in control for x in required)}; macro_cards={control.count('macroCards')}; fire_rows={control.count('fireComparisonRows')}")
-decision_ok = all(x in decision for x in ['id="runDecision"', 'id="exportAll"', 'URL.createObjectURL'])
-add("decision_engine_export_wiring", "PASS" if decision_ok else "FAIL",
-    f"decision_and_export_controls={decision_ok}")
+decision_ok = all(x in decision for x in [
+    'id="runDecision"', 'id="exportAll"', 'id="importBackupBtn"', 'id="backupFile"',
+    "ym-investment-decision-backup", "crypto.subtle.digest", "SHA-256", "location.reload()"
+])
+add("decision_engine_export_restore_wiring", "PASS" if decision_ok else "FAIL",
+    f"versioned_checksummed_backup_and_restore_controls={decision_ok}")
 label_ok = "251个统一月份" in control and "226个月" in control
 add("control_center_coverage_labels", "PASS" if label_ok else "FAIL",
     f"manifest_rows={manifest.get('row_count')}; page_updated={label_ok}")
+
+cape_summary = load_json("data/research/cape_rule_calibration.json")
+cape_monthly_rel = "data/research/cape_rule_calibration_monthly.csv"
+cape_oos = cape_summary.get("out_of_sample_evaluation", {})
+cape_windows = cape_oos.get("windows", {})
+cape_ok = (
+    cape_summary.get("status") == "PILOT_ONLY_NOT_GLOBAL_POLICY"
+    and cape_summary.get("sample", {}).get("segments_used_for_headline") == 1
+    and cape_summary.get("sample", {}).get("months", 0) >= 60
+    and cape_oos.get("thresholds_tuned_on_test") is False
+    and cape_windows.get("train", {}).get("months", 0) >= 18
+    and cape_windows.get("validation", {}).get("months", 0) >= 18
+    and cape_windows.get("test", {}).get("months", 0) >= 24
+    and cape_oos.get("status") == "PASS_MINIMUM_CHRONOLOGICAL_TEST_SAMPLE"
+    and (ROOT / cape_monthly_rel).is_file()
+)
+add("valuation_rule_chronological_out_of_sample", "PASS" if cape_ok else "WARN",
+    f"sample={cape_summary.get('sample')}; oos_status={cape_oos.get('status')}; "
+    f"train={cape_windows.get('train', {}).get('months')}; validation={cape_windows.get('validation', {}).get('months')}; "
+    f"test={cape_windows.get('test', {}).get('months')}; pilot_only=true")
 
 # 6. Consolidated known limitations
 investability = load_json("data/asset-returns/investability-readiness-audit.json")
@@ -488,6 +541,8 @@ report = {
         "data/investment-portfolio-backtest-estimated.json": digest("data/investment-portfolio-backtest-estimated.json"),
         "data/investment-portfolio-stress-fire-estimated.json": digest("data/investment-portfolio-stress-fire-estimated.json"),
         "data/research/portfolio-risk-dashboard-estimated.json": digest("data/research/portfolio-risk-dashboard-estimated.json"),
+        "data/research/cape_rule_calibration.json": digest("data/research/cape_rule_calibration.json"),
+        "data/research/cape_rule_calibration_monthly.csv": digest("data/research/cape_rule_calibration_monthly.csv"),
         "data/research-data-foundation-audit.json": digest("data/research-data-foundation-audit.json"),
         "data/index-pit/cn/csi-tri-source-audit.json": digest("data/index-pit/cn/csi-tri-source-audit.json"),
         "data/index-pit/cn/csi-tri-license-audit.md": digest("data/index-pit/cn/csi-tri-license-audit.md"),
