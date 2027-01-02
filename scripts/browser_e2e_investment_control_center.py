@@ -126,9 +126,10 @@ with sync_playwright() as p:
           page.locator("#logRows").inner_text())
     page.once("dialog", lambda dialog: dialog.accept())
     page.locator("#backupFile").set_input_files(backup_download.path())
-    page.wait_for_function("document.querySelector('#logRows')?.querySelectorAll('tr').length === 1",
+    page.wait_for_function("document.querySelector('#backupStatus')?.textContent.includes('恢复成功')",
                            timeout=30000)
     check("decision_backup_restore", page.locator("#logRows tr").count() == 1
+          and "暂无决策记录" not in page.locator("#logRows").inner_text()
           and "恢复成功" in page.locator("#backupStatus").inner_text(),
           page.locator("#backupStatus").inner_text() + " / " + page.locator("#logRows").inner_text())
     # Validate the evidence status page after its source and audit files have been rebuilt.
