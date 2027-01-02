@@ -132,12 +132,31 @@ if sw_status == "OK":
     add("sw_industry_valuation", "PASS" if sw_ok else "FAIL",
         f"status=OK; date={sw.get('snapshot_date')}; rows={len(sw_rows)}; expected_rows={(sw.get('sws_aggregation') or {}).get('rows')}; sha_match={sw_sha_match}")
 elif sw_status == "PARTIAL":
-    # A preserved prior file is usable only as a visibly stale reference, never as current data.
-    add("sw_industry_valuation", "WARN",
-        f"source_status=PARTIAL; generated_at={sw.get('generated_at_utc')}; error={(sw.get('errors') or {}).get('collection', 'not recorded')}; "
-        f"fallback_file={sw_fallback_rel if sw_fallback_path.is_file() else None}; fallback_rows={len(sw_rows)}; "
-        f"fallback_snapshot_dates={sw_dates}; fallback_sha256={digest(sw_fallback_rel) if sw_fallback_path.is_file() else None}; "
-        "Prior snapshot is reference-only and must be labelled stale in the UI; it is not counted as a successful refresh.")
+    # A fresh SWS aggregate can still be current when only the independent Legulegu
+    # cross-check fails. Keep the overall source PARTIAL, but do not mislabel the
+    # newly rebuilt SWS aggregate as a stale prior snapshot.
+    sw_agg = sw.get("sws_aggregation") or {}
+    sw_aggregate_current = (
+        sw.get("aggregate_is_current") is True
+        and sw.get("sws_aggregation_status") == "OK"
+        and bool(sw_expected_sha) and sw_sha_match
+        and len(sw_rows) == sw_agg.get("rows")
+        and bool(sw_agg.get("spot_snapshot_date"))
+        and sw_dates == [str(sw_agg.get("spot_snapshot_date"))]
+    )
+    if sw_aggregate_current:
+        add("sw_industry_valuation", "WARN",
+            f"source_status=PARTIAL; sws_aggregate=CURRENT_MODEL_ESTIMATE; spot_date={sw_agg.get('spot_snapshot_date')}; "
+            f"rows={len(sw_rows)}; sha_match={sw_sha_match}; "
+            f"legulegu_crosscheck={ (sw.get('legulegu_l1') or {}).get('status') }; "
+            f"last_good_legulegu_reference={(sw.get('legulegu_l1') or {}).get('last_good_is_stale_reference')}; "
+            "SWS current-constituent aggregation is available as a model estimate; direct Legulegu L1 comparison remains unavailable.")
+    else:
+        add("sw_industry_valuation", "WARN",
+            f"source_status=PARTIAL; generated_at={sw.get('generated_at_utc')}; error={(sw.get('errors') or {}).get('collection', 'not recorded')}; "
+            f"fallback_file={sw_fallback_rel if sw_fallback_path.is_file() else None}; fallback_rows={len(sw_rows)}; "
+            f"fallback_snapshot_dates={sw_dates}; fallback_sha256={digest(sw_fallback_rel) if sw_fallback_path.is_file() else None}; "
+            "Prior aggregate snapshot is reference-only and must be labelled stale in the UI; it is not counted as a successful refresh.")
 else:
     add("sw_industry_valuation", "FAIL",
         f"unrecognised_status={sw_status}; audit_file=data/a-share-valuation-v2/sw-industry-current-audit.json")
