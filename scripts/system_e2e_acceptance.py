@@ -105,12 +105,42 @@ with (ROOT / fq_rel).open(encoding="utf-8-sig", newline="") as f:
     fq_rows = sum(1 for _ in csv.DictReader(f))
 add("all_a_share_financial_quality", "PASS" if fq_ok and fq_rows == fq.get("rows") else "FAIL",
     f"generated_at={fq.get('generated_at_utc')}; rows={fq_rows}; unique_codes={fq.get('unique_codes')}; sha_match={fq_ok}")
+fq_coverage = fq.get("field_coverage") or {}
+fq_missing_audit = not bool(fq_coverage)
+fq_roic_coverage = (fq_coverage.get("roic_pct") or {}).get("coverage_ratio")
+fq_quality_status = "WARN" if fq_missing_audit or not fq.get("sector_specific_metric_coverage") else "PASS"
+add("all_a_share_financial_metric_coverage", fq_quality_status,
+    f"field_coverage_audit_present={not fq_missing_audit}; ROIC_coverage={fq_roic_coverage}; "
+    f"f10_status={(fq.get('f10_mainfinadata') or {}).get('status')}; "
+    f"sector_specific_metrics_audited={bool(fq.get('sector_specific_metric_coverage'))}; "
+    "A coverage audit is a data-quality disclosure, not a claim that missing metrics have been populated.")
 sw = load_json("data/a-share-valuation-v2/sw-industry-current-audit.json")
-sw_ok = digest(sw["aggregated_output"]) == sw.get("aggregated_output_sha256")
-with (ROOT / sw["aggregated_output"]).open(encoding="utf-8-sig", newline="") as f:
-    sw_rows = sum(1 for _ in csv.DictReader(f))
-add("sw_industry_valuation", "PASS" if sw_ok and sw_rows == sw.get("sws_aggregation", {}).get("rows") else "FAIL",
-    f"date={sw.get('snapshot_date')}; rows={sw_rows}; sha_match={sw_ok}")
+sw_status = str(sw.get("status", "UNKNOWN")).upper()
+sw_fallback_rel = sw.get("aggregated_output") or "data/a-share-valuation-v2/sw-industry-aggregated-current.csv"
+sw_fallback_path = ROOT / sw_fallback_rel
+sw_rows = []
+sw_dates = []
+sw_sha_match = False
+sw_expected_sha = sw.get("aggregated_output_sha256")
+if sw_fallback_path.is_file():
+    with sw_fallback_path.open(encoding="utf-8-sig", newline="") as f:
+        sw_rows = list(csv.DictReader(f))
+    sw_dates = sorted({str(r.get("snapshot_date") or "") for r in sw_rows if r.get("snapshot_date")})
+    sw_sha_match = bool(sw_expected_sha and digest(sw_fallback_rel) == sw_expected_sha)
+if sw_status == "OK":
+    sw_ok = bool(sw_expected_sha and sw_sha_match and len(sw_rows) == (sw.get("sws_aggregation") or {}).get("rows"))
+    add("sw_industry_valuation", "PASS" if sw_ok else "FAIL",
+        f"status=OK; date={sw.get('snapshot_date')}; rows={len(sw_rows)}; expected_rows={(sw.get('sws_aggregation') or {}).get('rows')}; sha_match={sw_sha_match}")
+elif sw_status == "PARTIAL":
+    # A preserved prior file is usable only as a visibly stale reference, never as current data.
+    add("sw_industry_valuation", "WARN",
+        f"source_status=PARTIAL; generated_at={sw.get('generated_at_utc')}; error={(sw.get('errors') or {}).get('collection', 'not recorded')}; "
+        f"fallback_file={sw_fallback_rel if sw_fallback_path.is_file() else None}; fallback_rows={len(sw_rows)}; "
+        f"fallback_snapshot_dates={sw_dates}; fallback_sha256={digest(sw_fallback_rel) if sw_fallback_path.is_file() else None}; "
+        "Prior snapshot is reference-only and must be labelled stale in the UI; it is not counted as a successful refresh.")
+else:
+    add("sw_industry_valuation", "FAIL",
+        f"unrecognised_status={sw_status}; audit_file=data/a-share-valuation-v2/sw-industry-current-audit.json")
 pit = load_json("data/financial-standardized/pit-panel-coverage-audit.json")
 pit_total = pit.get("annualFinancialMetricValues", 0)
 pit_dated = pit.get("annualFinancialValuesWithAnnouncementDate", 0)
@@ -401,6 +431,19 @@ add("control_center_coverage_labels", "PASS" if label_ok else "FAIL",
     f"manifest_rows={manifest.get('row_count')}; page_updated={label_ok}")
 
 # 6. Consolidated known limitations
+investability = load_json("data/asset-returns/investability-readiness-audit.json")
+investability_ok = (
+    investability.get("formal_strategy_eligible") is False
+    and investability.get("formal_backtest_eligible_rows", -1) == 0
+    and investability.get("asset_count") == 7
+    and bool(investability.get("blocking_gaps"))
+    and investability.get("classification") == "ESTIMATED_PROXY_RESEARCH_ONLY"
+)
+add("formal_investability_readiness_gate", "PASS" if investability_ok else "FAIL",
+    f"classification={investability.get('classification')}; formal_backtest_eligible_rows={investability.get('formal_backtest_eligible_rows')}; "
+    f"formal_strategy_eligible={investability.get('formal_strategy_eligible')}; blockers={len(investability.get('blocking_gaps', []))}; "
+    "PASS means the system correctly blocks unsupported formal-strategy claims, not that the portfolio is investable.")
+
 add("research_foundation_status", "WARN" if foundation.get("overall_status") == "PARTIAL" else "FAIL",
     f"overall={foundation.get('overall_status')}; common={foundation.get('common_sample',{}).get('common_observations')}; PIT={foundation.get('point_in_time_financials',{}).get('values_with_announcement_dates')}/{foundation.get('point_in_time_financials',{}).get('annual_financial_metric_values')}; membership={foundation.get('historical_index_constituents',{}).get('status')}; weights={foundation.get('historical_index_constituents',{}).get('normalized_schema',{}).get('weight_data_rows')}")
 for gap in foundation.get("blocking_gaps", []):
@@ -444,6 +487,7 @@ report = {
         "data/financial-standardized/pit-source-version-ledger.csv": digest("data/financial-standardized/pit-source-version-ledger.csv"),
         "data/financial-standardized/pit-version-audit.json": digest("data/financial-standardized/pit-version-audit.json"),
         "data/fire-robustness-audit.json": digest("data/fire-robustness-audit.json"),
+        "data/asset-returns/investability-readiness-audit.json": digest("data/asset-returns/investability-readiness-audit.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
