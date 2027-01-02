@@ -19,6 +19,9 @@ report=json.loads((root/"data/system-e2e-acceptance-report.json").read_text(enco
 assert report["tested_commit_sha"]==m["tested_commit_sha"]
 for rel in m.get("input_files_included",[]):
  assert rel in m["output_sha256"] and rel in m["output_sha256"]
-assert "data/a-share-valuation-v2/raw/all-a-share-financial-summary-2026-09-30.json" in m["output_sha256"]
+financial_audit=json.loads((root/"data/a-share-valuation-v2/all-a-share-financial-quality-audit.json").read_text(encoding="utf-8"))
+for raw in financial_audit.get("raw_files",[]):
+ assert raw["path"] in m["output_sha256"],raw["path"]
 assert "data/investment-monthly-estimated.csv" in m["output_sha256"]
+assert "data/asset-returns/investability-readiness-audit.json" in m["output_sha256"]
 print(json.dumps({"status":"PASS_RELEASE_SNAPSHOT","tested_commit_sha":m["tested_commit_sha"],"verified_outputs":len(m["output_sha256"]),"verified_code_files":len(m["code_sha256"])} ,ensure_ascii=False))
