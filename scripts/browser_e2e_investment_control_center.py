@@ -152,6 +152,21 @@ with sync_playwright() as p:
           page.locator("#fireRobustNote").inner_text())
     check("release_manifest_status_rendered", "SHA256快照一致" in page.locator("#releaseManifestStatus").inner_text(),
           page.locator("#releaseManifestNote").inner_text())
+    # Verify the stock, financial and industry panels show the exact audit time and output fingerprint.
+    share_response = page.goto(BASE + "/articles/a-share-valuation-v2.html", wait_until="networkidle", timeout=60000)
+    check("a_share_valuation_page_http", share_response is not None and share_response.status == 200,
+          f"HTTP {share_response.status if share_response else 'no response'}")
+    page.wait_for_function("""(
+      document.querySelector('#stockAsOf')?.textContent && !document.querySelector('#stockAsOf').textContent.includes('尚未加载') &&
+      document.querySelector('#financialAsOf')?.textContent && !document.querySelector('#financialAsOf').textContent.includes('尚未加载') &&
+      document.querySelector('#currentSectorDate')?.textContent && !document.querySelector('#currentSectorDate').textContent.includes('未加载')
+    )""", timeout=30000)
+    stock_status = page.locator("#stockAsOf").inner_text()
+    financial_status = page.locator("#financialAsOf").inner_text()
+    sector_status = page.locator("#currentSectorDate").inner_text()
+    check("stock_snapshot_sha_and_date_rendered", "SHA256" in stock_status, stock_status)
+    check("financial_snapshot_sha_and_audit_time_rendered", "SHA256" in financial_status and "审计" in financial_status, financial_status)
+    check("industry_snapshot_sha_and_audit_time_rendered", "SHA256" in sector_status and "审计" in sector_status, sector_status)
     check("no_browser_uncaught_errors", not errors, "; ".join(errors[:5]))
     optional_status_audits = ("china-hk-membership-candidate-audit.json", "current-csi-weights-audit.json")
     json_failures = [x for x in responses if x["status"] >= 400 and not any(name in x["url"] for name in optional_status_audits)]
