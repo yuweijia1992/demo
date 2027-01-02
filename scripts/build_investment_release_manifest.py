@@ -77,6 +77,25 @@ OUTPUTS=[
 "data/valuation-model/README.md",
 "data/a-share-valuation-v2/README.md",
 ]
+def dynamic_input_files():
+    """Include every raw source file explicitly named by producer audits."""
+    paths = set()
+    audit_specs = [
+        ("data/a-share-valuation-v2/all-a-share-financial-quality-audit.json", "raw_files", "path"),
+        ("data/investment-estimation-audit.json", "input_sha256", None),
+    ]
+    for audit_path, key, field in audit_specs:
+        p = ROOT / audit_path
+        if not p.is_file():
+            continue
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        values = obj.get(key, [])
+        if key == "input_sha256":
+            paths.update(values.keys())
+        else:
+            paths.update(x.get(field) for x in values if isinstance(x, dict) and x.get(field))
+    return sorted(p for p in paths if p and (ROOT / p).is_file())
+
 def tracked_code_files():
  tracked=subprocess.check_output(["git","ls-files"],cwd=ROOT,text=True).splitlines()
  source_roots=(".github/workflows/","scripts/","articles/","assets/","docs/","research/","life/","health/")
@@ -89,10 +108,15 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  report=json.loads(REPORT.read_text(encoding="utf-8"))
  code_files=tracked_code_files()
- missing=[p for p in OUTPUTS+code_files if not (ROOT/p).is_file()]
+ tested_sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+ if report.get("tested_commit_sha") != tested_sha:
+  raise SystemExit(f"E2E report is stale: report tested {report.get('tested_commit_sha')}, HEAD is {tested_sha}")
+ input_files=dynamic_input_files()
+ outputs=sorted(set(OUTPUTS+input_files))
+ missing=[p for p in outputs+code_files if not (ROOT/p).is_file()]
  if missing: raise SystemExit("Missing release inputs: "+", ".join(missing))
  failed=report.get("checks_failed",1)
- payload={"schema_version":"1.0.0","generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"tested_commit_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"tested_branch":(subprocess.check_output(["git","branch","--show-current"],cwd=ROOT,text=True).strip() or "main"),"e2e_overall_status":report.get("overall_status"),"e2e_checks_passed":report.get("checks_passed"),"e2e_checks_warned":report.get("checks_warned"),"e2e_checks_failed":failed,"deploy_eligible":failed==0,"deployment_policy":"Deploy only when this manifest's data-output and code SHA256 values still match the checked-out main branch. PARTIAL with explicit known blockers is deployable as a disclosed research system; FAIL is never deployable.","output_sha256":{p:sha(ROOT/p) for p in OUTPUTS},"code_sha256":{p:sha(ROOT/p) for p in code_files},"known_blockers":report.get("known_blockers",[]),"limitations":["This release gate proves that the published files match the tested snapshot; it does not upgrade estimated/third-party data to official observations or prove vendor redistribution rights."]}
+ payload={"schema_version":"1.1.0","generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"tested_commit_sha":tested_sha,"tested_branch":(subprocess.check_output(["git","branch","--show-current"],cwd=ROOT,text=True).strip() or "main"),"e2e_overall_status":report.get("overall_status"),"e2e_checks_passed":report.get("checks_passed"),"e2e_checks_warned":report.get("checks_warned"),"e2e_checks_failed":failed,"deploy_eligible":failed==0,"deployment_policy":"Deploy only when this manifest's data-output and code SHA256 values still match the checked-out main branch. PARTIAL with explicit known blockers is deployable as a disclosed research system; FAIL is never deployable.","output_sha256":{p:sha(ROOT/p) for p in outputs},"code_sha256":{p:sha(ROOT/p) for p in code_files},"known_blockers":report.get("known_blockers",[]),"input_files_included":input_files,"limitations":["This release gate proves that published files and producer-declared raw inputs match the tested snapshot; it does not upgrade estimated/third-party data to official observations or prove vendor redistribution rights."]}
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print(json.dumps({"status":"PASS_RELEASE_MANIFEST" if payload["deploy_eligible"] else "BLOCKED","tested_commit_sha":payload["tested_commit_sha"],"outputs":len(payload["output_sha256"]),"code_files":len(payload["code_sha256"]),"deploy_eligible":payload["deploy_eligible"]},ensure_ascii=False))
+ print(json.dumps({"status":"PASS_RELEASE_MANIFEST" if payload["deploy_eligible"] else "BLOCKED","tested_commit_sha":payload["tested_commit_sha"],"outputs":len(payload["output_sha256"]),"raw_inputs":len(input_files),"code_files":len(payload["code_sha256"]),"deploy_eligible":payload["deploy_eligible"]},ensure_ascii=False))
 if __name__=="__main__": main()
