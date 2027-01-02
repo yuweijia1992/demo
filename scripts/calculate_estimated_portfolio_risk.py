@@ -158,7 +158,7 @@ def build_strategy(rows, weights, mode, one_way_cost=COST):
         net = (1 + gross) * (1 - one_way_cost * traded_notional) - 1
         returns.append(net)
         turnovers.append(turnover)
-            post = [w * (1 + row[n]) for w, n in zip(current, names)]
+        post = [w * (1 + row[n]) for w, n in zip(current, names)]
         total = sum(post)
         current = [x / total for x in post]
     return returns, turnovers
