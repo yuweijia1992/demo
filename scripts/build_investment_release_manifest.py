@@ -95,7 +95,7 @@ def dynamic_input_files():
             paths.update(values.keys())
         else:
             paths.update(x.get(field) for x in values if isinstance(x, dict) and x.get(field))
-    return sorted(p for p in paths if p and (ROOT / p).is_file())
+    return sorted(p for p in paths if p)
 
 def tracked_code_files():
  tracked=subprocess.check_output(["git","ls-files"],cwd=ROOT,text=True).splitlines()
