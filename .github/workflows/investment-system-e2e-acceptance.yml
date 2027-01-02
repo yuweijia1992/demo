@@ -49,6 +49,8 @@ on:
       - "scripts/test_estimated_portfolio_outputs.py"
       - "scripts/calculate_estimated_portfolio_risk.py"
       - "scripts/test_estimated_portfolio_risk.py"
+      - "scripts/calibrate_sp500_cape_rule.py"
+      - "scripts/test_cape_rule_walk_forward.py"
       - "scripts/build_asset_return_standard.py"
       - "scripts/test_asset_return_standard.py"
       - "scripts/build_valuation_readiness_audit.py"
@@ -146,6 +148,8 @@ jobs:
         run: python scripts/validate_investment_system_status.py
       - name: Build estimated historical risk dashboard on the FIRE target allocation
         run: python scripts/calculate_estimated_portfolio_risk.py && python scripts/test_estimated_portfolio_risk.py
+      - name: Recalibrate and validate the chronological CAPE valuation rule
+        run: python scripts/calibrate_sp500_cape_rule.py && python scripts/test_cape_rule_walk_forward.py
       - name: Build formal investability readiness gate
         run: python scripts/build_investability_readiness_audit.py && python scripts/test_investability_readiness_audit.py
       - name: Build preview acceptance and release manifest for browser checks
