@@ -83,6 +83,14 @@ with sync_playwright() as p:
     check("estimated_historical_risk_rendered", "249 个共同完整月" in risk_status and "估计/代理研究" in risk_status, risk_status)
     corr_rows = page.locator("#correlationTable table tbody tr").count()
     check("estimated_correlation_rendered", corr_rows == 7, f"correlation rows={corr_rows}")
+    page.wait_for_function("document.querySelectorAll('#historicalTailKpis .kpi').length === 4", timeout=30000)
+    check("historical_var_cvar_rendered", page.locator("#historicalTailKpis .kpi").count() == 4
+          and all(x.strip() not in {"—", ""} for x in page.locator("#historicalTailKpis .kpi strong").all_text_contents()),
+          page.locator("#historicalTailKpis").inner_text())
+    check("risk_contribution_rendered", page.locator("#riskContributionTable table tbody tr").count() == 7,
+          page.locator("#riskContributionTable").inner_text()[:1000])
+    check("liquidity_stress_rendered", page.locator("#liquidityStressTable table tbody tr").count() == 4,
+          page.locator("#liquidityStressTable").inner_text()[:1000])
     page.locator("#runDecision").click()
     decision_title = page.locator("#decisionTitle").inner_text()
     decision_why = page.locator("#decisionWhy").inner_text()
@@ -102,8 +110,26 @@ with sync_playwright() as p:
         page.locator("#exportAll").click()
     backup_download = download_info.value
     backup = json.loads(Path(backup_download.path()).read_text(encoding="utf-8"))
-    check("decision_backup_json_export", "valuation" in backup and "risk" in backup
-          and len(backup.get("logs", [])) == 1, backup_download.suggested_filename)
+    backup_ok = (
+        backup.get("format") == "ym-investment-decision-backup"
+        and backup.get("schema_version") == "2.0"
+        and len(str(backup.get("sha256", ""))) == 64
+        and len((backup.get("payload") or {}).get("local_storage", {}).get("decision_logs", [])) == 1
+        and "risk_inputs" in (backup.get("payload") or {}).get("local_storage", {})
+    )
+    check("decision_backup_json_export", backup_ok, backup_download.suggested_filename)
+    # Verify actual recovery: remove the local log, import the checksummed backup, and restore it.
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#clearLog").click()
+    check("decision_log_clear_before_restore", page.locator("#logRows tr").count() == 0,
+          page.locator("#logRows").inner_text())
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#backupFile").set_input_files(backup_download.path())
+    page.wait_for_function("document.querySelector('#logRows')?.querySelectorAll('tr').length === 1",
+                           timeout=30000)
+    check("decision_backup_restore", page.locator("#logRows tr").count() == 1
+          and page.locator("#backupStatus").inner_text().includes("恢复成功"),
+          page.locator("#backupStatus").inner_text() + " / " + page.locator("#logRows").inner_text())
     # Validate the evidence status page after its source and audit files have been rebuilt.
     status_response = page.goto(BASE + "/articles/investment-system-status.html", wait_until="networkidle", timeout=60000)
     check("system_status_http", status_response is not None and status_response.status == 200,
