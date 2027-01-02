@@ -3,6 +3,8 @@ name: Investment system end-to-end acceptance
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "30 6 * * 1-5" # 14:30 Beijing time; final daily source/model snapshot and release acceptance
   workflow_run:
@@ -84,10 +86,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout latest serialized main
+      - name: Checkout PR head or latest serialized main
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -165,6 +167,7 @@ jobs:
       - name: Build consolidated acceptance report and final release manifest
         run: python scripts/system_e2e_acceptance.py && python scripts/build_investment_release_manifest.py && python scripts/test_investment_release_manifest.py
       - name: Publish only the exact tested data and code snapshot
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
