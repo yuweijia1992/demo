@@ -39,6 +39,7 @@ OUTPUTS=[
 "data/research/portfolio-risk-dashboard-estimated.json",
 "data/asset-returns/asset-return-panel-standard-v1.csv",
 "data/asset-returns/asset-return-standard-audit.json",
+"data/asset-returns/investability-readiness-audit.json",
 "data/valuation-model/valuation-readiness-audit.json",
 "data/financial-standardized/pit-source-version-ledger.csv",
 "data/financial-standardized/pit-version-audit.json",
