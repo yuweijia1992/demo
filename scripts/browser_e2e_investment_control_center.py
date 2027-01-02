@@ -128,7 +128,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('#logRows')?.querySelectorAll('tr').length === 1",
                            timeout=30000)
     check("decision_backup_restore", page.locator("#logRows tr").count() == 1
-          and page.locator("#backupStatus").inner_text().includes("恢复成功"),
+          and "恢复成功" in page.locator("#backupStatus").inner_text(),
           page.locator("#backupStatus").inner_text() + " / " + page.locator("#logRows").inner_text())
     # Validate the evidence status page after its source and audit files have been rebuilt.
     status_response = page.goto(BASE + "/articles/investment-system-status.html", wait_until="networkidle", timeout=60000)
