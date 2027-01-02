@@ -7,7 +7,8 @@ headline statistics use only the longest contiguous segment, so missing months
 are never treated as zero-return or silently compounded across.
 """
 from __future__ import annotations
-import csv, json, math, statistics
+import csv, hashlib, json, math, statistics
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,15 +115,6 @@ def run_segment(segment, segment_id):
     return returns, paths
 
 
-def window_rows(segment, start_year, end_year=None):
-    result = []
-    for row in segment:
-        year = int(row["date"][:4])
-        if year >= start_year and (end_year is None or year <= end_year):
-            result.append(row)
-    return result
-
-
 def main():
     cape = {}
     with VALUATION.open(encoding="utf-8-sig", newline="") as f:
@@ -139,8 +131,6 @@ def main():
             cash = n(row.get("cny_cash_return_pct"))
             if equity is not None and cash is not None:
                 market_rows.append({"date": row["date"], "eq": equity, "cash": cash})
-
-    lookup = {row["date"]: row for row in market_rows}
 
     def previous_month(month):
         year, mon = map(int, month.split("-"))
@@ -182,17 +172,13 @@ def main():
         "test": lambda r: int(r["date"][:4]) >= 2023,
     }
     oos = {}
-    split_returns = {}
     for split_name, predicate in split_definitions.items():
         selected = [r for r in primary if predicate(r)]
-        _, paths = run_segment(selected, f"{primary_segment_id}_{split_name}") if selected else ({}, [])
-        del paths
-        # Calculate all strategies independently inside each chronological window.
+        # Calculate each strategy independently inside the chronological window.
         if selected:
             split_result, _ = run_segment(selected, f"{primary_segment_id}_{split_name}")
         else:
             split_result = {name: [] for name in strategies}
-        split_returns[split_name] = split_result
         oos[split_name] = {
             "start": selected[0]["date"] if selected else None,
             "end": selected[-1]["date"] if selected else None,
@@ -214,7 +200,14 @@ def main():
         }
 
     primary_dates = [r["date"] for r in primary]
+    sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     result = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_sha256": {
+            str(MATRIX.relative_to(ROOT)): sha(MATRIX),
+            str(VALUATION.relative_to(ROOT)): sha(VALUATION),
+            "scripts/calibrate_sp500_cape_rule.py": sha(Path(__file__)),
+        },
         "status": "PILOT_ONLY_NOT_GLOBAL_POLICY",
         "signal": "S&P 500 CAPE 10Y percentile observed at t-1; one full month lag",
         "rules": {
