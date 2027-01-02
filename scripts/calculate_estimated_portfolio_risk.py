@@ -109,6 +109,42 @@ def maxdd(returns):
     ongoing = len(nav) - 1 - trough_i if recovery is None and worst < 0 else 0
     return worst, trough_i - peak_at_trough, recovery, ongoing, nav
 
+def quantile(values, probability):
+    """Linear-interpolated empirical quantile; probability must be in [0, 1]."""
+    if not values or not 0 <= probability <= 1:
+        return None
+    ordered = sorted(float(x) for x in values)
+    position = (len(ordered) - 1) * probability
+    lower = int(math.floor(position))
+    upper = int(math.ceil(position))
+    if lower == upper:
+        return ordered[lower]
+    fraction = position - lower
+    return ordered[lower] * (1 - fraction) + ordered[upper] * fraction
+
+
+def historical_tail_risk(returns):
+    """Historical monthly loss-tail estimates. Positive values represent losses."""
+    if not returns:
+        return {}
+    q05 = quantile(returns, 0.05)
+    q01 = quantile(returns, 0.01)
+    tail95 = [x for x in returns if x <= q05]
+    tail99 = [x for x in returns if x <= q01]
+    return {
+        "historical_var_95_loss": max(0.0, -q05),
+        "historical_cvar_95_loss": max(0.0, -statistics.mean(tail95)) if tail95 else None,
+        "historical_var_99_loss": max(0.0, -q01),
+        "historical_cvar_99_loss": max(0.0, -statistics.mean(tail99)) if tail99 else None,
+        "historical_var_95_quantile_return": q05,
+        "historical_var_99_quantile_return": q01,
+        "historical_var_95_tail_observations": len(tail95),
+        "historical_var_99_tail_observations": len(tail99),
+        "tail_risk_frequency": "monthly",
+        "tail_risk_method": "historical empirical quantile; no parametric distribution assumed",
+    }
+
+
 def stats(returns):
     if not returns:
         return {}
@@ -124,6 +160,83 @@ def stats(returns):
         "ongoing_drawdown_months": ongoing,
         "worst_month": min(returns), "best_month": max(returns),
         "terminal_wealth_multiple": nav[-1],
+        **historical_tail_risk(returns),
+    }
+
+
+def sample_covariance(xs, ys):
+    if len(xs) != len(ys) or len(xs) < 2:
+        return None
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (len(xs) - 1)
+
+
+def build_risk_contribution(rows, weights):
+    """Euler decomposition of sample covariance portfolio volatility."""
+    names = list(weights)
+    returns = {name: [row[name] for row in rows] for name in names}
+    covariance = {
+        a: {b: sample_covariance(returns[a], returns[b]) for b in names}
+        for a in names
+    }
+    cov_times_weight = {
+        a: sum(covariance[a][b] * weights[b] for b in names)
+        for a in names
+    }
+    portfolio_variance = sum(weights[a] * cov_times_weight[a] for a in names)
+    if portfolio_variance <= 0:
+        return {
+            "status": "UNAVAILABLE_NON_POSITIVE_VARIANCE",
+            "method": "sample covariance with Euler component-volatility decomposition",
+            "assets": [],
+        }
+    monthly_vol = math.sqrt(portfolio_variance)
+    annualized_vol = monthly_vol * math.sqrt(12)
+    assets = []
+    for name in names:
+        component_variance = weights[name] * cov_times_weight[name]
+        assets.append({
+            "asset": name,
+            "target_weight": weights[name],
+            "component_variance_share": component_variance / portfolio_variance,
+            "risk_contribution_pct": component_variance / portfolio_variance * 100,
+            "annualized_component_volatility": component_variance / monthly_vol * math.sqrt(12),
+            "marginal_monthly_volatility_contribution": cov_times_weight[name] / monthly_vol,
+        })
+    return {
+        "status": "PASS_ESTIMATED_SAMPLE_COVARIANCE",
+        "method": "sample covariance with Euler component-volatility decomposition; contributions may be negative when an asset diversifies portfolio risk",
+        "sample_months": len(rows),
+        "annualized_portfolio_volatility": annualized_vol,
+        "contribution_pct_sum": sum(x["risk_contribution_pct"] for x in assets),
+        "assets": assets,
+    }
+
+
+def build_liquidity_stress(weights):
+    """Illustrative rapid-liquidation stress using only the cash and bond sleeves."""
+    cash_weight = weights["人民币现金_H11025加511990"]
+    bond_weight = weights["中国债券_中债财富候选"]
+    scenarios = []
+    for need, haircut in ((0.10, 0.00), (0.20, 0.05), (0.30, 0.10), (0.40, 0.20)):
+        available = cash_weight + bond_weight * (1 - haircut)
+        bond_sold = min(max(need - cash_weight, 0.0), bond_weight)
+        shortfall = max(need - available, 0.0)
+        scenarios.append({
+            "funding_need_pct_nav": need * 100,
+            "cash_available_pct_nav": cash_weight * 100,
+            "bond_liquidation_haircut_pct": haircut * 100,
+            "cash_plus_bond_liquidity_after_haircut_pct_nav": available * 100,
+            "bond_sale_pct_nav": bond_sold * 100,
+            "forced_sale_loss_pct_nav": bond_sold * haircut * 100,
+            "funding_shortfall_pct_nav": shortfall * 100,
+        })
+    return {
+        "status": "ILLUSTRATIVE_PROXY_STRESS",
+        "method": "cash sleeve assumed immediately available; bond sleeve monetised at scenario haircuts; excludes instrument settlement, market depth, capital controls and product-specific liquidity",
+        "cash_weight_pct": cash_weight * 100,
+        "bond_weight_pct": bond_weight * 100,
+        "scenarios": scenarios,
     }
 
 def corr(xs, ys):
@@ -257,6 +370,9 @@ def main():
         w.writerows(stress)
 
     audit = read_json(AUDIT)
+    risk_contribution = build_risk_contribution(rows, weights)
+    liquidity_stress = build_liquidity_stress(weights)
+
     payload = {
         "schema_version": "1.0",
         "status": "PROVISIONAL_PROXY_RESEARCH",
@@ -271,6 +387,8 @@ def main():
         },
         "target_weights": weights,
         "asset_fields": {k: v[0] for k, v in ASSETS.items()},
+        "risk_contribution": risk_contribution,
+        "liquidity_stress": liquidity_stress,
         "field_quality_counts": audit.get("field_quality_counts", {}),
         "strategies": {
             "buy_hold": summary["buy_hold"],
@@ -288,7 +406,18 @@ def main():
             "sensitivity_bps": [0, 10, 25, 50],
             "sensitivity": cost_sensitivity,
             "description": "One-way traded-notional costs are applied to initial 100% deployment and subsequent rebalances. This remains a simplifying sensitivity model; fund management/custody fees, bid-ask spreads, slippage, tax, withholding, FX conversion and tracking differences are not fully included.",
-            "formal_investability": "BLOCKED; this cost sensitivity does not establish product-level execution costs or source redistribution rights."
+            "product_level_components": {
+                "management_fee_bps": "UNVERIFIED_PRODUCT_INPUT",
+                "custody_fee_bps": "UNVERIFIED_PRODUCT_INPUT",
+                "brokerage_commission_bps": "UNVERIFIED_ACCOUNT_AND_MARKET_INPUT",
+                "bid_ask_spread_bps": "UNVERIFIED_PRODUCT_AND_LIQUIDITY_INPUT",
+                "slippage_bps": "UNVERIFIED_EXECUTION_INPUT",
+                "stamp_duty_and_transaction_tax": "UNVERIFIED_MARKET_AND_TAX_INPUT",
+                "dividend_withholding_tax": "UNVERIFIED_ACCOUNT_AND_DOMICILE_INPUT",
+                "fx_conversion_and_settlement_cost_bps": "UNVERIFIED_BROKER_INPUT",
+                "tracking_difference_bps": "UNVERIFIED_PRODUCT_HISTORY"
+            },
+            "formal_investability": "BLOCKED; cost sensitivity does not establish product-level execution costs or source redistribution rights."
         },
         "formal_strategy_eligible": False,
         "cost_model_status": "PARTIAL_SENSITIVITY_ONLY",
