@@ -121,7 +121,8 @@ with sync_playwright() as p:
     # Verify actual recovery: remove the local log, import the checksummed backup, and restore it.
     page.once("dialog", lambda dialog: dialog.accept())
     page.locator("#clearLog").click()
-    check("decision_log_clear_before_restore", page.locator("#logRows tr").count() == 0,
+    check("decision_log_clear_before_restore", page.locator("#logRows tr").count() == 1
+          and "暂无决策记录" in page.locator("#logRows").inner_text(),
           page.locator("#logRows").inner_text())
     page.once("dialog", lambda dialog: dialog.accept())
     page.locator("#backupFile").set_input_files(backup_download.path())
