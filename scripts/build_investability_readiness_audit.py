@@ -23,10 +23,12 @@ def main():
     if formal_rows == 0:
         blockers.append("Formal strategy eligibility is zero in the canonical seven-sleeve panel.")
     quality = {k: v.get("quality_counts", {}) for k, v in assets.items()}
-    if any(int(quality.get("cn_equity_dividend", {}).get("BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX", 0)) > 0
-           or int(quality.get("hk_equity", {}).get("MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX", 0)) > 0
-           or int(quality.get("us_equity", {}).get("SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY", 0)) > 0
-           for _ in [0]):
+    has_backfilled_or_modelled_history = (
+        int(quality.get("cn_equity_dividend", {}).get("BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX", 0)) > 0
+        or int(quality.get("hk_equity", {}).get("MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX", 0)) > 0
+        or int(quality.get("us_equity", {}).get("SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY", 0)) > 0
+    )
+    if has_backfilled_or_modelled_history:
         blockers.append("At least one sleeve contains pre-publication backfill or modelled return history.")
     if estimated.get("classification") != "OFFICIAL_COMPLETE_HISTORY":
         blockers.append("The portfolio remains a mixed estimated/alternate-source panel rather than an official complete-history record.")
