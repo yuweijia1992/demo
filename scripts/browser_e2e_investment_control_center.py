@@ -83,6 +83,14 @@ with sync_playwright() as p:
     check("estimated_historical_risk_rendered", "249 个共同完整月" in risk_status and "估计/代理研究" in risk_status, risk_status)
     corr_rows = page.locator("#correlationTable table tbody tr").count()
     check("estimated_correlation_rendered", corr_rows == 7, f"correlation rows={corr_rows}")
+    page.wait_for_function("document.querySelectorAll('#historicalTailKpis .kpi').length === 4", timeout=30000)
+    check("historical_var_cvar_rendered", page.locator("#historicalTailKpis .kpi").count() == 4
+          and all(x.strip() not in {"—", ""} for x in page.locator("#historicalTailKpis .kpi strong").all_text_contents()),
+          page.locator("#historicalTailKpis").inner_text())
+    check("risk_contribution_rendered", page.locator("#riskContributionTable table tbody tr").count() == 7,
+          page.locator("#riskContributionTable").inner_text()[:1000])
+    check("liquidity_stress_rendered", page.locator("#liquidityStressTable table tbody tr").count() == 4,
+          page.locator("#liquidityStressTable").inner_text()[:1000])
     page.locator("#runDecision").click()
     decision_title = page.locator("#decisionTitle").inner_text()
     decision_why = page.locator("#decisionWhy").inner_text()
@@ -102,8 +110,28 @@ with sync_playwright() as p:
         page.locator("#exportAll").click()
     backup_download = download_info.value
     backup = json.loads(Path(backup_download.path()).read_text(encoding="utf-8"))
-    check("decision_backup_json_export", "valuation" in backup and "risk" in backup
-          and len(backup.get("logs", [])) == 1, backup_download.suggested_filename)
+    backup_ok = (
+        backup.get("format") == "ym-investment-decision-backup"
+        and backup.get("schema_version") == "2.0"
+        and len(str(backup.get("sha256", ""))) == 64
+        and len((backup.get("payload") or {}).get("local_storage", {}).get("decision_logs", [])) == 1
+        and "risk_inputs" in (backup.get("payload") or {}).get("local_storage", {})
+    )
+    check("decision_backup_json_export", backup_ok, backup_download.suggested_filename)
+    # Verify actual recovery: remove the local log, import the checksummed backup, and restore it.
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#clearLog").click()
+    check("decision_log_clear_before_restore", page.locator("#logRows tr").count() == 1
+          and "暂无决策记录" in page.locator("#logRows").inner_text(),
+          page.locator("#logRows").inner_text())
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#backupFile").set_input_files(backup_download.path())
+    page.wait_for_function("document.querySelector('#backupStatus')?.textContent.includes('恢复成功')",
+                           timeout=30000)
+    check("decision_backup_restore", page.locator("#logRows tr").count() == 1
+          and "暂无决策记录" not in page.locator("#logRows").inner_text()
+          and "恢复成功" in page.locator("#backupStatus").inner_text(),
+          page.locator("#backupStatus").inner_text() + " / " + page.locator("#logRows").inner_text())
     # Validate the evidence status page after its source and audit files have been rebuilt.
     status_response = page.goto(BASE + "/articles/investment-system-status.html", wait_until="networkidle", timeout=60000)
     check("system_status_http", status_response is not None and status_response.status == 200,
@@ -125,6 +153,21 @@ with sync_playwright() as p:
           page.locator("#fireRobustNote").inner_text())
     check("release_manifest_status_rendered", "SHA256快照一致" in page.locator("#releaseManifestStatus").inner_text(),
           page.locator("#releaseManifestNote").inner_text())
+    # Verify the stock, financial and industry panels show the exact audit time and output fingerprint.
+    share_response = page.goto(BASE + "/articles/a-share-valuation-v2.html", wait_until="networkidle", timeout=60000)
+    check("a_share_valuation_page_http", share_response is not None and share_response.status == 200,
+          f"HTTP {share_response.status if share_response else 'no response'}")
+    page.wait_for_function("""(
+      document.querySelector('#stockAsOf')?.textContent && !document.querySelector('#stockAsOf').textContent.includes('尚未加载') &&
+      document.querySelector('#financialAsOf')?.textContent && !document.querySelector('#financialAsOf').textContent.includes('尚未加载') &&
+      document.querySelector('#currentSectorDate')?.textContent && !document.querySelector('#currentSectorDate').textContent.includes('未加载')
+    )""", timeout=30000)
+    stock_status = page.locator("#stockAsOf").inner_text()
+    financial_status = page.locator("#financialAsOf").inner_text()
+    sector_status = page.locator("#currentSectorDate").inner_text()
+    check("stock_snapshot_sha_and_date_rendered", "SHA256" in stock_status, stock_status)
+    check("financial_snapshot_sha_and_audit_time_rendered", "SHA256" in financial_status and "审计" in financial_status, financial_status)
+    check("industry_snapshot_sha_and_audit_time_rendered", "SHA256" in sector_status and "审计" in sector_status, sector_status)
     check("no_browser_uncaught_errors", not errors, "; ".join(errors[:5]))
     optional_status_audits = ("china-hk-membership-candidate-audit.json", "current-csi-weights-audit.json")
     json_failures = [x for x in responses if x["status"] >= 400 and not any(name in x["url"] for name in optional_status_audits)]

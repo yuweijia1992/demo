@@ -35,6 +35,39 @@ for name, s in d["strategies"].items():
     assert s["terminal_wealth_multiple"] >= 0
     assert s["one_way_transaction_cost"] == 0.001
     assert s["months_to_recover_old_peak"] is None or s["months_to_recover_old_peak"] >= 0
+    assert 0 <= s["historical_var_95_loss"] <= 1
+    assert 0 <= s["historical_cvar_95_loss"] <= 1
+    assert s["historical_cvar_95_loss"] + 1e-12 >= s["historical_var_95_loss"]
+    assert 0 <= s["historical_var_99_loss"] <= 1
+    assert 0 <= s["historical_cvar_99_loss"] <= 1
+    assert s["historical_cvar_99_loss"] + 1e-12 >= s["historical_var_99_loss"]
+    assert s["historical_var_99_tail_observations"] >= 1
+assert d.get("formal_strategy_eligible") is False
+assert d.get("cost_model_status") == "PARTIAL_SENSITIVITY_ONLY"
+assert d["risk_contribution"]["status"] == "PASS_ESTIMATED_SAMPLE_COVARIANCE"
+assert len(d["risk_contribution"]["assets"]) == 7
+assert math.isclose(d["risk_contribution"]["contribution_pct_sum"], 100.0, abs_tol=1e-7)
+assert math.isclose(
+    sum(x["annualized_component_volatility"] for x in d["risk_contribution"]["assets"]),
+    d["risk_contribution"]["annualized_portfolio_volatility"],
+    rel_tol=1e-8, abs_tol=1e-10,
+)
+assert d["liquidity_stress"]["status"] == "ILLUSTRATIVE_PROXY_STRESS"
+assert len(d["liquidity_stress"]["scenarios"]) == 4
+assert all(x["funding_shortfall_pct_nav"] >= 0 for x in d["liquidity_stress"]["scenarios"])
+required_cost_components = {
+    "management_fee_bps", "custody_fee_bps", "brokerage_commission_bps",
+    "bid_ask_spread_bps", "slippage_bps", "stamp_duty_and_transaction_tax",
+    "dividend_withholding_tax", "fx_conversion_and_settlement_cost_bps",
+    "tracking_difference_bps",
+}
+assert set(d["cost_assumptions"]["product_level_components"]) == required_cost_components
+assert all("UNVERIFIED" in x for x in d["cost_assumptions"]["product_level_components"].values())
+assert set(d["cost_assumptions"]["sensitivity"]) == {"0", "10", "25", "50"}
+for bps, by_strategy in d["cost_assumptions"]["sensitivity"].items():
+    assert set(by_strategy) == {"buy_hold", "annual", "threshold"}
+    assert all(x["one_way_cost_bps"] == int(bps) for x in by_strategy.values())
+    assert all(x["initial_deployment_cost_bps"] == int(bps) for x in by_strategy.values())
 
 with CORR.open(encoding="utf-8-sig", newline="") as f:
     corr = list(csv.DictReader(f))

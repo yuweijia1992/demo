@@ -33,7 +33,18 @@ jobs:
         with:
           python-version: "3.12"
       - name: Verify exact tested code and data snapshot before publishing
-        run: python scripts/validate_investment_release_manifest.py
+        env:
+          TRIGGERING_E2E_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          python scripts/validate_investment_release_manifest.py
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest=json.loads(Path("data/system-release-manifest.json").read_text(encoding="utf-8"))
+          expected=os.environ["TRIGGERING_E2E_SHA"]
+          if manifest.get("tested_commit_sha") != expected:
+              raise SystemExit(f"BLOCKED: Pages trigger SHA {expected} differs from tested release {manifest.get('tested_commit_sha')}")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload current site including generated estimate outputs

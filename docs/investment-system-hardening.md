@@ -34,3 +34,17 @@ This change adds enforceable data contracts. A green script means the contract w
 3. Generate the consolidated acceptance report and release manifest.
 4. Publish only if technical failures are zero and the deployed main branch still matches every output/code SHA256 in the manifest.
 5. PARTIAL means deployable with blockers prominently disclosed; it never upgrades a proxy or unresolved license to official status. FAIL blocks deployment.
+
+
+## Freshness and partial-source behaviour (2027-01 update)
+
+- Source collection status and output-file availability are separate facts. An `OK` audit must match its output SHA256 and expected row count.
+- A `PARTIAL` source remains a warning even when a previous CSV is preserved. That file is labelled as a stale reference and is never reported as a successful refresh.
+- The A-share dashboard reads the valuation, industry and financial audit files together with their CSV outputs. It displays collection status and audit age instead of treating an old output as current.
+- Financial quality snapshots publish field-level coverage counts and sector-specific missing-field disclosure. Missing ROIC, net debt and bank/insurance metrics remain blank; no proxy is substituted into a verified field.
+- The seven-sleeve research portfolio publishes a separate formal-investability gate. Zero rows are eligible for a formal strategy backtest until product history, point-in-time source vintage, licensing and execution-cost evidence are complete.
+- The estimated risk model applies the stated one-way cost to initial deployment and rebalances and reports 0/10/25/50 bp sensitivity. This is not a substitute for fund fees, bid-ask spreads, slippage, tax, withholding, FX conversion or tracking-error modelling.
+
+## GitHub Pages source setting
+
+The repository-level Pages setting must be `Build and deployment → Source → GitHub Actions`. This setting is outside the files in the repository; the custom deployment workflow cannot stop GitHub's separate branch-source deployment path until a repository administrator switches the setting.

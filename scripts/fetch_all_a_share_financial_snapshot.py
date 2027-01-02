@@ -31,6 +31,21 @@ def num(v):
         return x if math.isfinite(x) else None
     except Exception:return None
 
+def first_present(*values):
+    """Return the first non-empty value; numeric zero is a valid observation."""
+    for value in values:
+        if value is not None and str(value).strip() != "":
+            return value
+    return ""
+
+def first_number(*values):
+    """Return the first parseable finite number, preserving a legitimate zero."""
+    for value in values:
+        parsed = num(value)
+        if parsed is not None:
+            return parsed
+    return None
+
 def fetch_page(report,field,date,page):
     params={"reportName":report,"columns":"ALL","quoteColumns":"","pageSize":"5000","pageNumber":str(page),
       "sortColumns":"SECURITY_CODE","sortTypes":"1","source":"WEB","client":"WEB",
@@ -136,25 +151,25 @@ def main():
         b=bmap.get(code,{})
         c=cmap.get(code,{})
         f10=f10map.get(code,{})
-        assets=num(f10.get("TOTAL_ASSETS_PK")) or num(b.get("TOTAL_ASSETS"))
-        liabilities=num(f10.get("LIABILITY")) or num(b.get("TOTAL_LIABILITIES"))
+        assets=first_number(f10.get("TOTAL_ASSETS_PK"), b.get("TOTAL_ASSETS"))
+        liabilities=first_number(f10.get("LIABILITY"), b.get("TOTAL_LIABILITIES"))
         debt=num(f10.get("DEBT_ASSET_RATIO"))
         if debt is None and assets and liabilities is not None:debt=liabilities/assets*100
-        ocf=num(f10.get("NETCASH_OPERATE_PK")) or num(c.get("NETCASH_OPERATE"))
+        ocf=first_number(f10.get("NETCASH_OPERATE_PK"), c.get("NETCASH_OPERATE"))
         capex=num(c.get("CONSTRUCT_LONG_ASSET"))
         fcf=ocf-capex if ocf is not None and capex is not None and not is_financial else None
         output.append({
           "code":code,"name":r.get("SECURITY_NAME_ABBR",""),"industry_board":industry_board,"security_type":r.get("SECURITY_TYPE",""),
           "report_date":r.get("REPORTDATE") or r.get("REPORT_DATE") or summary_date,
           "notice_date":r.get("NOTICE_DATE") or r.get("EITIME") or "",
-          "roe_weighted_pct":f10.get("ROEJQ") or r.get("WEIGHTAVG_ROE",""),
-          "roic_pct":f10.get("ROIC") or f10.get("ROIC_TTM") or "",
-          "gross_margin_pct":f10.get("SALE_GPM") or r.get("XSMLL",""),
+          "roe_weighted_pct":first_present(f10.get("ROEJQ"), r.get("WEIGHTAVG_ROE")),
+          "roic_pct":first_present(f10.get("ROIC"), f10.get("ROIC_TTM")),
+          "gross_margin_pct":first_present(f10.get("SALE_GPM"), r.get("XSMLL")),
           "eps_basic":r.get("BASIC_EPS",""),"book_value_per_share":r.get("BPS",""),
-          "revenue_ytd":f10.get("TOTAL_OPERATE_INCOME") or r.get("TOTAL_OPERATE_INCOME",""),
-          "revenue_yoy_pct":f10.get("TOTAL_OPERATE_INCOMETZ") or r.get("YSTZ",""),
-          "parent_netprofit_ytd":f10.get("PARENTNETPROFIT") or r.get("PARENT_NETPROFIT",""),
-          "parent_netprofit_yoy_pct":f10.get("PARENTNETPROFITTZ") or r.get("SJLTZ",""),
+          "revenue_ytd":first_present(f10.get("TOTAL_OPERATE_INCOME"), r.get("TOTAL_OPERATE_INCOME")),
+          "revenue_yoy_pct":first_present(f10.get("TOTAL_OPERATE_INCOMETZ"), r.get("YSTZ")),
+          "parent_netprofit_ytd":first_present(f10.get("PARENTNETPROFIT"), r.get("PARENT_NETPROFIT")),
+          "parent_netprofit_yoy_pct":first_present(f10.get("PARENTNETPROFITTZ"), r.get("SJLTZ")),
           "operating_cashflow_per_share":r.get("MGJYXJJE",""),
           "interest_coverage_ratio":f10.get("INTEREST_COVERAGE_RATIO",""),
           "interest_debt_ratio":f10.get("INTEREST_DEBT_RATIO",""),
@@ -179,10 +194,46 @@ def main():
     with tmp.open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(output)
     tmp.replace(target)
-    audit={"status":"OK","generated_at_utc":now.isoformat(),"rows":len(output),
+    def present(value):
+        return value is not None and str(value).strip() != ""
+    field_coverage = {}
+    for field in fields:
+        populated = sum(present(row.get(field)) for row in output)
+        field_coverage[field] = {
+            "non_null_count": populated,
+            "missing_count": len(output) - populated,
+            "coverage_ratio": round(populated / len(output), 6) if output else 0,
+        }
+    sector_metric_groups = {
+        "banking": ["capital_adequacy_pct", "npl_ratio_pct", "loan_provision_ratio_pct", "net_interest_margin_pct"],
+        "insurance": ["solvency_ratio_pct"],
+        "industrial_debt": ["interest_coverage_ratio", "interest_debt_ratio", "net_debt"],
+    }
+    sector_specific_metric_coverage = {
+        group: {
+            "fields": names,
+            "field_coverage": {name: field_coverage.get(name, {"non_null_count": 0, "coverage_ratio": 0}) for name in names},
+            "status": "AVAILABLE" if names and all(field_coverage.get(name, {}).get("coverage_ratio", 0) > 0 for name in names) else "MISSING_OR_NOT_COLLECTED",
+        }
+        for group, names in sector_metric_groups.items()
+    }
+    critical_coverage_floor = {"roe_weighted_pct": 0.90, "roic_pct": 0.80, "revenue_yoy_pct": 0.90,
+        "parent_netprofit_yoy_pct": 0.90, "debt_asset_ratio_pct": 0.90, "operating_cashflow_ytd": 0.90}
+    core_coverage_ok = all(field_coverage.get(k, {}).get("coverage_ratio", 0) >= floor
+                           for k, floor in critical_coverage_floor.items())
+    sector_coverage_ok = all(v["status"] == "AVAILABLE" for v in sector_specific_metric_coverage.values())
+    data_quality_status = "AUDITED_COVERAGE_MEETS_FLOOR" if core_coverage_ok and sector_coverage_ok else "PARTIAL_METRIC_COVERAGE"
+    audit={"status":"OK","data_quality_status":data_quality_status,"coverage_floors":critical_coverage_floor,"generated_at_utc":now.isoformat(),"rows":len(output),
       "unique_codes":len({x["code"] for x in output}),"current_spot_universe":len(spot_codes),
       "filtered_not_current_or_non_a_share":filtered_not_current,"financial_sector_rows_fcf_not_comparable":financial_sector_rows,
       "summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,"f10_mainfinadata":f10_meta,
+      "field_coverage":field_coverage,"sector_specific_metric_coverage":sector_specific_metric_coverage,
+      "unavailable_metric_policy":{
+        "roic_pct":"Only populated from the provider's direct ROIC/ROIC_TTM field; never inferred from ROE. Blank when source is unavailable.",
+        "net_debt":"Not computed because interest-bearing debt and unrestricted cash are not yet separately mapped and reconciled.",
+        "banking_metrics":"Capital adequacy, NPL, provision coverage and net interest margin remain blank unless the sector-specific source fields are verified.",
+        "fcf_ytd":"Simplified YTD operating cash flow minus cash capex; not FCFF/FCFE. Financial institutions are marked non-comparable."
+      },
       "raw_files":[{"path":str(x.relative_to(ROOT)),"sha256":sha(x)} for x in [raw_summary,raw_balance,raw_cash]+([raw_f10] if raw_f10 else [])],
       "output_file":str(target.relative_to(ROOT)),"output_sha256":sha(target),
       "limitations":["Latest-report cross-section only; not historical point-in-time financial data.",

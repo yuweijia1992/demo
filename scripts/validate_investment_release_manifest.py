@@ -10,6 +10,14 @@ def main():
  m=json.loads(M.read_text(encoding="utf-8"))
  if m.get("deploy_eligible") is not True or m.get("e2e_checks_failed",1)!=0:
   raise SystemExit("BLOCKED: E2E report did not pass technical gates")
+ branch=subprocess.check_output(["git","branch","--show-current"],cwd=ROOT,text=True).strip()
+ if branch and branch != "main":
+  raise SystemExit(f"BLOCKED: deployment must validate main, not {branch}")
+ try:
+  subprocess.check_call(["git","merge-base","--is-ancestor",m["tested_commit_sha"],"HEAD"],cwd=ROOT,
+                        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ except subprocess.CalledProcessError:
+  raise SystemExit("BLOCKED: tested commit is not an ancestor of deployment HEAD")
  mismatches=[]
  for group in ("output_sha256","code_sha256"):
   for rel,expected in (m.get(group) or {}).items():
@@ -26,7 +34,7 @@ def main():
  if unexpected:
   raise SystemExit("BLOCKED: files changed outside the tested release output allowlist: "+", ".join(unexpected))
  report=json.loads((ROOT/"data/system-e2e-acceptance-report.json").read_text(encoding="utf-8"))
- if report.get("checks_failed")!=0 or report.get("tested_commit_sha")!=m.get("tested_commit_sha"):
+ if report.get("checks_failed")!=0 or report.get("tested_commit_sha")!=m.get("tested_commit_sha") or report.get("overall_status") not in {"PASS","PARTIAL"}:
   raise SystemExit("BLOCKED: release manifest and E2E report commit/status mismatch")
  print(json.dumps({"status":"PASS_DEPLOYMENT_GATE","tested_commit_sha":m["tested_commit_sha"],"e2e_status":m["e2e_overall_status"],"known_blockers":len(m.get("known_blockers",[]))},ensure_ascii=False))
 if __name__=="__main__": main()

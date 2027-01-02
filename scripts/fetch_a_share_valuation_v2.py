@@ -206,6 +206,7 @@ def collect_sws_aggregates(legu_rows,snapshot):
     counts={str(level):len({r["industry_code"] for r in out if r["level"]==level}) for level in (1,2,3)}
     matched_universe=sum(1 for c in latest if c in spot_by_code)
     audit={"classification_source":"SWSResearch official SW2021 XLS",
+      "spot_snapshot_date":snapshot[0].get("as_of_date") if snapshot else None,
       "classification_code_url":CODE_URL,"classification_stock_url":STOCK_URL,
       "classification_code_file":str(code_path.relative_to(ROOT)),"classification_stock_file":str(stock_path.relative_to(ROOT)),
       "classification_code_sha256":sha(code_path),"classification_stock_sha256":sha(stock_path),
@@ -223,7 +224,18 @@ def main():
         spot=pd.read_csv(SPOT,dtype={"code":str}).fillna("")
         snapshot=spot.to_dict("records")
         if len(snapshot)<1000:raise RuntimeError(f"all-A snapshot too small: {len(snapshot)}")
-        legu_rows,legu_audit=collect_legulegu_l1(snapshot_date)
+        # Legulegu's page parser is an optional cross-check. Its upstream HTML
+        # changes periodically; do not let that prevent the independent SWS XLS
+        # classification + current full-market snapshot aggregation from running.
+        try:
+            legu_rows,legu_audit=collect_legulegu_l1(snapshot_date)
+            legu_audit["status"]="OK"
+        except Exception as exc:
+            legu_rows=[]
+            legu_audit={"status":"UNAVAILABLE","error":repr(exc)[:600],
+              "last_good_file":"data/a-share-valuation-v2/sw-industry-current.csv" if (OUT/"sw-industry-current.csv").exists() else None,
+              "last_good_sha256":sha(OUT/"sw-industry-current.csv") if (OUT/"sw-industry-current.csv").exists() else None,
+              "last_good_is_stale_reference":(OUT/"sw-industry-current.csv").exists()}
         aggregate_rows,sw_audit=collect_sws_aggregates(legu_rows,snapshot)
         fields=["snapshot_date","level","industry_code","industry_name","parent_industry","member_count","matched_count",
           "coverage_ratio","pe_coverage_count","pb_coverage_count","pe_market_cap_coverage_ratio","pb_market_cap_coverage_ratio","pe_ttm_mcw","pb_mrq_mcw","pe_quality_flag","pb_quality_flag","pe_positive_median",
@@ -234,8 +246,13 @@ def main():
         # Keep direct Legulegu L1 observations as an independent cross-check.
         l1_fields=["snapshot_date","level","industry_code","industry_name","parent_industry","member_count",
           "pe_static","pe_ttm","pb","dividend_yield","source","source_url","raw_file","raw_sha256"]
-        write_csv(OUT/"sw-industry-current.csv",legu_rows,l1_fields)
-        audit.update({"status":"OK","legulegu_l1":legu_audit,"sws_aggregation":sw_audit,
+        # Never overwrite the last-good Legulegu snapshot with an empty file.
+        if legu_rows:
+            write_csv(OUT/"sw-industry-current.csv",legu_rows,l1_fields)
+        pipeline_status="OK" if legu_audit.get("status")=="OK" else "PARTIAL"
+        audit.update({"status":pipeline_status,"legulegu_l1":legu_audit,"sws_aggregation":sw_audit,
+          "sws_aggregation_status":"OK" if len(aggregate_rows)>=150 else "PARTIAL",
+          "aggregate_is_current":True,
           "aggregated_output":"data/a-share-valuation-v2/sw-industry-aggregated-current.csv",
           "aggregated_output_sha256":sha(OUT/"sw-industry-aggregated-current.csv"),
           "legulegu_output_sha256":sha(OUT/"sw-industry-current.csv")})

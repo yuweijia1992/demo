@@ -105,12 +105,61 @@ with (ROOT / fq_rel).open(encoding="utf-8-sig", newline="") as f:
     fq_rows = sum(1 for _ in csv.DictReader(f))
 add("all_a_share_financial_quality", "PASS" if fq_ok and fq_rows == fq.get("rows") else "FAIL",
     f"generated_at={fq.get('generated_at_utc')}; rows={fq_rows}; unique_codes={fq.get('unique_codes')}; sha_match={fq_ok}")
+fq_coverage = fq.get("field_coverage") or {}
+fq_missing_audit = not bool(fq_coverage)
+fq_roic_coverage = (fq_coverage.get("roic_pct") or {}).get("coverage_ratio")
+fq_quality_status = "WARN" if fq_missing_audit or fq.get("data_quality_status") != "AUDITED_COVERAGE_MEETS_FLOOR" else "PASS"
+add("all_a_share_financial_metric_coverage", fq_quality_status,
+    f"data_quality_status={fq.get('data_quality_status')}; field_coverage_audit_present={not fq_missing_audit}; ROIC_coverage={fq_roic_coverage}; "
+    f"f10_status={(fq.get('f10_mainfinadata') or {}).get('status')}; "
+    f"sector_specific_metrics_audited={bool(fq.get('sector_specific_metric_coverage'))}; "
+    "A coverage audit is a data-quality disclosure, not a claim that missing metrics have been populated.")
 sw = load_json("data/a-share-valuation-v2/sw-industry-current-audit.json")
-sw_ok = digest(sw["aggregated_output"]) == sw.get("aggregated_output_sha256")
-with (ROOT / sw["aggregated_output"]).open(encoding="utf-8-sig", newline="") as f:
-    sw_rows = sum(1 for _ in csv.DictReader(f))
-add("sw_industry_valuation", "PASS" if sw_ok and sw_rows == sw.get("sws_aggregation", {}).get("rows") else "FAIL",
-    f"date={sw.get('snapshot_date')}; rows={sw_rows}; sha_match={sw_ok}")
+sw_status = str(sw.get("status", "UNKNOWN")).upper()
+sw_fallback_rel = sw.get("aggregated_output") or "data/a-share-valuation-v2/sw-industry-aggregated-current.csv"
+sw_fallback_path = ROOT / sw_fallback_rel
+sw_rows = []
+sw_dates = []
+sw_sha_match = False
+sw_expected_sha = sw.get("aggregated_output_sha256")
+if sw_fallback_path.is_file():
+    with sw_fallback_path.open(encoding="utf-8-sig", newline="") as f:
+        sw_rows = list(csv.DictReader(f))
+    sw_dates = sorted({str(r.get("snapshot_date") or "") for r in sw_rows if r.get("snapshot_date")})
+    sw_sha_match = bool(sw_expected_sha and digest(sw_fallback_rel) == sw_expected_sha)
+if sw_status == "OK":
+    sw_ok = bool(sw_expected_sha and sw_sha_match and len(sw_rows) == (sw.get("sws_aggregation") or {}).get("rows"))
+    add("sw_industry_valuation", "PASS" if sw_ok else "FAIL",
+        f"status=OK; date={sw.get('snapshot_date')}; rows={len(sw_rows)}; expected_rows={(sw.get('sws_aggregation') or {}).get('rows')}; sha_match={sw_sha_match}")
+elif sw_status == "PARTIAL":
+    # A fresh SWS aggregate can still be current when only the independent Legulegu
+    # cross-check fails. Keep the overall source PARTIAL, but do not mislabel the
+    # newly rebuilt SWS aggregate as a stale prior snapshot.
+    sw_agg = sw.get("sws_aggregation") or {}
+    sw_aggregate_current = (
+        sw.get("aggregate_is_current") is True
+        and sw.get("sws_aggregation_status") == "OK"
+        and bool(sw_expected_sha) and sw_sha_match
+        and len(sw_rows) == sw_agg.get("rows")
+        and bool(sw_agg.get("spot_snapshot_date"))
+        and sw_dates == [str(sw_agg.get("spot_snapshot_date"))]
+    )
+    if sw_aggregate_current:
+        add("sw_industry_valuation", "WARN",
+            f"source_status=PARTIAL; sws_aggregate=CURRENT_MODEL_ESTIMATE; spot_date={sw_agg.get('spot_snapshot_date')}; "
+            f"rows={len(sw_rows)}; sha_match={sw_sha_match}; "
+            f"legulegu_crosscheck={ (sw.get('legulegu_l1') or {}).get('status') }; "
+            f"last_good_legulegu_reference={(sw.get('legulegu_l1') or {}).get('last_good_is_stale_reference')}; "
+            "SWS current-constituent aggregation is available as a model estimate; direct Legulegu L1 comparison remains unavailable.")
+    else:
+        add("sw_industry_valuation", "WARN",
+            f"source_status=PARTIAL; generated_at={sw.get('generated_at_utc')}; error={(sw.get('errors') or {}).get('collection', 'not recorded')}; "
+            f"fallback_file={sw_fallback_rel if sw_fallback_path.is_file() else None}; fallback_rows={len(sw_rows)}; "
+            f"fallback_snapshot_dates={sw_dates}; fallback_sha256={digest(sw_fallback_rel) if sw_fallback_path.is_file() else None}; "
+            "Prior aggregate snapshot is reference-only and must be labelled stale in the UI; it is not counted as a successful refresh.")
+else:
+    add("sw_industry_valuation", "FAIL",
+        f"unrecognised_status={sw_status}; audit_file=data/a-share-valuation-v2/sw-industry-current-audit.json")
 pit = load_json("data/financial-standardized/pit-panel-coverage-audit.json")
 pit_total = pit.get("annualFinancialMetricValues", 0)
 pit_dated = pit.get("annualFinancialValuesWithAnnouncementDate", 0)
@@ -179,6 +228,36 @@ risk_fresh = bool(
 )
 add("estimated_portfolio_risk_engine", "PASS" if risk_fresh else "FAIL",
     f"generated_at={risk_time}; sample={risk.get('sample')}; status={risk.get('status')}; matrix_sha_match={risk.get('matrix_sha256') == estimated_matrix_sha}; weights_sum={sum(risk.get('target_weights', {}).values())}")
+
+tail_metrics = risk.get("strategies", {}).get("annual", {})
+risk_contribution = risk.get("risk_contribution", {})
+liquidity_stress = risk.get("liquidity_stress", {})
+advanced_risk_ok = (
+    all(tail_metrics.get(k) is not None for k in (
+        "historical_var_95_loss", "historical_cvar_95_loss",
+        "historical_var_99_loss", "historical_cvar_99_loss"))
+    and risk_contribution.get("status") == "PASS_ESTIMATED_SAMPLE_COVARIANCE"
+    and len(risk_contribution.get("assets", [])) == 7
+    and abs(risk_contribution.get("contribution_pct_sum", 0) - 100.0) < 1e-6
+    and liquidity_stress.get("status") == "ILLUSTRATIVE_PROXY_STRESS"
+    and len(liquidity_stress.get("scenarios", [])) == 4
+)
+add("historical_var_cvar_risk_contribution_liquidity", "PASS" if advanced_risk_ok else "FAIL",
+    f"VaR95={tail_metrics.get('historical_var_95_loss')}; CVaR95={tail_metrics.get('historical_cvar_95_loss')}; "
+    f"VaR99={tail_metrics.get('historical_var_99_loss')}; CVaR99={tail_metrics.get('historical_cvar_99_loss')}; "
+    f"risk_contribution={risk_contribution.get('status')}/{len(risk_contribution.get('assets', []))}; "
+    f"liquidity_scenarios={len(liquidity_stress.get('scenarios', []))}")
+
+product_cost = (risk.get("cost_assumptions") or {}).get("product_level_components") or {}
+required_product_costs = {
+    "management_fee_bps", "custody_fee_bps", "brokerage_commission_bps", "bid_ask_spread_bps",
+    "slippage_bps", "stamp_duty_and_transaction_tax", "dividend_withholding_tax",
+    "fx_conversion_and_settlement_cost_bps", "tracking_difference_bps",
+}
+cost_disclosure_ok = set(product_cost) == required_product_costs and all(
+    "UNVERIFIED" in str(v) for v in product_cost.values())
+add("product_level_cost_evidence_disclosure", "PASS" if cost_disclosure_ok else "FAIL",
+    f"components={len(product_cost)}; all_unverified_until_product_and_account_evidence={cost_disclosure_ok}")
 
 estimated_backtest = load_json("data/investment-portfolio-backtest-estimated.json")
 estimated_backtest_ok = (
@@ -393,14 +472,50 @@ required = ["../data/macro-dashboard.json", "investment-portfolio-stress-fire-es
 ui_ok = all(x in control for x in required)
 add("control_center_data_and_export_wiring", "PASS" if ui_ok else "FAIL",
     f"required_tokens={len(required)}; passed={sum(x in control for x in required)}; macro_cards={control.count('macroCards')}; fire_rows={control.count('fireComparisonRows')}")
-decision_ok = all(x in decision for x in ['id="runDecision"', 'id="exportAll"', 'URL.createObjectURL'])
-add("decision_engine_export_wiring", "PASS" if decision_ok else "FAIL",
-    f"decision_and_export_controls={decision_ok}")
+decision_ok = all(x in decision for x in [
+    'id="runDecision"', 'id="exportAll"', 'id="importBackupBtn"', 'id="backupFile"',
+    "ym-investment-decision-backup", "crypto.subtle.digest", "SHA-256", "location.reload()"
+])
+add("decision_engine_export_restore_wiring", "PASS" if decision_ok else "FAIL",
+    f"versioned_checksummed_backup_and_restore_controls={decision_ok}")
 label_ok = "251个统一月份" in control and "226个月" in control
 add("control_center_coverage_labels", "PASS" if label_ok else "FAIL",
     f"manifest_rows={manifest.get('row_count')}; page_updated={label_ok}")
 
+cape_summary = load_json("data/research/cape_rule_calibration.json")
+cape_monthly_rel = "data/research/cape_rule_calibration_monthly.csv"
+cape_oos = cape_summary.get("out_of_sample_evaluation", {})
+cape_windows = cape_oos.get("windows", {})
+cape_ok = (
+    cape_summary.get("status") == "PILOT_ONLY_NOT_GLOBAL_POLICY"
+    and cape_summary.get("sample", {}).get("segments_used_for_headline") == 1
+    and cape_summary.get("sample", {}).get("months", 0) >= 60
+    and cape_oos.get("thresholds_tuned_on_test") is False
+    and cape_windows.get("train", {}).get("months", 0) >= 18
+    and cape_windows.get("validation", {}).get("months", 0) >= 18
+    and cape_windows.get("test", {}).get("months", 0) >= 24
+    and cape_oos.get("status") == "PASS_MINIMUM_CHRONOLOGICAL_TEST_SAMPLE"
+    and (ROOT / cape_monthly_rel).is_file()
+)
+add("valuation_rule_chronological_out_of_sample", "PASS" if cape_ok else "WARN",
+    f"sample={cape_summary.get('sample')}; oos_status={cape_oos.get('status')}; "
+    f"train={cape_windows.get('train', {}).get('months')}; validation={cape_windows.get('validation', {}).get('months')}; "
+    f"test={cape_windows.get('test', {}).get('months')}; pilot_only=true")
+
 # 6. Consolidated known limitations
+investability = load_json("data/asset-returns/investability-readiness-audit.json")
+investability_ok = (
+    investability.get("formal_strategy_eligible") is False
+    and investability.get("formal_backtest_eligible_rows", -1) == 0
+    and investability.get("asset_count") == 7
+    and bool(investability.get("blocking_gaps"))
+    and investability.get("classification") == "ESTIMATED_PROXY_RESEARCH_ONLY"
+)
+add("formal_investability_readiness_gate", "PASS" if investability_ok else "FAIL",
+    f"classification={investability.get('classification')}; formal_backtest_eligible_rows={investability.get('formal_backtest_eligible_rows')}; "
+    f"formal_strategy_eligible={investability.get('formal_strategy_eligible')}; blockers={len(investability.get('blocking_gaps', []))}; "
+    "PASS means the system correctly blocks unsupported formal-strategy claims, not that the portfolio is investable.")
+
 add("research_foundation_status", "WARN" if foundation.get("overall_status") == "PARTIAL" else "FAIL",
     f"overall={foundation.get('overall_status')}; common={foundation.get('common_sample',{}).get('common_observations')}; PIT={foundation.get('point_in_time_financials',{}).get('values_with_announcement_dates')}/{foundation.get('point_in_time_financials',{}).get('annual_financial_metric_values')}; membership={foundation.get('historical_index_constituents',{}).get('status')}; weights={foundation.get('historical_index_constituents',{}).get('normalized_schema',{}).get('weight_data_rows')}")
 for gap in foundation.get("blocking_gaps", []):
@@ -426,6 +541,8 @@ report = {
         "data/investment-portfolio-backtest-estimated.json": digest("data/investment-portfolio-backtest-estimated.json"),
         "data/investment-portfolio-stress-fire-estimated.json": digest("data/investment-portfolio-stress-fire-estimated.json"),
         "data/research/portfolio-risk-dashboard-estimated.json": digest("data/research/portfolio-risk-dashboard-estimated.json"),
+        "data/research/cape_rule_calibration.json": digest("data/research/cape_rule_calibration.json"),
+        "data/research/cape_rule_calibration_monthly.csv": digest("data/research/cape_rule_calibration_monthly.csv"),
         "data/research-data-foundation-audit.json": digest("data/research-data-foundation-audit.json"),
         "data/index-pit/cn/csi-tri-source-audit.json": digest("data/index-pit/cn/csi-tri-source-audit.json"),
         "data/index-pit/cn/csi-tri-license-audit.md": digest("data/index-pit/cn/csi-tri-license-audit.md"),
@@ -444,6 +561,7 @@ report = {
         "data/financial-standardized/pit-source-version-ledger.csv": digest("data/financial-standardized/pit-source-version-ledger.csv"),
         "data/financial-standardized/pit-version-audit.json": digest("data/financial-standardized/pit-version-audit.json"),
         "data/fire-robustness-audit.json": digest("data/fire-robustness-audit.json"),
+        "data/asset-returns/investability-readiness-audit.json": digest("data/asset-returns/investability-readiness-audit.json"),
     },
     "interpretation": "A successful technical acceptance does not upgrade proxy data to official index data, prove redistribution rights, or remove look-ahead and execution-cost limitations."
 }
