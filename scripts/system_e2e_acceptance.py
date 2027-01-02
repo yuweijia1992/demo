@@ -108,9 +108,9 @@ add("all_a_share_financial_quality", "PASS" if fq_ok and fq_rows == fq.get("rows
 fq_coverage = fq.get("field_coverage") or {}
 fq_missing_audit = not bool(fq_coverage)
 fq_roic_coverage = (fq_coverage.get("roic_pct") or {}).get("coverage_ratio")
-fq_quality_status = "WARN" if fq_missing_audit or not fq.get("sector_specific_metric_coverage") else "PASS"
+fq_quality_status = "WARN" if fq_missing_audit or fq.get("data_quality_status") != "AUDITED_COVERAGE_MEETS_FLOOR" else "PASS"
 add("all_a_share_financial_metric_coverage", fq_quality_status,
-    f"field_coverage_audit_present={not fq_missing_audit}; ROIC_coverage={fq_roic_coverage}; "
+    f"data_quality_status={fq.get('data_quality_status')}; field_coverage_audit_present={not fq_missing_audit}; ROIC_coverage={fq_roic_coverage}; "
     f"f10_status={(fq.get('f10_mainfinadata') or {}).get('status')}; "
     f"sector_specific_metrics_audited={bool(fq.get('sector_specific_metric_coverage'))}; "
     "A coverage audit is a data-quality disclosure, not a claim that missing metrics have been populated.")
