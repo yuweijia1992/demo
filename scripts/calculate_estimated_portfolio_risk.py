@@ -136,7 +136,7 @@ def corr(xs, ys):
         return None
     return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / math.sqrt(vx * vy)
 
-def build_strategy(rows, weights, mode):
+def build_strategy(rows, weights, mode, one_way_cost=COST):
     names = list(weights)
     target = [weights[n] for n in names]
     current = target[:]
@@ -151,11 +151,14 @@ def build_strategy(rows, weights, mode):
         if rebalance:
             turnover = sum(abs(x - y) for x, y in zip(current, target)) / 2
             current = target[:]
+        # A fully funded initial portfolio incurs one-way deployment costs even before
+        # any subsequent rebalance. Costs are applied to traded notional, not NAV.
+        traded_notional = 1.0 if i == 0 else turnover
         gross = sum(w * row[n] for w, n in zip(current, names))
-        net = (1 + gross) * (1 - COST * turnover) - 1
+        net = (1 + gross) * (1 - one_way_cost * traded_notional) - 1
         returns.append(net)
         turnovers.append(turnover)
-        post = [w * (1 + row[n]) for w, n in zip(current, names)]
+            post = [w * (1 + row[n]) for w, n in zip(current, names)]
         total = sum(post)
         current = [x / total for x in post]
     return returns, turnovers
@@ -217,6 +220,21 @@ def main():
         w.writeheader()
         w.writerows(nav_rows)
 
+    # Sensitivity is reported rather than implying the 10bp assumption is complete.
+    cost_sensitivity = {}
+    for bps in (0, 10, 25, 50):
+        rate = bps / 10000
+        by_strategy = {}
+        for mode in ("buy_hold", "annual", "threshold"):
+            rets, turns = build_strategy(rows, weights, mode, one_way_cost=rate)
+            by_strategy[mode] = {
+                **stats(rets),
+                "average_annual_rebalance_turnover": statistics.mean(turns) * 12,
+                "one_way_cost_bps": bps,
+                "initial_deployment_cost_bps": bps,
+            }
+        cost_sensitivity[str(bps)] = by_strategy
+
     stress = []
     for label, shocks in SCENARIOS.items():
         ret = sum(weights[k] * shocks[k] for k in names)
@@ -265,9 +283,15 @@ def main():
         "stress_file": "portfolio-stress-scenarios-estimated.csv",
         "stress_scenarios": stress,
         "cost_assumptions": {
-            "one_way_transaction_cost": COST,
-            "description": "10bp of one-way traded notional at rebalance; taxes, spread, FX conversion and product-level tracking differences not fully included.",
+            "baseline_one_way_transaction_cost": COST,
+            "initial_deployment_cost_applied": True,
+            "sensitivity_bps": [0, 10, 25, 50],
+            "sensitivity": cost_sensitivity,
+            "description": "One-way traded-notional costs are applied to initial 100% deployment and subsequent rebalances. This remains a simplifying sensitivity model; fund management/custody fees, bid-ask spreads, slippage, tax, withholding, FX conversion and tracking differences are not fully included.",
+            "formal_investability": "BLOCKED; this cost sensitivity does not establish product-level execution costs or source redistribution rights."
         },
+        "formal_strategy_eligible": False,
+        "cost_model_status": "PARTIAL_SENSITIVITY_ONLY",
         "limitations": [
             "This risk model uses the same 52/28/10/10 allocation and seven sleeves as the estimated FIRE model.",
             "A股红利 uses H00922 index backfill before publication; this is not the 510880 ETF's contemporaneous investable history.",
