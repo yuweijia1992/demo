@@ -19,15 +19,26 @@ def main():
     risk = load(RISK)
     assets = standard.get("assets", {})
     formal_rows = sum(int(v.get("formal_backtest_eligible_rows", 0)) for v in assets.values())
-    blockers = [
-        "Formal strategy eligibility is zero in the canonical seven-sleeve panel.",
-        "At least one sleeve includes backfilled pre-publication or modelled history.",
-        "The historical panel does not prove contemporaneous product availability and adjusted-price source vintage for every month.",
-        "Index and source redistribution/licensing rights are not fully confirmed.",
-        "Product-level management/custody fees, bid-ask spread, slippage, tax and withholding are not comprehensively modelled.",
-        "The historical monthly period label is not a first-known publication timestamp.",
-        "Gold is a spot-price return proxy rather than a fully specified investable fund total-return record.",
-    ]
+    blockers = []
+    if formal_rows == 0:
+        blockers.append("Formal strategy eligibility is zero in the canonical seven-sleeve panel.")
+    quality = {k: v.get("quality_counts", {}) for k, v in assets.items()}
+    if any(int(quality.get("cn_equity_dividend", {}).get("BACKFILLED_PRE_PUBLICATION_OFFICIAL_INDEX", 0)) > 0
+           or int(quality.get("hk_equity", {}).get("MODELLED_HSI_PRICE_PLUS_DIVIDEND_AND_FX", 0)) > 0
+           or int(quality.get("us_equity", {}).get("SHILLER_DERIVED_CNY_TOTAL_RETURN_PROXY", 0)) > 0
+           for _ in [0]):
+        blockers.append("At least one sleeve contains pre-publication backfill or modelled return history.")
+    if estimated.get("classification") != "OFFICIAL_COMPLETE_HISTORY":
+        blockers.append("The portfolio remains a mixed estimated/alternate-source panel rather than an official complete-history record.")
+    if "not provided" in str(standard.get("source_timestamp_policy", "")).lower():
+        blockers.append("Monthly period labels are not source publication or first-known timestamps.")
+    limitations = " ".join(standard.get("known_limitations", []) + estimated.get("limitations", []))
+    if "rights" in limitations.lower() or "licens" in limitations.lower():
+        blockers.append("Source identity and redistribution/licensing rights are not fully confirmed.")
+    if risk.get("cost_model_status") != "COMPLETE_PRODUCT_LEVEL_COST_MODEL":
+        blockers.append("Product-level management/custody fees, spreads, slippage, taxes, withholding and FX costs are not comprehensively modelled.")
+    if "spot-price return" in limitations.lower() or "gold" in limitations.lower():
+        blockers.append("Gold is a spot-price proxy rather than a fully specified investable fund total-return record.")
     payload = {
         "schema_version": "1.0.0",
         "status": "BLOCKED_NOT_FORMALLY_INVESTABLE",
@@ -41,7 +52,7 @@ def main():
         "period_start": standard.get("period_start"),
         "period_end": standard.get("period_end"),
         "formal_backtest_eligible_rows": formal_rows,
-        "formal_strategy_eligible": formal_rows > 0 and not blockers,
+        "formal_strategy_eligible": formal_rows > 0 and len(blockers) == 0,
         "estimated_research_layer_available": estimated.get("status") == "PASS_WITH_MODELLED_PROXY",
         "model_cost_status": risk.get("cost_model_status", "NOT_RECORDED"),
         "blocking_gaps": blockers,
