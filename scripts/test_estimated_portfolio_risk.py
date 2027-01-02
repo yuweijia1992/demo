@@ -35,6 +35,13 @@ for name, s in d["strategies"].items():
     assert s["terminal_wealth_multiple"] >= 0
     assert s["one_way_transaction_cost"] == 0.001
     assert s["months_to_recover_old_peak"] is None or s["months_to_recover_old_peak"] >= 0
+assert d.get("formal_strategy_eligible") is False
+assert d.get("cost_model_status") == "PARTIAL_SENSITIVITY_ONLY"
+assert set(d["cost_assumptions"]["sensitivity"]) == {"0", "10", "25", "50"}
+for bps, by_strategy in d["cost_assumptions"]["sensitivity"].items():
+    assert set(by_strategy) == {"buy_hold", "annual", "threshold"}
+    assert all(x["one_way_cost_bps"] == int(bps) for x in by_strategy.values())
+    assert all(x["initial_deployment_cost_bps"] == int(bps) for x in by_strategy.values())
 
 with CORR.open(encoding="utf-8-sig", newline="") as f:
     corr = list(csv.DictReader(f))
