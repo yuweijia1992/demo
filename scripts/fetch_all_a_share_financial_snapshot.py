@@ -209,7 +209,13 @@ def main():
         }
         for group, names in sector_metric_groups.items()
     }
-    audit={"status":"OK","data_quality_status":"PARTIAL_METRIC_COVERAGE","generated_at_utc":now.isoformat(),"rows":len(output),
+    critical_coverage_floor = {"roe_weighted_pct": 0.90, "roic_pct": 0.80, "revenue_yoy_pct": 0.90,
+        "parent_netprofit_yoy_pct": 0.90, "debt_asset_ratio_pct": 0.90, "operating_cashflow_ytd": 0.90}
+    core_coverage_ok = all(field_coverage.get(k, {}).get("coverage_ratio", 0) >= floor
+                           for k, floor in critical_coverage_floor.items())
+    sector_coverage_ok = all(v["status"] == "AVAILABLE" for v in sector_specific_metric_coverage.values())
+    data_quality_status = "AUDITED_COVERAGE_MEETS_FLOOR" if core_coverage_ok and sector_coverage_ok else "PARTIAL_METRIC_COVERAGE"
+    audit={"status":"OK","data_quality_status":data_quality_status,"coverage_floors":critical_coverage_floor,"generated_at_utc":now.isoformat(),"rows":len(output),
       "unique_codes":len({x["code"] for x in output}),"current_spot_universe":len(spot_codes),
       "filtered_not_current_or_non_a_share":filtered_not_current,"financial_sector_rows_fcf_not_comparable":financial_sector_rows,
       "summary":summary_meta,"balance":balance_meta,"cashflow":cash_meta,"f10_mainfinadata":f10_meta,
