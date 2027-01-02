@@ -93,22 +93,29 @@ $('backupFile').onchange=async event=>{
   }else if(parsed&&typeof parsed==='object'&&('logs'in parsed||'risk'in parsed||'valuation'in parsed)){
    legacy=true;state={valuation_manual:Array.isArray(parsed.valuation)?parsed.valuation:[],risk_inputs:parsed.risk&&typeof parsed.risk==='object'?parsed.risk:{},decision_logs:Array.isArray(parsed.logs)?parsed.logs:[]};
   }else throw new Error('不支持的备份格式');
-  if(state.valuation_manual!==undefined&&!Array.isArray(state.valuation_manual))throw new Error('手工估值数据格式不正确');
+  if(state.valuation_manual!==undefined&&(!Array.isArray(state.valuation_manual)||state.valuation_manual.length>5))throw new Error('手工估值数据必须是最多5项的数组');
   if(state.decision_logs!==undefined&&(!Array.isArray(state.decision_logs)||state.decision_logs.length>5000))throw new Error('决策日志必须为数组且不得超过5000条');
   if(state.risk_inputs!==undefined&&(!state.risk_inputs||typeof state.risk_inputs!=='object'||Array.isArray(state.risk_inputs)))throw new Error('组合输入格式不正确');
   const logs=state.decision_logs||[];
-  if(logs.some(x=>!x||typeof x!=='object'||!Array.isArray(x.reasons)))throw new Error('决策日志记录结构不完整');
+  if(logs.some(x=>!x||typeof x!=='object'||typeof x.date!=='string'||typeof x.action!=='string'||
+     !Number.isFinite(Number(x.valid))||!Number.isFinite(Number(x.dd))||
+     !Number.isFinite(Number(x.coverage))||!Array.isArray(x.reasons)))throw new Error('决策日志记录结构不完整');
+  const manual=(state.valuation_manual||[]).map(x=>{
+   if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('估值输入项格式不正确');
+   const out={};['value','percentile','low','high','date','source'].forEach(k=>out[k]=x[k]==null?'':String(x[k]));
+   return out;
+  });
   const description='将恢复 '+logs.length+' 条决策日志和备份中的估值/组合输入，并覆盖当前浏览器相应本地记录。该操作无法自动撤销，建议先导出现有备份。';
   if(!confirm(description)){ $('backupStatus').textContent='已取消恢复';return; }
-  if(state.valuation_manual!==undefined)localStorage.setItem(BACKUP_KEYS.valuation_manual,JSON.stringify(state.valuation_manual));
+  if(state.valuation_manual!==undefined)localStorage.setItem(BACKUP_KEYS.valuation_manual,JSON.stringify(manual));
   if(state.valuation_legacy!==undefined)localStorage.setItem(BACKUP_KEYS.valuation_legacy,JSON.stringify(state.valuation_legacy));
   if(state.risk_inputs!==undefined)localStorage.setItem(BACKUP_KEYS.risk_inputs,JSON.stringify(state.risk_inputs));
-  if(state.decision_logs!==undefined)localStorage.setItem(BACKUP_KEYS.decision_logs,JSON.stringify(state.decision_logs));
+  if(state.decision_logs!==undefined)localStorage.setItem(BACKUP_KEYS.decision_logs,JSON.stringify(logs));
   if(state.control_center_snapshot!==undefined&&state.control_center_snapshot!==null)localStorage.setItem(BACKUP_KEYS.control_center_snapshot,JSON.stringify(state.control_center_snapshot));
   const inputs=parsed.payload?.form_inputs||state.risk_inputs||{};
   FORM_FIELDS.forEach(k=>{if($(k)&&inputs[k]!==undefined)$(k).value=String(inputs[k])});
-  $('backupStatus').textContent=(legacy?'旧版':'新版')+'备份恢复成功；页面即将重新载入';
-  location.reload();
+  drawVal();drawLog();calcRisk();
+  $('backupStatus').textContent=(legacy?'旧版':'新版')+'备份恢复成功；已恢复 '+logs.length+' 条决策日志。';
  }catch(e){$('backupStatus').textContent='恢复失败：'+e.message}finally{event.target.value=''}
 };
 async function syncCalibration(){try{const res=await fetch('../data/research/cape_rule_calibration.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const d=await res.json(),s=d.strategies;$('calibrationStatus').textContent='样本 '+d.sample.start+' 至 '+d.sample.end+'，'+d.sample.months+'个月；状态：单市场试验，不是全球策略结论。';$('calibrationRows').innerHTML=[['标普500买入持有',s.SP500_buy_hold],['固定60/40（股票/人民币现金）',s.Fixed_60_40],['CAPE分位倾斜',s.CAPE_tilt_100_75_50]].map(([name,v])=>'<tr><td>'+name+'</td><td>'+fmtPct(v.annualized_return)+'</td><td>'+fmtPct(v.annualized_volatility)+'</td><td>'+fmtPct(v.max_drawdown)+'</td><td>'+Number(v.terminal_wealth_multiple).toFixed(2)+'×</td></tr>').join('')}catch(e){$('calibrationStatus').textContent='校准结果暂不可用：'+e.message}}
