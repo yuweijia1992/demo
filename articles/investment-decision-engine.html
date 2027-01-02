@@ -4,7 +4,7 @@
 <style>
 .wrap{max-width:1180px;margin:auto;padding:0 24px}.hero{padding:54px 0 30px;border-bottom:1px solid var(--line)}h1{font:500 clamp(36px,5vw,58px)/1.15 Georgia,"Songti SC",serif;margin:12px 0}.lead,.sub,.note{color:var(--muted);line-height:1.8}.section{padding:32px 0;border-bottom:1px solid var(--line)}.section h2{font:500 28px Georgia,"Songti SC",serif;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel,.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fields label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.fields input,.fields select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}button,.btn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--surface);color:var(--text);cursor:pointer;font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}.pill{font-size:11px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}.status{padding:14px;border:1px solid var(--line);border-radius:10px;line-height:1.8}.good{color:#39775b}.warn{color:#a66a25}.bad{color:#a4433b}.bar{height:10px;background:var(--line);border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#648b78}.kpi small{color:var(--muted)}.kpi strong{display:block;font-size:24px;margin-top:7px}.decision{font:500 22px Georgia,"Songti SC",serif}.muted{color:var(--muted)}@media(max-width:800px){.grid,.grid4{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid,.grid4,.fields{grid-template-columns:1fr}.wrap{padding:0 16px}}
 </style></head><body><main class="wrap">
-<header class="hero"><div class="pill">INVESTMENT DECISION ENGINE · V1.1</div><h1>让组合回答：<br>现在应该做什么？</h1><p class="lead">把估值、宏观、持仓风险与现金流放进同一条决策链。所有输入保留来源和日期；数据缺失时明确降级，不用猜测值制造买卖信号。</p><div class="actions"><a class="btn" href="investment-control-center.html">返回投资控制台</a><button id="exportAll">导出决策与输入数据</button></div></header>
+<header class="hero"><div class="pill">INVESTMENT DECISION ENGINE · V1.1</div><h1>让组合回答：<br>现在应该做什么？</h1><p class="lead">把估值、宏观、持仓风险与现金流放进同一条决策链。所有输入保留来源和日期；数据缺失时明确降级，不用猜测值制造买卖信号。</p><div class="actions"><a class="btn" href="investment-control-center.html">返回投资控制台</a><button id="exportAll">导出完整备份</button><button id="importBackupBtn">导入 / 恢复备份</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><p class="note" id="backupStatus">备份保存在本地文件；恢复前会验证SHA-256并提示确认。GitHub Pages没有已配置的安全云端写入后端，记录不会自动跨设备同步。</p></header>
 <section class="section" id="valuation"><h2>01 / 资产估值监控</h2><p class="sub">跟踪沪深300、恒生指数、标普500、纳斯达克100与黄金。估值快照自动读取统一审计文件；只有真实月度样本达到完整窗口时才显示5年/10年分位。</p>
 <div class="status warn" id="valuationStatus">估值历史数据状态以审计文件为准：已完成沪深300PE-TTM/PB、标普500PE-TTM；标普500CAPE与人民币黄金为辅助序列。恒生PE/PB、纳斯达克100PE/PB、标普500PB仍未形成完整月度历史。请勿把空白当作估值正常或便宜。</div>
 <div class="panel" id="valuationSnapshot" style="margin-top:12px"><h3>已接入的历史估值快照</h3><p class="note">读取公开月度序列；缺失指数不会用网页摘要值代替历史序列。</p><div id="valuationSnapshotRows" class="tablewrap">正在读取……</div></div><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>资产</th><th>估值指标</th><th>当前值</th><th>历史分位数(0-100)</th><th>历史区间低值</th><th>历史区间高值</th><th>数据日期</th><th>来源/口径</th></tr></thead><tbody id="valuationRows"></tbody></table></div>
@@ -51,11 +51,66 @@ function getDecision(){const r=calcRisk(),v=readVal(),valid=v.filter(x=>x.percen
 function runDecision(){const d=getDecision();$('decisionTitle').textContent=d.action;$('decisionWhy').textContent=d.title;$('decisionReasons').innerHTML=d.reasons.map(x=>'<li>'+x+'</li>').join('');return d}
 function readLog(){try{return JSON.parse(localStorage.getItem('ym-daily-decision-v1')||'[]')}catch(e){return []}}
 function drawLog(){let a=readLog();$('logRows').innerHTML=a.length?a.slice().reverse().map(x=>'<tr><td>'+x.date+'</td><td>'+x.action+'</td><td>'+x.valid+'/5</td><td>'+pct(x.dd)+'</td><td>'+x.coverage.toFixed(1)+'年</td><td>'+x.reasons.join('；').replace(/[<>&]/g,'')+'</td></tr>').join(''):'<tr><td colspan="6">暂无决策记录</td></tr>'}
-$('calcRisk').onclick=calcRisk;$('runDecision').onclick=runDecision;$('saveInputs').onclick=()=>{let o={};['capital','eq','bd','au','cash','spend','peak','fx','teq','tbd','tau','tcash','macroState','cashState','horizon'].forEach(k=>o[k]=$(k).value);localStorage.setItem('ym-risk-input-v1',JSON.stringify(o));alert('已保存到本机浏览器')};
+$('calcRisk').onclick=calcRisk;$('runDecision').onclick=runDecision;$('saveInputs').onclick=()=>{let o={};FORM_FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem('ym-risk-input-v1',JSON.stringify(o));alert('已保存到本机浏览器')};
 $('saveDecision').onclick=()=>{let d=runDecision(),r=d.r,row={date:new Date().toLocaleDateString('sv-SE'),action:d.action,valid:d.valid,dd:r.dd,coverage:r.coverage,reasons:d.reasons};let a=readLog();a.push(row);localStorage.setItem('ym-daily-decision-v1',JSON.stringify(a));drawLog()};
 $('exportLog').onclick=()=>{let a=[['日期','建议','估值完整度','峰值回撤','现金覆盖年数','理由'],...readLog().map(x=>[x.date,x.action,x.valid,pct(x.dd),x.coverage,x.reasons.join('；')])];let csv='\ufeff'+a.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let b=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='每日投资决策日志.csv';l.click();URL.revokeObjectURL(u)};
 $('clearLog').onclick=()=>{if(confirm('确定清空当前浏览器中的全部决策日志？')){localStorage.removeItem('ym-daily-decision-v1');drawLog()}};
-$('exportAll').onclick=()=>{let data={exported_at:new Date().toISOString(),valuation:readVal(),risk:Object.fromEntries(['capital','eq','bd','au','cash','spend','peak','fx','teq','tbd','tau','tcash'].map(k=>[k,$(k).value])),logs:readLog()};let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='投资决策引擎数据备份.json';a.click();URL.revokeObjectURL(u)};
+function readStorageJson(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){return fallback}}
+const BACKUP_KEYS={valuation_manual:'ym-valuation-manual-v2',valuation_legacy:'ym-valuation-v1',risk_inputs:'ym-risk-input-v1',decision_logs:'ym-daily-decision-v1',control_center_snapshot:'ym-investment-control-v1'};
+const FORM_FIELDS=['capital','eq','bd','au','cash','spend','peak','fx','teq','tbd','tau','tcash','macroState','cashState','horizon','riskNote'];
+async function sha256Hex(value){const bytes=new TextEncoder().encode(value),digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function triggerDownload(filename,text,mime){const url=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function buildBackup(){
+ const payload={
+  schema_version:'2.0',
+  exported_at:new Date().toISOString(),
+  application:'ym-investment-decision-engine',
+  form_inputs:Object.fromEntries(FORM_FIELDS.filter(k=>$(k)).map(k=>[k,$(k).value])),
+  local_storage:{
+   valuation_manual:readStorageJson(BACKUP_KEYS.valuation_manual,[]),
+   valuation_legacy:readStorageJson(BACKUP_KEYS.valuation_legacy,[]),
+   risk_inputs:readStorageJson(BACKUP_KEYS.risk_inputs,{}),
+   decision_logs:readLog(),
+   control_center_snapshot:readStorageJson(BACKUP_KEYS.control_center_snapshot,null)
+  }
+ };
+ const canonical=JSON.stringify(payload);
+ return {format:'ym-investment-decision-backup',schema_version:'2.0',payload,sha256:await sha256Hex(canonical)};
+}
+$('exportAll').onclick=async()=>{try{const backup=await buildBackup();triggerDownload('投资决策引擎完整备份-v2.json',JSON.stringify(backup,null,2),'application/json;charset=utf-8');$('backupStatus').textContent='完整备份已生成；SHA-256：'+backup.sha256}catch(e){$('backupStatus').textContent='备份失败：'+e.message}};
+$('importBackupBtn').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>5*1024*1024)throw new Error('备份文件超过5MB，拒绝导入');
+  const parsed=JSON.parse(await file.text());
+  let state={},legacy=false;
+  if(parsed?.format==='ym-investment-decision-backup'&&parsed.payload&&parsed.schema_version==='2.0'){
+   const canonical=JSON.stringify(parsed.payload),actual=await sha256Hex(canonical);
+   if(actual!==parsed.sha256)throw new Error('SHA-256校验失败，文件可能损坏或被修改');
+   if(parsed.payload.application!=='ym-investment-decision-engine'||parsed.payload.schema_version!=='2.0')throw new Error('备份应用或版本不匹配');
+   state=parsed.payload.local_storage||{};
+  }else if(parsed&&typeof parsed==='object'&&('logs'in parsed||'risk'in parsed||'valuation'in parsed)){
+   legacy=true;state={valuation_manual:Array.isArray(parsed.valuation)?parsed.valuation:[],risk_inputs:parsed.risk&&typeof parsed.risk==='object'?parsed.risk:{},decision_logs:Array.isArray(parsed.logs)?parsed.logs:[]};
+  }else throw new Error('不支持的备份格式');
+  if(state.valuation_manual!==undefined&&!Array.isArray(state.valuation_manual))throw new Error('手工估值数据格式不正确');
+  if(state.decision_logs!==undefined&&(!Array.isArray(state.decision_logs)||state.decision_logs.length>5000))throw new Error('决策日志必须为数组且不得超过5000条');
+  if(state.risk_inputs!==undefined&&(!state.risk_inputs||typeof state.risk_inputs!=='object'||Array.isArray(state.risk_inputs)))throw new Error('组合输入格式不正确');
+  const logs=state.decision_logs||[];
+  if(logs.some(x=>!x||typeof x!=='object'||!Array.isArray(x.reasons)))throw new Error('决策日志记录结构不完整');
+  const description='将恢复 '+logs.length+' 条决策日志和备份中的估值/组合输入，并覆盖当前浏览器相应本地记录。该操作无法自动撤销，建议先导出现有备份。';
+  if(!confirm(description)){ $('backupStatus').textContent='已取消恢复';return; }
+  if(state.valuation_manual!==undefined)localStorage.setItem(BACKUP_KEYS.valuation_manual,JSON.stringify(state.valuation_manual));
+  if(state.valuation_legacy!==undefined)localStorage.setItem(BACKUP_KEYS.valuation_legacy,JSON.stringify(state.valuation_legacy));
+  if(state.risk_inputs!==undefined)localStorage.setItem(BACKUP_KEYS.risk_inputs,JSON.stringify(state.risk_inputs));
+  if(state.decision_logs!==undefined)localStorage.setItem(BACKUP_KEYS.decision_logs,JSON.stringify(state.decision_logs));
+  if(state.control_center_snapshot!==undefined&&state.control_center_snapshot!==null)localStorage.setItem(BACKUP_KEYS.control_center_snapshot,JSON.stringify(state.control_center_snapshot));
+  const inputs=parsed.payload?.form_inputs||state.risk_inputs||{};
+  FORM_FIELDS.forEach(k=>{if($(k)&&inputs[k]!==undefined)$(k).value=String(inputs[k])});
+  $('backupStatus').textContent=(legacy?'旧版':'新版')+'备份恢复成功；页面即将重新载入';
+  location.reload();
+ }catch(e){$('backupStatus').textContent='恢复失败：'+e.message}finally{event.target.value=''}
+};
 async function syncCalibration(){try{const res=await fetch('../data/research/cape_rule_calibration.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const d=await res.json(),s=d.strategies;$('calibrationStatus').textContent='样本 '+d.sample.start+' 至 '+d.sample.end+'，'+d.sample.months+'个月；状态：单市场试验，不是全球策略结论。';$('calibrationRows').innerHTML=[['标普500买入持有',s.SP500_buy_hold],['固定60/40（股票/人民币现金）',s.Fixed_60_40],['CAPE分位倾斜',s.CAPE_tilt_100_75_50]].map(([name,v])=>'<tr><td>'+name+'</td><td>'+fmtPct(v.annualized_return)+'</td><td>'+fmtPct(v.annualized_volatility)+'</td><td>'+fmtPct(v.max_drawdown)+'</td><td>'+Number(v.terminal_wealth_multiple).toFixed(2)+'×</td></tr>').join('')}catch(e){$('calibrationStatus').textContent='校准结果暂不可用：'+e.message}}
 async function syncValuationData(){try{const res=await fetch('../data/index-valuation/valuation-source-audit.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const d=await res.json(),items=Object.entries(d.latest||{}),latest=d.latest||{},pick=(key,metric)=>{const x=latest[key]||{},p=x['10Y_percentile'];return {value:x.value??'',percentile:p??'',date:x.date||'',source:x.source?(x.source+(p!==undefined&&p!==null?' · 10年分位':' · 无可用滚动分位')):'',metric}};autoValuation=[
  {...defaults[0],...pick('CSI 300|PE_TTM','PE-TTM · 10年分位')},
